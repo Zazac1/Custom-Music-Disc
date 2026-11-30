@@ -3,90 +3,113 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.AudioConversion;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
+
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
 
-/** Import stays entirely inside Minecraft; Windows paths can be pasted with Ctrl+V. */
-@Environment(EnvType.CLIENT)
-final class Mp3ImportScreen extends Screen {
+final class Mp3ImportScreen extends MusicFormScreen {
     private final Screen parent;
-    private EditBox pathField;
-    private String error = "";
+    private final boolean allowLoot;
+    private final DiscTarget target;
+    private EditBox path;
+    private String value = "";
 
-    Mp3ImportScreen(Screen parent) {
-        super(Component.literal("Import MP3"));
+    Mp3ImportScreen(Screen parent, boolean allowLoot) {
+        this(
+                parent,
+                allowLoot,
+                parent instanceof MusicDiscsScreen home
+                        ? home.target
+                        : parent instanceof DiscLibraryScreen library
+                                ? library.target()
+                                : DiscTarget.GLOBAL);
+    }
+
+    Mp3ImportScreen(Screen parent, boolean allowLoot, DiscTarget target) {
+        super(parent, "import", 164);
         this.parent = parent;
+        this.allowLoot = allowLoot;
+        this.target = target;
     }
 
     @Override
     protected void init() {
-        int x = width / 2 - 170;
-        addRenderableOnly(this::drawScreen);
-        pathField = new EditBox(font, x, 119, 340, 20, Component.literal("MP3 file path"));
-        pathField.setHint(Component.literal("C:\\Music\\my-song.mp3"));
-        pathField.setMaxLength(1024);
-        addRenderableWidget(pathField);
-        addRenderableWidget(Button.builder(Component.literal("Import"), button -> importFile())
-                .bounds(x, 148, 340, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("mp3musicdiscs.back"), button -> onClose())
-                .bounds(x, height - 28, 340, 20).build());
-        setInitialFocus(pathField);
-    }
-
-    private void drawScreen(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        int x = width / 2 - 170;
-        MusicScreenStyle.title(graphics, font, "Import MP3", "Bring your favourite track into Minecraft", width);
-        MusicScreenStyle.panel(graphics, x, 76, x + 340, 191);
-        MusicScreenStyle.panelHeader(graphics, font, x, 76, x + 340, "AUDIO FILE", "MP3 only");
-        graphics.text(font, "Paste a full file path, then customise the disc.", x + 10, 105, MusicScreenStyle.MUTED, false);
-        if (!error.isBlank()) graphics.text(font, error, x + 10, 177, MusicScreenStyle.DANGER, false);
-    }
-
-    private void importFile() {
-        String value = pathField.getValue().trim();
-        // Windows Explorer's "Copy as path" wraps the path in quotes.
-        if (value.length() >= 2 && value.startsWith("\"") && value.endsWith("\"")) {
-            value = value.substring(1, value.length() - 1).trim();
-            pathField.setValue(value);
-        }
-        if (value.isBlank()) {
-            error = "Choose or paste an MP3 file path.";
-            return;
-        }
-        try {
-            Path selected = Path.of(value).toAbsolutePath().normalize();
-            if (!Files.isRegularFile(selected)) {
-                error = "File not found.";
-                return;
-            }
-            if (!selected.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".mp3")) {
-                error = "The selected file must end in .mp3.";
-                return;
-            }
-            DiscDefinition disc = new DiscDefinition();
-            String baseName = selected.getFileName().toString().replaceFirst("(?i)\\.mp3$", "");
-            disc.name = baseName.isBlank() ? "Untitled Disc" : baseName;
-            DiscLibrary.get().add(disc);
-            AudioConversion.importAndConvert(disc, selected);
-            minecraft.gui.setScreen(new DiscEditorScreen(parent, disc, true));
-        } catch (java.nio.file.InvalidPathException exception) {
-            error = "Invalid file path.";
-        } catch (Exception exception) {
-            error = "Unable to import this MP3.";
-        }
+        path = new EditBox(font, fieldX(), panelY() + 65, fieldW(), 20, text("file_path"));
+        path.setMaxLength(4096);
+        path.setHint(net.minecraft.network.chat.Component.literal("C:/Music/track.mp3"));
+        path.setValue(value);
+        path.setResponder(v -> {
+            value = v;
+            error = "";
+        });
+        addRenderableWidget(path);
+        setInitialFocus(path);
+        footer("cancel", MusicSprites.REJECT, false, this::cancelModal);
+        footer("import_action", MusicSprites.ADD, true, this::importFile);
     }
 
     @Override
-    public void onClose() {
-        minecraft.gui.setScreen(parent);
+    protected void drawForm(net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my) {
+        int x = fieldX(), y = panelY();
+        g.text(
+                font,
+                fit(target.displayName(), fieldW()),
+                x,
+                y + 31,
+                MusicScreenStyle.ACCENT,
+                false);
+        g.text(font, text("file_path"), x, y + 54, MusicScreenStyle.MUTED, true);
+        g.text(
+                font,
+                fit(text("import_hint").getString(), fieldW()),
+                x,
+                y + 96,
+                MusicScreenStyle.MUTED,
+                false);
+    }
+
+    private void importFile() {
+        String input = value.trim();
+        if (input.length() >= 2 && input.startsWith("\"") && input.endsWith("\""))
+            input = input.substring(1, input.length() - 1).trim();
+        if (input.isBlank()) {
+            error = text("import_no_path").getString();
+            return;
+        }
+        try {
+            Path selected = Path.of(input).toAbsolutePath().normalize();
+            if (!Files.isRegularFile(selected)) {
+                error = text("import_not_found").getString();
+                return;
+            }
+            if (!selected.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".mp3")) {
+                error = text("import_not_mp3").getString();
+                return;
+            }
+            DiscDefinition disc = new DiscDefinition();
+            disc.name = selected.getFileName().toString().replaceFirst("(?i)\\.mp3$", "");
+            target.discs().add(disc);
+            if (!DiscLibrary.save()) {
+                target.discs().remove(disc);
+                error = text("save_failed").getString();
+                return;
+            }
+            AudioConversion.importAndConvert(disc, selected);
+            if (disc.source_mp3.isBlank()) {
+                target.discs().remove(disc);
+                DiscLibrary.save();
+                error = text("import_failed").getString();
+                return;
+            }
+            minecraft.gui.setScreen(new DiscEditorScreen(parent, disc, allowLoot));
+        } catch (java.nio.file.InvalidPathException ex) {
+            error = text("import_invalid").getString();
+        } catch (Exception ex) {
+            error = text("import_failed").getString();
+        }
     }
 }

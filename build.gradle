@@ -6,7 +6,38 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
-base { archivesName = project.mod_id }
+base { archivesName = 'custommusicdisc' }
+
+// Development-only visual comparison with the two companion mods.
+if (project.hasProperty('visualAudit')) {
+    sourceSets {
+        visualAudit {
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+}
+
+if (project.hasProperty('worldAudit')) {
+    sourceSets {
+        worldAudit {
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+    loom {
+        mods { 'mp3musicdiscs-world-audit' { sourceSet sourceSets.worldAudit } }
+        runs {
+            worldAuditServer {
+                server()
+                source sourceSets.worldAudit
+                runDir = project.findProperty('worldAuditRunDir') ?: 'validation/runtime/world-scope'
+                vmArgs '-Xmx1G', "-Dmp3.audit.world=${project.findProperty('auditWorld') ?: 'audit-a'}"
+                programArgs 'nogui'
+            }
+        }
+    }
+}
 
 repositories {
     maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
@@ -22,6 +53,61 @@ loom {
     }
 }
 
+// Separate launches prove the shortcuts with the actual installed mod combinations.
+if (project.hasProperty('shortcutAudit')) {
+    sourceSets {
+        shortcutAudit {
+            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
+        }
+    }
+    if (!project.hasProperty('shortcutModMenu')) {
+        configurations.runtimeClasspath.exclude group: 'com.terraformersmc', module: 'modmenu'
+    }
+    dependencies {
+        def root = project.findProperty('companionRoot') ?: '../..'
+        def companions = project.findProperty('shortcutCompanions') ?: 'none'
+        if (companions in ['recipes', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomRecipies/Fabric_26.3/build/libs/customrecipe-1.5.3+26.3.jar")
+        if (companions in ['loot', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomLootTables/Fabric_26.3/build/libs/customloottables-1.2.6+26.3.jar")
+    }
+    loom {
+        mods { 'mp3musicdiscs-shortcut-audit' { sourceSet sourceSets.shortcutAudit } }
+        runs {
+            shortcutAuditClient {
+                client()
+                source sourceSets.shortcutAudit
+                runDir = project.findProperty('shortcutRunDir') ?: 'validation/runtime/shortcut-compat'
+                vmArgs '-Xmx2G', '-XX:StackShadowPages=32',
+                        "-Dmp3.shortcuts.case=${project.findProperty('shortcutCompanions') ?: 'none'}",
+                        "-Dmp3.shortcuts.modmenu=${project.hasProperty('shortcutModMenu')}",
+                        "-Dmp3.shortcuts.logo=${project.hasProperty('logoCapture')}",
+                        "-Dmp3.shortcuts.output=${project.findProperty('shortcutOutput') ?: 'validation/shortcuts'}"
+                programArgs '--width', '1920', '--height', '1080'
+            }
+        }
+    }
+}
+
+if (project.hasProperty('visualAudit')) {
+    dependencies {
+        def companionRoot = project.findProperty('companionRoot') ?: '../..'
+        visualAuditRuntimeOnly files("${companionRoot}/CustomRecipies/Fabric_26.3/build/libs/customrecipe-1.5.3+26.3.jar")
+        visualAuditRuntimeOnly files("${companionRoot}/CustomLootTables/Fabric_26.3/build/libs/customloottables-1.2.6+26.3.jar")
+    }
+    loom {
+        mods { 'mp3musicdiscs-visual-audit' { sourceSet sourceSets.visualAudit } }
+        runs {
+            visualAuditClient {
+                client()
+                source sourceSets.visualAudit
+                runDir = project.findProperty('auditRunDir') ?: 'validation/runtime/menu-audit'
+                vmArgs '-Xmx2G', '-XX:StackShadowPages=32', "-Dmp3.audit.output=${project.findProperty('auditOutput') ?: 'before'}"
+                programArgs '--width', '1920', '--height', '1080'
+            }
+        }
+    }
+}
+
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
@@ -29,7 +115,12 @@ dependencies {
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
     // Pure Java MP3 decoder used while a generated OGG is prepared for Minecraft's sound system.
     implementation files('libs/jlayer-1.0.1.jar')
+    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
+    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.0'
 }
+
+test { useJUnitPlatform() }
 
 processResources {
     inputs.property 'version', project.version

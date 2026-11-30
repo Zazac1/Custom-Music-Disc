@@ -1,14 +1,1032 @@
 {
   "model": {
-    "type": "minecraft:select",
-    "property": "minecraft:custom_model_data",
-    "index": 0,
-    "cases": [
-      { "when": "stripes", "model": { "type": "minecraft:model", "model": "mp3musicdiscs:item/custom_disc_stripes", "tints": [ { "type": "minecraft:custom_model_data", "index": 0, "default": -12566493 }, { "type": "minecraft:custom_model_data", "index": 1, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 2, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 3, "default": -1582432 } ] } },
-      { "when": "dots", "model": { "type": "minecraft:model", "model": "mp3musicdiscs:item/custom_disc_dots", "tints": [ { "type": "minecraft:custom_model_data", "index": 0, "default": -12566493 }, { "type": "minecraft:custom_model_data", "index": 1, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 2, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 3, "default": -1582432 } ] } },
-      { "when": "checker", "model": { "type": "minecraft:model", "model": "mp3musicdiscs:item/custom_disc_checker", "tints": [ { "type": "minecraft:custom_model_data", "index": 0, "default": -12566493 }, { "type": "minecraft:custom_model_data", "index": 1, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 2, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 3, "default": -1582432 } ] } },
-      { "when": "gradient", "model": { "type": "minecraft:model", "model": "mp3musicdiscs:item/custom_disc_gradient", "tints": [ { "type": "minecraft:custom_model_data", "index": 0, "default": -12566493 }, { "type": "minecraft:custom_model_data", "index": 1, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 2, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 3, "default": -1582432 } ] } }
-    ],
-    "fallback": { "type": "minecraft:model", "model": "mp3musicdiscs:item/custom_disc_rings", "tints": [ { "type": "minecraft:custom_model_data", "index": 0, "default": -12566493 }, { "type": "minecraft:custom_model_data", "index": 1, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 2, "default": -10176560 }, { "type": "minecraft:custom_model_data", "index": 3, "default": -1582432 } ] }
+    "type": "minecraft:model",
+    "model": "mp3musicdiscs:item/painted_disc",
+    "tints": [
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 0
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 1
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 2
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 3
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 4
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 5
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 6
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 7
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 8
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 9
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 10
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 11
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 12
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 13
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 14
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 15
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 16
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 17
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 18
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 19
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 20
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 21
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 22
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 23
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 24
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 25
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 26
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 27
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 28
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 29
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 30
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 31
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 32
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 33
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 34
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 35
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 36
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 37
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 38
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 39
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 40
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 41
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 42
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 43
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 44
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 45
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 46
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 47
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 48
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 49
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 50
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 51
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 52
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 53
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 54
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 55
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 56
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 57
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 58
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 59
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 60
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 61
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 62
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 63
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 64
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 65
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 66
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 67
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 68
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 69
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 70
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 71
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 72
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 73
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 74
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 75
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 76
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 77
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 78
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 79
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 80
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 81
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 82
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 83
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 84
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 85
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 86
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 87
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 88
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 89
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 90
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 91
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 92
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 93
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 94
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 95
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 96
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 97
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 98
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 99
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 100
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 101
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 102
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 103
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 104
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 105
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 106
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 107
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 108
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 109
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 110
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 111
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 112
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 113
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 114
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 115
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 116
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 117
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 118
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 119
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 120
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 121
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 122
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 123
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 124
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 125
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 126
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 127
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 128
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 129
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 130
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 131
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 132
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 133
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 134
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 135
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 136
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 137
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 138
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 139
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 140
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 141
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 142
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 143
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 144
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 145
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 146
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 147
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 148
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 149
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 150
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 151
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 152
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 153
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 154
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 155
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 156
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 157
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 158
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 159
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 160
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 161
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 162
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 163
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 164
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 165
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 166
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 167
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 168
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 169
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 170
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 171
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 172
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 173
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 174
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 175
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 176
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 177
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 178
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 179
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 180
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 181
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 182
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 183
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 184
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 185
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 186
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 187
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 188
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 189
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 190
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 191
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 192
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 193
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 194
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 195
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 196
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 197
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 198
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 199
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 200
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 201
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 202
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 203
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 204
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 205
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 206
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 207
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 208
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 209
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 210
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 211
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 212
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 213
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 214
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 215
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 216
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 217
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 218
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 219
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 220
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 221
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 222
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 223
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 224
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 225
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 226
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 227
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 228
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 229
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 230
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 231
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 232
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 233
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 234
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 235
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 236
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 237
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 238
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 239
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 240
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 241
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 242
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 243
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 244
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 245
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 246
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 247
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 248
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 249
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 250
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 251
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 252
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 253
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 254
+      },
+      {
+        "type": "mp3musicdiscs:pixel",
+        "index": 255
+      }
+    ]
   }
 }

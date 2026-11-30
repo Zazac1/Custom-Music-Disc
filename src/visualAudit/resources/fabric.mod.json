@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "mp3musicdiscs-visual-audit",
+  "version": "1.0.0",
+  "name": "Music Discs Visual Audit (development only)",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["fr.zazac1.mp3musicdiscs.client.MenuVisualAudit"]
+  },
+  "depends": {
+    "mp3musicdiscs": "*",
+    "customrecipe": "*",
+    "customloottables": "*"
+  }
+}

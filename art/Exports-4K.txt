@@ -1,0 +1,21 @@
+Custom Music Disc — exports 4K natifs — 30 novembre 2026
+
+Quatre PNG transparents rendus dans Blockbench / Minecraft Title Generator.
+Logo CMD : horizontal 4096 x 1831 ; carré 4096 x 4096.
+Bannière CUSTOM / MUSIC DISC : horizontal 4096 x 1580 ; carré 4096 x 4096.
+
+Qualité maximale du plugin installé : 4096 px natifs (preset 4k).
+Anticrénelage désactivé pour conserver la résolution maximale ; avec
+anticrénelage, le plugin limite l'export final à 2048 px.
+Padding 0 ; aucun fond ; géométrie réellement rendue à 4096 px.
+Les anciens exports lissés du logo sont conservés dans art/logo.
+
+Les deux modèles .bbmodel au format Minecraft Title et leurs textures
+modifiables sont inclus. Ouvrir le modèle correspondant dans Blockbench.
+La bannière utilise deux groupes : CUSTOM violet en haut, MUSIC DISC
+avec façade turquoise et extrusions vert sombre en dessous. Disposition,
+police et angles issus du modèle de référence Custom Loot Tables ;
+textures de la même famille que le logo CMD.
+
+Pour refaire : Render > Position camera > désactiver Antialiasing > 4k >
+Render Minecraft Title > Normal ou Square > Save render.

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "mp3musicdiscs-world-audit",
+  "version": "1.0.0",
+  "name": "World scope audit (development only)",
+  "environment": "server",
+  "entrypoints": {"main": ["fr.zazac1.mp3musicdiscs.WorldScopeAudit"]},
+  "depends": {"mp3musicdiscs": "*"}
+}

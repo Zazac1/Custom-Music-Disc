@@ -10,6 +10,8 @@ remappedSrc/
 run/
 run-client/
 run-server/
+validation/runtime/
+validation/menu-audit/
 Modrinth-*/
 
 # IDE files
@@ -22,3 +24,11 @@ Modrinth-*/
 # Operating-system files
 .DS_Store
 Thumbs.db
+
+# Local credentials
+.env
+.env.*
+MODRINTH_TOKEN
+Modrinth_token
+GITHUB_TOKEN
+*.secret

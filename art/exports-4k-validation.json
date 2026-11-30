@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-30",
+  "renderer": "Blockbench / Minecraft Title Generator",
+  "native_resolution": 4096,
+  "antialias": false,
+  "padding": 0,
+  "exports": [
+    {
+      "file": "logo\\CustomMusicDisc-CMD-4K-horizontal.png",
+      "size": [
+        4096,
+        1831
+      ],
+      "sha256": "ae25437ddb5fe07ba0800260f08ab1ffcfac52e1711d000ab792fffb2adf62f0"
+    },
+    {
+      "file": "logo\\CustomMusicDisc-CMD-4K-square.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "657432e617c8da2936bb631798edea68e33e1131da0a8cbd880769c924c58f88"
+    },
+    {
+      "file": "banner\\CustomMusicDisc-Banner-4K-horizontal.png",
+      "size": [
+        4096,
+        1580
+      ],
+      "sha256": "3da5ff11a62fee278e1e51ee055b17feef67e6ed4384e81b1b1968d0657a9830"
+    },
+    {
+      "file": "banner\\CustomMusicDisc-Banner-4K-square.png",
+      "size": [
+        4096,
+        4096
+      ],
+      "sha256": "e5510e7571913092e09a347f56a8624006b17d092ad49a5e7084c9b4a5714390"
+    }
+  ]
+}

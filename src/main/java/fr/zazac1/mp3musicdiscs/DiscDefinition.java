@@ -4,20 +4,31 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
-/** JSON-serializable, player-authored disc data. Audio always remains a local imported file until synced. */
+/**
+ * JSON-serializable, player-authored disc data. Audio always remains a local imported file until
+ * synced.
+ */
 public final class DiscDefinition {
     public String id = UUID.randomUUID().toString();
     public String name = "Untitled Disc";
     public String description = "A custom MP3 music disc";
     public String source_mp3 = "";
+
     /** Cached Ogg Vorbis file. Minecraft resource playback uses this, never the original MP3. */
     public String audio_ogg = "";
+
     public String audio_status = "not_converted";
     public String audio_error = "";
     public Appearance appearance = new Appearance();
     public List<LootPlacement> loot = new ArrayList<>();
+    public boolean all_worlds;
+    public String library_source_id = "";
+    public boolean automatic_copy;
 
     public static final class Appearance {
+        /** Opaque ARGB or zero for transparency; null means the original Minecraft disc. */
+        public int[] pixels;
+
         public int disc_color = 0xFF42505B;
         public int label_color = 0xFFE7D2A0;
         public int zone_color = 0xFF65B8B0;

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "mp3musicdiscs-shortcut-audit",
+  "version": "1.0.0",
+  "name": "Shortcut compatibility audit (development only)",
+  "environment": "client",
+  "entrypoints": {"client": ["fr.zazac1.mp3musicdiscs.client.ShortcutCompatibilityAudit"]},
+  "depends": {"mp3musicdiscs": "*"}
+}

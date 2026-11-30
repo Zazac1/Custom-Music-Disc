@@ -2,116 +2,155 @@ package fr.zazac1.mp3musicdiscs.client;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
+
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
 
-@Environment(EnvType.CLIENT)
-final class DiscEditorScreen extends Screen {
-    /** Vanilla dye palette: white, orange, magenta, light blue, yellow, lime, pink, gray, light gray, cyan, purple, blue, brown, green, red and black. */
-    private static final int[] COLORS = {
-            0xFFF9FFFE, 0xFFF9801D, 0xFFC74EBD, 0xFF3AB3DA,
-            0xFFFED83D, 0xFF80C71F, 0xFFF38BAA, 0xFF474F52,
-            0xFF9D9D97, 0xFF169C9C, 0xFF8932B8, 0xFF3C44AA,
-            0xFF835432, 0xFF5E7C16, 0xFFB02E26, 0xFF1D1D21
-    };
-    private static final String[] PATTERNS = {"rings", "stripes", "dots", "checker", "gradient"};
+final class DiscEditorScreen extends MusicScreen {
     private final Screen parent;
-    private final DiscDefinition disc;
-    private final boolean allowLootConfiguration;
-    private EditBox name;
-    private EditBox description;
+    private final DiscDefinition original, draft;
+    private final String initial;
+    private final boolean allowLoot;
+    private boolean openLoot;
 
-    DiscEditorScreen(Screen parent, DiscDefinition disc, boolean allowLootConfiguration) {
-        super(Component.literal("Edit music disc"));
+    DiscEditorScreen(Screen parent, DiscDefinition disc, boolean allowLoot) {
+        this(parent, disc, allowLoot, false);
+    }
+
+    DiscEditorScreen(Screen parent, DiscDefinition disc, boolean allowLoot, boolean openLoot) {
+        super("editor");
         this.parent = parent;
-        this.disc = DiscLibrary.normalize(disc);
-        this.allowLootConfiguration = allowLootConfiguration;
+        original = disc;
+        draft = DiscDraft.copy(disc);
+        initial = DiscDraft.state(draft);
+        this.allowLoot = allowLoot;
+        this.openLoot = openLoot;
+    }
+
+    @Override
+    protected int errorY() {
+        return 25;
     }
 
     @Override
     protected void init() {
-        int x = width / 2 - 170;
-        name = new EditBox(font, x, 71, 340, 20, Component.literal("Disc name"));
-        name.setValue(disc.name);
-        // A visible limit prevents a successful-looking save followed by a silent rollback.
+        int x = 12, top = 38, bottom = height - 36;
+        int leftW = Math.max(112, Math.min(280, (width - 36) * 2 / 5));
+        int right = x + leftW + 12, rightW = width - right - 12;
+        int lootY = bottom - 28, paintY = allowLoot ? lootY - 26 : lootY;
+        addRenderableOnly((g, mx, my, d) -> {
+            heading(g);
+            MusicScreenStyle.panel(g, x, top, x + leftW, bottom);
+            MusicScreenStyle.panel(g, right, top, right + rightW, bottom);
+            g.text(font, text("editor_details"), x + 6, top + 8, MusicScreenStyle.ACCENT, false);
+            label(g, "disc_name", x + 6, top + 31);
+            label(g, "description", x + 6, top + 70);
+            label(g, "audio_column", x + 6, top + 114);
+            g.text(
+                    font,
+                    fit(text("audio." + original.audio_status).getString(), leftW - 12),
+                    x + 6,
+                    top + 128,
+                    0xFF88CCFF,
+                    false);
+            g.text(
+                    font,
+                    fit(text("loot_sources_count", draft.loot.size()).getString(), leftW - 12),
+                    x + 6,
+                    top + 150,
+                    MusicScreenStyle.MUTED,
+                    false);
+            if (inside(mx, my, x + 6, top + 150, leftW - 12, 10)
+                    && font.width(text("loot_sources_count", draft.loot.size())) > leftW - 12)
+                tooltip(g, text("loot_sources_count", draft.loot.size()).getString(), mx, my);
+            if (inside(mx, my, x + 4, top + 112, leftW - 8, 36) && !original.audio_error.isBlank())
+                tooltip(g, original.audio_error, mx, my);
+            g.text(font, text("preview"), right + 6, top + 8, MusicScreenStyle.ACCENT, false);
+            int previewTop = top + 26, previewBottom = paintY - 10;
+            int size =
+                    Math.max(16, Math.min(128, Math.min(rightW - 24, previewBottom - previewTop)));
+            DiscPreview.draw(
+                    g,
+                    right + (rightW - size) / 2,
+                    previewTop + Math.max(0, (previewBottom - previewTop - size) / 2),
+                    size,
+                    draft.appearance);
+        });
+        EditBox name = new EditBox(font, x + 6, top + 42, leftW - 12, 20, text("disc_name"));
         name.setMaxLength(256);
-        description = new EditBox(font, x, 109, 340, 20, Component.literal("Description"));
-        description.setValue(disc.description);
-        description.setMaxLength(120);
+        name.setValue(draft.name);
+        name.setResponder(v -> draft.name = v);
         addRenderableWidget(name);
+        setInitialFocus(name);
+        EditBox description =
+                new EditBox(font, x + 6, top + 81, leftW - 12, 20, text("description"));
+        description.setMaxLength(120);
+        description.setValue(draft.description);
+        description.moveCursorToStart(false);
+        description.setResponder(v -> draft.description = v);
         addRenderableWidget(description);
-        addRenderableWidget(Button.builder(Component.literal("Edge colour"), b -> { disc.appearance.disc_color = next(disc.appearance.disc_color); refreshInventoryAppearance(); })
-                .bounds(x, 157, 108, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Centre colour"), b -> { disc.appearance.label_color = next(disc.appearance.label_color); refreshInventoryAppearance(); })
-                .bounds(x + 116, 157, 108, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Material colour"), b -> { disc.appearance.zone_color = next(disc.appearance.zone_color); refreshInventoryAppearance(); })
-                .bounds(x + 232, 157, 108, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Pattern: " + disc.appearance.pattern), b -> {
-            disc.appearance.pattern = PATTERNS[(indexOfPattern() + 1) % PATTERNS.length];
-            refreshInventoryAppearance();
-            rebuildWidgets();
-        }).bounds(x, 185, 340, 20).build());
-        if (allowLootConfiguration) addRenderableWidget(Button.builder(Component.translatable("mp3musicdiscs.loot"), b -> saveThenOpenLoot())
-                .bounds(x, height - 28, 166, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("mp3musicdiscs.save"), b -> saveAndClose())
-                .bounds(allowLootConfiguration ? x + 174 : x, height - 28, allowLootConfiguration ? 166 : 340, 20).build());
-        addRenderableOnly(this::drawEditor);
-    }
-
-    private void drawEditor(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        int x = width / 2 - 170;
-        MusicScreenStyle.title(graphics, font, "Disc appearance", "Shape the look of your custom record", width);
-        int previewTop = 218;
-        int previewBottom = height - 36;
-        // The preview owns the whole panel body and scales down only when the window is short.
-        int previewBodyTop = previewTop + 23;
-        int previewBodyHeight = previewBottom - previewBodyTop;
-        int previewSize = Math.max(16, Math.min(96, previewBodyHeight - 4));
-        int previewY = previewBodyTop + Math.max(0, (previewBodyHeight - previewSize) / 2);
-        MusicScreenStyle.sectionLabel(graphics, font, "DISC DETAILS", x, 45);
-        graphics.text(font, "Name (up to 256 characters)", x, 59, MusicScreenStyle.MUTED, false);
-        graphics.text(font, "Description", x, 97, MusicScreenStyle.MUTED, false);
-        MusicScreenStyle.sectionLabel(graphics, font, "COLOURS & PATTERN", x, 137);
-        MusicScreenStyle.panel(graphics, x, previewTop, x + 340, previewBottom);
-        MusicScreenStyle.panelHeader(graphics, font, x, previewTop, x + 340, "LIVE PREVIEW", "updates instantly");
-        DiscPreview.draw(graphics, width / 2 - previewSize / 2, previewY, previewSize, disc.appearance);
-    }
-
-    private int next(int current) {
-        for (int i = 0; i < COLORS.length; i++) if (COLORS[i] == current) return COLORS[(i + 1) % COLORS.length];
-        return COLORS[0];
-    }
-
-    private int indexOfPattern() {
-        for (int i = 0; i < PATTERNS.length; i++) if (PATTERNS[i].equals(disc.appearance.pattern)) return i;
-        return 0;
-    }
-
-    private void applyFields() {
-        disc.name = name.getValue().trim().isBlank() ? "Untitled Disc" : name.getValue().trim();
-        disc.description = description.getValue().trim();
-        refreshInventoryAppearance();
-    }
-
-    private void refreshInventoryAppearance() { Mp3MusicDiscsClient.refreshInventoryAppearance(disc); }
-
-    private void saveThenOpenLoot() {
-        applyFields();
-        DiscLibrary.save();
-        minecraft.gui.setScreen(new LootConfigurationScreen(parent, disc));
+        button(
+                "paint.open",
+                right + 6,
+                paintY,
+                rightW - 12,
+                () -> minecraft.gui.setScreen(new DiscPaintScreen(this, draft.appearance)));
+        if (allowLoot)
+            button(
+                    "loot",
+                    right + 6,
+                    lootY,
+                    rightW - 12,
+                    () -> minecraft.gui.setScreen(new LootConfigurationScreen(this, draft)));
+        iconButton(
+                "cancel",
+                MusicSprites.REJECT,
+                width / 2 - 104,
+                height - 28,
+                100,
+                20,
+                this::onClose);
+        iconButton(
+                "save",
+                MusicSprites.ACCEPT,
+                width / 2 + 4,
+                height - 28,
+                100,
+                20,
+                this::saveAndClose);
+        if (openLoot) {
+            openLoot = false;
+            minecraft.gui.setScreen(new LootConfigurationScreen(this, draft));
+        }
     }
 
     private void saveAndClose() {
-        applyFields();
-        DiscLibrary.save();
+        if (draft.name.trim().isEmpty()) {
+            error = text("name_required").getString();
+            minecraft.gui.setScreen(this);
+            return;
+        }
+        draft.name = draft.name.trim();
+        draft.description = draft.description.trim();
+        DiscDefinition backup = DiscDraft.copy(original);
+        DiscDraft.apply(draft, original);
+        if (!DiscLibrary.save()) {
+            DiscDraft.apply(backup, original);
+            error = text("save_failed").getString();
+            minecraft.gui.setScreen(this);
+            return;
+        }
+        Mp3MusicDiscsClient.refreshInventoryAppearance(original);
+        fr.zazac1.mp3musicdiscs.WorldDiscAssignments.reload();
         minecraft.gui.setScreen(parent);
     }
 
     @Override
-    public void onClose() { minecraft.gui.setScreen(parent); }
+    public void onClose() {
+        if (initial.equals(DiscDraft.state(draft))) minecraft.gui.setScreen(parent);
+        else
+            minecraft.gui.setScreen(
+                    MusicConfirmationScreen.unsaved(
+                            this, this::saveAndClose, () -> minecraft.gui.setScreen(parent)));
+    }
 }

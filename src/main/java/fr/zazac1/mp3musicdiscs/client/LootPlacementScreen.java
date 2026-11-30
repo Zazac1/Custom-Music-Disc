@@ -1,56 +1,107 @@
 package fr.zazac1.mp3musicdiscs.client;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
-import fr.zazac1.mp3musicdiscs.DiscLibrary;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
 
-@Environment(EnvType.CLIENT)
-final class LootPlacementScreen extends Screen {
+/** Numeric fields and draft application adapted from LootEntryEditorScreen. */
+final class LootPlacementScreen extends MusicFormScreen {
     private final Screen parent;
-    private final DiscDefinition disc;
-    private final DiscDefinition.LootPlacement placement;
+    private final DiscDefinition.LootPlacement original;
+    private String weight, min, max;
+    private final String initial;
+    private boolean enabled;
 
-    LootPlacementScreen(Screen parent, DiscDefinition disc, DiscDefinition.LootPlacement placement) {
-        super(Component.literal("Loot source settings"));
+    LootPlacementScreen(Screen parent, DiscDefinition.LootPlacement p) {
+        super(parent, "placement", 202);
         this.parent = parent;
-        this.disc = disc;
-        this.placement = placement;
+        original = p;
+        weight = "" + p.weight;
+        min = "" + p.min_count;
+        max = "" + p.max_count;
+        enabled = p.enabled;
+        initial = state();
+    }
+
+    private String state() {
+        return weight + ":" + min + ":" + max + ":" + enabled;
     }
 
     @Override
     protected void init() {
-        int x = width / 2 - 150;
-        addRenderableWidget(Button.builder(Component.literal("Enabled: " + (placement.enabled ? "ON" : "OFF")), b -> { placement.enabled = !placement.enabled; rebuildWidgets(); })
-                .bounds(x, 122, 300, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Weight: " + placement.weight + "  −"), b -> { placement.weight = Math.max(1, placement.weight - 1); rebuildWidgets(); })
-                .bounds(x, 156, 146, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Weight: " + placement.weight + "  +"), b -> { placement.weight++; rebuildWidgets(); })
-                .bounds(x + 154, 156, 146, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Minimum: " + placement.min_count + "  −"), b -> { placement.min_count = Math.max(1, placement.min_count - 1); placement.max_count = Math.max(placement.min_count, placement.max_count); rebuildWidgets(); })
-                .bounds(x, 186, 146, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Maximum: " + placement.max_count + "  +"), b -> { placement.max_count++; rebuildWidgets(); })
-                .bounds(x + 154, 186, 146, 20).build());
-        addRenderableWidget(Button.builder(Component.literal("Remove from this disc"), b -> { disc.loot.remove(placement); DiscLibrary.save(); minecraft.gui.setScreen(parent); })
-                .bounds(x, 227, 300, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("mp3musicdiscs.back"), b -> { DiscLibrary.save(); minecraft.gui.setScreen(parent); })
-                .bounds(x, height - 28, 300, 20).build());
-        addRenderableOnly(this::drawSettings);
-    }
-
-    private void drawSettings(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        int x = width / 2 - 150;
-        MusicScreenStyle.title(graphics, font, "Loot source", "Fine tune this disc's drop settings", width);
-        MusicScreenStyle.panel(graphics, x, 72, x + 300, 257);
-        MusicScreenStyle.panelHeader(graphics, font, x, 72, x + 300, "LOOT TABLE", "active entry");
-        graphics.centeredText(font, placement.table, width / 2, 105, MusicScreenStyle.MUTED);
-        graphics.centeredText(font, "Weight controls how often this disc is selected within this loot table.", width / 2, 272, MusicScreenStyle.DIM);
+        int w = fieldW(), x = fieldX(), y = panelY() + 26, nw = (w - 16) / 3;
+        addRenderableWidget(
+                Button.builder(
+                                text(enabled ? "enabled" : "disabled"),
+                                b -> {
+                                    enabled = !enabled;
+                                    b.setMessage(text(enabled ? "enabled" : "disabled"));
+                                })
+                        .bounds(x, y + 24, w, 20)
+                        .build());
+        field("weight", x, y + 67, nw, weight, v -> weight = v);
+        field("minimum", x + nw + 8, y + 67, nw, min, v -> min = v);
+        field("maximum", x + (nw + 8) * 2, y + 67, nw, max, v -> max = v);
+        footer("cancel", MusicSprites.REJECT, false, this::cancelForm);
+        footer("apply", MusicSprites.ACCEPT, true, this::applyAndClose);
     }
 
     @Override
-    public void onClose() { minecraft.gui.setScreen(parent); }
+    protected void drawForm(net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my) {
+        int x = fieldX(), y = panelY() + 26, w = fieldW(), nw = (w - 16) / 3;
+        g.text(font, fit(original.table, w), x, y + 5, MusicScreenStyle.ACCENT, false);
+        g.text(font, text("weight"), x, y + 56, MusicScreenStyle.MUTED, true);
+        g.text(font, text("minimum"), x + nw + 8, y + 56, MusicScreenStyle.MUTED, true);
+        g.text(font, text("maximum"), x + (nw + 8) * 2, y + 56, MusicScreenStyle.MUTED, true);
+        int lineY = y + 99;
+        for (var line : font.split(text("placement_hint"), w)) {
+            g.text(font, line, x, lineY, MusicScreenStyle.MUTED, false);
+            lineY += 10;
+        }
+    }
+
+    private void field(
+            String key,
+            int x,
+            int y,
+            int w,
+            String value,
+            java.util.function.Consumer<String> change) {
+        EditBox box = new EditBox(font, x, y, w, 20, text(key));
+        box.setMaxLength(5);
+        box.setValue(value);
+        box.setResponder(change);
+        addRenderableWidget(box);
+    }
+
+    private void applyAndClose() {
+        try {
+            int a = Integer.parseInt(weight), b = Integer.parseInt(min), c = Integer.parseInt(max);
+            if (a < 1 || a > 10000 || b < 1 || c < b || c > 64)
+                throw new IllegalArgumentException();
+            original.weight = a;
+            original.min_count = b;
+            original.max_count = c;
+            original.enabled = enabled;
+            minecraft.gui.setScreen(parent);
+        } catch (IllegalArgumentException ex) {
+            error = text("invalid_numbers").getString();
+            minecraft.gui.setScreen(this);
+        }
+    }
+
+    @Override
+    protected void cancelModal() {
+        cancelForm();
+    }
+
+    private void cancelForm() {
+        if (initial.equals(state())) minecraft.gui.setScreen(parent);
+        else
+            minecraft.gui.setScreen(
+                    MusicConfirmationScreen.unsaved(
+                            this, this::applyAndClose, () -> minecraft.gui.setScreen(parent)));
+    }
 }

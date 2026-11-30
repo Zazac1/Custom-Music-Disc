@@ -1,0 +1,26 @@
+Logo CMD — Custom Music Disc
+Créé le 30 novembre 2026 avec Blockbench / Minecraft Title Generator.
+
+Ouvrir CustomMusicDisc-CMD.bbmodel. Format : Minecraft Title.
+Les groupes C, M et D sont indépendants.
+custom-c.png : texture originale violette de Custom Loot Tables.
+music-disc-md.png : déclinaison turquoise du même atlas, conservant
+les dégradés, reflets en pixels, bordures et masques de transparence.
+Les deux PNG restent séparés et sont également incorporés au bbmodel.
+Pour personnaliser : sélectionner la texture dans Blockbench, passer
+en mode Paint, modifier les pixels/couleurs, puis sauvegarder le projet
+et les textures. Les UV correspondent à la police Minecraft Ten.
+
+Rendu : onglet Render > Position camera > 2k > Render Minecraft Title.
+Antialiasing activé ; Background Colour décoché ; Padding : 64.
+Square : icône ; Normal : logo horizontal.
+
+CustomMusicDisc-CMD.png : export carré transparent 2176 × 2176.
+CustomMusicDisc-CMD-horizontal.png : export transparent 2176 × 1039.
+CustomMusicDisc-CMD-512.png et -128.png : déclinaisons pour icônes.
+Avancement-Blockbench.png : capture réelle du rendu dans Blockbench.
+CMD-source.bbmodel et cmd-base.png : génération initiale par le plugin.
+icon-before-CMD.png : sauvegarde de l'ancienne icône du mod.
+
+Le PNG 512 × 512 est installé dans src/main/resources/icon.png.
+Les références Custom Recipe / Custom Loot Tables restent intactes.
