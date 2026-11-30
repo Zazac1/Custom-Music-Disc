@@ -4,7 +4,6 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscPixels;
-import fr.zazac1.mp3musicdiscs.DiscStacks;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -35,7 +34,8 @@ final class DiscPaintScreen extends MusicScreen {
     private int colour = 0xFFF9FFFE, brushSize = 1;
     private boolean grid = true, drawing;
     private Button undo, redo, sizeButton, gridButton, colourButton;
-    private ItemStack preview;
+    private ItemStack preview = ItemStack.EMPTY;
+    private final DiscDefinition.Appearance previewAppearance = new DiscDefinition.Appearance();
 
     DiscPaintScreen(Screen parent, DiscDefinition.Appearance target) {
         super("paint.title");
@@ -205,8 +205,9 @@ final class DiscPaintScreen extends MusicScreen {
 
     private void changed() {
         DiscDefinition disc = new DiscDefinition();
-        disc.appearance.pixels = canvas.copy();
-        preview = DiscStacks.create(disc);
+        previewAppearance.pixels = canvas.copy();
+        disc.appearance = previewAppearance;
+        preview = MusicDisplayStacks.disc(disc);
         updateActions();
     }
 
@@ -268,7 +269,9 @@ final class DiscPaintScreen extends MusicScreen {
                     height - 104,
                     MusicScreenStyle.MUTED,
                     false);
-            g.item(preview, sideX() + (sideW() - 16) / 2, height - 84);
+            int previewX = sideX() + (sideW() - 16) / 2;
+            if (!preview.isEmpty()) g.item(preview, previewX, height - 84);
+            else DiscPreview.draw(g, previewX, height - 84, 16, previewAppearance);
         }
     }
 

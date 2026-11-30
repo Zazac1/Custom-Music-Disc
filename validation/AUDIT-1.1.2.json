@@ -1,0 +1,21 @@
+{
+  "validated_at_utc": "2026-11-30T14:01:56.535185+00:00",
+  "issue": "https://github.com/Zazac1/Custom-Music-Disc/issues/1",
+  "version": "1.1.2+26.3",
+  "file": "custommusicdisc-1.1.2+26.3.jar",
+  "bytes": 979798,
+  "sha256": "f8db6c260c49b7d814f388186fe000867d9f6dfdaffa78861df0016696584d32",
+  "sha512": "8ff73b9278919245fd868c55b27309cff90e1a8cf06c1e34e29a9091e63f26fb4cc178d5867f73407256d02262caba605fb3c0962465db772fb12012469f58db",
+  "all_validation_complete": true,
+  "junit_tests": 51,
+  "cold_painter_checks": 22,
+  "server_and_network_checks": 48,
+  "pre_join_painter_checks": 2,
+  "cold_painter_screenshots": 2,
+  "published_1_1_1_crash_reproduced": true,
+  "changed_production_classes": [
+    "fr/zazac1/mp3musicdiscs/client/DiscPaintScreen.class",
+    "fr/zazac1/mp3musicdiscs/client/MusicDisplayStacks.class"
+  ],
+  "environment": "Windows, JDK 25, Fabric/Minecraft 26.3; fresh clients alone and with CR 1.5.3 / CLT 1.2.6; two native clients on localhost server"
+}

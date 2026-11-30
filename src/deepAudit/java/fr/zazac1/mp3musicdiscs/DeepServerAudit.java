@@ -135,6 +135,7 @@ public final class DeepServerAudit implements ModInitializer {
                             false,
                             1,
                             "blank-main"),
+                    new Step("world-paint-preview", "op", "paint-preview", "", false, 1, "keep"),
                     new Step("op-audio-cache", "op", "load-audio", "", false, 1, "keep"),
                     new Step("guest-audio-cache", "guest", "load-audio", "", false, 1, "keep"),
                     new Step("native-jukebox-insert", "op", "jukebox", "", false, 1, "custom-main"),
@@ -184,7 +185,15 @@ public final class DeepServerAudit implements ModInitializer {
                         .getCodeSource()
                         .getLocation()
                         .toString()
-                        .matches(".*custommusicdisc-1\\.1\\.[01]\\+26\\.3\\.jar"),
+                        .endsWith(
+                                "custommusicdisc-"
+                                        + FabricLoader.getInstance()
+                                                .getModContainer("mp3musicdiscs")
+                                                .orElseThrow()
+                                                .getMetadata()
+                                                .getVersion()
+                                                .getFriendlyString()
+                                        + ".jar"),
                 "Published release JAR, not project classes",
                 Mp3MusicDiscsMod.class
                         .getProtectionDomain()
@@ -826,6 +835,15 @@ public final class DeepServerAudit implements ModInitializer {
                 case "observer-returns" -> {
                     ok = observed.get("audio_player_active").getAsBoolean();
                     expected = "Returning listener resumes the current track";
+                }
+                case "world-paint-preview" -> {
+                    ok =
+                            observed.has("preview_has_jukebox_defaults")
+                                    && observed.get("preview_has_jukebox_defaults").getAsBoolean()
+                                    && observed.get("preview_has_painted_model").getAsBoolean();
+                    expected =
+                            "After a cold preview and server join, painter stacks use fully bound"
+                                + " gameplay components";
                 }
                 case "operator-save" -> {
                     ok =

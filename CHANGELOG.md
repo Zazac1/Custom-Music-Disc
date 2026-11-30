@@ -1,5 +1,12 @@
 # Custom Music Disc — changelog
 
+## 1.1.2 — Fabric / Minecraft 26.3
+
+- Fixed the Disc Paint client crash when opened from the title screen before loading any world (GitHub #1).
+- Prepared display-safe item components for cold-start previews and used the active client registry after joining a world/server.
+- Kept the preview initialized and provided a pixel fallback when a native item preview is unavailable.
+- Added fresh-profile painter regressions without companion mods, with both companions and across a server connection.
+
 ## 1.1.1 — Fabric / Minecraft 26.3
 
 - Added server-authoritative multiplayer catalogues, painted item metadata and audio synchronization.

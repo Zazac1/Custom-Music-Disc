@@ -111,7 +111,7 @@ def network():
             profile=folder/role;profile.mkdir(parents=True,exist_ok=True)
             (profile/"options.txt").write_text("lang:en_us\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
             user_id=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
-            processes.append(launch("client",role,"network",profile,["--username",name,"--uuid",user_id,"--gameDir",str(profile),"--width","960","--height","600"],{"cmd.qa.address":f"127.0.0.1:{port}","cmd.qa.tone":tone}))
+            processes.append(launch("client",role,"network",profile,["--username",name,"--uuid",user_id,"--gameDir",str(profile),"--width","960","--height","600"],{"cmd.qa.address":f"127.0.0.1:{port}","cmd.qa.tone":tone,"cmd.qa.paint-before-connect":"true"}))
         deadline=time.monotonic()+420
         server_finished=None
         while any(p.poll() is None for p in processes):
@@ -126,7 +126,7 @@ def network():
         rows=json.loads((EVIDENCE/"network-server-results.json").read_text(encoding="utf-8"))
         print("network", {state:sum(r["status"]==state for r in rows) for state in ["PASS","FAIL"]},flush=True)
         if any(row["status"]=="FAIL" for row in rows): raise RuntimeError("Network assertions failed; inspect evidence")
-        if len(rows)!=47: raise RuntimeError(f"Incomplete network run: {len(rows)}/47 checks")
+        if len(rows)!=48: raise RuntimeError(f"Incomplete network run: {len(rows)}/48 checks")
     finally:
         for p in processes:
             if p.poll() is None:p.terminate()

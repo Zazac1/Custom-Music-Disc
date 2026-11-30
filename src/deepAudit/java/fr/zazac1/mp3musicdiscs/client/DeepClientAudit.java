@@ -12,7 +12,9 @@ import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.core.*;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.*;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.*;
 
 import java.nio.file.*;
@@ -21,12 +23,13 @@ import java.util.*;
 public final class DeepClientAudit implements ClientModInitializer {
     private final String role = System.getProperty("cmd.qa.role");
     private int ticks, stable, delay;
-    private boolean connecting;
+    private boolean connecting, bootPreview;
     private String last = "";
     private JsonObject pending;
     private String error = "";
 
     public void onInitializeClient() {
+        if (System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
         var c = DiscLibrary.config();
         c.global_library.clear();
         c.world_libraries.clear();
@@ -48,6 +51,19 @@ public final class DeepClientAudit implements ClientModInitializer {
                 client.options.renderDistance().set(2);
                 client.options.simulationDistance().set(5);
                 client.options.framerateLimit().set(30);
+                if (Boolean.getBoolean("cmd.qa.paint-before-connect") && !bootPreview) {
+                    client.gui.setScreen(
+                            new DiscPaintScreen(null, new DiscDefinition.Appearance()));
+                    QaEvidence.record(
+                            "paint-before-world-join",
+                            !((ItemStack) QaEvidence.field(client.gui.screen(), "preview"))
+                                    .isEmpty(),
+                            "Cold title preview initializes before joining the server",
+                            true);
+                    client.gui.setScreen(new TitleScreen());
+                    bootPreview = true;
+                    return;
+                }
                 String address = System.getProperty("cmd.qa.address");
                 ConnectScreen.startConnecting(
                         new TitleScreen(),
@@ -230,6 +246,13 @@ public final class DeepClientAudit implements ClientModInitializer {
                 client.gui.setScreen(home);
                 ClientMusicNetwork.recoverShare();
             }
+            case "paint-preview" ->
+                    client.gui.setScreen(
+                            new DiscPaintScreen(
+                                    null,
+                                    DiscDraft.copy(
+                                            DiscLibrary.get().getFirst().appearance,
+                                            DiscDefinition.Appearance.class)));
             case "command" ->
                     client.getConnection()
                             .sendCommand(
@@ -280,6 +303,15 @@ public final class DeepClientAudit implements ClientModInitializer {
         var screen = client.gui.screen();
         result.addProperty("screen", screen == null ? "world" : screen.getClass().getSimpleName());
         result.addProperty("active_world", WorldDiscAssignments.activeWorldId());
+        if (screen instanceof DiscPaintScreen) {
+            var preview = (ItemStack) QaEvidence.field(screen, "preview");
+            result.addProperty(
+                    "preview_has_jukebox_defaults",
+                    !preview.isEmpty() && preview.has(DataComponents.JUKEBOX_PLAYABLE));
+            result.addProperty(
+                    "preview_has_painted_model",
+                    preview.get(DataComponents.CUSTOM_MODEL_DATA) != null);
+        }
         if (screen instanceof MusicDiscsScreen home) {
             result.addProperty("target", home.target.id());
             result.addProperty("loot_allowed", home.allowLootConfiguration);

@@ -32,3 +32,7 @@ MODRINTH_TOKEN
 Modrinth_token
 GITHUB_TOKEN
 *.secret
+
+# Python validation caches
+__pycache__/
+*.pyc

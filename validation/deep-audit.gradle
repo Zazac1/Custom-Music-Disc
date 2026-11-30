@@ -8,7 +8,7 @@ dependencies {
     minecraft 'com.mojang:minecraft:26.3'
     implementation "net.fabricmc:fabric-loader:${project.hasProperty('qaCompanions') ? '0.20.1' : '0.19.5'}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.hasProperty('qaCompanions') ? '0.165.0+26.3' : '0.161.0+26.3'}"
-    implementation files(project.findProperty('qaJar') ?: '../../build/libs/custommusicdisc-1.1.1+26.3.jar')
+    implementation files(project.findProperty('qaJar') ?: "../../build/libs/custommusicdisc-${project.mod_version}.jar")
     if(project.hasProperty('qaCompanions')) {
         implementation files('../../../../CustomLootTables/Fabric_26.3/build/libs/customloottables-1.2.6+26.3.jar')
         implementation files('../../../../CustomRecipies/Fabric_26.3/build/libs/customrecipe-1.5.3+26.3.jar')
