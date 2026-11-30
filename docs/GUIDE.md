@@ -1,4 +1,6 @@
-# Custom Music Disc — Fabric 26.3 guide
+# Custom Music Disc — Fabric 26.2 guide
+
+See [the current port report](../validation/PORTING.md) for this branch. Older release reports and screenshot scripts describe their original 26.3 environment.
 
 ## Editing discs
 
