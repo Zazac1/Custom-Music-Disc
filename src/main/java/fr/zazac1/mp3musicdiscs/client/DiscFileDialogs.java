@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 
 import org.lwjgl.PointerBuffer;
-import org.lwjgl.sdl.SDLVideo;
+import org.lwjgl.glfw.GLFW;
 import org.lwjgl.system.MemoryStack;
 import org.lwjgl.util.tinyfd.TinyFileDialogs;
 
@@ -121,8 +121,8 @@ final class DiscFileDialogs {
         try {
             Minecraft client = Minecraft.getInstance();
             if (client != null && client.getWindow() != null) {
-                SDLVideo.SDL_ShowWindow(client.getWindow().handle());
-                SDLVideo.SDL_RaiseWindow(client.getWindow().handle());
+                GLFW.glfwShowWindow(client.getWindow().handle());
+                GLFW.glfwFocusWindow(client.getWindow().handle());
             }
         } catch (Throwable ignored) {
             // Focus restoration must not turn a successful import/export into an error.

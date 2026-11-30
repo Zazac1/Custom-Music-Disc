@@ -11,7 +11,8 @@ spec=importlib.util.spec_from_file_location('deep_audit',ROOT/'validation/Run-De
 deep=importlib.util.module_from_spec(spec);spec.loader.exec_module(deep)
 deep.RUNTIME=ROOT/'validation/runtime/issue-1'/args.phase
 deep.EVIDENCE=deep.RUNTIME/'evidence';deep.EVIDENCE.mkdir(parents=True,exist_ok=True)
-deep.LAUNCH=ROOT/f'build/deep-server-project/qa-launch-paint-{args.phase}.json'
+project='deep-server-companions-project' if args.phase=='companions' else 'deep-server-project'
+deep.LAUNCH=ROOT/'build'/project/f'qa-launch-paint-{args.phase}.json'
 profile=deep.RUNTIME/('fresh-'+str(uuid.uuid4()));profile.mkdir()
 (profile/'options.txt').write_text('lang:en_us\nguiScale:2\nmaxFps:30\nrenderDistance:2\nsimulationDistance:5\n',encoding='utf-8')
 role='paint-'+args.phase

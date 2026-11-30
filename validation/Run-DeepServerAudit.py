@@ -139,7 +139,7 @@ if __name__ == "__main__":
     if args.variant!='release':
         RUNTIME=ROOT/('validation/runtime/deep-server-'+args.variant)
         EVIDENCE=RUNTIME/'evidence'
-        LAUNCH=PROJECT/('qa-launch-'+args.variant+'.json')
+        LAUNCH=(ROOT/'build/deep-server-companions-project' if args.variant=='companions' else PROJECT)/('qa-launch-'+args.variant+'.json')
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     tone=RUNTIME/"tone.mp3"
     if not tone.exists():

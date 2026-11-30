@@ -1,0 +1,60 @@
+# Premier lot de portages — 30 novembre 2026
+
+Cette branche porte **Custom Music Disc 1.1.2 sur Fabric / Minecraft 26.2** depuis `fabric/26.3`, commit `2f4e908`. Les rapports `AUDIT-1.1.x.json`, `RELEASE-1.1.x.md` et `PUBLICATION-1.1.x.json` hérités restent des preuves historiques de la 26.3. Ils ne prouvent pas la publication de ce portage.
+
+## Choix des cibles
+
+L'export Custom Recipe fourni par le propriétaire couvre le 3 mai au 30 novembre 2026. Le classement additionne les téléchargements de toutes les versions du mod pour chaque couple Minecraft/chargeur explicitement présent dans le nom de version. Les lignes `Loader=Unknown` comptent lorsque ce nom identifie clairement la cible. Les 14 lignes à identifiant opaque, représentant 33 téléchargements, sont exclues. Le total se réconcilie : 8 998 téléchargements identifiés + 33 exclus = 9 031.
+
+| Cible | Téléchargements | Traitement |
+| --- | ---: | --- |
+| Fabric 1.21.11 | 2 374 | Premier lot, branche `fabric/1.21.11` |
+| Fabric 26.3 | 1 652 | Version principale existante |
+| Fabric 26.2 | 1 083 | Premier lot, cette branche |
+| NeoForge 1.21.1 | 961 | Priorité suivante dans le classement général |
+| Fabric 1.21.1 | 871 | Cible suivante pour Fabric |
+| Forge 1.20.1 | 696 | Autre portage de chargeur à prévoir |
+
+Ce sont des téléchargements cumulés de Custom Recipe, pas des utilisateurs uniques ni une mesure directe de la demande pour Custom Music Disc. La période favorise aussi les versions disponibles plus longtemps. Calcul reproductible : `python validation/Analyze-VersionDemand.py <export.csv> --output validation/PORTING-PRIORITIES.json`. Le rapport conserve le SHA-256 de l'export, sans recopier les données privées dans le dépôt.
+
+## Adaptations
+
+- Même bibliothèque globale/par monde, fichiers de configuration, protections de sauvegarde, partage ZIP et protocole multijoueur que la 1.1.2.
+- API de fournisseurs numériques du butin adaptée à la 26.2 : constantes et intervalles directs, comme dans le projet Custom Loot Tables correspondant. Les poids et quantités restent testés par génération réelle.
+- Résolution du son natif adaptée à `AbstractSoundInstance.resolve`, avec un événement propre à chaque lecture.
+- Retour au premier plan après un sélecteur de fichier via GLFW. TinyFD correspond au LWJGL 3.4.1 de Minecraft 26.2, sans imposer la bibliothèque SDL de la 26.3.
+- Environnements de validation isolés pour les variantes avec et sans compagnons.
+
+Compilation : JDK 25, Gradle 9.5.1, Loom 1.17.13, Fabric Loader 0.19.5, API 0.158.0+26.2. Essais avec compagnons : Loader 0.20.1, API 0.161.0+26.2, Custom Recipe 1.5.3 et Custom Loot Tables 1.2.6 pour 26.2.
+
+## Vérifications actuelles
+
+| Vérification | Résultat |
+| --- | ---: |
+| Tests unitaires | 51 / 51 |
+| Serveur dédié : butin, mondes, persistance, corruption, formats futurs, codecs et limites | 92 / 92 |
+| Deux clients natifs : droits, catalogue, audio, jukebox, import/export et récupération distante | 48 / 48 |
+| Custom Loot Tables : ajout, remplacement et table vide | 15 / 15 |
+| Peinture avant tout monde, sans puis avec les compagnons | 11 + 11 |
+| Peinture avant connexion des deux clients | 2 / 2 |
+
+Les deux captures vérifient aussi la présence des textes de boutons et le confinement de la croix dans son bouton. Rapport actuel : [PORTING-AUDIT.json](PORTING-AUDIT.json). Capture : [éditeur de peinture](../docs/images/port-painter.png).
+
+Commandes depuis cette branche :
+
+```powershell
+./gradlew.bat build --no-watch-fs --console=plain
+./validation/Prepare-DeepAudit.ps1
+python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network
+Copy-Item build/deep-server-project/qa-launch-candidate.json build/deep-server-project/qa-launch-paint-patched.json
+python validation/Run-PaintRegression.py --phase patched
+./validation/Prepare-DeepAudit.ps1 -Companions
+python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty
+Copy-Item build/deep-server-companions-project/qa-launch-companions.json build/deep-server-companions-project/qa-launch-paint-companions.json
+python validation/Run-PaintRegression.py --phase companions
+python validation/Verify-Port.py
+```
+
+Le script de synthèse nécessite Pillow. Les scripts de test audio utilisent FFmpeg local pour produire leurs échantillons, sans le rendre obligatoire pour les joueurs. Exécuter les préparations Gradle avant les essais Minecraft : les fichiers de mappings peuvent être verrouillés sous Windows pendant une partie.
+
+Portée : Windows, serveur local et deux clients séparés. Les tests ne couvrent pas tous les menus, systèmes, modpacks ou fichiers MP3 possibles. Aucune release GitHub ou Modrinth n'a été créée pour ce portage.
