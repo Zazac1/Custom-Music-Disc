@@ -1,3 +1,10 @@
 {
-  "music_disc_placeholder": { "sounds": [] }
+  "music_disc_placeholder": {
+    "sounds": [
+      {
+        "name": "mp3musicdiscs:silence",
+        "volume": 0.0
+      }
+    ]
+  }
 }

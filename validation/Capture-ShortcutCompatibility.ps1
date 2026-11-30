@@ -21,7 +21,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $targetWorld 'level.dat'))) {
     Get-ChildItem -LiteralPath $sourceWorld -Force | Where-Object { $_.Name -ne 'session.lock' } |
         Copy-Item -Destination $targetWorld -Recurse -Force
 }
-[IO.File]::WriteAllText((Join-Path $runtime 'options.txt'), "lang:fr_fr`nguiScale:3`nrenderDistance:2`nsimulationDistance:2`nmaxFps:60`n", (New-Object Text.UTF8Encoding $false))
+[IO.File]::WriteAllText((Join-Path $runtime 'options.txt'), "lang:fr_fr`nguiScale:3`nrenderDistance:2`nsimulationDistance:5`nmaxFps:60`n", (New-Object Text.UTF8Encoding $false))
 $env:JAVA_HOME = 'C:\Program Files\Eclipse Adoptium\jdk-25.0.4.101-hotspot'
 Push-Location -LiteralPath $captureProject
 try {
@@ -29,7 +29,7 @@ try {
         if ($case -notin @('none', 'recipes', 'loot', 'both', 'both-modmenu')) { throw "Unknown combination: $case" }
         $companions = $case.Replace('-modmenu', '')
         $started = (Get-Date).ToUniversalTime()
-        $arguments = @('runShortcutAuditClient', '-PshortcutAudit', '-Ploader_version=0.20.1', '-Pfabric_api_version=0.165.0+26.3', '-Pmodmenu_version=21.0.0', "-PcompanionRoot=$companionRoot", "-PshortcutRunDir=$runtime", "-PshortcutOutput=$output", "-PshortcutCompanions=$companions", '--offline', '--no-daemon', '--console=plain')
+        $arguments = @('runShortcutAuditClient', '-PshortcutAudit', '-Ploader_version=0.20.1', '-Pfabric_api_version=0.165.0+26.3', '-Pmodmenu_version=21.0.0', "-PcompanionRoot=$companionRoot", "-PshortcutRunDir=$runtime", "-PshortcutOutput=$output", "-PshortcutCompanions=$companions", '--offline', '--no-daemon', '--no-watch-fs', '--console=plain')
         if ($case.EndsWith('-modmenu')) { $arguments += '-PshortcutModMenu' }
         if ($LogoCapture) { $arguments += '-PlogoCapture' }
         $ErrorActionPreference = 'Continue'

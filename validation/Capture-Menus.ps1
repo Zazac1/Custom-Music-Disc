@@ -38,14 +38,15 @@ try {
     & .\gradlew.bat runVisualAuditClient '-PvisualAudit' '-Ploader_version=0.20.1' `
         '-Pfabric_api_version=0.165.0+26.3' '-Pmodmenu_version=21.0.0' `
         "-PcompanionRoot=$companionRoot" "-PauditRunDir=$runtime" "-PauditOutput=$CaptureSet" `
-        --offline --no-daemon --console=plain
+        --offline --no-daemon --no-watch-fs --console=plain
     if ($LASTEXITCODE -ne 0) { throw "Visual capture failed (exit $LASTEXITCODE)." }
-    $captureRoot = Join-Path $projectRoot "validation\menu-audit\2026-11-29\$CaptureSet"
+    $dateFolder = if ($CaptureSet -eq "worlds-1-1-1-paint") { "2026-11-30" } else { "2026-11-29" }
+    $captureRoot = Join-Path $projectRoot "validation\menu-audit\$dateFolder\$CaptureSet"
     $manifestPath = Join-Path $captureRoot 'manifest.json'
     $manifestFile = Get-Item -LiteralPath $manifestPath
     if ($manifestFile.LastWriteTimeUtc -lt $startedAt) { throw 'The capture manifest was not refreshed.' }
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json
-    $expected = if ($CaptureSet.EndsWith('-paint')) { 31 } elseif ($CaptureSet -eq 'worlds-polish-after') { 26 } elseif ($Phase -eq 'before') { 52 } elseif ($Phase -eq 'after') { 11 } else { 18 }
+    $expected = if ($CaptureSet -eq 'worlds-1-1-1-paint') { 34 } elseif ($CaptureSet.EndsWith('-paint')) { 31 } elseif ($CaptureSet -eq 'worlds-polish-after') { 26 } elseif ($Phase -eq 'before') { 52 } elseif ($Phase -eq 'after') { 11 } else { 18 }
     if ($manifest.Count -ne $expected) { throw "Expected $expected screenshots, received $($manifest.Count)." }
     foreach ($capture in $manifest) {
         if ($capture.PSObject.Properties.Name -contains 'error') { throw "$($capture.name): $($capture.error)" }
@@ -55,7 +56,7 @@ try {
     }
     if ($Phase -ne 'before') {
         $checks = Get-Content -LiteralPath (Join-Path $captureRoot 'interaction-checks.json') -Raw | ConvertFrom-Json
-        $expectedChecks = if ($CaptureSet.EndsWith('-paint')) { 79 } elseif ($CaptureSet -eq 'worlds-polish-after') { 66 } elseif ($Phase -eq 'after') { 15 } else { 27 }
+        $expectedChecks = if ($CaptureSet -eq 'worlds-1-1-1-paint') { 85 } elseif ($CaptureSet.EndsWith('-paint')) { 79 } elseif ($CaptureSet -eq 'worlds-polish-after') { 66 } elseif ($Phase -eq 'after') { 15 } else { 27 }
         if ($checks.Count -ne $expectedChecks) { throw "Expected $expectedChecks layout/interaction checks, received $($checks.Count)." }
     }
     Write-Host "$($manifest.Count) captures verified: $captureRoot"

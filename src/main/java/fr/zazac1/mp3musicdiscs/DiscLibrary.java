@@ -25,9 +25,34 @@ public final class DiscLibrary {
     private static DiscLibraryConfig config;
     private static boolean readable = true;
 
+    public interface RemoteView {
+        boolean editing();
+
+        boolean connected();
+
+        DiscLibraryConfig config();
+
+        List<DiscDefinition> discs();
+
+        boolean save();
+
+        void restore(DiscLibraryConfig value);
+    }
+
+    private static RemoteView remote;
+
+    public static void remoteView(RemoteView value) {
+        remote = value;
+    }
+
+    public static boolean remoteEditing() {
+        return remote != null && remote.editing();
+    }
+
     private DiscLibrary() {}
 
     public static synchronized DiscLibraryConfig config() {
+        if (remoteEditing()) return remote.config();
         if (config == null) config = load();
         return config;
     }
@@ -36,7 +61,7 @@ public final class DiscLibrary {
     public static List<DiscDefinition> get() {
         String id = WorldDiscAssignments.activeWorldId();
         return id.isBlank()
-                ? List.of()
+                ? remote != null && remote.connected() ? remote.discs() : List.of()
                 : config().library(id, WorldDiscAssignments.activeWorldName());
     }
 
@@ -56,24 +81,17 @@ public final class DiscLibrary {
     }
 
     public static synchronized boolean save() {
+        if (remoteEditing()) return remote.save();
         config();
         if (!readable) return false;
+        long previousRevision = config.revision;
         try {
-            Files.createDirectories(Storage.FILE.getParent());
-            Path temporary = Storage.FILE.resolveSibling("mp3musicdiscs.json.tmp");
-            Files.writeString(temporary, GSON.toJson(config));
-            try {
-                Files.move(
-                        temporary,
-                        Storage.FILE,
-                        java.nio.file.StandardCopyOption.REPLACE_EXISTING,
-                        java.nio.file.StandardCopyOption.ATOMIC_MOVE);
-            } catch (java.nio.file.AtomicMoveNotSupportedException unsupported) {
-                Files.move(
-                        temporary, Storage.FILE, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
-            }
+            config.revision++;
+            DiscStorage.save(Storage.FILE, config);
+            MusicServerNetwork.librarySaved();
             return true;
-        } catch (IOException error) {
+        } catch (IOException | RuntimeException error) {
+            config.revision = previousRevision;
             Mp3MusicDiscsMod.LOGGER.error("Could not save music disc library", error);
             return false;
         }
@@ -84,13 +102,15 @@ public final class DiscLibrary {
             java.util.function.Consumer<DiscLibraryConfig> action) {
         var snapshot = GSON.toJsonTree(config());
         try {
-            action.accept(config);
+            action.accept(config());
             if (save()) return true;
         } catch (RuntimeException error) {
-            config = DiscLibraryConfig.read(snapshot);
+            if (remoteEditing()) remote.restore(DiscLibraryConfig.read(snapshot));
+            else config = DiscLibraryConfig.read(snapshot);
             throw error;
         }
-        config = DiscLibraryConfig.read(snapshot);
+        if (remoteEditing()) remote.restore(DiscLibraryConfig.read(snapshot));
+        else config = DiscLibraryConfig.read(snapshot);
         return false;
     }
 
@@ -109,22 +129,43 @@ public final class DiscLibrary {
     }
 
     private static DiscLibraryConfig load() {
-        if (!Files.exists(Storage.FILE)) return new DiscLibraryConfig();
+        // Preserve the historical flat-list migration before touching the active file.
         try {
-            com.google.gson.JsonElement json =
-                    com.google.gson.JsonParser.parseString(Files.readString(Storage.FILE));
-            // Preserve the original legacy file before the first schema upgrade.
-            if (json.isJsonArray()) {
+            if (Files.isRegularFile(Storage.FILE)
+                    && Files.size(Storage.FILE) <= DiscStorage.MAX_BYTES
+                    && com.google.gson.JsonParser.parseString(Files.readString(Storage.FILE))
+                            .isJsonArray()) {
                 Path backup = Storage.FILE.resolveSibling("mp3musicdiscs.pre-worlds.json");
                 if (!Files.exists(backup)) Files.copy(Storage.FILE, backup);
             }
-            return DiscLibraryConfig.read(json);
-        } catch (Exception error) {
-            readable = false;
-            Mp3MusicDiscsMod.LOGGER.error(
-                    "Could not read music disc library; preserving the original file", error);
-            return new DiscLibraryConfig();
+        } catch (Exception ignored) {
         }
+        var loaded = DiscStorage.load(Storage.FILE);
+        readable = loaded.writable();
+        return loaded.config();
+    }
+
+    /** Only a confirmed, validated full backup may unblock an unreadable local configuration. */
+    public static synchronized boolean importConfiguration(DiscLibraryConfig imported) {
+        if (remoteEditing()) return false;
+        var replacement = DiscShare.copy(imported);
+        replacement.revision = config().revision + 1;
+        try {
+            DiscStorage.importValidated(Storage.FILE, replacement);
+            config = replacement;
+            readable = true;
+            MusicServerNetwork.librarySaved();
+            return true;
+        } catch (IOException | RuntimeException error) {
+            Mp3MusicDiscsMod.LOGGER.error("Could not restore music disc backup", error);
+            return false;
+        }
+    }
+
+    public static synchronized int recoverMissing() {
+        if (remoteEditing()) return 0;
+        final int[] added = {0};
+        return change(value -> added[0] = DiscStorage.recover(Storage.FILE, value)) ? added[0] : -1;
     }
 
     public static DiscDefinition normalize(DiscDefinition disc) {
@@ -136,10 +177,16 @@ public final class DiscLibrary {
         if (disc.audio_ogg == null) disc.audio_ogg = "";
         if (disc.audio_status == null) disc.audio_status = "not_converted";
         if (disc.audio_error == null) disc.audio_error = "";
+        if (disc.audio_hash == null) disc.audio_hash = "";
         if (disc.appearance == null) disc.appearance = new DiscDefinition.Appearance();
         if (disc.appearance.pattern == null) disc.appearance.pattern = "rings";
         DiscPixels.normalize(disc.appearance);
         if (disc.loot == null) disc.loot = new ArrayList<>();
+        else disc.loot = new ArrayList<>(disc.loot);
+        disc.loot.removeIf(java.util.Objects::isNull);
+        disc.loot.forEach(placement -> {
+            if (placement.table == null) placement.table = "";
+        });
         return disc;
     }
 }

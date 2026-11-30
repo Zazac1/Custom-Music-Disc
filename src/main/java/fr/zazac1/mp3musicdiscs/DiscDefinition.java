@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.UUID;
 
 /**
- * JSON-serializable, player-authored disc data. Audio always remains a local imported file until
- * synced.
+ * JSON-serializable, player-authored disc data. Servers synchronize public metadata and audio by
+ * hash.
  */
 public final class DiscDefinition {
     public String id = UUID.randomUUID().toString();
@@ -14,16 +14,25 @@ public final class DiscDefinition {
     public String description = "A custom MP3 music disc";
     public String source_mp3 = "";
 
-    /** Cached Ogg Vorbis file. Minecraft resource playback uses this, never the original MP3. */
+    /** Optional cached Ogg Vorbis file; native playback also supports the bundled MP3 decoder. */
     public String audio_ogg = "";
 
     public String audio_status = "not_converted";
     public String audio_error = "";
+    public String audio_hash = "";
+    public long audio_size;
+    public double duration_seconds;
     public Appearance appearance = new Appearance();
     public List<LootPlacement> loot = new ArrayList<>();
     public boolean all_worlds;
     public String library_source_id = "";
     public boolean automatic_copy;
+
+    public boolean isPlayable() {
+        return source_mp3 != null
+                && !source_mp3.isBlank()
+                && ("ready".equals(audio_status) || "mp3_fallback".equals(audio_status));
+    }
 
     public static final class Appearance {
         /** Opaque ARGB or zero for transparency; null means the original Minecraft disc. */

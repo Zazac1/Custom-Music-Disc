@@ -13,6 +13,7 @@ import java.util.UUID;
 public final class DiscLibraryConfig {
     private static final Gson JSON = new Gson();
     public int schema_version = 1;
+    public long revision;
     public List<DiscDefinition> global_library = new ArrayList<>();
     public Map<String, List<DiscDefinition>> world_libraries = new LinkedHashMap<>();
     public Map<String, String> world_names = new LinkedHashMap<>();
@@ -140,6 +141,9 @@ public final class DiscLibraryConfig {
                     disc.audio_ogg = source.audio_ogg;
                     disc.audio_status = source.audio_status;
                     disc.audio_error = source.audio_error;
+                    disc.audio_hash = source.audio_hash;
+                    disc.audio_size = source.audio_size;
+                    disc.duration_seconds = source.duration_seconds;
                 });
     }
 

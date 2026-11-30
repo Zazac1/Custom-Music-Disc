@@ -29,14 +29,19 @@ public abstract class PauseScreenMixin extends Screen {
 
     @Inject(method = "init", at = @At("TAIL"))
     private void mp3musicdiscs$addLibraryShortcut(CallbackInfo ci) {
-        if (minecraft == null || minecraft.getSingleplayerServer() == null) return;
+        if (minecraft == null
+                || minecraft.getSingleplayerServer() == null
+                        && !fr.zazac1.mp3musicdiscs.client.ClientMusicNetwork.canOpenEditor())
+            return;
         var loader = FabricLoader.getInstance();
         int buttonX = CompanionShortcutLayout.x(width);
         int buttonY =
                 CompanionShortcutLayout.pauseY(
                         height,
-                        loader.isModLoaded("customrecipe"),
-                        loader.isModLoaded("customloottables"));
+                        minecraft.getSingleplayerServer() != null
+                                && loader.isModLoaded("customrecipe"),
+                        minecraft.getSingleplayerServer() != null
+                                && loader.isModLoaded("customloottables"));
         addRenderableWidget(
                 Button.builder(
                                 Component.empty(),

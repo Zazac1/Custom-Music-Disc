@@ -47,6 +47,10 @@ public final class WorldDiscAssignments {
         return activeWorldName;
     }
 
+    public static MinecraftServer server() {
+        return activeServer;
+    }
+
     public static String worldId(Path path) {
         String normalized = path.toAbsolutePath().normalize().toString();
         return "world-" + UUID.nameUUIDFromBytes(normalized.getBytes(StandardCharsets.UTF_8));

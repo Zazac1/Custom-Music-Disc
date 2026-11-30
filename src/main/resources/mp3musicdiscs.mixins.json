@@ -4,9 +4,13 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "client.PauseScreenMixin",
-    "client.TitleScreenMixin"
+    "client.TitleScreenMixin",
+    "client.Mp3StreamMixin"
   ],
   "injectors": {
     "defaultRequire": 1
-  }
+  },
+  "mixins": [
+    "JukeboxBlockEntityMixin"
+  ]
 }

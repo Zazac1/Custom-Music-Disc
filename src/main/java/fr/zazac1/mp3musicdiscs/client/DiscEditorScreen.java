@@ -77,7 +77,7 @@ final class DiscEditorScreen extends MusicScreen {
                     draft.appearance);
         });
         EditBox name = new EditBox(font, x + 6, top + 42, leftW - 12, 20, text("disc_name"));
-        name.setMaxLength(256);
+        name.setMaxLength(128);
         name.setValue(draft.name);
         name.setResponder(v -> draft.name = v);
         addRenderableWidget(name);

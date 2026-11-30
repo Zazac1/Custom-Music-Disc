@@ -14,6 +14,9 @@ import java.util.List;
  */
 public final class DiscStacks {
     public static final String DISC_ID = "mp3musicdiscs:disc_id";
+    private static final String DISC_NAME = "mp3musicdiscs:name";
+    private static final String DISC_DESCRIPTION = "mp3musicdiscs:description";
+    private static final String AUDIO_STATUS = "mp3musicdiscs:audio_status";
 
     private DiscStacks() {}
 
@@ -28,6 +31,41 @@ public final class DiscStacks {
     /** Refreshes the model data of an existing stack after its source disc is edited. */
     public static void applyAppearance(ItemStack stack, DiscDefinition disc) {
         stack.set(DataComponents.CUSTOM_MODEL_DATA, appearanceData(disc));
+        CustomData.update(
+                DataComponents.CUSTOM_DATA, stack, tag -> tag.merge(definitionData(disc)));
+    }
+
+    static CompoundTag definitionData(DiscDefinition disc) {
+        CompoundTag data = new CompoundTag();
+        data.putString(DISC_ID, disc.id);
+        data.putString(DISC_NAME, disc.name);
+        data.putString(DISC_DESCRIPTION, disc.description);
+        data.putString(AUDIO_STATUS, disc.audio_status);
+        return data;
+    }
+
+    /** Remote stacks carry display metadata; no server filesystem path is sent. */
+    public static String displayName(ItemStack stack, DiscDefinition local) {
+        return displayValue(stack, DISC_NAME, local == null ? null : local.name);
+    }
+
+    public static String description(ItemStack stack, DiscDefinition local) {
+        return displayValue(stack, DISC_DESCRIPTION, local == null ? "" : local.description);
+    }
+
+    public static String audioStatus(ItemStack stack, DiscDefinition local) {
+        return displayValue(stack, AUDIO_STATUS, local == null ? "ready" : local.audio_status);
+    }
+
+    private static String displayValue(ItemStack stack, String key, String fallback) {
+        if (fallback != null && getRuntimeMatch(stack)) return fallback;
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        return data == null ? fallback : data.copyTag().getString(key).orElse(fallback);
+    }
+
+    private static boolean getRuntimeMatch(ItemStack stack) {
+        String id = id(stack);
+        return DiscLibrary.get().stream().anyMatch(disc -> disc.id.equals(id));
     }
 
     public static CustomModelData appearanceData(DiscDefinition disc) {

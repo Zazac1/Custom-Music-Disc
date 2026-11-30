@@ -115,6 +115,11 @@ dependencies {
     implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
     // Pure Java MP3 decoder used while a generated OGG is prepared for Minecraft's sound system.
     implementation files('libs/jlayer-1.0.1.jar')
+    implementation include('org.lwjgl:lwjgl-tinyfd:3.4.3')
+    ['natives-windows', 'natives-windows-arm64', 'natives-linux', 'natives-linux-arm64', 'natives-linux-ppc64le', 'natives-macos', 'natives-macos-arm64'].each { classifier ->
+        runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
+        include "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
+    }
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.0'

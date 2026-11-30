@@ -60,7 +60,10 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 output =
                         client.gameDirectory
                                 .toPath()
-                                .resolve("../../menu-audit/2026-11-29/")
+                                .resolve(
+                                        System.getProperty("mp3.audit.output", "").contains("1-1-1")
+                                                ? "../../menu-audit/2026-11-30/"
+                                                : "../../menu-audit/2026-11-29/")
                                 .resolve(System.getProperty("mp3.audit.output", "before"))
                                 .normalize()
                                 .toAbsolutePath();
@@ -1142,6 +1145,20 @@ public final class MenuVisualAudit implements ClientModInitializer {
                                         .orElseThrow());
                         return list;
                     });
+        }
+        if (System.getProperty("mp3.audit.output", "").contains("1-1-1")) {
+            var sharing = new DiscSharingScreen(home);
+            add("mp3-31-sharing", sharing);
+            add("mp3-32-compact-sharing", new DiscSharingScreen(home));
+            add(
+                    "mp3-33-import-backup-confirmation",
+                    new MusicConfirmationScreen(
+                            sharing,
+                            MusicScreen.text("share.import"),
+                            MusicScreen.text("share.import_confirm", 12),
+                            () -> {},
+                            () -> {},
+                            false));
         }
         if (painting) {
             add("mp3-27-paint", new DiscPaintScreen(editor, DiscDraft.copy(disc).appearance));

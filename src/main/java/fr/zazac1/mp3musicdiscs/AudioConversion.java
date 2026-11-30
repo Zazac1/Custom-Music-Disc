@@ -11,6 +11,30 @@ import java.util.List;
  * pipeline.
  */
 public final class AudioConversion {
+    public record AudioInfo(String hash, long size, double seconds) {}
+
+    public static AudioInfo inspect(Path file) throws IOException {
+        long size = Files.size(file);
+        if (size < 1 || size > MusicProtocol.MAX_AUDIO)
+            throw new IOException("Audio must be between 1 byte and 64 MiB.");
+        double seconds = 0;
+        try (var input = new java.io.BufferedInputStream(Files.newInputStream(file))) {
+            var stream = new javazoom.jl.decoder.Bitstream(input);
+            var decoder = new javazoom.jl.decoder.Decoder();
+            javazoom.jl.decoder.Header header;
+            while ((header = stream.readFrame()) != null) {
+                decoder.decodeFrame(header, stream);
+                seconds += header.ms_per_frame() / 1000.0;
+                stream.closeFrame();
+            }
+        } catch (Exception error) {
+            throw new IOException("This file does not contain decodable MP3 audio.", error);
+        }
+        if (!Double.isFinite(seconds) || seconds <= 0 || seconds > 86400)
+            throw new IOException("MP3 duration is not supported.");
+        return new AudioInfo(MusicProtocol.digest(file), size, seconds);
+    }
+
     private AudioConversion() {}
 
     public static void importAndConvert(DiscDefinition disc, Path selectedMp3) {
@@ -39,6 +63,19 @@ public final class AudioConversion {
 
     private static void convert(DiscDefinition disc) {
         try {
+            // Validate with the bundled decoder before considering a local-playback fallback.
+            // An invalid file must not become a selectable but permanently silent disc.
+            try {
+                var info = inspect(Path.of(disc.source_mp3));
+                disc.audio_hash = info.hash();
+                disc.audio_size = info.size();
+                disc.duration_seconds = info.seconds();
+            } catch (Exception invalid) {
+                disc.audio_status = "import_failed";
+                disc.audio_error = "This file does not contain decodable MP3 audio.";
+                DiscLibrary.audioCompleted(disc);
+                return;
+            }
             Process process =
                     new ProcessBuilder(
                                     List.of(

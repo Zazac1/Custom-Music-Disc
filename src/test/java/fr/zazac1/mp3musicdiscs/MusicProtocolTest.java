@@ -1,0 +1,116 @@
+package fr.zazac1.mp3musicdiscs;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.file.*;
+
+class MusicProtocolTest {
+    @TempDir Path folder;
+
+    @Test
+    void transfersUnicodeDocumentsAcrossMultiplePacketsAndCleansTemporaryFiles() throws Exception {
+        String text = "{\"name\":\"" + "音楽é".repeat(15000) + "\"}";
+        try (var out = new MusicProtocol.Outbound("save", "world", text)) {
+            var first = out.next();
+            Path temporary;
+            try (var in = new MusicProtocol.Incoming(first, folder, MusicProtocol.MAX_DOCUMENT)) {
+                temporary = in.file;
+                in.accept(first);
+                for (MusicProtocol.Chunk part; (part = out.next()) != null; ) in.accept(part);
+                assertEquals(text, Files.readString(in.finish()));
+            }
+            assertFalse(Files.exists(temporary));
+        }
+    }
+
+    @Test
+    void rejectsOutOfOrderAndSwitchedTransfers() throws Exception {
+        try (var out = new MusicProtocol.Outbound("save", "world", "x".repeat(60000))) {
+            var first = out.next();
+            var second = out.next();
+            try (var in = new MusicProtocol.Incoming(first, folder, MusicProtocol.MAX_DOCUMENT)) {
+                assertThrows(java.io.IOException.class, () -> in.accept(second));
+                var swapped =
+                        new MusicProtocol.Chunk(
+                                "upload",
+                                first.transfer(),
+                                first.resource(),
+                                first.digest(),
+                                first.total(),
+                                first.offset(),
+                                first.bytes());
+                assertThrows(java.io.IOException.class, () -> in.accept(swapped));
+            }
+        }
+    }
+
+    @Test
+    void rejectsCorruptionEvenWhenSizeAndOrderingAreCorrect() throws Exception {
+        try (var out = new MusicProtocol.Outbound("save", "world", "original")) {
+            var first = out.next();
+            first.bytes()[0] ^= 1;
+            try (var in = new MusicProtocol.Incoming(first, folder, MusicProtocol.MAX_DOCUMENT)) {
+                in.accept(first);
+                assertThrows(java.io.IOException.class, in::finish);
+            }
+        }
+    }
+
+    @Test
+    void rejectsOversizedTransfersBeforeAllocatingDiskSpace() throws Exception {
+        try (var out = new MusicProtocol.Outbound("save", "world", "data")) {
+            var first = out.next();
+            assertThrows(
+                    java.io.IOException.class, () -> new MusicProtocol.Incoming(first, folder, 2));
+            try (var files = Files.list(folder)) {
+                assertEquals(0, files.count());
+            }
+        }
+    }
+
+    @Test
+    void enforcesByteSizeAndNestingLimitsWithoutCountingQuotedBraces() {
+        assertThrows(
+                IllegalArgumentException.class,
+                () ->
+                        new MusicProtocol.Outbound(
+                                "save", "world", "音".repeat(MusicProtocol.MAX_DOCUMENT / 2)));
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> MusicProtocol.object("[".repeat(33) + "0" + "]".repeat(33)));
+        assertEquals(
+                "[".repeat(100),
+                MusicProtocol.object("{\"text\":\"" + "[".repeat(100) + "\"}")
+                        .get("text")
+                        .getAsString());
+    }
+
+    @Test
+    void closesAndDeletesOnlyExplicitlyOwnedOutboundFiles() throws Exception {
+        Path file = folder.resolve("owned.zip");
+        Files.writeString(file, "payload");
+        try (var out =
+                new MusicProtocol.Outbound(
+                        "share-export",
+                        java.util.UUID.randomUUID().toString(),
+                        "share",
+                        MusicProtocol.digest(file),
+                        file,
+                        true)) {
+            assertTrue(Files.exists(file));
+        }
+        assertFalse(Files.exists(file));
+        Files.writeString(file, "keep");
+        try (var out =
+                new MusicProtocol.Outbound(
+                        "audio",
+                        java.util.UUID.randomUUID().toString(),
+                        "audio",
+                        MusicProtocol.digest(file),
+                        file)) {}
+        assertEquals("keep", Files.readString(file));
+    }
+}

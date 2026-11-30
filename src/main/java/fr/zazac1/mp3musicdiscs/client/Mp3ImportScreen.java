@@ -91,6 +91,10 @@ final class Mp3ImportScreen extends MusicFormScreen {
                 return;
             }
             DiscDefinition disc = new DiscDefinition();
+            if (fr.zazac1.mp3musicdiscs.DiscLibrary.remoteEditing()) {
+                ClientMusicNetwork.importFile(selected, parent);
+                return;
+            }
             disc.name = selected.getFileName().toString().replaceFirst("(?i)\\.mp3$", "");
             target.discs().add(disc);
             if (!DiscLibrary.save()) {

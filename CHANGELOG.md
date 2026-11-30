@@ -1,5 +1,19 @@
 # Custom Music Disc — changelog
 
+## 1.1.1 — Fabric / Minecraft 26.3
+
+- Added server-authoritative multiplayer catalogues, painted item metadata and audio synchronization.
+- Added operator editing, MP3 uploads, permission checks and revision conflict protection.
+- Added native positional jukebox playback on the Records channel, concurrent jukeboxes, late-listener seeking and actual track durations.
+- Added portable ZIP configuration sharing with bundled MP3s, import confirmation and validation.
+- Added transactional saves, previous copies, an independent recovery mirror, 20 historical backups and recovery of missing discs.
+- Fixed loot weights and quantity ranges using the current Custom Loot Tables injection conventions; malformed placements no longer break all loot reloads.
+- Rejected invalid audio instead of advertising silent playable discs; FFmpeg remains optional for playback.
+- Preserved automatic world copies when editing a remote server.
+- Added matching backup/sharing menus, native file dialogs and a server pause shortcut for operators.
+
+Requires the mod on both server and clients for multiplayer. Existing namespaces, saved discs and legacy command aliases remain compatible.
+
 ## 1.1.0 — Fabric / Minecraft 26.3
 
 ### Custom Music Disc

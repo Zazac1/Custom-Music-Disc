@@ -39,13 +39,12 @@ final class DiscSelectionScreen extends DiscListScreen {
     @Override
     public void tick() {
         super.tick();
-        select.active = selected() != null && !selected().source_mp3.isBlank();
+        select.active = selected() != null && selected().isPlayable();
     }
 
     @Override
     protected void activate(DiscDefinition disc) {
-        if (disc.source_mp3.isBlank() || !ClientPlayNetworking.canSend(DiscSelectionPayload.TYPE))
-            return;
+        if (!disc.isPlayable() || !ClientPlayNetworking.canSend(DiscSelectionPayload.TYPE)) return;
         // The server validates and replaces the held blank disc; never invent a client-only stack.
         ClientPlayNetworking.send(
                 new DiscSelectionPayload(disc.id, hand == InteractionHand.OFF_HAND));

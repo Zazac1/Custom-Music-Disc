@@ -20,6 +20,10 @@ Custom Music Disc brings your music collection into Minecraft with an in-game di
 - Configure individual discs to appear in selected loaded loot tables.
 - Open the editor from the title screen, the single-player pause menu or Mod Menu.
 - Keep shortcut buttons aligned above Custom Recipe and Custom Loot Tables when installed together.
+- Edit dedicated-server discs as an operator, with synchronized catalogues, textures and MP3 audio.
+- Hear positional jukebox audio together, including multiple jukeboxes and listeners arriving mid-track.
+- Export/import portable configuration backups containing the disc audio.
+- Recover missing discs from automatic backups without replacing existing edits.
 - Use explicit saves and confirmations for unsaved changes.
 - Use the interface in English or French.
 
@@ -71,7 +75,17 @@ You can also open the editor with `/custommusicdisc`. Dedicated-server access re
 
 This development line targets **Fabric / Minecraft 26.3** and requires **Java 25**. Choose a download matching your Minecraft version.
 
-The current workflow focuses on local and single-player use; multiplayer catalog/audio synchronization and remote server editing remain in development.
+Install **Custom Music Disc 1.1.1 or later on both the server and every client** for multiplayer. Operators open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
+
+## 💾 Backups and sharing
+
+Open **Backups & sharing** to export a ZIP containing the configuration, painted textures, loot settings and MP3s. Imports are validated and confirmed before replacing data. Local exports contain all libraries; server exports contain the current server-world library. Importing on a server replaces only that world, using the archive’s Global Library, matching server world or sole world library. Ambiguous multi-world archives are refused.
+
+Saves keep the previous configuration, an independent recovery copy and up to **20 historical backups**. Missing or corrupt configurations can recover automatically; **Recover missing discs** merges missing entries while retaining existing edits. Cached audio is retained so those backups remain playable.
+
+MP3 files are limited to **64 MiB each**; portable archives to **256 MiB**. Existing configuration and item identifiers remain compatible.
+
+![Configuration backups and sharing](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.3/docs/images/backup-sharing.png)
 
 ## 🔗 Links
 

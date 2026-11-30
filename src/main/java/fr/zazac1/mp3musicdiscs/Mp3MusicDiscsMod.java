@@ -55,7 +55,7 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
                                     : InteractionHand.MAIN_HAND;
                     if (!context.player().getItemInHand(hand).is(EMPTY_MUSIC_DISC)) return;
                     DiscLibrary.get().stream()
-                            .filter(disc -> disc.id.equals(payload.discId()))
+                            .filter(disc -> disc.id.equals(payload.discId()) && disc.isPlayable())
                             .findFirst()
                             .ifPresent(disc ->
                                     context.player().setItemInHand(hand, DiscStacks.create(disc)));
@@ -68,6 +68,7 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
                 });
         WorldDiscAssignments.initialize();
         LootInjection.initialize();
+        MusicServerNetwork.initialize();
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
             var editor =
                     dispatcher.register(
@@ -94,12 +95,14 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
 
     private static int openMusicScreen(CommandSourceStack source) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        if (!ServerPlayNetworking.canSend(player, OpenMusicScreenPayload.TYPE)) {
+        if (!MusicServerNetwork.supported(player)) {
             source.sendFailure(
-                    Component.literal("Custom Music Disc must also be installed on your client."));
+                    Component.literal(
+                            "Custom Music Disc 1.1.1 or newer must also be installed on your"
+                                    + " client."));
             return 0;
         }
-        ServerPlayNetworking.send(player, new OpenMusicScreenPayload());
+        MusicServerNetwork.openEditor(player);
         source.sendSuccess(() -> Component.literal("Opening Custom Music Disc…"), false);
         return Command.SINGLE_SUCCESS;
     }

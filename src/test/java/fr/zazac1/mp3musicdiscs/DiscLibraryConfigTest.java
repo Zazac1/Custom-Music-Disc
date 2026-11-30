@@ -20,6 +20,19 @@ class DiscLibraryConfigTest {
     }
 
     @Test
+    void malformedPlacementsRemainEditableWithoutNullRowsOrTableNames() {
+        var disc = new DiscDefinition();
+        var missingTable = new DiscDefinition.LootPlacement();
+        missingTable.table = null;
+        disc.loot = java.util.Arrays.asList(null, missingTable);
+        DiscLibrary.normalize(disc);
+        assertEquals(1, disc.loot.size());
+        assertEquals("", disc.loot.getFirst().table);
+        assertDoesNotThrow(
+                () -> disc.loot.forEach(p -> p.table.toLowerCase(java.util.Locale.ROOT)));
+    }
+
+    @Test
     void importsAreIndependentForEveryWorldAndKeepSharedAudio() {
         var config = library();
         assertEquals(1, config.importLibrary("world-a", "A"));

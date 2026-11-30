@@ -23,7 +23,7 @@ public final class MusicDiscsScreen extends MusicScreen {
         allowLootConfiguration = allowLoot;
         targetLocked = locked;
         this.target = target;
-        if (target.isWorld()) {
+        if (target.isWorld() && !DiscLibrary.remoteEditing()) {
             var world = target.discs();
             var backup = new java.util.ArrayList<>(world);
             if (DiscLibrary.config().synchronizeAutomatic(target.id(), target.name())
@@ -36,6 +36,7 @@ public final class MusicDiscsScreen extends MusicScreen {
     }
 
     public static MusicDiscsScreen fromModMenu(Screen parent) {
+        ClientMusicNetwork.endEditing();
         var config = DiscLibrary.config();
         DiscTarget target =
                 config.default_editor_target_id.equals("global")
@@ -46,12 +47,17 @@ public final class MusicDiscsScreen extends MusicScreen {
     }
 
     public static MusicDiscsScreen fromPauseMenu(Screen parent) {
+        if (ClientMusicNetwork.canOpenEditor()) return ClientMusicNetwork.editor(parent);
         return new MusicDiscsScreen(parent, true, true, currentTarget());
     }
 
     public static MusicDiscsScreen fromServerCommand(Screen parent) {
-        boolean local = !WorldDiscAssignments.activeWorldId().isBlank();
-        return new MusicDiscsScreen(parent, local, local, currentTarget());
+        if (!WorldDiscAssignments.activeWorldId().isBlank()) return fromPauseMenu(parent);
+        return ClientMusicNetwork.editor(parent);
+    }
+
+    static MusicDiscsScreen server(Screen parent, DiscTarget target) {
+        return new MusicDiscsScreen(parent, true, true, target);
     }
 
     private static DiscTarget currentTarget() {
@@ -79,7 +85,7 @@ public final class MusicDiscsScreen extends MusicScreen {
     @Override
     protected void init() {
         int w = Math.min(260, width - 32), x = (width - w) / 2;
-        int top = Math.max(36, (height - 136) / 2);
+        int top = Math.max(36, (height - 168) / 2);
         addRenderableOnly((g, mx, my, d) -> {
             g.centeredText(font, title, width / 2, top - 27, MusicScreenStyle.INK);
             if (!error.isBlank())
@@ -119,7 +125,15 @@ public final class MusicDiscsScreen extends MusicScreen {
                 () ->
                         minecraft.gui.setScreen(
                                 new Mp3ImportScreen(this, allowLootConfiguration, target)));
-        button("back", x, top + 112, w, this::onClose);
+        homeEntry(
+                x,
+                top + 108,
+                w,
+                "share.title",
+                null,
+                Items.CHEST,
+                () -> minecraft.gui.setScreen(new DiscSharingScreen(this)));
+        button("back", x, top + 148, w, this::onClose);
     }
 
     private Button homeEntry(
@@ -153,6 +167,7 @@ public final class MusicDiscsScreen extends MusicScreen {
 
     @Override
     public void onClose() {
+        ClientMusicNetwork.endEditing();
         minecraft.gui.setScreen(parent);
     }
 }

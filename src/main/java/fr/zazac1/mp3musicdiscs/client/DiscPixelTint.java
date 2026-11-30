@@ -28,6 +28,7 @@ record DiscPixelTint(int index) implements ItemTintSource {
         ItemStack stack;
         net.minecraft.world.item.component.CustomModelData data;
         fr.zazac1.mp3musicdiscs.DiscDefinition.Appearance look;
+        boolean authoritative;
     }
 
     private static final ThreadLocal<Resolution> RESOLUTION =
@@ -44,9 +45,15 @@ record DiscPixelTint(int index) implements ItemTintSource {
             resolved.data = data;
             var disc = DiscStacks.find(stack);
             resolved.look = disc == null ? null : disc.appearance;
+            resolved.authoritative =
+                    fr.zazac1.mp3musicdiscs.DiscLibrary.get().stream()
+                            .anyMatch(d -> d.id.equals(DiscStacks.id(stack)));
         }
         var client = net.minecraft.client.Minecraft.getInstance();
-        boolean local = client.level == null || client.getSingleplayerServer() != null;
+        boolean local =
+                client.level == null
+                        || client.getSingleplayerServer() != null
+                        || resolved.authoritative;
         if (local && resolved.look != null) return DiscPixels.colour(resolved.look, index);
         if (data != null
                 && data.colors().size() == DiscPixels.COUNT

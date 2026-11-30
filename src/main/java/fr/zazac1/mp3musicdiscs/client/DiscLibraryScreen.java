@@ -72,9 +72,11 @@ final class DiscLibraryScreen extends DiscListScreen {
         export.setTooltip(
                 net.minecraft.client.gui.components.Tooltip.create(text("export_library_tooltip")));
         updateActions();
+        if (DiscLibrary.remoteEditing()) libraryAction.visible = libraryAction.active = false;
     }
 
     private void openGlobal() {
+        if (DiscLibrary.remoteEditing()) return;
         if (globalPicker && parent.target.isWorld()) {
             int count = DiscLibrary.config().importable(parent.target.id());
             minecraft.gui.setScreen(
@@ -128,6 +130,12 @@ final class DiscLibraryScreen extends DiscListScreen {
     }
 
     private void updateActions() {
+        if (DiscLibrary.remoteEditing()) {
+            if (libraryAction != null) libraryAction.active = libraryAction.visible = false;
+            if (edit != null) edit.active = edit.visible = selected() != null;
+            if (export != null) export.active = export.visible = false;
+            return;
+        }
         if (libraryAction != null) {
             libraryAction.active =
                     !globalPicker

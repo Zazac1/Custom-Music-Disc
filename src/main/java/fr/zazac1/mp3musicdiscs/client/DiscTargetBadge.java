@@ -96,7 +96,8 @@ final class DiscTargetBadge {
                 WorldIcon icon = new WorldIcon(id, image.getWidth(), image.getHeight());
                 client.getTextureManager()
                         .register(
-                                id, new DynamicTexture(() -> "Custom Music Disc world icon", image));
+                                id,
+                                new DynamicTexture(() -> "Custom Music Disc world icon", image));
                 WORLD_ICONS.put(target.id(), icon);
                 return icon;
             }
