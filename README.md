@@ -71,7 +71,7 @@ You can also open the editor with `/custommusicdisc`. Dedicated-server access re
 
 This development line targets **Fabric / Minecraft 26.3** and requires **Java 25**. Choose a download matching your Minecraft version.
 
-This is an **alpha**. The current workflow focuses on local and single-player use; multiplayer catalog/audio synchronization and remote server editing remain in development.
+The current workflow focuses on local and single-player use; multiplayer catalog/audio synchronization and remote server editing remain in development.
 
 ## 🔗 Links
 

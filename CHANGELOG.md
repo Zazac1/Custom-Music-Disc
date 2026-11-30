@@ -1,5 +1,20 @@
 # Custom Music Disc — changelog
 
+## 1.1.0 — Fabric / Minecraft 26.3
+
+### Custom Music Disc
+
+- New Custom Music Disc identity with the violet/turquoise CMD logo and banner.
+- In-game disc library with MP3 import, custom names and descriptions.
+- Pixel texture painter with pencil, transparent eraser, fill, colour picker, palette, hex colours, grid and undo/redo.
+- Global and independent world libraries, imports/exports and automatic All worlds copies.
+- World-specific loot placements with updated disc appearances.
+- Menus and shortcut buttons matching Custom Recipe and Custom Loot Tables.
+- `/custommusicdisc` command, with compatibility for previous configurations and item identifiers.
+- English and French interfaces, explicit saves and unsaved-change confirmations.
+
+Requires Fabric API; Mod Menu is optional. This release targets Fabric / Minecraft 26.3. Multiplayer catalog/audio synchronization and remote server editing remain in development.
+
 ## 1.0.0-alpha.1 — Fabric / Minecraft 26.3
 
 ### New
