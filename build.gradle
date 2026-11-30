@@ -67,8 +67,8 @@ if (project.hasProperty('shortcutAudit')) {
     dependencies {
         def root = project.findProperty('companionRoot') ?: '../..'
         def companions = project.findProperty('shortcutCompanions') ?: 'none'
-        if (companions in ['recipes', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomRecipies/Fabric_1.21.11/build/libs/customrecipe-1.5.3+1.21.11.jar")
-        if (companions in ['loot', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomLootTables/Fabric_1.21.11/build/libs/customloottables-1.2.6+1.21.11.jar")
+        if (companions in ['recipes', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomRecipies/Fabric_1.21.1/build/libs/customrecipe-1.5.3+1.21.1.jar")
+        if (companions in ['loot', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomLootTables/Fabric_1.21.1/build/libs/customloottables-1.2.6+1.21.1.jar")
     }
     loom {
         mods { 'mp3musicdiscs-shortcut-audit' { sourceSet sourceSets.shortcutAudit } }
@@ -91,8 +91,8 @@ if (project.hasProperty('shortcutAudit')) {
 if (project.hasProperty('visualAudit')) {
     dependencies {
         def companionRoot = project.findProperty('companionRoot') ?: '../..'
-        visualAuditRuntimeOnly files("${companionRoot}/CustomRecipies/Fabric_1.21.11/build/libs/customrecipe-1.5.3+1.21.11.jar")
-        visualAuditRuntimeOnly files("${companionRoot}/CustomLootTables/Fabric_1.21.11/build/libs/customloottables-1.2.6+1.21.11.jar")
+        visualAuditRuntimeOnly files("${companionRoot}/CustomRecipies/Fabric_1.21.1/build/libs/customrecipe-1.5.3+1.21.1.jar")
+        visualAuditRuntimeOnly files("${companionRoot}/CustomLootTables/Fabric_1.21.1/build/libs/customloottables-1.2.6+1.21.1.jar")
     }
     loom {
         mods { 'mp3musicdiscs-visual-audit' { sourceSet sourceSets.visualAudit } }
@@ -133,7 +133,7 @@ processResources {
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
 
-tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.compilerArgs += ['-Xmaxerrs', '500'] }
 java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 
 jar {

@@ -15,7 +15,10 @@ public final class QaEvidence {
         entry.put("case", id);
         entry.put("status", ok ? "PASS" : "FAIL");
         entry.put("expected", expected);
-        entry.put("observed", observed == null ? "null" : observed);
+        entry.put("observed", observed == null ? "null" :
+                observed instanceof CharSequence || observed instanceof Number || observed instanceof Boolean
+                    || observed instanceof Map || observed instanceof Collection || observed.getClass().isArray()
+                    ? observed : observed.toString());
         RESULTS.add(entry);
         save();
         System.out.println("[CMD QA] " + id + " " + entry.get("status"));

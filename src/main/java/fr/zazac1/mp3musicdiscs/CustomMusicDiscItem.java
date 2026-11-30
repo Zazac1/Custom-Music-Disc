@@ -6,7 +6,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.function.Consumer;
 
@@ -28,15 +27,14 @@ public final class CustomMusicDiscItem extends Item {
     public void appendHoverText(
             ItemStack stack,
             TooltipContext context,
-            TooltipDisplay display,
-            Consumer<Component> lines,
+            java.util.List<Component> lines,
             TooltipFlag flag) {
         DiscDefinition disc = DiscStacks.find(stack);
         String description = DiscStacks.description(stack, disc);
         if (!description.isBlank())
-            lines.accept(Component.literal(description).withStyle(ChatFormatting.GRAY));
+            lines.add(Component.literal(description).withStyle(ChatFormatting.GRAY));
         String status = DiscStacks.audioStatus(stack, disc);
         if (!status.equals("ready"))
-            lines.accept(Component.literal("Audio: " + status).withStyle(ChatFormatting.YELLOW));
+            lines.add(Component.literal("Audio: " + status).withStyle(ChatFormatting.YELLOW));
     }
 }

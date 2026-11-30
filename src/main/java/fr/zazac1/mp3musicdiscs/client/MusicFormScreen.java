@@ -2,7 +2,7 @@ package fr.zazac1.mp3musicdiscs.client;
 
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 /** Compact inert-parent form, using Custom Recipe's RenameCustomItemScreen geometry. */
 abstract class MusicFormScreen extends ModalConfirmationScreen {
@@ -38,7 +38,7 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
         return MusicScreen.text(key, args);
     }
 
-    protected void footer(String key, Identifier icon, boolean right, Runnable action) {
+    protected void footer(String key, ResourceLocation icon, boolean right, Runnable action) {
         int x = width / 2 + (right ? 4 : -104), y = panelY() + panelHeight - 32;
         addRenderableWidget(new MusicIconButton(x, y, 100, 20, text(key), icon, false, action));
     }
@@ -55,7 +55,7 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float delta) {
         renderInertParent(g, delta);
-        g.nextStratum();
+        g.pose().translate(0, 0, 1);
         g.fill(0, 0, width, height, 0x98000000);
         int x = panelX(), y = panelY(), w = panelW();
         g.fill(x, y, x + w, y + panelHeight, 0xF0181B1E);

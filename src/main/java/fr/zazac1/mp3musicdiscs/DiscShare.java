@@ -125,7 +125,8 @@ public final class DiscShare {
                         .getModContainer("mp3musicdiscs")
                         .map(c -> c.getMetadata().getVersion().getFriendlyString())
                         .orElse("development"));
-        root.addProperty("saved_with_minecraft_version", "26.3");
+        root.addProperty("saved_with_minecraft_version", FabricLoader.getInstance()
+                .getModContainer("minecraft").map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("unknown"));
         root.add("config", DiscStorage.JSON.toJsonTree(copy));
         byte[] manifest =
                 DiscStorage.JSON.toJson(root).getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -257,7 +258,7 @@ public final class DiscShare {
                 for (var loot : disc.loot)
                     if (loot == null
                             || loot.table == null
-                            || net.minecraft.resources.Identifier.tryParse(loot.table) == null
+                            || net.minecraft.resources.ResourceLocation.tryParse(loot.table) == null
                             || loot.weight < 1
                             || loot.weight > 10000
                             || loot.min_count < 1

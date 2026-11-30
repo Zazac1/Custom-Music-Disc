@@ -8,11 +8,11 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.hasProperty('qaCompanions') ? '0.20.1' : project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.hasProperty('qaCompanions') ? '0.141.6+1.21.11' : project.fabric_api_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.hasProperty('qaCompanions') ? '0.116.17+1.21.1' : project.fabric_api_version}"
     modImplementation files(project.findProperty('qaJar') ?: "../../build/libs/custommusicdisc-${project.mod_version}.jar")
     if(project.hasProperty('qaCompanions')) {
-        modImplementation files('../../../../CustomLootTables/Fabric_1.21.11/build/libs/customloottables-1.2.6+1.21.11.jar')
-        modImplementation files('../../../../CustomRecipies/Fabric_1.21.11/build/libs/customrecipe-1.5.3+1.21.11.jar')
+        modImplementation files('../../../../CustomLootTables/Fabric_1.21.1/build/libs/customloottables-1.2.6+1.21.1.jar')
+        modImplementation files('../../../../CustomRecipies/Fabric_1.21.1/build/libs/customrecipe-1.5.3+1.21.1.jar')
     }
 }
 loom {

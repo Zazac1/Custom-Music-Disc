@@ -84,7 +84,7 @@ result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isofo
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
           "cold_painter_checks": 22, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
-          "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on 1.21.11). Not a claim of every menu, platform, modpack or MP3 format being tested.",
+          "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on Minecraft 1.21.1). Not a claim of every menu, platform, modpack or MP3 format being tested.",
           "published": False}
 output = ROOT / "validation/PORTING-AUDIT.json"
 output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

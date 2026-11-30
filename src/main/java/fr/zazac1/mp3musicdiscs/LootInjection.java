@@ -3,7 +3,7 @@ package fr.zazac1.mp3musicdiscs;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
@@ -18,7 +18,7 @@ public final class LootInjection {
 
     public static void initialize() {
         LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
-            Identifier table = key.identifier();
+            ResourceLocation table = key.location();
             // Like Custom Loot Tables, weights compete inside one pool. A separate pool for
             // each disc would guarantee every disc and make their weights ineffective.
             var pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
@@ -32,11 +32,7 @@ public final class LootInjection {
                     var entry =
                             LootItem.lootTableItem(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC)
                                     .setWeight(Math.clamp(placement.weight, 1, 10000))
-                                    .apply(SetCustomDataFunction.setCustomData(data))
-                                    .apply(
-                                            SetComponentsFunction.setComponent(
-                                                    DataComponents.CUSTOM_MODEL_DATA,
-                                                    DiscStacks.appearanceData(disc)));
+                                    .apply(SetCustomDataFunction.setCustomData(data));
                     int minimum = Math.clamp(placement.min_count, 1, 64);
                     int maximum = Math.clamp(placement.max_count, minimum, 64);
                     if (minimum != 1 || maximum != 1) {

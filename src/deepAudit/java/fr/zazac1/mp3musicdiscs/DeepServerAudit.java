@@ -10,8 +10,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.permissions.*;
-import net.minecraft.server.players.NameAndId;
+
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -375,12 +374,12 @@ public final class DeepServerAudit implements ModInitializer {
                         .map(n -> n.getName())
                         .filter(n -> n.contains("music"))
                         .toList());
-        for (PermissionLevel level : PermissionLevel.values()) {
+        for (int level=0; level<=4; level++) {
             var source =
                     server.createCommandSourceStack()
-                            .withPermission(LevelBasedPermissionSet.forLevel(level));
+                            .withPermission(level);
             boolean allowed = primary.getRequirement().test(source);
-            boolean expected = level.ordinal() >= PermissionLevel.GAMEMASTERS.ordinal();
+            boolean expected = level >= 2;
             QaEvidence.record(
                     "permission-" + level,
                     allowed == expected,
@@ -394,7 +393,7 @@ public final class DeepServerAudit implements ModInitializer {
         }
         var key =
                 ResourceKey.create(
-                        Registries.LOOT_TABLE, Identifier.parse("minecraft:chests/simple_dungeon"));
+                        Registries.LOOT_TABLE, ResourceLocation.parse("minecraft:chests/simple_dungeon"));
         var table = server.reloadableRegistries().getLootTable(key);
         var params =
                 new LootParams.Builder(server.overworld())
@@ -423,8 +422,8 @@ public final class DeepServerAudit implements ModInitializer {
                 }
                 if (id.equals("disabled")) disabled++;
                 if (!id.isBlank()) {
-                    var data = stack.get(DataComponents.CUSTOM_MODEL_DATA);
-                    if (data == null || data.colors().size() != 256 || data.flags().size() != 256)
+                    var data = stack.get(DataComponents.CUSTOM_DATA);
+                    if (data == null || data.copyTag().getIntArray("mp3musicdiscs:pixels").length != 256)
                         modelErrors++;
                 }
             }
@@ -459,7 +458,7 @@ public final class DeepServerAudit implements ModInitializer {
                             .getLootTable(
                                     ResourceKey.create(
                                             Registries.LOOT_TABLE,
-                                            Identifier.parse("cmd-deep-audit:" + name)));
+                                            ResourceLocation.parse("cmd-deep-audit:" + name)));
             int observedMin = Integer.MAX_VALUE, observedMax = 0;
             for (int seed = 0; seed < 300; seed++) {
                 int total =
@@ -492,7 +491,7 @@ public final class DeepServerAudit implements ModInitializer {
                         .getLootTable(
                                 ResourceKey.create(
                                         Registries.LOOT_TABLE,
-                                        Identifier.parse("cmd-deep-audit:balanced")));
+                                        ResourceLocation.parse("cmd-deep-audit:balanced")));
         int first = 0, third = 0;
         for (int seed = 0; seed < 10000; seed++)
             for (var stack :
@@ -633,7 +632,7 @@ public final class DeepServerAudit implements ModInitializer {
                             .getLootTable(
                                     ResourceKey.create(
                                             Registries.LOOT_TABLE,
-                                            Identifier.parse("cmd-deep-audit:fixed1")));
+                                            ResourceLocation.parse("cmd-deep-audit:fixed1")));
             var params =
                     new LootParams.Builder(server.overworld())
                             .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
@@ -654,7 +653,7 @@ public final class DeepServerAudit implements ModInitializer {
                             .getLootTable(
                                     ResourceKey.create(
                                             Registries.LOOT_TABLE,
-                                            Identifier.parse("cmd-deep-audit:fixed1")));
+                                            ResourceLocation.parse("cmd-deep-audit:fixed1")));
             var params =
                     new LootParams.Builder(server.overworld())
                             .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
@@ -701,8 +700,8 @@ public final class DeepServerAudit implements ModInitializer {
             var op = server.getPlayerList().getPlayerByName("CMD_QA_OP");
             var guest = server.getPlayerList().getPlayerByName("CMD_QA_GUEST");
             if (op == null || guest == null) return;
-            server.getPlayerList().op(new NameAndId(op.getUUID(), op.getScoreboardName()));
-            server.getPlayerList().deop(new NameAndId(guest.getUUID(), guest.getScoreboardName()));
+            server.getPlayerList().op(op.getGameProfile());
+            server.getPlayerList().deop(guest.getGameProfile());
             for (int x = -4; x <= 4; x++)
                 for (int z = -4; z <= 4; z++)
                     server.overworld()

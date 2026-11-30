@@ -95,7 +95,7 @@ public final class DeepClientAudit implements ClientModInitializer {
                 boolean finish = pending.get("action").getAsString().equals("finish");
                 pending = null;
                 if (finish) {
-                    client.disconnectWithSavingScreen();
+                    client.disconnect(new TitleScreen());
                     client.stop();
                 }
                 return;
@@ -310,7 +310,7 @@ public final class DeepClientAudit implements ClientModInitializer {
                     !preview.isEmpty() && preview.has(DataComponents.JUKEBOX_PLAYABLE));
             result.addProperty(
                     "preview_has_painted_model",
-                    preview.get(DataComponents.CUSTOM_MODEL_DATA) != null);
+                    preview.get(DataComponents.CUSTOM_DATA) != null && DiscStacks.pixels(preview).length == 256);
         }
         if (screen instanceof MusicDiscsScreen home) {
             result.addProperty("target", home.target.id());
@@ -375,7 +375,6 @@ public final class DeepClientAudit implements ClientModInitializer {
                 client.gameDirectory,
                 name,
                 client.getMainRenderTarget(),
-                1,
                 message -> {
                     try {
                         Files.copy(

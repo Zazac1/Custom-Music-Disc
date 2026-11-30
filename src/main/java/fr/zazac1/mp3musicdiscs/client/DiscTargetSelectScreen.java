@@ -11,14 +11,13 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 
 import java.io.IOException;
@@ -37,7 +36,7 @@ import java.util.stream.Stream;
 
 /** Direct save-folder scan: no asynchronous vanilla world-list omissions. */
 @Environment(EnvType.CLIENT)
-final class DiscTargetSelectScreen extends Screen {
+final class DiscTargetSelectScreen extends LegacyInputScreen {
     // Vanilla world entries are compact: 32px thumbnail and three 12px text lines.
     private static final int ROW = 42;
     private static final DateTimeFormatter LAST_PLAYED_FORMAT =
@@ -142,10 +141,10 @@ final class DiscTargetSelectScreen extends Screen {
             CompoundTag data =
                     NbtIo.readCompressed(
                                     directory.resolve("level.dat"), NbtAccounter.unlimitedHeap())
-                            .getCompoundOrEmpty("Data");
-            String name = data.getStringOr("LevelName", fallbackName);
-            long lastPlayed = data.getLongOr("LastPlayed", 0L);
-            int gameType = data.getIntOr("GameType", 0);
+                            .getCompound("Data");
+            String name = (data.contains("LevelName") ? data.getString("LevelName") : fallbackName);
+            long lastPlayed = data.getLong("LastPlayed");
+            int gameType = data.getInt("GameType");
             String mode =
                     switch (gameType) {
                         case 1 ->
@@ -158,15 +157,11 @@ final class DiscTargetSelectScreen extends Screen {
                                 Component.translatable("mp3musicdiscs.world.survival").getString();
                     };
             String commands =
-                    data.getBooleanOr("allowCommands", false)
+                    data.getBoolean("allowCommands")
                             ? Component.translatable("mp3musicdiscs.world.commands").getString()
                             : "";
-            String version =
-                    data.getCompoundOrEmpty("Version")
-                            .getStringOr(
-                                    "Name",
-                                    Component.translatable("mp3musicdiscs.world.unknown_version")
-                                            .getString());
+            String version = data.getCompound("Version").getString("Name");
+            if (version.isBlank()) version = Component.translatable("mp3musicdiscs.world.unknown_version").getString();
             String played =
                     lastPlayed > 0
                             ? name
@@ -196,8 +191,8 @@ final class DiscTargetSelectScreen extends Screen {
         if (!Files.isRegularFile(iconPath)) return null;
         try (InputStream input = Files.newInputStream(iconPath)) {
             NativeImage image = NativeImage.read(input);
-            Identifier textureId =
-                    Identifier.fromNamespaceAndPath(
+            ResourceLocation textureId =
+                    ResourceLocation.fromNamespaceAndPath(
                             Mp3MusicDiscsMod.MOD_ID,
                             "dynamic/target_worlds/" + id.replaceAll("[^a-z0-9_./-]", "_"));
             WorldIcon icon = new WorldIcon(textureId, image.getWidth(), image.getHeight());
@@ -205,7 +200,7 @@ final class DiscTargetSelectScreen extends Screen {
                     .getTextureManager()
                     .register(
                             textureId,
-                            new DynamicTexture(() -> "Custom Music Disc target world icon", image));
+                            new DynamicTexture(image));
             return icon;
         } catch (IOException | RuntimeException ignored) {
             return null;
@@ -360,7 +355,7 @@ final class DiscTargetSelectScreen extends Screen {
             drawBox(context, listX(), y, listW(), ROW, hovered ? 0xFFFFFFFF : 0xFF505050);
             if (world.icon != null) {
                 context.blit(
-                        RenderPipelines.GUI_TEXTURED,
+
                         world.icon.id,
                         listX() + 4,
                         y + 5,
@@ -419,7 +414,7 @@ final class DiscTargetSelectScreen extends Screen {
         minecraft.setScreen(parent);
     }
 
-    private record WorldIcon(Identifier id, int width, int height) {}
+    private record WorldIcon(ResourceLocation id, int width, int height) {}
 
     private record WorldDetails(
             String name, String lastPlayed, long lastPlayedAt, String description) {}

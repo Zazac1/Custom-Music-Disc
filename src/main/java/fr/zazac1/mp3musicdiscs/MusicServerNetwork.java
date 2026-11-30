@@ -5,10 +5,9 @@ import com.google.gson.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 import java.nio.file.*;
 import java.util.*;
@@ -104,7 +103,7 @@ public final class MusicServerNetwork {
     }
 
     public static boolean canManage(ServerPlayer player) {
-        return player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return player.hasPermissions(2);
     }
 
     public static void librarySaved() {
@@ -484,7 +483,7 @@ public final class MusicServerNetwork {
             for (var placement : entry.loot())
                 if (placement == null
                         || placement.table == null
-                        || Identifier.tryParse(placement.table) == null
+                        || ResourceLocation.tryParse(placement.table) == null
                         || placement.weight < 1
                         || placement.weight > 10000
                         || placement.min_count < 1
@@ -596,16 +595,8 @@ public final class MusicServerNetwork {
     }
 
     private static MusicCatalog catalogFor(ServerPlayer player, List<DiscDefinition> discs) {
-        List<String> tables =
-                player.level()
-                        .getServer()
-                        .reloadableRegistries()
-                        .lookup()
-                        .lookupOrThrow(Registries.LOOT_TABLE)
-                        .listElementIds()
-                        .map(key -> key.identifier().toString())
-                        .sorted()
-                        .toList();
+        List<String> tables = player.level().getServer().reloadableRegistries()
+                .getKeys(Registries.LOOT_TABLE).stream().map(Object::toString).sorted().toList();
         return new MusicCatalog(
                 WorldDiscAssignments.activeWorldId(),
                 WorldDiscAssignments.activeWorldName(),
@@ -642,7 +633,7 @@ public final class MusicServerNetwork {
 
     private static void refreshInventories(MinecraftServer server) {
         for (var player : server.getPlayerList().getPlayers()) {
-            for (var stack : player.getInventory().getNonEquipmentItems()) {
+            for (var stack : player.getInventory().items) {
                 var d = DiscLibrary.find(DiscStacks.id(stack));
                 if (d != null) DiscStacks.applyAppearance(stack, d);
             }

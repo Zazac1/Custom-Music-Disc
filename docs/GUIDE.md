@@ -1,4 +1,4 @@
-# Custom Music Disc — Fabric 1.21.11 guide
+# Custom Music Disc — Fabric 1.21.1 guide
 
 See [the current port report](../validation/PORTING.md) for this branch. Older release reports and screenshot scripts describe their original 26.3 environment.
 

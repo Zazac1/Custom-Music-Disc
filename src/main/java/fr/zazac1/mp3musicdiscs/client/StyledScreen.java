@@ -9,7 +9,7 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /** Shared styling base which keeps Minecraft's native blurred/world background visible. */
-abstract class StyledScreen extends Screen {
+abstract class StyledScreen extends LegacyInputScreen {
     private static final long TOOLTIP_DELAY_MS = 350L;
     private static final int TOOLTIP_MOVE_TOLERANCE = 6;
     private static final Duration SUPPRESSED_TOOLTIP_DELAY = Duration.ofDays(1);
@@ -33,10 +33,13 @@ abstract class StyledScreen extends Screen {
     private boolean customTooltipRequestedLastFrame;
 
     protected StyledScreen(Component title) {
-        super(
-                Minecraft.getInstance(),
-                Minecraft.getInstance() == null ? null : Minecraft.getInstance().font,
-                title);
+        super(title);
+    }
+
+    @Override
+    public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+        renderBackground(context, mouseX, mouseY, delta);
+        super.render(context, mouseX, mouseY, delta);
     }
 
     @Override
@@ -127,8 +130,8 @@ abstract class StyledScreen extends Screen {
         int maxWidth = Math.max(120, Math.min(300, width - 32));
         var wrapped = new ArrayList<net.minecraft.util.FormattedCharSequence>();
         for (Component line : visibleLines) wrapped.addAll(font.split(line, maxWidth));
-        context.setTooltipForNextFrame(
-                font, wrapped, DefaultTooltipPositioner.INSTANCE, mouseX, mouseY, false);
+        context.renderTooltip(
+                font, wrapped, DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
     }
 
     private void resetCustomTooltipDelay() {
