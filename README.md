@@ -14,7 +14,7 @@ Custom Music Disc provides a visual disc editor, a 16×16 texture painter, a Glo
 | --- | --- | --- |
 | Fabric | 26.3 | [fabric/26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3) |
 
-Requires Fabric API. Mod Menu is optional. This is an alpha; multiplayer catalog/audio synchronization and remote server editing remain in development.
+Requires Fabric API. Mod Menu is optional. Multiplayer catalog/audio synchronization and remote server editing remain in development.
 
 See the [full feature overview and build instructions](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3#custom-music-disc).
 
