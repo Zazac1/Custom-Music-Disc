@@ -1,9 +1,9 @@
 package fr.zazac1.mp3musicdiscs;
 
-import net.minecraft.core.component.DataComponents;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.CustomData;
+
 
 import java.util.List;
 
@@ -21,16 +21,14 @@ public final class DiscStacks {
 
     public static ItemStack create(DiscDefinition disc) {
         ItemStack stack = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
-        CustomData.update(
-                DataComponents.CUSTOM_DATA, stack, tag -> tag.putString(DISC_ID, disc.id));
+        stack.getOrCreateTag().putString(DISC_ID,disc.id);
         applyAppearance(stack, disc);
         return stack;
     }
 
     /** Refreshes the model data of an existing stack after its source disc is edited. */
     public static void applyAppearance(ItemStack stack, DiscDefinition disc) {
-        CustomData.update(
-                DataComponents.CUSTOM_DATA, stack, tag -> tag.merge(definitionData(disc)));
+        stack.getOrCreateTag().merge(definitionData(disc));
     }
 
     static CompoundTag definitionData(DiscDefinition disc) {
@@ -58,8 +56,8 @@ public final class DiscStacks {
 
     private static String displayValue(ItemStack stack, String key, String fallback) {
         if (fallback != null && getRuntimeMatch(stack)) return fallback;
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        return data == null || !data.copyTag().contains(key) ? fallback : data.copyTag().getString(key);
+        CompoundTag data = stack.getTag();
+        return data == null || !data.contains(key) ? fallback : data.getString(key);
     }
 
     private static boolean getRuntimeMatch(ItemStack stack) {
@@ -70,15 +68,15 @@ public final class DiscStacks {
     public static int[] pixels(ItemStack stack) {
         var local = find(stack);
         if (local != null) return DiscPixels.copy(local.appearance);
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        int[] pixels = data == null ? null : data.copyTag().getIntArray("mp3musicdiscs:pixels");
+        CompoundTag data = stack.getTag();
+        int[] pixels = data == null ? null : data.getIntArray("mp3musicdiscs:pixels");
         return DiscPixels.valid(pixels) ? pixels : DiscPixels.copy(new DiscDefinition.Appearance());
     }
 
     public static String id(ItemStack stack) {
-        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        CompoundTag data = stack.getTag();
         if (data == null) return "";
-        CompoundTag tag = data.copyTag();
+        CompoundTag tag = data;
         return tag.getString(DISC_ID);
     }
 

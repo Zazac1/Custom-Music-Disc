@@ -4,9 +4,9 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.network.FriendlyByteBuf;
+import fr.zazac1.mp3musicdiscs.PacketCodec;
+import fr.zazac1.mp3musicdiscs.PacketPayload;
 import net.minecraft.resources.ResourceLocation;
 
 import java.io.*;
@@ -22,14 +22,14 @@ public final class MusicProtocol {
             MAX_AUDIO = 64 * 1024 * 1024;
     public static final Gson JSON = new Gson();
 
-    public record Message(String json) implements CustomPacketPayload {
+    public record Message(String json) implements PacketPayload {
         public static final Type<Message> TYPE =
-                new Type<>(ResourceLocation.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "music_rpc"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Message> CODEC =
-                StreamCodec.of(
+                new Type<>(new ResourceLocation(Mp3MusicDiscsMod.MOD_ID, "music_rpc"));
+        public static final PacketCodec<FriendlyByteBuf, Message> CODEC =
+                PacketCodec.of(
                         (b, p) -> b.writeUtf(p.json, 8192), b -> new Message(b.readUtf(8192)));
 
-        public Type<? extends CustomPacketPayload> type() {
+        public Type<? extends PacketPayload> type() {
             return TYPE;
         }
     }
@@ -42,11 +42,11 @@ public final class MusicProtocol {
             int total,
             int offset,
             byte[] bytes)
-            implements CustomPacketPayload {
+            implements PacketPayload {
         public static final Type<Chunk> TYPE =
-                new Type<>(ResourceLocation.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "music_chunk"));
-        public static final StreamCodec<RegistryFriendlyByteBuf, Chunk> CODEC =
-                StreamCodec.of(
+                new Type<>(new ResourceLocation(Mp3MusicDiscsMod.MOD_ID, "music_chunk"));
+        public static final PacketCodec<FriendlyByteBuf, Chunk> CODEC =
+                PacketCodec.of(
                         (b, p) -> {
                             if (p.bytes.length > CHUNK_BYTES)
                                 throw new IllegalArgumentException("Chunk exceeds protocol limit");
@@ -68,7 +68,7 @@ public final class MusicProtocol {
                                         b.readVarInt(),
                                         b.readByteArray(CHUNK_BYTES)));
 
-        public Type<? extends CustomPacketPayload> type() {
+        public Type<? extends PacketPayload> type() {
             return TYPE;
         }
     }

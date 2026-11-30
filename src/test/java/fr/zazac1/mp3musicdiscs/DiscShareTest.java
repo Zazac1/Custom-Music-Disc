@@ -57,17 +57,17 @@ class DiscShareTest {
     @Test
     void preservesEveryLibraryPixelAndLootFlag() throws Exception {
         var source = config();
-        source.global_library.getFirst().appearance.pixels = new int[256];
-        source.global_library.getFirst().appearance.pixels[101] = 0xFFFF00FF;
+        source.global_library.get(0).appearance.pixels = new int[256];
+        source.global_library.get(0).appearance.pixels[101] = 0xFFFF00FF;
         source.library("world", "My world").addAll(config().global_library);
         Path file = folder.resolve("backup.zip");
         DiscShare.exportTo(source, file);
         var result = DiscShare.read(file);
         assertEquals(2, result.count());
-        assertEquals(0xFFFF00FF, result.config().global_library.getFirst().appearance.pixels[101]);
+        assertEquals(0xFFFF00FF, result.config().global_library.get(0).appearance.pixels[101]);
         assertEquals("My world", result.config().world_names.get("world"));
         assertEquals(
-                "", result.install(folder.resolve("audio")).global_library.getFirst().source_mp3);
+                "", result.install(folder.resolve("audio")).global_library.get(0).source_mp3);
     }
 
     @Test
@@ -113,7 +113,7 @@ class DiscShareTest {
     @Test
     void rejectsExternalAudioPathsAndMissingBundledAudio() throws Exception {
         var source = config();
-        source.global_library.getFirst().source_mp3 = "C:/private/server/file.mp3";
+        source.global_library.get(0).source_mp3 = "C:/private/server/file.mp3";
         String manifest =
                 "{\"format\":\"custommusicdisc-share\",\"share_file_version\":1,\"config\":"
                         + DiscStorage.JSON.toJson(source)
@@ -127,7 +127,7 @@ class DiscShareTest {
         Path file = folder.resolve("existing.zip");
         Files.writeString(file, "old bytes");
         var source = config();
-        source.global_library.getFirst().source_mp3 = folder.resolve("missing.mp3").toString();
+        source.global_library.get(0).source_mp3 = folder.resolve("missing.mp3").toString();
         assertThrows(java.io.IOException.class, () -> DiscShare.exportTo(source, file));
         assertEquals("old bytes", Files.readString(file));
     }

@@ -15,7 +15,7 @@
     }
   },
   "result": {
-    "id": "mp3musicdiscs:empty_music_disc",
-    "count": 1
+    "count": 1,
+    "item": "mp3musicdiscs:empty_music_disc"
   }
 }

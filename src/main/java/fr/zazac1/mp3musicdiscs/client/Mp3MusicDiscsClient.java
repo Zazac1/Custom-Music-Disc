@@ -33,24 +33,16 @@ public final class Mp3MusicDiscsClient  {
         }
     }
 
-    public static void initialize(net.neoforged.bus.api.IEventBus bus, net.neoforged.fml.ModContainer container) {
+    public static void initialize(net.minecraftforge.eventbus.api.IEventBus bus) {
         ClientMusicNetwork.initialize();
-        container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
-                (net.neoforged.neoforge.client.gui.IConfigScreenFactory)(mod,parent)->MusicDiscsScreen.fromModMenu(parent));
-        bus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event)->
-            event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
-                private PaintedDiscRenderer renderer;
-                @Override public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                    if(renderer==null) renderer=new PaintedDiscRenderer(); return renderer;
-                }
-            },Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get()));
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event)-> {
+        net.minecraftforge.common.MinecraftForge.registerConfigScreen((client,parent)->MusicDiscsScreen.fromModMenu(parent));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event)-> {
             var client=Minecraft.getInstance();
             if(!texturesReady && client.screen!=null && client.getOverlay()==null) {
                 texturesReady=true; MusicSprites.registerTextures(client.getTextureManager());
             }
         });
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem event)-> {
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem event)-> {
             if(event.getLevel().isClientSide() && event.getEntity().getItemInHand(event.getHand()).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) {
                 Minecraft.getInstance().setScreen(new DiscSelectionScreen(null,event.getEntity(),event.getHand()));
                 event.setCanceled(true); event.setCancellationResult(InteractionResult.SUCCESS);

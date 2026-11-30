@@ -139,9 +139,9 @@ class DiscStorageTest {
         old.library("world-a", "A").addAll(config(1).global_library);
         DiscStorage.save(file(), old);
         var current = config(1);
-        current.global_library.getFirst().name = "My edit";
+        current.global_library.get(0).name = "My edit";
         assertEquals(2, DiscStorage.recover(file(), current));
-        assertEquals("My edit", current.global_library.getFirst().name);
+        assertEquals("My edit", current.global_library.get(0).name);
         assertEquals(0, DiscStorage.recover(file(), current));
     }
 

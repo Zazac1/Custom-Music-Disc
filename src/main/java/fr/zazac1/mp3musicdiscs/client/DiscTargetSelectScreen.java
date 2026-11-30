@@ -137,7 +137,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
         try {
             CompoundTag data =
                     NbtIo.readCompressed(
-                                    directory.resolve("level.dat"), NbtAccounter.unlimitedHeap())
+                                    directory.resolve("level.dat").toFile())
                             .getCompound("Data");
             String name = (data.contains("LevelName") ? data.getString("LevelName") : fallbackName);
             long lastPlayed = data.getLong("LastPlayed");
@@ -189,7 +189,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
         try (InputStream input = Files.newInputStream(iconPath)) {
             NativeImage image = NativeImage.read(input);
             ResourceLocation textureId =
-                    ResourceLocation.fromNamespaceAndPath(
+                    new ResourceLocation(
                             Mp3MusicDiscsMod.MOD_ID,
                             "dynamic/target_worlds/" + id.replaceAll("[^a-z0-9_./-]", "_"));
             WorldIcon icon = new WorldIcon(textureId, image.getWidth(), image.getHeight());

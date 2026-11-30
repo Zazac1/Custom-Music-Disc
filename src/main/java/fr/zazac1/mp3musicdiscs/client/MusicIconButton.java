@@ -25,7 +25,7 @@ final class MusicIconButton extends Button {
         this.icon = icon;
         this.iconOnly = iconOnly;
         setTooltip(Tooltip.create(label));
-        setTooltipDelay(java.time.Duration.ofMillis(350));
+        setTooltipDelay(350);
     }
 
     record Content(int iconX, int iconY, int iconSize, int textX, int textY, String label) {}

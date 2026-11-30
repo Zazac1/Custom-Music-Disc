@@ -218,14 +218,14 @@ final class DiscPaintScreen extends MusicScreen {
         sizeButton.active =
                 tool == DiscPaintCanvas.Tool.PENCIL || tool == DiscPaintCanvas.Tool.ERASER;
         sizeButton.setMessage(text("paint.size_value", brushSize));
-        gridButton.setMessage(text("paint.grid").withColor(grid ? 0x55FF55 : 0xAAAAAA));
+        gridButton.setMessage(text("paint.grid").withStyle(style -> style.withColor(grid ? 0x55FF55 : 0xAAAAAA)));
         colourButton.setMessage(
                 net.minecraft.network.chat.Component.literal(
                         String.format("#%06X", colour & 0xFFFFFF)));
         toolButtons.forEach((value, button) ->
                 button.setMessage(
                         text("paint.tool." + value.name().toLowerCase(java.util.Locale.ROOT))
-                                .withColor(value == tool ? 0xFFFF55 : 0xFFFFFF)));
+                                .withStyle(style -> style.withColor(value == tool ? 0xFFFF55 : 0xFFFFFF))));
     }
 
     private void toggleGrid() {

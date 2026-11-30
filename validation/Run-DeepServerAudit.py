@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "build/deep-server-project"
 RUNTIME = ROOT / "validation/runtime/deep-server"
 EVIDENCE = RUNTIME / "evidence"
-JAVA = Path("C:/Program Files/Eclipse Adoptium/jdk-21.0.12.101-hotspot/bin/java.exe")
+JAVA = Path("C:/Program Files/Java/jdk-17/bin/java.exe")
 LAUNCH = PROJECT / 'qa-launch.json'
 
 def launch(side, role, mode, directory, extra=None, properties=None, process_env=None):
@@ -17,23 +17,25 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
         assert hashlib.sha256(Path(source["path"]).read_bytes()).hexdigest() == source["sha256"], "Mod JAR changed; prepare the audit again"
     directory.mkdir(parents=True, exist_ok=True)
     log = (RUNTIME / (role + ".log")).open("w", encoding="utf-8")
-    flags = list(spec["jvm"]) if document.get("loader")=="neoforge" else list(dict.fromkeys(flag for flag in spec["jvm"] if not flag.startswith("@")))
-    if document.get("loader")=="neoforge":
+    flags = list(spec["jvm"]) if document.get("loader") in ("neoforge","forge") else list(dict.fromkeys(flag for flag in spec["jvm"] if not flag.startswith("@")))
+    if document.get("loader") in ("neoforge","forge"):
         flags=[flag for flag in flags if not flag.startswith(('-Xmx','-Xms'))]
-        flags+=['-Xmx1G' if side=='client' else '-Xmx768M','-XX:StackShadowPages=32']
+        flags+=['-Xmx1G' if side=='client' else '-Xmx768M','-XX:StackShadowPages=32','-Dfile.encoding=UTF-8']
     flags += [f"-Dcmd.qa.root={EVIDENCE}", f"-Dcmd.qa.role={role}", f"-Dcmd.qa.mode={mode}"]
     flags += [f"-D{k}={v}" for k,v in (properties or {}).items()]
     args = extra or []
-    native=document.get("loader")=="neoforge"
+    native=document.get("loader") in ("neoforge","forge")
     if native:
         artifact=Path(document["bundle"]["path"]);data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
         assert digest==document["bundle"]["sha256"],"Audit bundle changed; prepare again"
-        with zipfile.ZipFile(source["path"]) as original,zipfile.ZipFile(artifact) as bundle:
+        runtime_source=document.get('runtime_artifact',source)
+        assert hashlib.sha256(Path(runtime_source['path']).read_bytes()).hexdigest()==runtime_source['sha256']
+        with zipfile.ZipFile(runtime_source["path"]) as original,zipfile.ZipFile(artifact) as bundle:
             assert all(original.read(n)==bundle.read(n) for n in original.namelist() if n.endswith('.class'))
         mods=directory/'mods';mods.mkdir(exist_ok=True)
         snapshot=mods/artifact.name
         if not snapshot.exists() or snapshot.read_bytes()!=data:snapshot.write_bytes(data)
-        for companion in document.get('companions',[]):shutil.copy2(companion,mods/Path(companion).name)
+        for companion in document.get('companions',[])+(document.get('client_companions',[]) if side=='client' else []):shutil.copy2(companion,mods/Path(companion).name)
         classpath=spec['classpath']
         overrides={arg for arg in args if arg.startswith('--')}
         base=[];index=0
@@ -55,7 +57,7 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
         assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
         classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
-    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"started_at":time.time()},indent=2),encoding="utf-8")
+    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"runtime_source":document.get("runtime_artifact",source),"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log.close()
@@ -67,7 +69,7 @@ def properties(folder, port=0):
     (folder / "server.properties").write_text(
         f"level-name=qa-world\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port={port}\n"
         "view-distance=2\nsimulation-distance=2\nmax-players=4\nlevel-type=minecraft:flat\n"
-        "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\n", encoding="utf-8")
+        "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\ndifficulty=peaceful\nspawn-monsters=false\nspawn-animals=false\n", encoding="utf-8")
 
 def run_case(mode):
     folder = RUNTIME / (("external-recovery-"+str(uuid.uuid4())) if mode=="external-recovery" else "core" if mode == "restart" else mode)
@@ -95,7 +97,7 @@ def run_case(mode):
     rows = json.loads(report.read_text(encoding="utf-8"))
     print(mode, {state:sum(r["status"]==state for r in rows) for state in ["PASS","FAIL"]}, flush=True)
     if any(row["status"]=="FAIL" for row in rows): raise RuntimeError(f"{mode}: assertions failed; inspect evidence")
-    expected={"core":43,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
+    expected={"core":46,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
     count=7 if mode.startswith("audio-") else 5 if mode.startswith("clt-") else expected[mode]
     if len(rows)!=count: raise RuntimeError(f"{mode}: incomplete run ({len(rows)}/{count} checks); inspect server log")
 
@@ -121,7 +123,7 @@ def network():
     with socket.socket() as probe:
         probe.bind(("127.0.0.1",0));port=probe.getsockname()[1]
     folder=RUNTIME/"network";serverdir=folder/"server";properties(serverdir,port)
-    with (serverdir/"server.properties").open("a",encoding="utf-8") as stream:stream.write("enforce-secure-profile=false\n")
+    with (serverdir/"server.properties").open("a",encoding="utf-8") as stream:stream.write("enforce-secure-profile=false\ngamemode=creative\nforce-gamemode=true\n")
     # Reset only the two explicitly owned QA players, so a past death cannot affect a new run.
     for name in ["CMD_QA_OP", "CMD_QA_GUEST"]:
         identity=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
@@ -138,7 +140,7 @@ def network():
             time.sleep(0.2)
         for role,name in [("op","CMD_QA_OP"),("guest","CMD_QA_GUEST")]:
             profile=folder/role;profile.mkdir(parents=True,exist_ok=True)
-            (profile/"options.txt").write_text("lang:en_us\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
+            (profile/"options.txt").write_text("lang:en_us\nonboardAccessibility:false\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
             user_id=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
             processes.append(launch("client",role,"network",profile,["--username",name,"--uuid",user_id,"--gameDir",str(profile),"--width","960","--height","600"],{"cmd.qa.address":f"127.0.0.1:{port}","cmd.qa.tone":tone,"cmd.qa.paint-before-connect":"true"}))
         deadline=time.monotonic()+420

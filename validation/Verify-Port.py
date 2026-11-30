@@ -29,16 +29,18 @@ def evidence(folder, role, expected):
     artifact = read(folder / f"{role}-artifact.json")
     assert artifact.get("release_sha256", artifact["sha256"]) == digest, role
     import zipfile
-    with zipfile.ZipFile(jar) as original,zipfile.ZipFile(artifact['runtime_path']) as runtime:
+    source=artifact['runtime_source']
+    assert hashlib.sha256(Path(source['path']).read_bytes()).hexdigest()==source['sha256']
+    with zipfile.ZipFile(source['path']) as original,zipfile.ZipFile(artifact['runtime_path']) as runtime:
         assert all(original.read(n)==runtime.read(n) for n in original.namelist() if n.endswith('.class'))
     assert hashlib.sha256(Path(artifact['runtime_path']).read_bytes()).hexdigest()==artifact['sha256']
     provenance.append({"run": role, "release_sha256": digest,
-                       "runtime_sha256": artifact["sha256"]})
+                       "runtime_sha256": artifact["sha256"], "transformed_release_sha256": source["sha256"]})
     return artifact
 
 
 candidate = ROOT / "validation/runtime/deep-server-candidate/evidence"
-counts = {"core": 43, "restart": 4, "corrupt": 4, "future": 4, "legacy": 4,
+counts = {"core": 46, "restart": 4, "corrupt": 4, "future": 4, "legacy": 4,
           "codec": 10, "storage-bounds": 6, "external-recovery": 7,
           "null-placement": 5, "null-table": 5, "network": 48}
 for mode, count in counts.items():
@@ -78,19 +80,22 @@ assert all(int(s.attrib["failures"]) == 0 and int(s.attrib["errors"]) == 0
            and int(s.attrib["skipped"]) == 0 for s in suites)
 with zipfile.ZipFile(jar) as archive:
     import tomllib
-    manifest = tomllib.loads(archive.read("META-INF/neoforge.mods.toml").decode())
+    manifest = tomllib.loads(archive.read("META-INF/mods.toml").decode())
     assert manifest["mods"][0]["version"] == version
-    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[1.21.1]'
+    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[1.20.1,1.20.2)'
     assert not any("Audit" in name or "QaEvidence" in name for name in archive.namelist())
 result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
           "base": "1.1.2+26.3 / 2f4e908", "version": version,
-          "loader": "NeoForge", "minecraft": props["minecraft_version"],
+          "loader": "Forge", "minecraft": props["minecraft_version"],
           "jar": jar.name, "bytes": jar.stat().st_size, "sha256": digest,
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
           "cold_painter_checks": 22, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
-          "scope": "Windows localhost dedicated server and two native clients. A test-only combined JAR adds regression helpers and metadata; every production class is byte-identical to the clean release JAR. NeoForge loads this bundle from isolated mods folders. Not a claim of every menu, platform, modpack or MP3 format being tested.",
+          "scope": "Windows localhost dedicated server and two native clients. ForgeGradle remaps the actual SRG release JAR into official development names. A test-only bundle adds helpers and fixture data while preserving every transformed production class byte; it is loaded from isolated mods folders. A separate normal installed-server smoke test loads the clean distributed SRG JAR. Not a claim of every menu, platform, modpack or MP3 format being tested.",
           "published": False}
+production=read(ROOT/'validation/PORTING-PRODUCTION-SMOKE.json')
+assert production['release_sha256']==digest and production['normal_installed_server_boot_and_stop']=='PASS'
+result['production_server_smoke']=production
 output = ROOT / "validation/PORTING-AUDIT.json"
 output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(json.dumps({key: value for key, value in result.items()

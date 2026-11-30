@@ -86,7 +86,7 @@ final class DiscEditorScreen extends MusicScreen {
                 new EditBox(font, x + 6, top + 81, leftW - 12, 20, text("description"));
         description.setMaxLength(120);
         description.setValue(draft.description);
-        description.moveCursorToStart(false);
+        description.moveCursorToStart();
         description.setResponder(v -> draft.description = v);
         addRenderableWidget(description);
         button(

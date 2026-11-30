@@ -62,7 +62,7 @@ public final class WorldScopeAudit implements ModInitializer {
                 if (!WorldDiscAssignments.activeWorldId().equals(expectedId))
                     throw new AssertionError("Wrong running save identity");
                 var discs = DiscLibrary.get();
-                if (discs.size() != 1 || !discs.getFirst().id.equals(expected + "-only"))
+                if (discs.size() != 1 || !discs.get(0).id.equals(expected + "-only"))
                     throw new AssertionError(
                             "Runtime library leaked another target: "
                                     + discs.stream().map(d -> d.id).toList());
@@ -82,7 +82,7 @@ public final class WorldScopeAudit implements ModInitializer {
                 result.addProperty("passed", true);
                 result.addProperty("world", expected);
                 result.addProperty("world_id", expectedId);
-                result.addProperty("runtime_disc", discs.getFirst().id);
+                result.addProperty("runtime_disc", discs.get(0).id);
                 result.addProperty("editor_target", config.default_editor_target_id);
                 result.addProperty("loot_table", json);
             } catch (Throwable failure) {

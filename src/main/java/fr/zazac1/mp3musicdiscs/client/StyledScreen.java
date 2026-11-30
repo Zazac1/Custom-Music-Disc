@@ -46,7 +46,7 @@ abstract class StyledScreen extends LegacyInputScreen {
     protected <T extends GuiEventListener & Renderable & NarratableEntry> T addRenderableWidget(
             T drawableElement) {
         if (drawableElement instanceof AbstractWidget widget) {
-            widget.setTooltipDelay(SUPPRESSED_TOOLTIP_DELAY);
+            widget.setTooltipDelay((int)SUPPRESSED_TOOLTIP_DELAY.toMillis());
         }
         return super.addRenderableWidget(drawableElement);
     }
@@ -84,7 +84,7 @@ abstract class StyledScreen extends LegacyInputScreen {
         for (GuiEventListener child : children()) {
             if (child instanceof AbstractWidget widget) {
                 widget.setTooltipDelay(
-                        ready && widget == hovered ? Duration.ZERO : SUPPRESSED_TOOLTIP_DELAY);
+                        ready && widget == hovered ? 0 : (int)SUPPRESSED_TOOLTIP_DELAY.toMillis());
             }
         }
     }
@@ -125,7 +125,7 @@ abstract class StyledScreen extends LegacyInputScreen {
         }
         boolean ready = Util.getMillis() - tooltipHoverStartedAt >= TOOLTIP_DELAY_MS;
         if (!ready && !showFirstLineImmediately) return;
-        List<Component> visibleLines = ready ? lines : List.of(lines.getFirst());
+        List<Component> visibleLines = ready ? lines : List.of(lines.get(0));
 
         int maxWidth = Math.max(120, Math.min(300, width - 32));
         var wrapped = new ArrayList<net.minecraft.util.FormattedCharSequence>();

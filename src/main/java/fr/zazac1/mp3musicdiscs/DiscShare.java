@@ -2,8 +2,8 @@ package fr.zazac1.mp3musicdiscs;
 
 import com.google.gson.*;
 
-import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.fml.ModList;
 
 import java.io.*;
 import java.nio.file.*;

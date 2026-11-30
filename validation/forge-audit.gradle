@@ -1,0 +1,63 @@
+plugins { id 'net.minecraftforge.gradle' version '6.0.54' }
+version='1.0.0'
+group='fr.zazac1.qa'
+java { toolchain.languageVersion=JavaLanguageVersion.of(17) }
+configurations { qaRelease; qaCompanion; qaClientCompanion { transitive=false } }
+repositories { maven { url=uri('../../build/qa-release-repo') }; maven { url='https://maven.shedaniel.me/' }; mavenCentral() }
+dependencies {
+ minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
+ qaRelease fg.deobf("cmdqa:custommusicdisc:${qaDigest}")
+ if(project.hasProperty('qaCompanions')) {
+  qaCompanion fg.deobf("cmdqa:customloottables:${qaLootDigest}")
+  qaCompanion fg.deobf("cmdqa:customrecipe:${qaRecipeDigest}")
+  qaClientCompanion fg.deobf("me.shedaniel.cloth:cloth-config-forge:11.1.136")
+ }
+}
+minecraft {
+ mappings channel:'official',version:project.minecraft_version
+ runs {
+  configureEach {
+   workingDirectory project.file('run')
+   property 'mixin.env.remapRefMap','true'
+   property 'mixin.env.refMapRemappingFile',file('build/createSrgToMcp/output.srg').absolutePath
+   mods { cmd_qa_bootstrap { source sourceSets.main } }
+  }
+  client { args '--width','960','--height','600' }
+  server { args '--nogui' }
+ }
+}
+// Mirror MinecraftRunTask.exec up to super.exec, using ForgeGradle's own
+// token expansion. The task populates JavaExec only inside exec(), so reading
+// its initial args/classpath would silently omit the actual game launch.
+tasks.register('exportQaLaunch') {
+ dependsOn 'createSrgToMcp',configurations.qaRelease,configurations.qaCompanion,configurations.qaClientCompanion
+ dependsOn { ['runClient','runServer'].collectMany { n -> tasks.named(n).get().taskDependencies.getDependencies(tasks.named(n).get()) } }
+ doLast {
+  def hash={ f -> java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+  def output=[loader:'forge']
+  def generator=Class.forName('net.minecraftforge.gradle.common.util.runs.RunConfigGenerator')
+  def invoke={ name, Object[] args ->
+   def method=generator.declaredMethods.find { it.name==name && it.parameterCount==args.length }
+   method.setAccessible(true); method.invoke(null,args)
+  }
+  ['client','server'].each { side ->
+   def run=tasks.named(side=='client'?'runClient':'runServer').get()
+   def config=run.runConfig.get()
+   def modClasses=invoke('mapModClassesToGradle',[project,config] as Object[])
+   def tokens=invoke('configureTokensLazy',[project,config,modClasses,run.minecraftArtifacts,run.runtimeClasspathArtifacts] as Object[])
+   def arguments=invoke('getArgsStream',[config,tokens,false] as Object[]).toList()
+   def jvm=run.allJvmArgs + config.jvmArgs.collect { config.replace(tokens,it) }
+   if(side=='client') jvm+=run.additionalClientArgs.get().collect { config.replace(tokens,it) }
+   config.properties.each { key,value -> jvm.add('-D'+key+'='+config.replace(tokens,value)) }
+   def environment=config.environment.findAll { key,value -> key in ['MOD_CLASSES','MCP_MAPPINGS'] }.collectEntries {key,value -> [key,config.replace(tokens,value)]}
+   output[side]=[classpath:project.files(config.allSources.collect {it.runtimeClasspath}).asPath,main:run.mainClass.get(),args:arguments,jvm:jvm,environment:environment]
+  }
+  def original=file('../../build/libs/custommusicdisc-'+project.mod_version+'.jar')
+  def runtime=configurations.qaRelease.singleFile
+  output.artifact=[path:original.absolutePath,sha256:hash(original)]
+  output.runtime_artifact=[path:runtime.absolutePath,sha256:hash(runtime)]
+  output.companions=configurations.qaCompanion.files.collect { it.absolutePath }
+  output.client_companions=configurations.qaClientCompanion.files.collect { it.absolutePath }
+  file(project.findProperty('qaLaunchFile') ?: 'qa-launch.json').text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(output))
+ }
+}

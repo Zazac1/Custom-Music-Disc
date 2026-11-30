@@ -2,10 +2,10 @@ package fr.zazac1.mp3musicdiscs;
 
 import com.google.gson.*;
 
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.*;
-import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.*;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -65,32 +65,32 @@ public final class MusicServerNetwork {
     }
 
     public static void initialize() {
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
             if (event.getEntity() instanceof ServerPlayer player) sendCatalog(player,false);
         });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
             ServerDiscPlayback.disconnected(event.getEntity().getUUID());
             var peer=PEERS.remove(event.getEntity().getUUID()); if(peer!=null)peer.close();
         });
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
             var server=event.getServer();
             for (var d : DiscLibrary.get())
                 if (d.audio_status.equals("converting")) d.audio_status = "not_converted";
             inspectMissing(server);
         });
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
             PEERS.values().forEach(Peer::close);
             PEERS.clear();
             INSPECTING.clear();
             ServerDiscPlayback.clear();
         });
-        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event)->tick(event.getServer()));
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event)-> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(event.getServer());});
     }
 
     public static boolean supported(ServerPlayer player) {
         try {
-            return NeoNetworking.serverCanSend(player, MusicProtocol.Chunk.TYPE)
-                    && NeoNetworking.serverCanSend(player, MusicProtocol.Message.TYPE);
+            return ForgeNetworking.serverCanSend(player, MusicProtocol.Chunk.TYPE)
+                    && ForgeNetworking.serverCanSend(player, MusicProtocol.Message.TYPE);
         } catch (RuntimeException disconnected) {
             return false;
         }
@@ -111,7 +111,7 @@ public final class MusicServerNetwork {
     }
 
     public static void send(ServerPlayer player, MusicProtocol.Message message) {
-        if (supported(player)) NeoNetworking.send(player, message);
+        if (supported(player)) ForgeNetworking.send(player, message);
     }
 
     private static Peer peer(ServerPlayer player) {
@@ -589,8 +589,8 @@ public final class MusicServerNetwork {
     }
 
     private static MusicCatalog catalogFor(ServerPlayer player, List<DiscDefinition> discs) {
-        List<String> tables = player.level().getServer().reloadableRegistries()
-                .getKeys(Registries.LOOT_TABLE).stream().map(Object::toString).sorted().toList();
+        List<String> tables = player.level().getServer().getLootData()
+                .getKeys(net.minecraft.world.level.storage.loot.LootDataType.TABLE).stream().map(Object::toString).sorted().toList();
         return new MusicCatalog(
                 WorldDiscAssignments.activeWorldId(),
                 WorldDiscAssignments.activeWorldName(),
@@ -698,7 +698,7 @@ public final class MusicServerNetwork {
                 try {
                     var transfer = peer.outgoing.peek();
                     var part = transfer.next();
-                    if (part != null) NeoNetworking.send(player, part);
+                    if (part != null) ForgeNetworking.send(player, part);
                     if (transfer.done()) {
                         transfer.close();
                         peer.outgoing.remove();

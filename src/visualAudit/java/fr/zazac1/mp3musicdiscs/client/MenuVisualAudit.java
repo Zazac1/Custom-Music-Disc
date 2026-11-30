@@ -315,7 +315,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                             .toList();
             if (actions.size() != 1)
                 throw new AssertionError("Search must leave exactly one visible row action");
-            press(actions.getFirst());
+            press(actions.get(0));
             if (!(client.gui.screen() instanceof LootConfigurationScreen target)
                     || !((DiscDefinition) member(target, "target")).id.equals("audit-disc-11"))
                 throw new AssertionError("Filtered row action opened the wrong music disc");
@@ -335,7 +335,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         }
         if (name.equals("mp3-07-colour-picker")) {
             var before = firstField(current).getValue();
-            press(buttons(current).getFirst());
+            press(buttons(current).get(0));
             if (client.gui.screen() != current || firstField(current).getValue().equals(before))
                 throw new AssertionError("Palette choices must remain staged until Apply");
             firstField(current).setValue(before);
@@ -348,7 +348,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             passed("Colour palette stages changes, and modal captures background input");
         }
         if (name.equals("mp3-15-pause-home")) {
-            if (buttons(current).getFirst().active
+            if (buttons(current).get(0).active
                     || !((MusicDiscsScreen) current)
                             .target
                             .id()
@@ -387,11 +387,11 @@ public final class MenuVisualAudit implements ClientModInitializer {
             int count = DiscLibrary.get().size();
             press(row);
             if (DiscLibrary.get().size() != count - 1
-                    || DiscLibrary.config().global_library.getFirst().all_worlds)
+                    || DiscLibrary.config().global_library.get(0).all_worlds)
                 throw new AssertionError("All Worlds OFF did not remove its automatic world copy");
             press(row);
             if (DiscLibrary.get().size() != count
-                    || !DiscLibrary.config().global_library.getFirst().all_worlds)
+                    || !DiscLibrary.config().global_library.get(0).all_worlds)
                 throw new AssertionError("All Worlds ON did not restore the automatic copy");
             current.tick();
             passed("All Worlds row toggle updates and persists automatic copies");
@@ -402,7 +402,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             var world = home.target.discs();
             var backup = new ArrayList<>(world);
             int added = DiscLibrary.config().importable(home.target.id());
-            press(buttons(current).getFirst());
+            press(buttons(current).get(0));
             if (!(client.gui.screen() instanceof DiscLibraryScreen result)
                     || !result.target().id().equals(home.target.id())
                     || world.size() != backup.size() + added)
@@ -416,7 +416,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         }
         if (name.equals("mp3-17-export-confirmation")) {
             int before = DiscLibrary.config().global_library.size();
-            press(buttons(current).getFirst());
+            press(buttons(current).get(0));
             var global = DiscLibrary.config().global_library;
             if (global.size() != before + 1 || global.getLast().id.equals("audit-disc-0"))
                 throw new AssertionError("World export must create a fresh global template");
@@ -1030,7 +1030,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             DiscLibrary.config().global_library.add(template);
         }
         MusicDiscsScreen home = MusicDiscsScreen.fromModMenu(null);
-        DiscDefinition disc = DiscLibrary.get().getFirst();
+        DiscDefinition disc = DiscLibrary.get().get(0);
         var placement = new DiscDefinition.LootPlacement();
         placement.table = "minecraft:chests/simple_dungeon";
         disc.loot.add(placement);
@@ -1068,7 +1068,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         if (System.getProperty("mp3.audit.output", "before").startsWith("worlds")) {
             var globalHome = home.createTargetScreen(DiscTarget.GLOBAL);
             var globalLibrary = new DiscLibraryScreen(home, true);
-            globalLibrary.selectedId = DiscLibrary.config().global_library.getFirst().id;
+            globalLibrary.selectedId = DiscLibrary.config().global_library.get(0).id;
             add("mp3-12-global-home", globalHome);
             add("mp3-13-global-library", globalLibrary);
             add("mp3-14-world-selector", new DiscTargetSelectScreen(home));

@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="${loader_version_range}"
+loaderVersion="[47,)"
 license="MIT"
 issueTrackerURL="https://github.com/Zazac1/Custom-Music-Disc/issues"
 
@@ -9,26 +9,21 @@ version="${version}"
 displayName="Custom Music Disc"
 displayURL="https://modrinth.com/project/Lpon90Qx"
 authors="zazac1"
-description='''Create, paint and organize your own Minecraft music discs from local MP3 files.'''
+description='''Create, paint, organize and share your own Minecraft music discs from local MP3 files.'''
 logoFile="icon.png"
 
-[[mixins]]
-config="mp3musicdiscs.mixins.json"
-
 [[dependencies.mp3musicdiscs]]
-modId="neoforge"
-type="required"
-versionRange="[${neo_version},)"
+modId="forge"
+mandatory=true
+versionRange="[47.4.10,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.mp3musicdiscs]]
 modId="minecraft"
-type="required"
-versionRange="${minecraft_version_range}"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
 ordering="NONE"
 side="BOTH"
 
 
-[modproperties.mp3musicdiscs]
-"catalogueItemIcon"="mp3musicdiscs:custom_music_disc"

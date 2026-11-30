@@ -14,8 +14,14 @@ import net.minecraft.world.item.ItemStack;
 
 /** The same 256 painted voxels as the modern model, including genuinely empty pixels. */
 public final class PaintedDiscRenderer extends BlockEntityWithoutLevelRenderer {
-    private static final ResourceLocation PIXEL = ResourceLocation.fromNamespaceAndPath("mp3musicdiscs", "textures/item/paint_pixel.png");
+    private static final ResourceLocation PIXEL = new ResourceLocation("mp3musicdiscs", "textures/item/paint_pixel.png");
     public PaintedDiscRenderer() { super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels()); }
+    public static void install(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+            private PaintedDiscRenderer renderer;
+            @Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {if(renderer==null) renderer=new PaintedDiscRenderer();return renderer;}
+        });
+    }
     @Override public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
         int[] pixels = DiscStacks.pixels(stack);
         VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(PIXEL));
@@ -33,6 +39,6 @@ public final class PaintedDiscRenderer extends BlockEntityWithoutLevelRenderer {
         }
     }
     private static void face(VertexConsumer out, PoseStack.Pose pose, int color, int light, int overlay, float nx,float ny,float nz,float... vertices) {
-        for(int i=0;i<4;i++) out.addVertex(pose,vertices[i*3],vertices[i*3+1],vertices[i*3+2]).setColor(color).setUv(i==1||i==2?1/16f:0,i>=2?1/16f:0).setOverlay(overlay).setLight(light).setNormal(pose,nx,ny,nz);
+        for(int i=0;i<4;i++) out.vertex(pose.pose(),vertices[i*3],vertices[i*3+1],vertices[i*3+2]).color((color>>16)&255,(color>>8)&255,color&255,(color>>>24)&255).uv(i==1||i==2?1/16f:0,i>=2?1/16f:0).overlayCoords(overlay).uv2(light).normal(pose.normal(),nx,ny,nz).endVertex();
     }
 }

@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs;
 
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.server.*;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.server.*;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -18,7 +18,7 @@ public final class WorldDiscAssignments {
     private WorldDiscAssignments() {}
 
     public static void initialize() {
-        NeoForge.EVENT_BUS.addListener((ServerStartingEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((ServerStartingEvent event) -> {
             var server=event.getServer();
             activeWorldId = worldId(server.getWorldPath(LevelResource.ROOT));
             activeWorldName = server.getWorldData().getLevelName();
@@ -33,8 +33,8 @@ public final class WorldDiscAssignments {
             DiscLibrary.save();
         });
         // Data packs load before SERVER_STARTING knows the save path.
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> reload());
-        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> reload());
+        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
             activeServer = null;
             activeWorldId = "";
             activeWorldName = "";

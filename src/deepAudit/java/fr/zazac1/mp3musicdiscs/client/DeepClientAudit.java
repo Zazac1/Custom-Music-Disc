@@ -9,7 +9,7 @@ import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.core.*;
-import net.minecraft.core.component.DataComponents;
+
 import net.minecraft.world.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.*;
@@ -36,7 +36,7 @@ public final class DeepClientAudit  {
         d.source_mp3 = System.getProperty("cmd.qa.tone");
         c.global_library.add(d);
         DiscLibrary.save();
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> tick(Minecraft.getInstance()));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event) -> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(Minecraft.getInstance());});
     }
 
     private void tick(Minecraft client) {
@@ -45,6 +45,8 @@ public final class DeepClientAudit  {
             if (!connecting) {
                 if (client.screen == null || client.getOverlay() != null || ++stable < 40)
                     return;
+                // Keep both render surfaces visible: fully occluded GLFW windows may stall driver swaps.
+                org.lwjgl.glfw.GLFW.glfwSetWindowPos(client.getWindow().getWindow(),role.equals("op")?8:980,32);
                 client.options.renderDistance().set(2);
                 client.options.simulationDistance().set(5);
                 client.options.framerateLimit().set(30);
@@ -66,9 +68,8 @@ public final class DeepClientAudit  {
                         new TitleScreen(),
                         client,
                         ServerAddress.parseString(address),
-                        new ServerData("Owned local QA", address, ServerData.Type.OTHER),
-                        false,
-                        null);
+                        new ServerData("Owned local QA", address, false),
+                        false);
                 connecting = true;
                 return;
             }
@@ -92,7 +93,7 @@ public final class DeepClientAudit  {
                 boolean finish = pending.get("action").getAsString().equals("finish");
                 pending = null;
                 if (finish) {
-                    client.disconnect(new TitleScreen());
+                    client.clearLevel(new TitleScreen());
                     client.stop();
                 }
                 return;
@@ -190,7 +191,7 @@ public final class DeepClientAudit  {
                                             part.total(),
                                             part.offset(),
                                             part.bytes());
-                        NeoNetworking.send(part);
+                        ForgeNetworking.send(part);
                     }
                 }
             }
@@ -248,7 +249,7 @@ public final class DeepClientAudit  {
                             new DiscPaintScreen(
                                     null,
                                     DiscDraft.copy(
-                                            DiscLibrary.get().getFirst().appearance,
+                                            DiscLibrary.get().get(0).appearance,
                                             DiscDefinition.Appearance.class)));
             case "command" ->
                     client.getConnection()
@@ -260,7 +261,7 @@ public final class DeepClientAudit  {
             case "select" -> {
                 int times = action.has("times") ? action.get("times").getAsInt() : 1;
                 for (int i = 0; i < times; i++)
-                    NeoNetworking.send(
+                    ForgeNetworking.send(
                             new DiscSelectionPayload(
                                     action.get("disc").getAsString(),
                                     hand == InteractionHand.OFF_HAND));
@@ -304,10 +305,10 @@ public final class DeepClientAudit  {
             var preview = (ItemStack) QaEvidence.field(screen, "preview");
             result.addProperty(
                     "preview_has_jukebox_defaults",
-                    !preview.isEmpty() && preview.has(DataComponents.JUKEBOX_PLAYABLE));
+                    !preview.isEmpty() && preview.getItem() instanceof net.minecraft.world.item.RecordItem);
             result.addProperty(
                     "preview_has_painted_model",
-                    preview.get(DataComponents.CUSTOM_DATA) != null && DiscStacks.pixels(preview).length == 256);
+                    preview.getTag() != null && DiscStacks.pixels(preview).length == 256);
         }
         if (screen instanceof MusicDiscsScreen home) {
             result.addProperty("target", home.target.id());

@@ -4,8 +4,8 @@ import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.client.CompanionShortcutLayout;
 import fr.zazac1.mp3musicdiscs.client.MusicDiscsScreen;
 
-import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.fml.ModList;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -19,16 +19,16 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Keeps the requested home shortcut above whichever companion shortcuts are visible. */
-@Mixin(value = TitleScreen.class, remap = false)
+@Mixin(value = TitleScreen.class)
 public abstract class TitleScreenMixin extends Screen {
     private static final ResourceLocation ICON =
-            ResourceLocation.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "textures/gui/mod_logo.png");
+            new ResourceLocation(Mp3MusicDiscsMod.MOD_ID, "textures/gui/mod_logo.png");
 
     protected TitleScreenMixin(Component title) {
         super(title);
     }
 
-    @Inject(remap = false, method = "init", at = @At("TAIL"))
+    @Inject(method = "init", at = @At("TAIL"))
     private void mp3musicdiscs$addHomeShortcut(CallbackInfo ci) {
         if (minecraft == null) return;
         var loader = ModList.get();

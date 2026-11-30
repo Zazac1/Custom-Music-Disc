@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.TitleScreen;
-import net.minecraft.core.component.DataComponents;
+
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 
@@ -21,7 +21,7 @@ public final class ColdPaintAudit  {
 
     public void onInitializeClient() {
         if (!System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> tick(Minecraft.getInstance()));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event) -> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(Minecraft.getInstance());});
     }
 
     private void tick(Minecraft client) {
@@ -41,9 +41,9 @@ public final class ColdPaintAudit  {
                 var defaults = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
                 QaEvidence.record(
                         "custom-item-defaults-before-painter",
-                        defaults.has(DataComponents.JUKEBOX_PLAYABLE),
-                        "1.21.1 item defaults are available from bootstrap",
-                        defaults.get(DataComponents.JUKEBOX_PLAYABLE));
+                        defaults.getItem() instanceof net.minecraft.world.item.RecordItem,
+                        "1.20.1 record defaults are available from bootstrap",
+                        ((net.minecraft.world.item.RecordItem)defaults.getItem()).getSound());
                 var home = MusicDiscsScreen.fromModMenu(client.screen);
                 client.setScreen(home);
                 var disc = new DiscDefinition();
@@ -100,14 +100,12 @@ public final class ColdPaintAudit  {
                         target.pixels == null,
                         "Painting does not save the parent draft",
                         target.pixels == null);
-                Object components =
-                        stack.getItem().components();
+                var paintedTag=stack.getTag().copy();
                 MusicDisplayStacks.stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
                 QaEvidence.record(
-                        "bound-components-preserved",
-                        components
-                                == stack.getItem().components(),
-                        "Display helpers do not replace an already bound component map",
+                        "existing-painted-nbt-preserved",
+                        paintedTag.equals(stack.getTag()),
+                        "Display helpers preserve the existing painted NBT",
                         true);
                 painter.resize(client, 320, 240);
                 painter.resize(client, 640, 360);

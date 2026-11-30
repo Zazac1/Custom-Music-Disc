@@ -3,8 +3,8 @@ package fr.zazac1.mp3musicdiscs;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import net.neoforged.fml.loading.FMLPaths;
-import net.neoforged.fml.ModList;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.fml.ModList;
 
 import java.io.IOException;
 import java.nio.file.Files;

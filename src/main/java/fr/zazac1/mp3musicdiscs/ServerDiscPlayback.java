@@ -36,8 +36,8 @@ public final class ServerDiscPlayback {
 
     public static void observe(ServerLevel level, BlockPos pos, JukeboxBlockEntity box) {
         Key key = new Key(level, pos.immutable());
-        String id = DiscStacks.id(box.getTheItem());
-        if (id.isBlank() || !box.getSongPlayer().isPlaying()) {
+        String id = DiscStacks.id(box.getFirstItem());
+        if (id.isBlank() || !box.isRecordPlaying()) {
             stop(key);
             return;
         }
@@ -46,7 +46,7 @@ public final class ServerDiscPlayback {
                 || !disc.isPlayable()
                 || !MusicProtocol.hash(disc.audio_hash)
                 || disc.duration_seconds <= 0) return;
-        long elapsed = box.getSongPlayer().getTicksSinceSongStarted();
+        long elapsed = elapsed(box);
         Playing existing = PLAYING.get(key);
         if (existing != null
                 && (!existing.hash.equals(disc.audio_hash)
@@ -59,20 +59,24 @@ public final class ServerDiscPlayback {
         else existing.nativeTicks = elapsed;
     }
 
+    private static long elapsed(JukeboxBlockEntity box) {
+        var access=(fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box;
+        return Math.max(0,access.custommusicdisc$ticks()-access.custommusicdisc$start());
+    }
     public static void tick(MinecraftServer server) {
         for (var entry : new ArrayList<>(PLAYING.entrySet())) {
             Key key = entry.getKey();
             Playing playing = entry.getValue();
             if (!key.level.hasChunkAt(key.pos)
                     || !(key.level.getBlockEntity(key.pos) instanceof JukeboxBlockEntity box)
-                    || !DiscStacks.id(box.getTheItem()).equals(playing.disc)
-                    || !box.getSongPlayer().isPlaying()) {
+                    || !DiscStacks.id(box.getFirstItem()).equals(playing.disc)
+                    || !box.isRecordPlaying()) {
                 stop(key);
                 continue;
             }
             long elapsed = key.level.getGameTime() - playing.start;
             if (elapsed >= Math.ceil(playing.duration * 20) + 2) {
-                box.getSongPlayer().stop(key.level, key.level.getBlockState(key.pos));
+                ((fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box).custommusicdisc$stop();
                 stop(key);
                 continue;
             }

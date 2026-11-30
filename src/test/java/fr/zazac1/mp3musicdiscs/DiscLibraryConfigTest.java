@@ -27,7 +27,7 @@ class DiscLibraryConfigTest {
         disc.loot = java.util.Arrays.asList(null, missingTable);
         DiscLibrary.normalize(disc);
         assertEquals(1, disc.loot.size());
-        assertEquals("", disc.loot.getFirst().table);
+        assertEquals("", disc.loot.get(0).table);
         assertDoesNotThrow(
                 () -> disc.loot.forEach(p -> p.table.toLowerCase(java.util.Locale.ROOT)));
     }
@@ -37,19 +37,19 @@ class DiscLibraryConfigTest {
         var config = library();
         assertEquals(1, config.importLibrary("world-a", "A"));
         assertEquals(1, config.importLibrary("world-b", "B"));
-        var a = config.library("world-a", "A").getFirst();
-        var b = config.library("world-b", "B").getFirst();
-        var global = config.global_library.getFirst();
+        var a = config.library("world-a", "A").get(0);
+        var b = config.library("world-b", "B").get(0);
+        var global = config.global_library.get(0);
         assertNotEquals(a.id, b.id);
         assertNotEquals(global.id, a.id);
         assertEquals(global.source_mp3, a.source_mp3);
         a.name = "Changed in A";
-        a.loot.getFirst().enabled = false;
+        a.loot.get(0).enabled = false;
         a.appearance.label_color = 123;
         assertNotEquals(a.name, b.name);
         assertNotEquals(a.name, global.name);
-        assertTrue(b.loot.getFirst().enabled);
-        assertTrue(global.loot.getFirst().enabled);
+        assertTrue(b.loot.get(0).enabled);
+        assertTrue(global.loot.get(0).enabled);
         assertNotEquals(123, b.appearance.label_color);
         assertEquals(0, config.importLibrary("world-a", "A"));
         assertEquals(0, config.importable("world-a"));
@@ -62,8 +62,8 @@ class DiscLibraryConfigTest {
         assertTrue(config.legacy_recovery_pending);
         config.recoverLegacy("world-a", "A");
         assertEquals(
-                config.global_library.getFirst().id, config.library("world-a", "A").getFirst().id);
-        assertNotSame(config.global_library.getFirst(), config.library("world-a", "A").getFirst());
+                config.global_library.get(0).id, config.library("world-a", "A").get(0).id);
+        assertNotSame(config.global_library.get(0), config.library("world-a", "A").get(0));
         config.recoverLegacy("world-b", "B");
         assertTrue(config.library("world-b", "B").isEmpty());
         assertFalse(config.legacy_recovery_pending);
@@ -73,9 +73,9 @@ class DiscLibraryConfigTest {
     void automaticTemplatesAffectKnownAndFutureWorldsWithoutOverwritingEdits() {
         var config = library();
         config.library("world-a", "A");
-        config.global_library.getFirst().all_worlds = true;
+        config.global_library.get(0).all_worlds = true;
         config.synchronizeKnownWorlds();
-        var copy = config.library("world-a", "A").getFirst();
+        var copy = config.library("world-a", "A").get(0);
         copy.name = "Local change";
         config.synchronizeAutomatic("world-a", "A");
         assertEquals("Local change", copy.name);
@@ -83,7 +83,7 @@ class DiscLibraryConfigTest {
         assertTrue(config.synchronizeAutomatic("world-b", "B"));
         assertEquals(1, config.library("world-b", "B").size());
         assertFalse(config.synchronizeAutomatic("world-b", "B"));
-        config.global_library.getFirst().all_worlds = false;
+        config.global_library.get(0).all_worlds = false;
         config.synchronizeKnownWorlds();
         assertTrue(config.library("world-a", "A").isEmpty());
         assertTrue(config.library("world-b", "B").isEmpty());
@@ -93,10 +93,10 @@ class DiscLibraryConfigTest {
     void disablingOrDeletingTemplateKeepsManualWorldCopies() {
         var config = library();
         config.importLibrary("world-a", "A");
-        config.global_library.getFirst().all_worlds = true;
+        config.global_library.get(0).all_worlds = true;
         config.synchronizeAutomatic("world-a", "A");
         assertEquals(1, config.library("world-a", "A").size());
-        assertFalse(config.library("world-a", "A").getFirst().automatic_copy);
+        assertFalse(config.library("world-a", "A").get(0).automatic_copy);
         config.global_library.clear();
         config.synchronizeKnownWorlds();
         assertEquals(1, config.library("world-a", "A").size());
@@ -106,19 +106,19 @@ class DiscLibraryConfigTest {
     void exportAndReloadRetainWorldSettingsAndPreferredTarget() {
         var config = library();
         config.importLibrary("world-a", "A");
-        var local = config.library("world-a", "A").getFirst();
+        var local = config.library("world-a", "A").get(0);
         local.name = "A's music";
         var exported = config.exportToLibrary(local);
         assertNotEquals(local.id, exported.id);
         assertFalse(exported.all_worlds);
         assertEquals("", exported.library_source_id);
-        exported.loot.getFirst().enabled = false;
-        assertTrue(local.loot.getFirst().enabled);
+        exported.loot.get(0).enabled = false;
+        assertTrue(local.loot.get(0).enabled);
         config.default_editor_target_id = "world-a";
         config.default_editor_target_name = "A";
         var restored = DiscLibraryConfig.read(JsonParser.parseString(new Gson().toJson(config)));
         assertEquals("world-a", restored.default_editor_target_id);
-        assertEquals("A's music", restored.library("world-a", "A").getFirst().name);
+        assertEquals("A's music", restored.library("world-a", "A").get(0).name);
         assertEquals(2, restored.global_library.size());
         assertTrue(restored.library("world-b", "B").isEmpty());
     }
@@ -136,7 +136,7 @@ class DiscLibraryConfigTest {
     @Test
     void conversionFinishingAfterImportUpdatesEverySharedAudioCopyOnly() {
         var config = library();
-        var source = config.global_library.getFirst();
+        var source = config.global_library.get(0);
         source.audio_status = "converting";
         config.importLibrary("world-a", "A");
         config.importLibrary("world-b", "B");
@@ -146,8 +146,8 @@ class DiscLibraryConfigTest {
         source.audio_status = "ready";
         source.audio_ogg = "cache/music.ogg";
         config.updateAudioResult(source);
-        assertEquals("ready", config.library("world-a", "A").getFirst().audio_status);
-        assertEquals("cache/music.ogg", config.library("world-b", "B").getFirst().audio_ogg);
+        assertEquals("ready", config.library("world-a", "A").get(0).audio_status);
+        assertEquals("cache/music.ogg", config.library("world-b", "B").get(0).audio_ogg);
         assertEquals("not_converted", unrelated.audio_status);
     }
 }

@@ -3,17 +3,20 @@ package fr.zazac1.mp3musicdiscs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Item.TooltipContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 import java.util.function.Consumer;
 
-public final class CustomMusicDiscItem extends Item {
+public final class CustomMusicDiscItem extends net.minecraft.world.item.RecordItem {
     public CustomMusicDiscItem(Properties properties) {
-        super(properties);
+        super(1, Mp3MusicDiscsMod.PLACEHOLDER_SOUND, properties, 24*60*60);
     }
 
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        fr.zazac1.mp3musicdiscs.client.PaintedDiscRenderer.install(consumer);
+    }
     @Override
     public Component getName(ItemStack stack) {
         DiscDefinition disc = DiscStacks.find(stack);
@@ -26,7 +29,7 @@ public final class CustomMusicDiscItem extends Item {
     @Override
     public void appendHoverText(
             ItemStack stack,
-            TooltipContext context,
+            Level context,
             java.util.List<Component> lines,
             TooltipFlag flag) {
         DiscDefinition disc = DiscStacks.find(stack);

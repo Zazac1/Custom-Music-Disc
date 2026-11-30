@@ -51,7 +51,7 @@ final class DiscTargetBadge {
             }
         } else {
             ResourceLocation globe =
-                    ResourceLocation.fromNamespaceAndPath(
+                    new ResourceLocation(
                             Mp3MusicDiscsMod.MOD_ID, "textures/gui/world_globe.png");
             context.blit( globe, x + 4, y + 4, 0, 0, 16, 16, 16, 16);
         }
@@ -88,7 +88,7 @@ final class DiscTargetBadge {
             try (InputStream input = Files.newInputStream(iconPath)) {
                 NativeImage image = NativeImage.read(input);
                 ResourceLocation id =
-                        ResourceLocation.fromNamespaceAndPath(
+                        new ResourceLocation(
                                 Mp3MusicDiscsMod.MOD_ID,
                                 "dynamic/world_icons/"
                                         + target.id().replaceAll("[^a-z0-9_./-]", "_"));

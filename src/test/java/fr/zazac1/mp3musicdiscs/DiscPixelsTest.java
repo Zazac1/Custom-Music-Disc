@@ -25,7 +25,7 @@ class DiscPixelsTest {
         source.appearance.pixels[0] = 0xFFFF0000;
         config.global_library.add(source);
         config.importLibrary("world-a", "A");
-        var copy = config.library("world-a", "A").getFirst();
+        var copy = config.library("world-a", "A").get(0);
         copy.appearance.pixels[0] = 0;
         assertEquals(0xFFFF0000, source.appearance.pixels[0]);
         var restored = new Gson().fromJson(new Gson().toJson(copy), DiscDefinition.class);

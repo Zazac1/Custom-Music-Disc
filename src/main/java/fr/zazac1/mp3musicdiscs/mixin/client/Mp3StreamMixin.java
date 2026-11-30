@@ -12,9 +12,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.concurrent.CompletableFuture;
 
-@Mixin(value = SoundBufferLibrary.class, remap = false)
+@Mixin(value = SoundBufferLibrary.class)
 public abstract class Mp3StreamMixin {
-    @Inject(remap = false, method = "getStream", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "getStream", at = @At("HEAD"), cancellable = true)
     private void custommusicdisc$stream(
             ResourceLocation id,
             boolean looping,

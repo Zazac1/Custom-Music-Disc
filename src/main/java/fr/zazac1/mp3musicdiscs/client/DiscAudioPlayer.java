@@ -145,7 +145,7 @@ public final class DiscAudioPlayer {
         private final WeighedSoundEvents soundEvent;
         RuntimeSound(BlockPos pos, String hash, long ticks) {
             super(
-                    ResourceLocation.fromNamespaceAndPath(
+                    new ResourceLocation(
                             Mp3MusicDiscsMod.MOD_ID, "runtime/" + hash + "/" + ticks),
                     SoundSource.RECORDS,
                     SoundInstance.createUnseededRandom());
@@ -157,7 +157,7 @@ public final class DiscAudioPlayer {
             attenuation = SoundInstance.Attenuation.LINEAR;
             sound =
                     new Sound(
-                            location,
+                            location.toString(),
                             ConstantFloat.of(1),
                             ConstantFloat.of(1),
                             1,

@@ -97,6 +97,6 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
-        returnScreen.renderBackground(g, -10_000, -10_000, delta);
+        returnScreen.renderBackground(g);
     }
 }

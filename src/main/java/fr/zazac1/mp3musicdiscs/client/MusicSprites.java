@@ -11,7 +11,7 @@ import java.util.List;
 final class MusicSprites {
     static final ResourceLocation REJECT = icon("reject");
     static final ResourceLocation DISC =
-            ResourceLocation.fromNamespaceAndPath("mp3musicdiscs", "textures/gui/empty_disc.png");
+            new ResourceLocation("mp3musicdiscs", "textures/gui/empty_disc.png");
     static final ResourceLocation ACCEPT = icon("accept"),
             ADD = icon("add"),
             EYE = icon("eye"),
@@ -20,7 +20,7 @@ final class MusicSprites {
             SCROLLER_ACTIVE = icon("scroller_active");
 
     private static ResourceLocation icon(String name) {
-        return ResourceLocation.fromNamespaceAndPath(
+        return new ResourceLocation(
                 "mp3musicdiscs", "textures/gui/icons/" + name + ".png");
     }
 

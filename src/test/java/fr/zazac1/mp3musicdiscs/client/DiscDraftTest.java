@@ -18,7 +18,7 @@ class DiscDraftTest {
         DiscDefinition draft = DiscDraft.copy(saved);
         draft.name = "A new name";
         draft.appearance.label_color = 0xFF123456;
-        draft.loot.getFirst().enabled = false;
+        draft.loot.get(0).enabled = false;
         draft.loot.add(new DiscDefinition.LootPlacement());
 
         assertEquals(before, DiscDraft.state(saved));
@@ -56,16 +56,16 @@ class DiscDraftTest {
         DiscDefinition saved = new DiscDefinition();
         DiscDefinition draft = DiscDraft.copy(saved);
         draft.loot.add(new DiscDefinition.LootPlacement());
-        draft.loot.getFirst().weight = 7;
+        draft.loot.get(0).weight = 7;
         DiscDraft.apply(draft, saved);
 
         draft.appearance.pattern = "dots";
-        draft.loot.getFirst().weight = 100;
+        draft.loot.get(0).weight = 100;
         draft.loot.clear();
 
         assertEquals("rings", saved.appearance.pattern);
         assertEquals(1, saved.loot.size());
-        assertEquals(7, saved.loot.getFirst().weight);
+        assertEquals(7, saved.loot.get(0).weight);
     }
 
     @Test

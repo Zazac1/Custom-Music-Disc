@@ -232,8 +232,8 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                             ? CompanionShortcutLayout.pauseY(screen.height, recipes, loot)
                             : CompanionShortcutLayout.titleY(
                                     screen.height, recipes, loot, withModMenu);
-            if (buttons.getFirst().getY() != expectedY
-                    || !tooltip(buttons.getFirst()).equals("Custom Music Disc"))
+            if (buttons.get(0).getY() != expectedY
+                    || !tooltip(buttons.get(0)).equals("Custom Music Disc"))
                 throw new AssertionError("MP3 shortcut not above the companions");
             for (int i = 1; i < buttons.size(); i++)
                 if (buttons.get(i).getY() - buttons.get(i - 1).getY() != 24)
@@ -251,7 +251,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
         }
         screen.resize(
                 client.getWindow().getGuiScaledWidth(), client.getWindow().getGuiScaledHeight());
-        Button own = shortcuts(screen).getFirst();
+        Button own = shortcuts(screen).get(0);
         var click =
                 new MouseButtonEvent(own.getX() + 10, own.getY() + 10, new MouseButtonInfo(1, 0));
         if (!screen.mouseClicked(click, false))

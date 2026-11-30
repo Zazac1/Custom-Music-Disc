@@ -1,51 +1,26 @@
 package fr.zazac1.mp3musicdiscs;
-
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.neoforge.event.LootTableLoadEvent;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
+import com.google.gson.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.storage.loot.LootPool;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
-import net.minecraft.world.level.storage.loot.functions.SetCustomDataFunction;
-import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-
-/** Applies exactly the GUI-selected placements; no vanilla table name is hard-coded. */
+/** Extends the decoded JSON before Forge and CLT apply their final overlays, including datapacks. */
 public final class LootInjection {
-    private LootInjection() {}
-
-    public static void initialize() {
-        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, (LootTableLoadEvent event) -> {
-            ResourceLocation table = event.getName();
-            // Like Custom Loot Tables, weights compete inside one pool. A separate pool for
-            // each disc would guarantee every disc and make their weights ineffective.
-            var pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
-            boolean hasEntries = false;
-            for (DiscDefinition disc : DiscLibrary.get()) {
-                for (DiscDefinition.LootPlacement placement : disc.loot) {
-                    if (placement == null
-                            || !placement.enabled
-                            || !table.toString().equals(placement.table)) continue;
-                    CompoundTag data = DiscStacks.definitionData(disc);
-                    var entry =
-                            LootItem.lootTableItem(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get())
-                                    .setWeight(Math.clamp(placement.weight, 1, 10000))
-                                    .apply(SetCustomDataFunction.setCustomData(data));
-                    int minimum = Math.clamp(placement.min_count, 1, 64);
-                    int maximum = Math.clamp(placement.max_count, minimum, 64);
-                    if (minimum != 1 || maximum != 1) {
-                        entry.apply(SetItemCountFunction.setCount(
-                                UniformGenerator.between(minimum, maximum)));
-                    }
-                    pool.add(entry);
-                    hasEntries = true;
-                }
-            }
-            if (hasEntries) event.getTable().addPool(pool.build());
-        });
-    }
+ public static void initialize() {}
+ public static JsonElement prepare(ResourceLocation table,JsonElement original) {
+  if(original==null||!original.isJsonObject()) return original;
+  JsonArray entries=new JsonArray();
+  for(var disc:DiscLibrary.get()) for(var placement:disc.loot) {
+   if(placement==null||!placement.enabled||!table.toString().equals(placement.table)) continue;
+   JsonObject entry=new JsonObject();entry.addProperty("type","minecraft:item");entry.addProperty("name","mp3musicdiscs:custom_music_disc");entry.addProperty("weight",Maths.clamp(placement.weight,1,10000));
+   JsonArray functions=new JsonArray();JsonObject nbt=new JsonObject();nbt.addProperty("function","minecraft:set_nbt");nbt.addProperty("tag",DiscStacks.definitionData(disc).toString());functions.add(nbt);
+   int min=Maths.clamp(placement.min_count,1,64),max=Maths.clamp(placement.max_count,min,64);
+   if(min!=1||max!=1) {
+    JsonObject count=new JsonObject();count.addProperty("function","mp3musicdiscs:disc_count");
+    count.addProperty("min",min);count.addProperty("max",max);functions.add(count);
+   }
+   entry.add("functions",functions);entries.add(entry);
+  }
+  if(entries.isEmpty()) return original;
+  JsonObject copy=original.getAsJsonObject().deepCopy();JsonArray pools=copy.has("pools")?copy.getAsJsonArray("pools"):new JsonArray();
+  JsonObject pool=new JsonObject();pool.addProperty("name","mp3musicdiscs:custom_discs");pool.addProperty("rolls",1);pool.add("entries",entries);pools.add(pool);copy.add("pools",pools);return copy;
+ }
+ private LootInjection() {}
 }

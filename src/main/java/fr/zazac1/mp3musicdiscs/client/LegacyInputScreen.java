@@ -19,4 +19,7 @@ abstract class LegacyInputScreen extends Screen {
     public boolean keyPressed(KeyEvent e) { return super.keyPressed(e.key(),e.scanCode(),e.modifiers()); }
     public boolean keyReleased(KeyEvent e) { return super.keyReleased(e.key(),e.scanCode(),e.modifiers()); }
     public boolean charTyped(CharacterEvent e) { return super.charTyped((char)e.codepoint(),e.modifiers()); }
+    @Override public boolean mouseScrolled(double x,double y,double vertical) {return mouseScrolled(x,y,0,vertical);}
+    public boolean mouseScrolled(double x,double y,double horizontal,double vertical) {return super.mouseScrolled(x,y,vertical);}
+    public void renderBackground(net.minecraft.client.gui.GuiGraphics graphics,int x,int y,float delta) {super.renderBackground(graphics);}
 }

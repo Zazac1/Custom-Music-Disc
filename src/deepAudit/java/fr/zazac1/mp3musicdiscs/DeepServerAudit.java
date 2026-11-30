@@ -3,7 +3,7 @@ package fr.zazac1.mp3musicdiscs;
 import com.google.gson.*;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
+
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
 import net.minecraft.server.MinecraftServer;
@@ -175,11 +175,11 @@ public final class DeepServerAudit  {
     public void onInitialize() {
         String origin=Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation().toString();
         QaEvidence.record("artifact-origin", origin.contains("custommusicdisc-") && origin.contains(".jar"),
-                "Test bundle with byte-identical production classes",origin);
+                "ForgeGradle-transformed release classes, unchanged inside the test bundle",origin);
         if (Set.of("core", "network", "null-placement", "null-table").contains(MODE)
                 || MODE.startsWith("clt-")) seed();
         if (MODE.startsWith("clt-")) seedCompanion();
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) -> tick(event.getServer()));
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent event) -> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(event.getServer());});
         Runtime.getRuntime()
                 .addShutdownHook(
                         new Thread(() ->
@@ -196,7 +196,7 @@ public final class DeepServerAudit  {
         c.world_libraries.clear();
         c.world_names.clear();
         c.legacy_recovery_pending = false;
-        var dir = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get();
+        var dir = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get();
         String id = WorldDiscAssignments.worldId(dir.resolve("qa-world"));
         var global = disc("global-track", "Global track", null, 1, 1, 1);
         global.all_worlds = true;
@@ -206,8 +206,8 @@ public final class DeepServerAudit  {
         var own = c.library(id, "QA world");
         own.add(disc("server-track", "QA server track", null, 1, 1, 1));
         if (MODE.equals("network")) {
-            own.getFirst().automatic_copy = true;
-            own.getFirst().library_source_id = "global-track";
+            own.get(0).automatic_copy = true;
+            own.get(0).library_source_id = "global-track";
         }
         var silent = disc("no-audio", "No audio", null, 1, 1, 1);
         silent.source_mp3 = "";
@@ -217,7 +217,7 @@ public final class DeepServerAudit  {
         own.add(disc("heavy", "Heavy loot", "minecraft:chests/simple_dungeon", 999, 3, 5));
         var disabled =
                 disc("disabled", "Disabled loot", "minecraft:chests/simple_dungeon", 1, 1, 1);
-        disabled.loot.getFirst().enabled = false;
+        disabled.loot.get(0).enabled = false;
         own.add(disabled);
         own.add(disc("missing-table", "Missing table", "qa:does_not_exist", 1, 1, 1));
         own.add(disc("fixed1", "Fixed one", "cmd-deep-audit:fixed1", 1, 1, 1));
@@ -235,13 +235,13 @@ public final class DeepServerAudit  {
         own.add(disc("balanced-one", "Balanced 1", "cmd-deep-audit:balanced", 1, 1, 1));
         own.add(disc("balanced-three", "Balanced 3", "cmd-deep-audit:balanced", 3, 1, 1));
         var off = disc("disabled-fixture", "Disabled", "cmd-deep-audit:disabled", 1, 1, 1);
-        off.loot.getFirst().enabled = false;
+        off.loot.get(0).enabled = false;
         own.add(off);
-        if (MODE.equals("null-placement")) own.getFirst().loot.add(null);
+        if (MODE.equals("null-placement")) own.get(0).loot.add(null);
         if (MODE.equals("null-table")) {
             var bad = new DiscDefinition.LootPlacement();
             bad.table = null;
-            own.getFirst().loot.add(bad);
+            own.get(0).loot.add(bad);
         }
         if (MODE.equals("network")) own.removeIf(d -> Set.of("inverted", "clamped").contains(d.id));
         c.default_editor_target_id = "foreign-world";
@@ -277,7 +277,7 @@ public final class DeepServerAudit  {
                             .invoke(null);
             String world =
                     WorldDiscAssignments.worldId(
-                            net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("qa-world"));
+                            net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("qa-world"));
             Object target =
                     config.getClass()
                             .getMethod("getOrCreateWorldConfig", String.class, String.class)
@@ -348,6 +348,11 @@ public final class DeepServerAudit  {
                                 d -> d.id.equals("global-track") || d.id.equals("foreign-track")),
                 "Only the running world's discs are active",
                 active.stream().map(d -> d.id).toList());
+        var playableStack=DiscStacks.create(DiscLibrary.get().get(0));
+        QaEvidence.record("music-disc-item-tag",playableStack.is(net.minecraft.tags.ItemTags.MUSIC_DISCS),"1.20.1 identifies custom records through the vanilla music_discs tag",playableStack.getItem().toString());
+        var emptyJukebox=new net.minecraft.world.level.block.entity.JukeboxBlockEntity(BlockPos.ZERO,Blocks.JUKEBOX.defaultBlockState());
+        QaEvidence.record("hopper-jukebox-accepts-disc",emptyJukebox.canPlaceItem(0,playableStack),"Native jukebox insertion accepts the custom record from an automation container",true);
+        QaEvidence.record("blank-disc-recipe-loaded",server.getRecipeManager().byKey(new ResourceLocation("mp3musicdiscs:empty_music_disc")).isPresent(),"The blank disc crafting recipe loads on 1.20.1",true);
         var commands = server.getCommands().getDispatcher().getRoot();
         var primary = commands.getChild("custommusicdisc");
         var legacy = commands.getChild("mp3musicdiscs");
@@ -377,9 +382,8 @@ public final class DeepServerAudit  {
                     legacy.getRequirement().test(source));
         }
         var key =
-                ResourceKey.create(
-                        Registries.LOOT_TABLE, ResourceLocation.parse("minecraft:chests/simple_dungeon"));
-        var table = server.reloadableRegistries().getLootTable(key);
+                new ResourceLocation("minecraft:chests/simple_dungeon");
+        var table = server.getLootData().getLootTable(key);
         var params =
                 new LootParams.Builder(server.overworld())
                         .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
@@ -407,8 +411,8 @@ public final class DeepServerAudit  {
                 }
                 if (id.equals("disabled")) disabled++;
                 if (!id.isBlank()) {
-                    var data = stack.get(DataComponents.CUSTOM_DATA);
-                    if (data == null || data.copyTag().getIntArray("mp3musicdiscs:pixels").length != 256)
+                    var data = stack.getTag();
+                    if (data == null || data.getIntArray("mp3musicdiscs:pixels").length != 256)
                         modelErrors++;
                 }
             }
@@ -439,11 +443,9 @@ public final class DeepServerAudit  {
         for (String name :
                 List.of("fixed1", "fixed64", "range64", "inverted", "clamped", "disabled")) {
             var fixture =
-                    server.reloadableRegistries()
+                    server.getLootData()
                             .getLootTable(
-                                    ResourceKey.create(
-                                            Registries.LOOT_TABLE,
-                                            ResourceLocation.parse("cmd-deep-audit:" + name)));
+                                    new ResourceLocation("cmd-deep-audit:" + name));
             int observedMin = Integer.MAX_VALUE, observedMax = 0;
             for (int seed = 0; seed < 300; seed++) {
                 int total =
@@ -472,11 +474,9 @@ public final class DeepServerAudit  {
                     Map.of("min", observedMin, "max", observedMax, "samples", 300));
         }
         var balanced =
-                server.reloadableRegistries()
+                server.getLootData()
                         .getLootTable(
-                                ResourceKey.create(
-                                        Registries.LOOT_TABLE,
-                                        ResourceLocation.parse("cmd-deep-audit:balanced")));
+                                new ResourceLocation("cmd-deep-audit:balanced"));
         int first = 0, third = 0;
         for (int seed = 0; seed < 10000; seed++)
             for (var stack :
@@ -499,7 +499,7 @@ public final class DeepServerAudit  {
         }
         var c = DiscLibrary.config();
         int before = c.global_library.size();
-        Path tmp = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json.tmp");
+        Path tmp = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json.tmp");
         Files.createDirectory(tmp);
         boolean saved =
                 DiscLibrary.change(config ->
@@ -536,7 +536,7 @@ public final class DeepServerAudit  {
                 DiscLibraryConfig.read(
                         JsonParser.parseString(
                                 Files.readString(
-                                        net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get()
+                                        net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get()
                                                 .resolve("mp3musicdiscs.json"))));
         QaEvidence.record(
                 "concurrent-transaction-writes",
@@ -546,7 +546,7 @@ public final class DeepServerAudit  {
     }
 
     private void storage(MinecraftServer server) throws Exception {
-        Path file = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
+        Path file = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
         String before = Files.exists(file) ? Files.readString(file) : "";
         boolean saved = DiscLibrary.save();
         if (MODE.equals("external-recovery")) {
@@ -559,7 +559,7 @@ public final class DeepServerAudit  {
             var disc = new DiscDefinition();
             disc.id = "restored-disc";
             imported.global_library.add(disc);
-            Path archive = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("external-backup.zip");
+            Path archive = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("external-backup.zip");
             DiscShare.exportTo(imported, archive);
             boolean restored =
                     DiscLibrary.importConfiguration(
@@ -575,7 +575,7 @@ public final class DeepServerAudit  {
                             .anyMatch(d -> d.id.equals("restored-disc")),
                     "Restored configuration contains its disc",
                     DiscLibrary.config().global_library.size());
-            try (var files = Files.list(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get())) {
+            try (var files = Files.list(net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get())) {
                 QaEvidence.record(
                         "external-import-original-preserved",
                         files.anyMatch(p -> {
@@ -612,11 +612,9 @@ public final class DeepServerAudit  {
                     DiscLibrary.get().stream().map(d -> d.id).toList());
         if (MODE.startsWith("null-")) {
             var fixture =
-                    server.reloadableRegistries()
+                    server.getLootData()
                             .getLootTable(
-                                    ResourceKey.create(
-                                            Registries.LOOT_TABLE,
-                                            ResourceLocation.parse("cmd-deep-audit:fixed1")));
+                                    new ResourceLocation("cmd-deep-audit:fixed1"));
             var params =
                     new LootParams.Builder(server.overworld())
                             .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
@@ -633,11 +631,9 @@ public final class DeepServerAudit  {
         }
         if (MODE.startsWith("clt-")) {
             var table =
-                    server.reloadableRegistries()
+                    server.getLootData()
                             .getLootTable(
-                                    ResourceKey.create(
-                                            Registries.LOOT_TABLE,
-                                            ResourceLocation.parse("cmd-deep-audit:fixed1")));
+                                    new ResourceLocation("cmd-deep-audit:fixed1"));
             var params =
                     new LootParams.Builder(server.overworld())
                             .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
@@ -985,10 +981,10 @@ public final class DeepServerAudit  {
                     var box =
                             (net.minecraft.world.level.block.entity.JukeboxBlockEntity)
                                     server.overworld().getBlockEntity(new BlockPos(0, 65, 0));
-                    boolean playing = box.getSongPlayer().isPlaying();
+                    boolean playing = box.isRecordPlaying();
                     observed.addProperty("server_song_playing", playing);
                     observed.addProperty(
-                            "server_song_ticks", box.getSongPlayer().getTicksSinceSongStarted());
+                            "server_song_ticks", (((fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box).custommusicdisc$ticks()-((fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box).custommusicdisc$start()));
                     ok = !playing && !observed.get("audio_player_active").getAsBoolean();
                     expected =
                             "After the 25-second source ends, native jukebox playback also"
@@ -1021,10 +1017,10 @@ public final class DeepServerAudit  {
             config.global_library.clear();
             config.global_library.add(new DiscDefinition());
         });
-        Path file = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
+        Path file = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
         byte[] original = Files.readAllBytes(file);
         long revision = DiscLibrary.config().revision;
-        var disc = DiscLibrary.config().global_library.getFirst();
+        var disc = DiscLibrary.config().global_library.get(0);
         disc.description = "x".repeat(DiscStorage.MAX_BYTES + 1);
         boolean saved = DiscLibrary.save();
         disc.description = "";
@@ -1054,8 +1050,8 @@ public final class DeepServerAudit  {
         for (String id :
                 List.of("", "a".repeat(64), "é".repeat(64), "日".repeat(64), "🙂".repeat(32))) {
             var buffer =
-                    new net.minecraft.network.RegistryFriendlyByteBuf(
-                            io.netty.buffer.Unpooled.buffer(), server.registryAccess());
+                    new net.minecraft.network.FriendlyByteBuf(
+                            io.netty.buffer.Unpooled.buffer());
             try {
                 var original = new DiscSelectionPayload(id, true);
                 DiscSelectionPayload.CODEC.encode(buffer, original);
@@ -1074,8 +1070,8 @@ public final class DeepServerAudit  {
         }
         for (String mode : List.of("encode-overlong", "decode-overlong", "truncated-flag")) {
             var buffer =
-                    new net.minecraft.network.RegistryFriendlyByteBuf(
-                            io.netty.buffer.Unpooled.buffer(), server.registryAccess());
+                    new net.minecraft.network.FriendlyByteBuf(
+                            io.netty.buffer.Unpooled.buffer());
             boolean rejected = false;
             String observed = "Accepted";
             try {
@@ -1100,7 +1096,7 @@ public final class DeepServerAudit  {
     private void audio(MinecraftServer server) throws Exception {
         if (audioCases == null) {
             Path source = Path.of(System.getProperty("cmd.qa.tone"));
-            Path folder = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("inputs");
+            Path folder = net.minecraftforge.fml.loading.FMLPaths.GAMEDIR.get().resolve("inputs");
             Files.createDirectories(folder);
             Path unicode = folder.resolve("Été_日本語 music.mp3");
             Files.copy(source, unicode, StandardCopyOption.REPLACE_EXISTING);
@@ -1153,7 +1149,7 @@ public final class DeepServerAudit  {
                         .contains(audioCases.get(3).audio_status),
                 "An undecodable source is reported as invalid, not playable fallback",
                 audioCases.get(3).audio_status);
-        try (var input = Files.newInputStream(Path.of(audioCases.getFirst().source_mp3))) {
+        try (var input = Files.newInputStream(Path.of(audioCases.get(0).source_mp3))) {
             final int[] samples = {0};
             var device =
                     new javazoom.jl.player.AudioDevice() {

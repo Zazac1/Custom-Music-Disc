@@ -74,6 +74,6 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
-        returnScreen.renderBackground(g, -10000, -10000, delta);
+        returnScreen.renderBackground(g);
     }
 }
