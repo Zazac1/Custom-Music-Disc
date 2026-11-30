@@ -2,7 +2,8 @@ package fr.zazac1.mp3musicdiscs;
 
 import com.google.gson.*;
 
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.fml.ModList;
 
 import java.io.*;
 import java.nio.file.*;
@@ -119,13 +120,8 @@ public final class DiscShare {
         var root = new JsonObject();
         root.addProperty("format", "custommusicdisc-share");
         root.addProperty("share_file_version", 1);
-        root.addProperty(
-                "saved_with_mod_version",
-                FabricLoader.getInstance()
-                        .getModContainer("mp3musicdiscs")
-                        .map(c -> c.getMetadata().getVersion().getFriendlyString())
-                        .orElse("development"));
-        root.addProperty("saved_with_minecraft_version", "26.3");
+        root.addProperty("saved_with_mod_version", RuntimeInfo.version("mp3musicdiscs"));
+        root.addProperty("saved_with_minecraft_version", RuntimeInfo.version("minecraft"));
         root.add("config", DiscStorage.JSON.toJsonTree(copy));
         byte[] manifest =
                 DiscStorage.JSON.toJson(root).getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -257,7 +253,7 @@ public final class DiscShare {
                 for (var loot : disc.loot)
                     if (loot == null
                             || loot.table == null
-                            || net.minecraft.resources.Identifier.tryParse(loot.table) == null
+                            || net.minecraft.resources.ResourceLocation.tryParse(loot.table) == null
                             || loot.weight < 1
                             || loot.weight > 10000
                             || loot.min_count < 1

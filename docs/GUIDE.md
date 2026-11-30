@@ -1,10 +1,10 @@
-# Custom Music Disc — Fabric 1.21.11 guide
+# Custom Music Disc — NeoForge 1.21.1 guide
 
 See [the current port report](../validation/PORTING.md) for this branch. Older release reports and screenshot scripts describe their original 26.3 environment.
 
 ## Editing discs
 
-Use the title-screen or pause-menu CMD shortcut, Mod Menu, or `/custommusicdisc`. The pause shortcut edits the current save. The title-screen entry remembers your selected library.
+Use the title-screen or pause-menu CMD shortcut, the NeoForge Mods configuration screen, or `/custommusicdisc`. The pause shortcut edits the current save. The title-screen entry remembers your selected library.
 
 Import a local MP3 with its full path. Conversion runs in the background and the library shows the result. Open a disc to edit its name, description, texture and loot placements. Save the disc editor to persist changes.
 
@@ -16,7 +16,7 @@ Global discs are reusable templates. Import them into a world, export world disc
 
 ## Multiplayer
 
-Install the same 1.1.1+ build and Fabric API on the server and clients. Operators use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
+Install the same 1.1.1+ NeoForge build on the server and clients. Operators use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
 
 Players select server tracks using a Blank Music Disc. Nearby clients download verified audio automatically and hear native positional playback on the Records channel. Two jukeboxes can play together; moving away, changing dimension, removing a disc or ending a track stops its sound. Returning listeners seek to the current playback time. FFmpeg is optional: the bundled decoder plays MP3 directly through Minecraft’s sound engine.
 
@@ -30,26 +30,25 @@ Audio cache files are retained when discs are deleted; portable imports install 
 
 ## Compatibility during the rename
 
-The visible product is **Custom Music Disc**. The internal Fabric identifier, registry namespace, Java package, existing configuration/cache paths and the legacy `/mp3musicdiscs` command remain compatible with earlier saves. `/custommusicdisc` is the documented command. Existing configurations migrate without changing the item namespace.
+The visible product is **Custom Music Disc**. The internal mod identifier, registry namespace, Java package, existing configuration/cache paths and the legacy `/mp3musicdiscs` command remain compatible with earlier saves. `/custommusicdisc` is the documented command. Existing configurations migrate without changing the item namespace.
 
 ## Development setup
 
-Install JDK 25 for Gradle/Loom and a JDK 21 compilation toolchain, then run `./gradlew.bat build`. Minecraft itself uses Java 21. The bundled `libs/jlayer-1.0.1.jar` must remain available. Generated runtime profiles, caches, captured evidence and build outputs are ignored by Git.
+Install JDK 21 for Gradle/NeoGradle and a JDK 21 compilation toolchain, then run `./gradlew.bat build`. Minecraft itself uses Java 21. The bundled `libs/jlayer-1.0.1.jar` must remain available. Generated runtime profiles, caches, captured evidence and build outputs are ignored by Git.
 
 ## Validation
 
-The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Use the dedicated audit tasks for actual Minecraft rendering and runtime checks:
+The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Current NeoForge commands and results are listed in [PORTING.md](../validation/PORTING.md).
 
-- `validation/Capture-Menus.ps1 -Phase worlds-fr -CaptureSet worlds-1-1-1-paint`: complete menu and painting capture flow.
-- `validation/Capture-ShortcutCompatibility.ps1`: installed companion-mod combinations.
-- `validation/Test-WorldScope.ps1`: two independent dedicated-server world scopes.
+- `python validation/Prepare-NeoAudit.py`, then `python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network`.
+- `python validation/Run-PaintRegression.py --phase patched`: fresh-title painter regression.
+- `python validation/Prepare-NeoAudit.py --companions`, then `python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty` and `python validation/Run-PaintRegression.py --phase companions`.
+- `python validation/Verify-Port.py`: reconcile current runtime evidence, screenshots, unit tests and release-JAR identity.
 - `python validation/Prepare-Logo.py`: regenerate packaged logo sizes from the tracked master under `art/logo/`.
 
-- `validation/Run-PaintRegression.py --phase patched`: isolated title-screen painter regression after exporting its launch profile; see `validation/RELEASE-1.1.2.md`.
-- `validation/Prepare-DeepAudit.ps1`, then `python validation/Run-DeepServerAudit.py --variant candidate core restart corrupt future legacy null-placement null-table codec audio-encoder audio-no-encoder storage-bounds external-recovery network`: dedicated servers and two separate native clients against the actual candidate JAR.
-- `validation/Prepare-DeepAudit.ps1 -Companions`, then `python validation/Run-DeepServerAudit.py --variant companions core clt-append clt-replace clt-empty`: actual Custom Recipe/Custom Loot Tables compatibility.
+The native audit bundle preserves every production class byte and adds only test helpers, fixture data and test-mod metadata. The published JAR excludes those helpers. All runs use disposable localhost profiles; scripts point at the local JDK 21/FFmpeg and adjacent companion projects. Adjust those paths on another workstation.
 
-The audit source sets are excluded from the normal mod JAR. They use disposable localhost profiles. Menu captures verify rendering and interaction; the deep audit separately verifies network editing, audio transfer/native playback, upload, sharing, recovery, permissions and invalid packets. Windows scripts currently point at the local JDK 25/FFmpeg installation and the adjacent companion projects; adjust those paths on another workstation. `--no-watch-fs` is required for isolated builds that use a source junction.
+Older menu/shortcut/world-capture scripts and `AUDIT-1.1.x` / `RELEASE-1.1.x` reports are inherited from Fabric 26.3. They have not been adapted or rerun for this native NeoForge branch and must not be treated as its current validation. Current coverage is targeted Windows/localhost regression testing, not every menu, platform, modpack or MP3 format.
 
 ## Publication access
 

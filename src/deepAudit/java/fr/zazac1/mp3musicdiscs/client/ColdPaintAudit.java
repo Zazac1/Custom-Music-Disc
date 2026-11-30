@@ -2,9 +2,6 @@ package fr.zazac1.mp3musicdiscs.client;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
@@ -16,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import java.nio.file.*;
 
 /** A fresh title-screen client must not rely on another mod binding all item components. */
-public final class ColdPaintAudit implements ClientModInitializer {
+public final class ColdPaintAudit  {
     private int stable, ticks, stage;
     private DiscPaintScreen painter;
     private DiscDefinition.Appearance target;
@@ -24,7 +21,7 @@ public final class ColdPaintAudit implements ClientModInitializer {
 
     public void onInitializeClient() {
         if (!System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
-        ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> tick(Minecraft.getInstance()));
     }
 
     private void tick(Minecraft client) {
@@ -41,11 +38,11 @@ public final class ColdPaintAudit implements ClientModInitializer {
                         client.getConnection() == null && client.getSingleplayerServer() == null,
                         "No previous world or connection",
                         client.screen.getClass().getSimpleName());
-                var defaults = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC);
+                var defaults = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
                 QaEvidence.record(
                         "custom-item-defaults-before-painter",
                         defaults.has(DataComponents.JUKEBOX_PLAYABLE),
-                        "1.21.11 item defaults are available from bootstrap",
+                        "1.21.1 item defaults are available from bootstrap",
                         defaults.get(DataComponents.JUKEBOX_PLAYABLE));
                 var home = MusicDiscsScreen.fromModMenu(client.screen);
                 client.setScreen(home);
@@ -73,21 +70,26 @@ public final class ColdPaintAudit implements ClientModInitializer {
                         "Native preview is a usable stack",
                         stack == null ? "null" : stack.toString());
                 var canvas = (DiscPaintCanvas) QaEvidence.field(painter, "canvas");
-                canvas.begin();
-                canvas.draw(0, 0, 0xFFFF00FF, 1);
-                canvas.end();
-                var changed = DiscPaintScreen.class.getDeclaredMethod("changed");
-                changed.setAccessible(true);
-                changed.invoke(painter);
+                var colour = DiscPaintScreen.class.getDeclaredField("colour");
+                colour.setAccessible(true);
+                colour.setInt(painter, 0xFFFF00FF);
+                var bx = DiscPaintScreen.class.getDeclaredMethod("boardX"); bx.setAccessible(true);
+                var by = DiscPaintScreen.class.getDeclaredMethod("boardY"); by.setAccessible(true);
+                var cell = DiscPaintScreen.class.getDeclaredMethod("cell"); cell.setAccessible(true);
+                double mx=(int)bx.invoke(painter)+(int)cell.invoke(painter)*0.5;
+                double my=(int)by.invoke(painter)+(int)cell.invoke(painter)*0.5;
+                painter.mouseClicked(mx,my,0);
+                painter.mouseDragged(mx+(int)cell.invoke(painter),my,0,1,0);
+                painter.mouseReleased(mx,my,0);
                 stack = (ItemStack) QaEvidence.field(painter, "preview");
-                var model = stack.get(DataComponents.CUSTOM_MODEL_DATA);
+                var model = DiscStacks.pixels(stack);
                 QaEvidence.record(
                         "painting-updates-native-preview",
-                        model != null && model.colors().getFirst() == 0xFF00FF,
+                        model != null && model[0] == 0xFFFF00FF,
                         "Painting updates the displayed model data",
                         model);
-                press(painter, "paint.undo");
-                press(painter, "paint.redo");
+                painter.keyPressed(com.mojang.blaze3d.platform.InputConstants.KEY_Z,0,2);
+                painter.keyPressed(com.mojang.blaze3d.platform.InputConstants.KEY_Y,0,2);
                 QaEvidence.record(
                         "cold-paint-undo-redo",
                         canvas.colour(0, 0) == 0xFFFF00FF,
@@ -100,15 +102,15 @@ public final class ColdPaintAudit implements ClientModInitializer {
                         target.pixels == null);
                 Object components =
                         stack.getItem().components();
-                MusicDisplayStacks.stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC);
+                MusicDisplayStacks.stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
                 QaEvidence.record(
                         "bound-components-preserved",
                         components
                                 == stack.getItem().components(),
                         "Display helpers do not replace an already bound component map",
                         true);
-                painter.resize(320, 240);
-                painter.resize(640, 360);
+                painter.resize(client, 320, 240);
+                painter.resize(client, 640, 360);
                 client.resizeDisplay();
                 QaEvidence.record(
                         "cold-paint-resize",
@@ -126,7 +128,6 @@ public final class ColdPaintAudit implements ClientModInitializer {
                         client.gameDirectory,
                         "cold-painter.png",
                         client.getMainRenderTarget(),
-                        1,
                         message -> {
                             try {
                                 Files.copy(
@@ -189,15 +190,6 @@ public final class ColdPaintAudit implements ClientModInitializer {
                                         .equals(MusicScreen.text(key).getString()))
                         .findFirst()
                         .orElseThrow();
-        button.onPress(
-                new net.minecraft.client.input.InputWithModifiers() {
-                    public int input() {
-                        return 0;
-                    }
-
-                    public int modifiers() {
-                        return 0;
-                    }
-                });
+        button.onPress();
     }
 }

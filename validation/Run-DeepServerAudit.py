@@ -1,6 +1,6 @@
 """Run isolated dedicated-server and two-client regressions against an actual mod JAR."""
 from pathlib import Path
-import argparse, hashlib, json, os, socket, subprocess, time, uuid, wave, math, struct
+import argparse, hashlib, json, os, socket, subprocess, time, uuid, wave, math, struct, shutil, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "build/deep-server-project"
@@ -17,18 +17,43 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
         assert hashlib.sha256(Path(source["path"]).read_bytes()).hexdigest() == source["sha256"], "Mod JAR changed; prepare the audit again"
     directory.mkdir(parents=True, exist_ok=True)
     log = (RUNTIME / (role + ".log")).open("w", encoding="utf-8")
-    flags = list(dict.fromkeys(flag for flag in spec["jvm"] if not flag.startswith("@")))
+    flags = list(spec["jvm"]) if document.get("loader")=="neoforge" else list(dict.fromkeys(flag for flag in spec["jvm"] if not flag.startswith("@")))
+    if document.get("loader")=="neoforge":
+        flags=[flag for flag in flags if not flag.startswith(('-Xmx','-Xms'))]
+        flags+=['-Xmx1G' if side=='client' else '-Xmx768M','-XX:StackShadowPages=32']
     flags += [f"-Dcmd.qa.root={EVIDENCE}", f"-Dcmd.qa.role={role}", f"-Dcmd.qa.mode={mode}"]
     flags += [f"-D{k}={v}" for k,v in (properties or {}).items()]
     args = extra or []
-    artifacts=[Path(part) for part in spec["classpath"].split(os.pathsep) if Path(part).name.startswith("custommusicdisc-") and part.endswith(".jar")]
-    assert len(artifacts)==1, "Expected exactly one actual mod JAR on the test classpath"
-    artifact=artifacts[0];data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
-    snapshot=ROOT/"build/qa-artifacts"/digest/artifact.name;snapshot.parent.mkdir(parents=True,exist_ok=True)
-    if not snapshot.exists():
-        temporary=snapshot.with_suffix("."+str(uuid.uuid4())+".tmp");temporary.write_bytes(data);temporary.replace(snapshot)
-    assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
-    classpath=spec["classpath"].replace(str(artifact),str(snapshot))
+    native=document.get("loader")=="neoforge"
+    if native:
+        artifact=Path(document["bundle"]["path"]);data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
+        assert digest==document["bundle"]["sha256"],"Audit bundle changed; prepare again"
+        with zipfile.ZipFile(source["path"]) as original,zipfile.ZipFile(artifact) as bundle:
+            assert all(original.read(n)==bundle.read(n) for n in original.namelist() if n.endswith('.class'))
+        mods=directory/'mods';mods.mkdir(exist_ok=True)
+        snapshot=mods/artifact.name
+        if not snapshot.exists() or snapshot.read_bytes()!=data:snapshot.write_bytes(data)
+        for companion in document.get('companions',[]):shutil.copy2(companion,mods/Path(companion).name)
+        classpath=spec['classpath']
+        overrides={arg for arg in args if arg.startswith('--')}
+        base=[];index=0
+        while index<len(spec['args']):
+            arg=spec['args'][index]
+            if arg in overrides:
+                index+=2 if index+1<len(spec['args']) and not spec['args'][index+1].startswith('--') else 1
+                continue
+            base.append(arg);index+=1
+        args=[*base,*args]
+        process_env=(process_env or os.environ).copy();process_env.update(spec.get('environment',{}))
+    else:
+        artifacts=[Path(part) for part in spec["classpath"].split(os.pathsep) if Path(part).name.startswith("custommusicdisc-") and part.endswith(".jar")]
+        assert len(artifacts)==1, "Expected exactly one actual mod JAR on the test classpath"
+        artifact=artifacts[0];data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
+        snapshot=ROOT/"build/qa-artifacts"/digest/artifact.name;snapshot.parent.mkdir(parents=True,exist_ok=True)
+        if not snapshot.exists():
+            temporary=snapshot.with_suffix("."+str(uuid.uuid4())+".tmp");temporary.write_bytes(data);temporary.replace(snapshot)
+        assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
+        classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
     (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,

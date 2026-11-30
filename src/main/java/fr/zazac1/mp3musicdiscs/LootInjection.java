@@ -1,9 +1,11 @@
 package fr.zazac1.mp3musicdiscs;
 
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
@@ -17,8 +19,8 @@ public final class LootInjection {
     private LootInjection() {}
 
     public static void initialize() {
-        LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
-            Identifier table = key.identifier();
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, (LootTableLoadEvent event) -> {
+            ResourceLocation table = event.getName();
             // Like Custom Loot Tables, weights compete inside one pool. A separate pool for
             // each disc would guarantee every disc and make their weights ineffective.
             var pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
@@ -30,13 +32,9 @@ public final class LootInjection {
                             || !table.toString().equals(placement.table)) continue;
                     CompoundTag data = DiscStacks.definitionData(disc);
                     var entry =
-                            LootItem.lootTableItem(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC)
+                            LootItem.lootTableItem(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get())
                                     .setWeight(Math.clamp(placement.weight, 1, 10000))
-                                    .apply(SetCustomDataFunction.setCustomData(data))
-                                    .apply(
-                                            SetComponentsFunction.setComponent(
-                                                    DataComponents.CUSTOM_MODEL_DATA,
-                                                    DiscStacks.appearanceData(disc)));
+                                    .apply(SetCustomDataFunction.setCustomData(data));
                     int minimum = Math.clamp(placement.min_count, 1, 64);
                     int maximum = Math.clamp(placement.max_count, minimum, 64);
                     if (minimum != 1 || maximum != 1) {
@@ -47,7 +45,7 @@ public final class LootInjection {
                     hasEntries = true;
                 }
             }
-            if (hasEntries) builder.pool(pool.build());
+            if (hasEntries) event.getTable().addPool(pool.build());
         });
     }
 }

@@ -7,9 +7,9 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import fr.zazac1.mp3musicdiscs.client.input.CharacterEvent;
+import fr.zazac1.mp3musicdiscs.client.input.KeyEvent;
+import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
@@ -19,15 +19,12 @@ import java.util.List;
  * Reusable strict modal shell: the parent is display-only and every input event is captured by this
  * screen instead of leaking to the editor behind it.
  */
-abstract class ModalConfirmationScreen extends Screen {
+abstract class ModalConfirmationScreen extends LegacyInputScreen {
     private static final int INERT_MOUSE = -10_000;
     protected final Screen returnScreen;
 
     protected ModalConfirmationScreen(Component title, Screen returnScreen) {
-        super(
-                Minecraft.getInstance(),
-                Minecraft.getInstance() == null ? null : Minecraft.getInstance().font,
-                title);
+        super(title);
         this.returnScreen = returnScreen;
     }
 

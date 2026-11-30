@@ -9,8 +9,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
+import fr.zazac1.mp3musicdiscs.client.input.KeyEvent;
+import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Arrays;
@@ -160,7 +160,7 @@ final class DiscPaintScreen extends MusicScreen {
                             net.minecraft.network.chat.Component.literal(
                                     String.format("#%06X", value & 0xFFFFFF))));
             addRenderableOnly((g, mx, my, d) -> {
-                g.nextStratum();
+                g.pose().translate(0, 0, 1);
                 g.fill(bx + 3, by + 3, bx + tile - 5, by + 13, value);
                 if (colour == value) g.renderOutline(bx, by, tile - 2, 16, MusicScreenStyle.ACCENT);
             });
@@ -198,7 +198,7 @@ final class DiscPaintScreen extends MusicScreen {
         iconButton("apply", MusicSprites.ACCEPT, width / 2 + 4, height - 28, 100, 20, this::apply);
         changed();
         addRenderableOnly((g, mx, my, d) -> {
-            g.nextStratum();
+            g.pose().translate(0, 0, 1);
             g.fill(sideX() + 10, 115, sideX() + 24, 125, colour);
         });
     }

@@ -4,9 +4,6 @@ import com.google.gson.*;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.multiplayer.ServerData;
@@ -20,7 +17,7 @@ import net.minecraft.world.phys.*;
 import java.nio.file.*;
 import java.util.*;
 
-public final class DeepClientAudit implements ClientModInitializer {
+public final class DeepClientAudit  {
     private final String role = System.getProperty("cmd.qa.role");
     private int ticks, stable, delay;
     private boolean connecting, bootPreview;
@@ -39,7 +36,7 @@ public final class DeepClientAudit implements ClientModInitializer {
         d.source_mp3 = System.getProperty("cmd.qa.tone");
         c.global_library.add(d);
         DiscLibrary.save();
-        ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> tick(Minecraft.getInstance()));
     }
 
     private void tick(Minecraft client) {
@@ -95,7 +92,7 @@ public final class DeepClientAudit implements ClientModInitializer {
                 boolean finish = pending.get("action").getAsString().equals("finish");
                 pending = null;
                 if (finish) {
-                    client.disconnectWithSavingScreen();
+                    client.disconnect(new TitleScreen());
                     client.stop();
                 }
                 return;
@@ -193,7 +190,7 @@ public final class DeepClientAudit implements ClientModInitializer {
                                             part.total(),
                                             part.offset(),
                                             part.bytes());
-                        ClientPlayNetworking.send(part);
+                        NeoNetworking.send(part);
                     }
                 }
             }
@@ -263,7 +260,7 @@ public final class DeepClientAudit implements ClientModInitializer {
             case "select" -> {
                 int times = action.has("times") ? action.get("times").getAsInt() : 1;
                 for (int i = 0; i < times; i++)
-                    ClientPlayNetworking.send(
+                    NeoNetworking.send(
                             new DiscSelectionPayload(
                                     action.get("disc").getAsString(),
                                     hand == InteractionHand.OFF_HAND));
@@ -310,7 +307,7 @@ public final class DeepClientAudit implements ClientModInitializer {
                     !preview.isEmpty() && preview.has(DataComponents.JUKEBOX_PLAYABLE));
             result.addProperty(
                     "preview_has_painted_model",
-                    preview.get(DataComponents.CUSTOM_MODEL_DATA) != null);
+                    preview.get(DataComponents.CUSTOM_DATA) != null && DiscStacks.pixels(preview).length == 256);
         }
         if (screen instanceof MusicDiscsScreen home) {
             result.addProperty("target", home.target.id());
@@ -375,7 +372,6 @@ public final class DeepClientAudit implements ClientModInitializer {
                 client.gameDirectory,
                 name,
                 client.getMainRenderTarget(),
-                1,
                 message -> {
                     try {
                         Files.copy(

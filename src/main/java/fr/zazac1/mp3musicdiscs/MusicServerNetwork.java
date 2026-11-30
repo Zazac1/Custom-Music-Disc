@@ -2,13 +2,14 @@ package fr.zazac1.mp3musicdiscs;
 
 import com.google.gson.*;
 
-import net.fabricmc.fabric.api.event.lifecycle.v1.*;
-import net.fabricmc.fabric.api.networking.v1.*;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.*;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 import java.nio.file.*;
 import java.util.*;
@@ -64,47 +65,39 @@ public final class MusicServerNetwork {
     }
 
     public static void initialize() {
-        MusicProtocol.register();
-        ServerPlayNetworking.registerGlobalReceiver(
-                MusicProtocol.Message.TYPE,
-                (payload, context) ->
-                        context.server().execute(() -> message(context.player(), payload)));
-        ServerPlayNetworking.registerGlobalReceiver(
-                MusicProtocol.Chunk.TYPE,
-                (payload, context) ->
-                        context.server().execute(() -> chunk(context.player(), payload)));
-        ServerPlayConnectionEvents.JOIN.register(
-                (handler, sender, server) -> sendCatalog(handler.player, false));
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
-            ServerDiscPlayback.disconnected(handler.player.getUUID());
-            var peer = PEERS.remove(handler.player.getUUID());
-            if (peer != null) peer.close();
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer player) sendCatalog(player,false);
         });
-        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
+            ServerDiscPlayback.disconnected(event.getEntity().getUUID());
+            var peer=PEERS.remove(event.getEntity().getUUID()); if(peer!=null)peer.close();
+        });
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
+            var server=event.getServer();
             for (var d : DiscLibrary.get())
                 if (d.audio_status.equals("converting")) d.audio_status = "not_converted";
             inspectMissing(server);
         });
-        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+        NeoForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
             PEERS.values().forEach(Peer::close);
             PEERS.clear();
             INSPECTING.clear();
             ServerDiscPlayback.clear();
         });
-        ServerTickEvents.END_SERVER_TICK.register(MusicServerNetwork::tick);
+        NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event)->tick(event.getServer()));
     }
 
     public static boolean supported(ServerPlayer player) {
         try {
-            return ServerPlayNetworking.canSend(player, MusicProtocol.Chunk.TYPE)
-                    && ServerPlayNetworking.canSend(player, MusicProtocol.Message.TYPE);
+            return NeoNetworking.serverCanSend(player, MusicProtocol.Chunk.TYPE)
+                    && NeoNetworking.serverCanSend(player, MusicProtocol.Message.TYPE);
         } catch (RuntimeException disconnected) {
             return false;
         }
     }
 
     public static boolean canManage(ServerPlayer player) {
-        return player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return player.hasPermissions(2);
     }
 
     public static void librarySaved() {
@@ -118,7 +111,7 @@ public final class MusicServerNetwork {
     }
 
     public static void send(ServerPlayer player, MusicProtocol.Message message) {
-        if (supported(player)) ServerPlayNetworking.send(player, message);
+        if (supported(player)) NeoNetworking.send(player, message);
     }
 
     private static Peer peer(ServerPlayer player) {
@@ -140,7 +133,7 @@ public final class MusicServerNetwork {
                         DiscLibrary.config().revision));
     }
 
-    private static void message(ServerPlayer player, MusicProtocol.Message payload) {
+    static void message(ServerPlayer player, MusicProtocol.Message payload) {
         if (!supported(player) || !peer(player).rpc()) return;
         try {
             JsonObject message = MusicProtocol.object(payload.json());
@@ -311,7 +304,7 @@ public final class MusicServerNetwork {
         }
     }
 
-    private static void chunk(ServerPlayer player, MusicProtocol.Chunk chunk) {
+    static void chunk(ServerPlayer player, MusicProtocol.Chunk chunk) {
         Peer peer = peer(player);
         if (!canManage(player)) {
             result(player, chunk.transfer(), false, "permission_denied");
@@ -484,7 +477,7 @@ public final class MusicServerNetwork {
             for (var placement : entry.loot())
                 if (placement == null
                         || placement.table == null
-                        || Identifier.tryParse(placement.table) == null
+                        || ResourceLocation.tryParse(placement.table) == null
                         || placement.weight < 1
                         || placement.weight > 10000
                         || placement.min_count < 1
@@ -596,16 +589,8 @@ public final class MusicServerNetwork {
     }
 
     private static MusicCatalog catalogFor(ServerPlayer player, List<DiscDefinition> discs) {
-        List<String> tables =
-                player.level()
-                        .getServer()
-                        .reloadableRegistries()
-                        .lookup()
-                        .lookupOrThrow(Registries.LOOT_TABLE)
-                        .listElementIds()
-                        .map(key -> key.identifier().toString())
-                        .sorted()
-                        .toList();
+        List<String> tables = player.level().getServer().reloadableRegistries()
+                .getKeys(Registries.LOOT_TABLE).stream().map(Object::toString).sorted().toList();
         return new MusicCatalog(
                 WorldDiscAssignments.activeWorldId(),
                 WorldDiscAssignments.activeWorldName(),
@@ -642,7 +627,7 @@ public final class MusicServerNetwork {
 
     private static void refreshInventories(MinecraftServer server) {
         for (var player : server.getPlayerList().getPlayers()) {
-            for (var stack : player.getInventory().getNonEquipmentItems()) {
+            for (var stack : player.getInventory().items) {
                 var d = DiscLibrary.find(DiscStacks.id(stack));
                 if (d != null) DiscStacks.applyAppearance(stack, d);
             }
@@ -713,7 +698,7 @@ public final class MusicServerNetwork {
                 try {
                     var transfer = peer.outgoing.peek();
                     var part = transfer.next();
-                    if (part != null) ServerPlayNetworking.send(player, part);
+                    if (part != null) NeoNetworking.send(player, part);
                     if (transfer.done()) {
                         transfer.close();
                         peer.outgoing.remove();

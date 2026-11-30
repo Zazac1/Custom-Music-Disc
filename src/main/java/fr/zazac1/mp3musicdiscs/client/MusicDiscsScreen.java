@@ -145,7 +145,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                                 .bounds(x, y, w, 28)
                                 .build());
         addRenderableOnly((g, mx, my, d) -> {
-            g.nextStratum();
+            g.pose().translate(0, 0, 1);
             if (icon == null) MusicSprites.draw(g, MusicSprites.DISC, x + 12, y + 6, 16, 16);
             else g.renderItem(MusicDisplayStacks.stack(icon), x + 12, y + 6);
             g.drawCenteredString(

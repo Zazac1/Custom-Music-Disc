@@ -3,7 +3,7 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscSelectionPayload;
 
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.InteractionHand;
@@ -44,9 +44,9 @@ final class DiscSelectionScreen extends DiscListScreen {
 
     @Override
     protected void activate(DiscDefinition disc) {
-        if (!disc.isPlayable() || !ClientPlayNetworking.canSend(DiscSelectionPayload.TYPE)) return;
+        if (!disc.isPlayable() || !fr.zazac1.mp3musicdiscs.NeoNetworking.clientCanSend(DiscSelectionPayload.TYPE)) return;
         // The server validates and replaces the held blank disc; never invent a client-only stack.
-        ClientPlayNetworking.send(
+        fr.zazac1.mp3musicdiscs.NeoNetworking.send(
                 new DiscSelectionPayload(disc.id, hand == InteractionHand.OFF_HAND));
         minecraft.setScreen(parent);
     }

@@ -8,7 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.*;
 import net.minecraft.client.sounds.*;
 import net.minecraft.core.BlockPos;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.valueproviders.ConstantFloat;
 
@@ -50,7 +50,7 @@ public final class DiscAudioPlayer {
         remove(key);
         if (stop
                 || client.level == null
-                || !client.level.dimension().identifier().toString().equals(key.dimension)) return;
+                || !client.level.dimension().location().toString().equals(key.dimension)) return;
         String hash = MusicProtocol.text(value, "hash", 64);
         double duration = value.get("duration").getAsDouble();
         if (!MusicProtocol.hash(hash)
@@ -71,7 +71,7 @@ public final class DiscAudioPlayer {
             var value = entry.getValue();
             long now = client.level.getGameTime();
             double elapsed = (now - value.start) / 20.0;
-            if (!client.level.dimension().identifier().toString().equals(key.dimension)
+            if (!client.level.dimension().location().toString().equals(key.dimension)
                     || elapsed > value.duration + 0.25) {
                 remove(key);
                 continue;
@@ -89,7 +89,7 @@ public final class DiscAudioPlayer {
         }
     }
 
-    public static CompletableFuture<AudioStream> stream(Identifier id) {
+    public static CompletableFuture<AudioStream> stream(ResourceLocation id) {
         String prefix = "sounds/runtime/";
         if (!id.getNamespace().equals(Mp3MusicDiscsMod.MOD_ID)
                 || !id.getPath().startsWith(prefix)
@@ -145,7 +145,7 @@ public final class DiscAudioPlayer {
         private final WeighedSoundEvents soundEvent;
         RuntimeSound(BlockPos pos, String hash, long ticks) {
             super(
-                    Identifier.fromNamespaceAndPath(
+                    ResourceLocation.fromNamespaceAndPath(
                             Mp3MusicDiscsMod.MOD_ID, "runtime/" + hash + "/" + ticks),
                     SoundSource.RECORDS,
                     SoundInstance.createUnseededRandom());
@@ -157,7 +157,7 @@ public final class DiscAudioPlayer {
             attenuation = SoundInstance.Attenuation.LINEAR;
             sound =
                     new Sound(
-                            identifier,
+                            location,
                             ConstantFloat.of(1),
                             ConstantFloat.of(1),
                             1,
@@ -165,7 +165,7 @@ public final class DiscAudioPlayer {
                             true,
                             false,
                             16);
-            soundEvent = new WeighedSoundEvents(identifier, null);
+            soundEvent = new WeighedSoundEvents(location, null);
             soundEvent.addSound(sound);
         }
 

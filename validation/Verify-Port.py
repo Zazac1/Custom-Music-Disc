@@ -28,6 +28,10 @@ def evidence(folder, role, expected):
     checks.extend({"run": role, **row} for row in rows)
     artifact = read(folder / f"{role}-artifact.json")
     assert artifact.get("release_sha256", artifact["sha256"]) == digest, role
+    import zipfile
+    with zipfile.ZipFile(jar) as original,zipfile.ZipFile(artifact['runtime_path']) as runtime:
+        assert all(original.read(n)==runtime.read(n) for n in original.namelist() if n.endswith('.class'))
+    assert hashlib.sha256(Path(artifact['runtime_path']).read_bytes()).hexdigest()==artifact['sha256']
     provenance.append({"run": role, "release_sha256": digest,
                        "runtime_sha256": artifact["sha256"]})
     return artifact
@@ -73,18 +77,19 @@ assert sum(int(s.attrib["tests"]) for s in suites) == 51
 assert all(int(s.attrib["failures"]) == 0 and int(s.attrib["errors"]) == 0
            and int(s.attrib["skipped"]) == 0 for s in suites)
 with zipfile.ZipFile(jar) as archive:
-    manifest = json.loads(archive.read("fabric.mod.json"))
-    assert manifest["version"] == version
-    assert manifest["depends"]["minecraft"] == props["minecraft_version"]
+    import tomllib
+    manifest = tomllib.loads(archive.read("META-INF/neoforge.mods.toml").decode())
+    assert manifest["mods"][0]["version"] == version
+    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[1.21.1]'
     assert not any("Audit" in name or "QaEvidence" in name for name in archive.namelist())
 result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
           "base": "1.1.2+26.3 / 2f4e908", "version": version,
-          "loader": "Fabric", "minecraft": props["minecraft_version"],
+          "loader": "NeoForge", "minecraft": props["minecraft_version"],
           "jar": jar.name, "bytes": jar.stat().st_size, "sha256": digest,
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
           "cold_painter_checks": 22, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
-          "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on 1.21.11). Not a claim of every menu, platform, modpack or MP3 format being tested.",
+          "scope": "Windows localhost dedicated server and two native clients. A test-only combined JAR adds regression helpers and metadata; every production class is byte-identical to the clean release JAR. NeoForge loads this bundle from isolated mods folders. Not a claim of every menu, platform, modpack or MP3 format being tested.",
           "published": False}
 output = ROOT / "validation/PORTING-AUDIT.json"
 output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

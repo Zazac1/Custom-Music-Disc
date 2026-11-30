@@ -3,7 +3,7 @@ package fr.zazac1.mp3musicdiscs.client;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 abstract class MusicScreen extends StyledScreen {
     protected String error = "";
@@ -22,7 +22,7 @@ abstract class MusicScreen extends StyledScreen {
     }
 
     protected Button iconButton(
-            String key, Identifier icon, int x, int y, int w, int h, Runnable action) {
+            String key, ResourceLocation icon, int x, int y, int w, int h, Runnable action) {
         return addRenderableWidget(new MusicIconButton(x, y, w, h, text(key), icon, false, action));
     }
 

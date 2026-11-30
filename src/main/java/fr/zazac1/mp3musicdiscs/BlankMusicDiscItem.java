@@ -6,7 +6,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.function.Consumer;
 
@@ -20,10 +19,9 @@ public final class BlankMusicDiscItem extends Item {
     public void appendHoverText(
             ItemStack stack,
             TooltipContext context,
-            TooltipDisplay display,
-            Consumer<Component> lines,
+            java.util.List<Component> lines,
             TooltipFlag flag) {
-        lines.accept(
+        lines.add(
                 Component.literal("Right-click in the air to choose a track.")
                         .withStyle(ChatFormatting.GRAY));
     }

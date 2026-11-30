@@ -8,8 +8,8 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.resources.Identifier;
+import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 import java.util.Locale;
@@ -189,7 +189,7 @@ final class LootConfigurationScreen extends MusicScreen {
     }
 
     private void addTypedTable() {
-        Identifier id = Identifier.tryParse(query.trim());
+        ResourceLocation id = ResourceLocation.tryParse(query.trim());
         if (id == null || query.isBlank()) {
             error = text("invalid_table").getString();
             return;

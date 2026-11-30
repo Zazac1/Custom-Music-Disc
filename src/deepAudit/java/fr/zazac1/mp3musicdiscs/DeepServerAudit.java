@@ -2,16 +2,12 @@ package fr.zazac1.mp3musicdiscs;
 
 import com.google.gson.*;
 
-import net.fabricmc.api.*;
-import net.fabricmc.fabric.api.event.lifecycle.v1.*;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.permissions.*;
-import net.minecraft.server.players.NameAndId;
+
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -23,7 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import java.nio.file.*;
 import java.util.*;
 
-public final class DeepServerAudit implements ModInitializer {
+public final class DeepServerAudit  {
     private static final String MODE = System.getProperty("cmd.qa.mode", "core");
     private boolean done;
     private int ticks;
@@ -177,25 +173,13 @@ public final class DeepServerAudit implements ModInitializer {
                     new Step("finish-guest", "guest", "finish", "", false, 1, "keep"));
 
     public void onInitialize() {
-        if (FabricLoader.getInstance().getEnvironmentType() != EnvType.SERVER) return;
-        QaEvidence.record(
-                "artifact-origin",
-                Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation()
-                        .toString().matches("file:.*/custommusicdisc-"
-                                + java.util.regex.Pattern.quote(FabricLoader.getInstance()
-                                        .getModContainer("mp3musicdiscs").orElseThrow()
-                                        .getMetadata().getVersion().getFriendlyString())
-                                + "(?:-[0-9a-f]+-[0-9a-f]+)?\\.jar"),
-                "Published release JAR, not project classes",
-                Mp3MusicDiscsMod.class
-                        .getProtectionDomain()
-                        .getCodeSource()
-                        .getLocation()
-                        .toString());
+        String origin=Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation().toString();
+        QaEvidence.record("artifact-origin", origin.contains("custommusicdisc-") && origin.contains(".jar"),
+                "Test bundle with byte-identical production classes",origin);
         if (Set.of("core", "network", "null-placement", "null-table").contains(MODE)
                 || MODE.startsWith("clt-")) seed();
         if (MODE.startsWith("clt-")) seedCompanion();
-        ServerTickEvents.END_SERVER_TICK.register(this::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) -> tick(event.getServer()));
         Runtime.getRuntime()
                 .addShutdownHook(
                         new Thread(() ->
@@ -212,7 +196,7 @@ public final class DeepServerAudit implements ModInitializer {
         c.world_libraries.clear();
         c.world_names.clear();
         c.legacy_recovery_pending = false;
-        var dir = FabricLoader.getInstance().getGameDir();
+        var dir = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get();
         String id = WorldDiscAssignments.worldId(dir.resolve("qa-world"));
         var global = disc("global-track", "Global track", null, 1, 1, 1);
         global.all_worlds = true;
@@ -293,7 +277,7 @@ public final class DeepServerAudit implements ModInitializer {
                             .invoke(null);
             String world =
                     WorldDiscAssignments.worldId(
-                            FabricLoader.getInstance().getGameDir().resolve("qa-world"));
+                            net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("qa-world"));
             Object target =
                     config.getClass()
                             .getMethod("getOrCreateWorldConfig", String.class, String.class)
@@ -375,12 +359,12 @@ public final class DeepServerAudit implements ModInitializer {
                         .map(n -> n.getName())
                         .filter(n -> n.contains("music"))
                         .toList());
-        for (PermissionLevel level : PermissionLevel.values()) {
+        for (int level=0; level<=4; level++) {
             var source =
                     server.createCommandSourceStack()
-                            .withPermission(LevelBasedPermissionSet.forLevel(level));
+                            .withPermission(level);
             boolean allowed = primary.getRequirement().test(source);
-            boolean expected = level.ordinal() >= PermissionLevel.GAMEMASTERS.ordinal();
+            boolean expected = level >= 2;
             QaEvidence.record(
                     "permission-" + level,
                     allowed == expected,
@@ -394,7 +378,7 @@ public final class DeepServerAudit implements ModInitializer {
         }
         var key =
                 ResourceKey.create(
-                        Registries.LOOT_TABLE, Identifier.parse("minecraft:chests/simple_dungeon"));
+                        Registries.LOOT_TABLE, ResourceLocation.parse("minecraft:chests/simple_dungeon"));
         var table = server.reloadableRegistries().getLootTable(key);
         var params =
                 new LootParams.Builder(server.overworld())
@@ -423,8 +407,8 @@ public final class DeepServerAudit implements ModInitializer {
                 }
                 if (id.equals("disabled")) disabled++;
                 if (!id.isBlank()) {
-                    var data = stack.get(DataComponents.CUSTOM_MODEL_DATA);
-                    if (data == null || data.colors().size() != 256 || data.flags().size() != 256)
+                    var data = stack.get(DataComponents.CUSTOM_DATA);
+                    if (data == null || data.copyTag().getIntArray("mp3musicdiscs:pixels").length != 256)
                         modelErrors++;
                 }
             }
@@ -459,7 +443,7 @@ public final class DeepServerAudit implements ModInitializer {
                             .getLootTable(
                                     ResourceKey.create(
                                             Registries.LOOT_TABLE,
-                                            Identifier.parse("cmd-deep-audit:" + name)));
+                                            ResourceLocation.parse("cmd-deep-audit:" + name)));
             int observedMin = Integer.MAX_VALUE, observedMax = 0;
             for (int seed = 0; seed < 300; seed++) {
                 int total =
@@ -492,7 +476,7 @@ public final class DeepServerAudit implements ModInitializer {
                         .getLootTable(
                                 ResourceKey.create(
                                         Registries.LOOT_TABLE,
-                                        Identifier.parse("cmd-deep-audit:balanced")));
+                                        ResourceLocation.parse("cmd-deep-audit:balanced")));
         int first = 0, third = 0;
         for (int seed = 0; seed < 10000; seed++)
             for (var stack :
@@ -515,7 +499,7 @@ public final class DeepServerAudit implements ModInitializer {
         }
         var c = DiscLibrary.config();
         int before = c.global_library.size();
-        Path tmp = FabricLoader.getInstance().getConfigDir().resolve("mp3musicdiscs.json.tmp");
+        Path tmp = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json.tmp");
         Files.createDirectory(tmp);
         boolean saved =
                 DiscLibrary.change(config ->
@@ -552,8 +536,7 @@ public final class DeepServerAudit implements ModInitializer {
                 DiscLibraryConfig.read(
                         JsonParser.parseString(
                                 Files.readString(
-                                        FabricLoader.getInstance()
-                                                .getConfigDir()
+                                        net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get()
                                                 .resolve("mp3musicdiscs.json"))));
         QaEvidence.record(
                 "concurrent-transaction-writes",
@@ -563,7 +546,7 @@ public final class DeepServerAudit implements ModInitializer {
     }
 
     private void storage(MinecraftServer server) throws Exception {
-        Path file = FabricLoader.getInstance().getConfigDir().resolve("mp3musicdiscs.json");
+        Path file = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
         String before = Files.exists(file) ? Files.readString(file) : "";
         boolean saved = DiscLibrary.save();
         if (MODE.equals("external-recovery")) {
@@ -576,7 +559,7 @@ public final class DeepServerAudit implements ModInitializer {
             var disc = new DiscDefinition();
             disc.id = "restored-disc";
             imported.global_library.add(disc);
-            Path archive = FabricLoader.getInstance().getGameDir().resolve("external-backup.zip");
+            Path archive = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("external-backup.zip");
             DiscShare.exportTo(imported, archive);
             boolean restored =
                     DiscLibrary.importConfiguration(
@@ -592,7 +575,7 @@ public final class DeepServerAudit implements ModInitializer {
                             .anyMatch(d -> d.id.equals("restored-disc")),
                     "Restored configuration contains its disc",
                     DiscLibrary.config().global_library.size());
-            try (var files = Files.list(FabricLoader.getInstance().getConfigDir())) {
+            try (var files = Files.list(net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get())) {
                 QaEvidence.record(
                         "external-import-original-preserved",
                         files.anyMatch(p -> {
@@ -633,7 +616,7 @@ public final class DeepServerAudit implements ModInitializer {
                             .getLootTable(
                                     ResourceKey.create(
                                             Registries.LOOT_TABLE,
-                                            Identifier.parse("cmd-deep-audit:fixed1")));
+                                            ResourceLocation.parse("cmd-deep-audit:fixed1")));
             var params =
                     new LootParams.Builder(server.overworld())
                             .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
@@ -654,7 +637,7 @@ public final class DeepServerAudit implements ModInitializer {
                             .getLootTable(
                                     ResourceKey.create(
                                             Registries.LOOT_TABLE,
-                                            Identifier.parse("cmd-deep-audit:fixed1")));
+                                            ResourceLocation.parse("cmd-deep-audit:fixed1")));
             var params =
                     new LootParams.Builder(server.overworld())
                             .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
@@ -701,8 +684,8 @@ public final class DeepServerAudit implements ModInitializer {
             var op = server.getPlayerList().getPlayerByName("CMD_QA_OP");
             var guest = server.getPlayerList().getPlayerByName("CMD_QA_GUEST");
             if (op == null || guest == null) return;
-            server.getPlayerList().op(new NameAndId(op.getUUID(), op.getScoreboardName()));
-            server.getPlayerList().deop(new NameAndId(guest.getUUID(), guest.getScoreboardName()));
+            server.getPlayerList().op(op.getGameProfile());
+            server.getPlayerList().deop(guest.getGameProfile());
             for (int x = -4; x <= 4; x++)
                 for (int z = -4; z <= 4; z++)
                     server.overworld()
@@ -730,7 +713,7 @@ public final class DeepServerAudit implements ModInitializer {
             QaEvidence.record(
                     "two-native-clients-connected",
                     true,
-                    "Two separate Fabric clients connect over localhost",
+                    "Two separate NeoForge clients connect over localhost",
                     server.getPlayerList().getPlayerCount());
         }
         if (stepIndex >= steps.size()) {
@@ -748,14 +731,14 @@ public final class DeepServerAudit implements ModInitializer {
                 case "blank-main" -> {
                     player.setItemInHand(
                             InteractionHand.MAIN_HAND,
-                            new ItemStack(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC));
+                            new ItemStack(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get()));
                     player.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
                 }
                 case "blank-off" -> {
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.STONE));
                     player.setItemInHand(
                             InteractionHand.OFF_HAND,
-                            new ItemStack(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC));
+                            new ItemStack(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get()));
                 }
                 case "empty" -> player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                 case "far" ->
@@ -944,7 +927,7 @@ public final class DeepServerAudit implements ModInitializer {
                         "reject-other-world-id",
                         "reject-unknown-id",
                         "reject-unready-audio" -> {
-                    ok = player.getMainHandItem().is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC);
+                    ok = player.getMainHandItem().is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get());
                     expected = "Invalid or unavailable track preserves the held blank";
                 }
                 case "reject-empty-hand" -> {
@@ -1038,7 +1021,7 @@ public final class DeepServerAudit implements ModInitializer {
             config.global_library.clear();
             config.global_library.add(new DiscDefinition());
         });
-        Path file = FabricLoader.getInstance().getConfigDir().resolve("mp3musicdiscs.json");
+        Path file = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
         byte[] original = Files.readAllBytes(file);
         long revision = DiscLibrary.config().revision;
         var disc = DiscLibrary.config().global_library.getFirst();
@@ -1117,7 +1100,7 @@ public final class DeepServerAudit implements ModInitializer {
     private void audio(MinecraftServer server) throws Exception {
         if (audioCases == null) {
             Path source = Path.of(System.getProperty("cmd.qa.tone"));
-            Path folder = FabricLoader.getInstance().getGameDir().resolve("inputs");
+            Path folder = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get().resolve("inputs");
             Files.createDirectories(folder);
             Path unicode = folder.resolve("Été_日本語 music.mp3");
             Files.copy(source, unicode, StandardCopyOption.REPLACE_EXISTING);

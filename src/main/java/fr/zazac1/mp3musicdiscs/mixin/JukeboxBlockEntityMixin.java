@@ -13,15 +13,15 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(JukeboxBlockEntity.class)
+@Mixin(value = JukeboxBlockEntity.class, remap = false)
 public abstract class JukeboxBlockEntityMixin {
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(remap = false, method = "tick", at = @At("TAIL"))
     private static void custommusicdisc$observe(
             Level level, BlockPos pos, BlockState state, JukeboxBlockEntity box, CallbackInfo ci) {
         if (level instanceof ServerLevel server) ServerDiscPlayback.observe(server, pos, box);
     }
 
-    @Inject(method = "setTheItem", at = @At("TAIL"))
+    @Inject(remap = false, method = "setTheItem", at = @At("TAIL"))
     private void custommusicdisc$changed(ItemStack item, CallbackInfo ci) {
         var box = (JukeboxBlockEntity) (Object) this;
         if (box.getLevel() instanceof ServerLevel level)

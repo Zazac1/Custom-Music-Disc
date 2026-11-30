@@ -17,7 +17,7 @@ final class MusicDisplayStacks {
 
     /** GUI previews use display-safe components; gameplay stacks keep their registry defaults. */
     static ItemStack disc(DiscDefinition disc) {
-        ItemStack stack = stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC);
+        ItemStack stack = stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
         if (!stack.isEmpty()) DiscStacks.applyAppearance(stack, disc);
         return stack;
     }

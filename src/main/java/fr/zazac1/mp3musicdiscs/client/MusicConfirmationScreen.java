@@ -73,7 +73,7 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float delta) {
         renderInertParent(g, delta);
-        g.nextStratum();
+        g.pose().translate(0, 0, 1);
         g.fill(0, 0, width, height, 0x98000000);
         int w = panelWidth(), h = unsaved ? 92 : 110, x = (width - w) / 2, y = (height - h) / 2;
         g.fill(x, y, x + w, y + h, 0xFF181B1E);

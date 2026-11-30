@@ -4,9 +4,12 @@ import com.google.gson.*;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.networking.v1.*;
-import net.fabricmc.loader.api.FabricLoader;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+
+import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.fml.ModList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -18,7 +21,7 @@ import java.util.concurrent.*;
 public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
     private static final ClientMusicNetwork VIEW = new ClientMusicNetwork();
     private static final Path CACHE =
-            FabricLoader.getInstance().getConfigDir().resolve("mp3musicdiscs/remote-audio");
+            FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs/remote-audio");
     private static final Map<String, Path> AUDIO = new ConcurrentHashMap<>();
     private static final Map<String, Long> REQUESTED = new ConcurrentHashMap<>();
     private static final Map<String, MusicProtocol.Incoming> INCOMING = new HashMap<>();
@@ -54,19 +57,13 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     public static void initialize() {
         DiscLibrary.remoteView(VIEW);
-        ClientPlayNetworking.registerGlobalReceiver(
-                MusicProtocol.Message.TYPE,
-                (payload, context) -> context.client().execute(() -> message(payload)));
-        ClientPlayNetworking.registerGlobalReceiver(
-                MusicProtocol.Chunk.TYPE,
-                (payload, context) -> context.client().execute(() -> chunk(payload)));
-        ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event)-> {
             generation++;
-            if (ClientPlayNetworking.canSend(MusicProtocol.Message.TYPE))
-                ClientPlayNetworking.send(MusicProtocol.message("hello"));
+            if(fr.zazac1.mp3musicdiscs.NeoNetworking.clientCanSend(MusicProtocol.Message.TYPE))
+                fr.zazac1.mp3musicdiscs.NeoNetworking.send(MusicProtocol.message("hello"));
         });
-        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> reset());
-        ClientTickEvents.END_CLIENT_TICK.register(ClientMusicNetwork::tick);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event)->reset());
+        NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event)->tick(Minecraft.getInstance()));
     }
 
     public boolean connected() {
@@ -167,7 +164,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                             operation.importId = id;
                             operation.total = transfer.total;
                             operation.next = parent;
-                            ClientPlayNetworking.send(
+                            fr.zazac1.mp3musicdiscs.NeoNetworking.send(
                                     MusicProtocol.message(
                                             "import",
                                             "request",
@@ -203,7 +200,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         operation.request = UUID.randomUUID().toString();
         operation.exportDestination = destination;
         pending = operation;
-        ClientPlayNetworking.send(
+        fr.zazac1.mp3musicdiscs.NeoNetworking.send(
                 MusicProtocol.message("share-export", "request", operation.request));
     }
 
@@ -233,7 +230,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                                 return;
                             }
                             operation.total = transfer.total;
-                            ClientPlayNetworking.send(
+                            fr.zazac1.mp3musicdiscs.NeoNetworking.send(
                                     MusicProtocol.message(
                                             "share-import",
                                             "request",
@@ -260,12 +257,12 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         operation.next = operation.origin;
         operation.request = UUID.randomUUID().toString();
         pending = operation;
-        ClientPlayNetworking.send(
+        fr.zazac1.mp3musicdiscs.NeoNetworking.send(
                 MusicProtocol.message(
                         "recover", "request", operation.request, "revision", mirror.revision));
     }
 
-    private static void message(MusicProtocol.Message payload) {
+    public static void message(MusicProtocol.Message payload) {
         try {
             JsonObject value = MusicProtocol.object(payload.json());
             String op = MusicProtocol.text(value, "op", 24);
@@ -296,7 +293,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         }
     }
 
-    private static void chunk(MusicProtocol.Chunk chunk) {
+    public static void chunk(MusicProtocol.Chunk chunk) {
         String key = chunk.transfer();
         try {
             boolean share =
@@ -474,13 +471,13 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
     }
 
     public static void requestAudio(String hash) {
-        if (!MusicProtocol.hash(hash) || !ClientPlayNetworking.canSend(MusicProtocol.Message.TYPE))
+        if (!MusicProtocol.hash(hash) || !fr.zazac1.mp3musicdiscs.NeoNetworking.clientCanSend(MusicProtocol.Message.TYPE))
             return;
         long now = System.nanoTime();
         Long last = REQUESTED.get(hash);
         if (last != null && now - last < 10_000_000_000L) return;
         REQUESTED.put(hash, now);
-        ClientPlayNetworking.send(MusicProtocol.message("audio", "hash", hash));
+        fr.zazac1.mp3musicdiscs.NeoNetworking.send(MusicProtocol.message("audio", "hash", hash));
     }
 
     private static void tick(Minecraft client) {
@@ -494,7 +491,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 var transfer = OUTGOING.peek();
                 var part = transfer.next();
                 if (part != null) {
-                    ClientPlayNetworking.send(part);
+                    fr.zazac1.mp3musicdiscs.NeoNetworking.send(part);
                     if (pending != null) {
                         pending.sent += part.bytes().length;
                         pending.progressAt = System.nanoTime();
