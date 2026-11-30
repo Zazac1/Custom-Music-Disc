@@ -87,9 +87,9 @@ public final class MusicDiscsScreen extends MusicScreen {
         int w = Math.min(260, width - 32), x = (width - w) / 2;
         int top = Math.max(36, (height - 168) / 2);
         addRenderableOnly((g, mx, my, d) -> {
-            g.centeredText(font, title, width / 2, top - 27, MusicScreenStyle.INK);
+            g.drawCenteredString(font, title, width / 2, top - 27, MusicScreenStyle.INK);
             if (!error.isBlank())
-                g.centeredText(
+                g.drawCenteredString(
                         font,
                         fit(error, width - 24),
                         width / 2,
@@ -104,7 +104,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                         "select_target",
                         target.displayName(),
                         Items.MAP,
-                        () -> minecraft.gui.setScreen(new DiscTargetSelectScreen(this)));
+                        () -> minecraft.setScreen(new DiscTargetSelectScreen(this)));
         select.active = !targetLocked;
         if (targetLocked) select.setTooltip(Tooltip.create(text("current_world_locked")));
         homeEntry(
@@ -114,7 +114,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                 "library",
                 text("disc_count", target.discs().size()).getString(),
                 Items.BOOKSHELF,
-                () -> minecraft.gui.setScreen(new DiscLibraryScreen(this)));
+                () -> minecraft.setScreen(new DiscLibraryScreen(this)));
         homeEntry(
                 x,
                 top + 72,
@@ -123,7 +123,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                 null,
                 null,
                 () ->
-                        minecraft.gui.setScreen(
+                        minecraft.setScreen(
                                 new Mp3ImportScreen(this, allowLootConfiguration, target)));
         homeEntry(
                 x,
@@ -132,7 +132,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                 "share.title",
                 null,
                 Items.CHEST,
-                () -> minecraft.gui.setScreen(new DiscSharingScreen(this)));
+                () -> minecraft.setScreen(new DiscSharingScreen(this)));
         button("back", x, top + 148, w, this::onClose);
     }
 
@@ -147,15 +147,15 @@ public final class MusicDiscsScreen extends MusicScreen {
         addRenderableOnly((g, mx, my, d) -> {
             g.nextStratum();
             if (icon == null) MusicSprites.draw(g, MusicSprites.DISC, x + 12, y + 6, 16, 16);
-            else g.item(MusicDisplayStacks.stack(icon), x + 12, y + 6);
-            g.centeredText(
+            else g.renderItem(MusicDisplayStacks.stack(icon), x + 12, y + 6);
+            g.drawCenteredString(
                     font,
                     fit(text(label).getString(), w - 64),
                     width / 2,
                     y + (subtitle == null ? 10 : 4),
                     result.active ? MusicScreenStyle.INK : MusicScreenStyle.DIM);
             if (subtitle != null)
-                g.centeredText(
+                g.drawCenteredString(
                         font,
                         fit(subtitle, w - 64),
                         width / 2,
@@ -168,6 +168,6 @@ public final class MusicDiscsScreen extends MusicScreen {
     @Override
     public void onClose() {
         ClientMusicNetwork.endEditing();
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 }

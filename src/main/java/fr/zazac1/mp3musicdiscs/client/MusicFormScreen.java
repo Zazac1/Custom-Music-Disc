@@ -1,6 +1,6 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.Identifier;
 
@@ -50,30 +50,30 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
                 + ellipsis;
     }
 
-    protected abstract void drawForm(GuiGraphicsExtractor g, int mx, int my);
+    protected abstract void drawForm(GuiGraphics g, int mx, int my);
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    public void render(GuiGraphics g, int mx, int my, float delta) {
         renderInertParent(g, delta);
         g.nextStratum();
         g.fill(0, 0, width, height, 0x98000000);
         int x = panelX(), y = panelY(), w = panelW();
         g.fill(x, y, x + w, y + panelHeight, 0xF0181B1E);
-        g.outline(x, y, w, panelHeight, 0xFF6E7678);
-        g.centeredText(font, title, width / 2, y + 11, MusicScreenStyle.INK);
+        g.renderOutline(x, y, w, panelHeight, 0xFF6E7678);
+        g.drawCenteredString(font, title, width / 2, y + 11, MusicScreenStyle.INK);
         drawForm(g, mx, my);
         if (!error.isBlank())
-            g.centeredText(
+            g.drawCenteredString(
                     font,
                     fit(error, w - 24),
                     width / 2,
                     y + panelHeight - 47,
                     MusicScreenStyle.DANGER);
-        super.extractRenderState(g, mx, my, delta);
+        super.render(g, mx, my, delta);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        returnScreen.extractBackground(g, -10000, -10000, delta);
+    public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
+        returnScreen.renderBackground(g, -10000, -10000, delta);
     }
 }

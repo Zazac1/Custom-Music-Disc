@@ -75,10 +75,10 @@ public final class MusicProtocol {
     }
 
     public static void register() {
-        PayloadTypeRegistry.serverboundPlay().register(Message.TYPE, Message.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(Message.TYPE, Message.CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(Chunk.TYPE, Chunk.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(Chunk.TYPE, Chunk.CODEC);
+        PayloadTypeRegistry.playC2S().register(Message.TYPE, Message.CODEC);
+        PayloadTypeRegistry.playS2C().register(Message.TYPE, Message.CODEC);
+        PayloadTypeRegistry.playC2S().register(Chunk.TYPE, Chunk.CODEC);
+        PayloadTypeRegistry.playS2C().register(Chunk.TYPE, Chunk.CODEC);
     }
 
     public static void checkDepth(String json) {

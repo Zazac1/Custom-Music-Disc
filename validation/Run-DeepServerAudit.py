@@ -6,11 +6,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "build/deep-server-project"
 RUNTIME = ROOT / "validation/runtime/deep-server"
 EVIDENCE = RUNTIME / "evidence"
-JAVA = Path("C:/Program Files/Eclipse Adoptium/jdk-25.0.4.101-hotspot/bin/java.exe")
+JAVA = Path("C:/Program Files/Eclipse Adoptium/jdk-21.0.12.101-hotspot/bin/java.exe")
 LAUNCH = PROJECT / 'qa-launch.json'
 
 def launch(side, role, mode, directory, extra=None, properties=None, process_env=None):
-    spec = json.loads(LAUNCH.read_text(encoding="utf-8"))[side]
+    document = json.loads(LAUNCH.read_text(encoding="utf-8"))
+    spec = document[side]
+    source = document.get("artifact")
+    if source:
+        assert hashlib.sha256(Path(source["path"]).read_bytes()).hexdigest() == source["sha256"], "Mod JAR changed; prepare the audit again"
     directory.mkdir(parents=True, exist_ok=True)
     log = (RUNTIME / (role + ".log")).open("w", encoding="utf-8")
     flags = list(dict.fromkeys(flag for flag in spec["jvm"] if not flag.startswith("@")))
@@ -26,7 +30,7 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
     assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
     classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
-    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"started_at":time.time()},indent=2),encoding="utf-8")
+    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log.close()
@@ -97,7 +101,7 @@ def network():
     for name in ["CMD_QA_OP", "CMD_QA_GUEST"]:
         identity=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
         for suffix in [".dat", ".dat_old"]:
-            player_file=serverdir/"qa-world/players/data"/(identity+suffix)
+            player_file=serverdir/"qa-world/playerdata"/(identity+suffix)
             assert player_file.resolve().is_relative_to(RUNTIME.resolve())
             player_file.unlink(missing_ok=True)
     processes=[launch("server","network-server","network",serverdir,["nogui"],{"cmd.qa.tone":tone})]
@@ -139,7 +143,7 @@ if __name__ == "__main__":
     if args.variant!='release':
         RUNTIME=ROOT/('validation/runtime/deep-server-'+args.variant)
         EVIDENCE=RUNTIME/'evidence'
-        LAUNCH=PROJECT/('qa-launch-'+args.variant+'.json')
+        LAUNCH=(ROOT/'build/deep-server-companions-project' if args.variant=='companions' else PROJECT)/('qa-launch-'+args.variant+'.json')
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     tone=RUNTIME/"tone.mp3"
     if not tone.exists():

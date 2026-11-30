@@ -6,7 +6,7 @@ import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.resources.Identifier;
@@ -28,7 +28,7 @@ final class DiscTargetBadge {
     private static final Set<String> MISSING_WORLD_ICONS = new HashSet<>();
 
     static void draw(
-            GuiGraphicsExtractor context, Minecraft client, DiscTarget target, String label) {
+            GuiGraphics context, Minecraft client, DiscTarget target, String label) {
         // Outer frame begins at x=8, exactly aligned with the recipe-table border.
         int x = 9;
         int y = 3;
@@ -48,7 +48,7 @@ final class DiscTargetBadge {
                         icon.width(),
                         icon.height());
             } else {
-                context.item(MusicDisplayStacks.stack(Items.GRASS_BLOCK), x + 4, y + 4);
+                context.renderItem(MusicDisplayStacks.stack(Items.GRASS_BLOCK), x + 4, y + 4);
             }
         } else {
             Identifier globe =
@@ -56,7 +56,7 @@ final class DiscTargetBadge {
                             Mp3MusicDiscsMod.MOD_ID, "textures/gui/world_globe.png");
             context.blit(RenderPipelines.GUI_TEXTURED, globe, x + 4, y + 4, 0, 0, 16, 16, 16, 16);
         }
-        context.text(
+        context.drawString(
                 client.font,
                 client.font.plainSubstrByWidth(
                         label, Math.max(0, client.getWindow().getGuiScaledWidth() - 200)),

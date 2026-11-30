@@ -3,11 +3,11 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscPixels;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 final class DiscPreview {
     static void draw(
-            GuiGraphicsExtractor g, int x, int y, int size, DiscDefinition.Appearance appearance) {
+            GuiGraphics g, int x, int y, int size, DiscDefinition.Appearance appearance) {
         for (int py = 0; py < 16; py++)
             for (int px = 0; px < 16; px++) {
                 int colour = DiscPixels.colour(appearance, py * 16 + px);

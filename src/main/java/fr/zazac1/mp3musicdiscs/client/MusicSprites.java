@@ -1,6 +1,6 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
@@ -24,8 +24,9 @@ final class MusicSprites {
                 "mp3musicdiscs", "textures/gui/icons/" + name + ".png");
     }
 
-    static void draw(GuiGraphicsExtractor g, Identifier sprite, int x, int y, int w, int h) {
-        g.blit(sprite, x, y, x + w, y + h, 0.0F, 1.0F, 0.0F, 1.0F);
+    static void draw(GuiGraphics g, Identifier sprite, int x, int y, int w, int h) {
+        g.blit(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED,
+                sprite, x, y, 0.0F, 0.0F, w, h, w, h);
     }
 
     static void registerTextures(TextureManager textures) {

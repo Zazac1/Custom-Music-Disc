@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"
     id 'maven-publish'
 }
 
@@ -67,8 +67,8 @@ if (project.hasProperty('shortcutAudit')) {
     dependencies {
         def root = project.findProperty('companionRoot') ?: '../..'
         def companions = project.findProperty('shortcutCompanions') ?: 'none'
-        if (companions in ['recipes', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomRecipies/Fabric_26.3/build/libs/customrecipe-1.5.3+26.3.jar")
-        if (companions in ['loot', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomLootTables/Fabric_26.3/build/libs/customloottables-1.2.6+26.3.jar")
+        if (companions in ['recipes', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomRecipies/Fabric_1.21.11/build/libs/customrecipe-1.5.3+1.21.11.jar")
+        if (companions in ['loot', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomLootTables/Fabric_1.21.11/build/libs/customloottables-1.2.6+1.21.11.jar")
     }
     loom {
         mods { 'mp3musicdiscs-shortcut-audit' { sourceSet sourceSets.shortcutAudit } }
@@ -91,8 +91,8 @@ if (project.hasProperty('shortcutAudit')) {
 if (project.hasProperty('visualAudit')) {
     dependencies {
         def companionRoot = project.findProperty('companionRoot') ?: '../..'
-        visualAuditRuntimeOnly files("${companionRoot}/CustomRecipies/Fabric_26.3/build/libs/customrecipe-1.5.3+26.3.jar")
-        visualAuditRuntimeOnly files("${companionRoot}/CustomLootTables/Fabric_26.3/build/libs/customloottables-1.2.6+26.3.jar")
+        visualAuditRuntimeOnly files("${companionRoot}/CustomRecipies/Fabric_1.21.11/build/libs/customrecipe-1.5.3+1.21.11.jar")
+        visualAuditRuntimeOnly files("${companionRoot}/CustomLootTables/Fabric_1.21.11/build/libs/customloottables-1.2.6+1.21.11.jar")
     }
     loom {
         mods { 'mp3musicdiscs-visual-audit' { sourceSet sourceSets.visualAudit } }
@@ -110,15 +110,16 @@ if (project.hasProperty('visualAudit')) {
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+    modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
     // Pure Java MP3 decoder used while a generated OGG is prepared for Minecraft's sound system.
     implementation files('libs/jlayer-1.0.1.jar')
-    implementation include('org.lwjgl:lwjgl-tinyfd:3.4.3')
-    ['natives-windows', 'natives-windows-arm64', 'natives-linux', 'natives-linux-arm64', 'natives-linux-ppc64le', 'natives-macos', 'natives-macos-arm64'].each { classifier ->
-        runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
-        include "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
+    implementation include('org.lwjgl:lwjgl-tinyfd:3.3.3')
+    ['natives-windows', 'natives-windows-arm64', 'natives-linux', 'natives-macos', 'natives-macos-arm64'].each { classifier ->
+        runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.3.3:${classifier}"
+        include "org.lwjgl:lwjgl-tinyfd:3.3.3:${classifier}"
     }
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
@@ -132,8 +133,8 @@ processResources {
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
 
-tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
-java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 
 jar {
     from('LICENSE') { rename { "${it}_${project.mod_id}" } }

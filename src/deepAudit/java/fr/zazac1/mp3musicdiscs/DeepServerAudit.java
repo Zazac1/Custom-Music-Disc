@@ -180,20 +180,12 @@ public final class DeepServerAudit implements ModInitializer {
         if (FabricLoader.getInstance().getEnvironmentType() != EnvType.SERVER) return;
         QaEvidence.record(
                 "artifact-origin",
-                Mp3MusicDiscsMod.class
-                        .getProtectionDomain()
-                        .getCodeSource()
-                        .getLocation()
-                        .toString()
-                        .endsWith(
-                                "custommusicdisc-"
-                                        + FabricLoader.getInstance()
-                                                .getModContainer("mp3musicdiscs")
-                                                .orElseThrow()
-                                                .getMetadata()
-                                                .getVersion()
-                                                .getFriendlyString()
-                                        + ".jar"),
+                Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation()
+                        .toString().matches("file:.*/custommusicdisc-"
+                                + java.util.regex.Pattern.quote(FabricLoader.getInstance()
+                                        .getModContainer("mp3musicdiscs").orElseThrow()
+                                        .getMetadata().getVersion().getFriendlyString())
+                                + "(?:-[0-9a-f]+-[0-9a-f]+)?\\.jar"),
                 "Published release JAR, not project classes",
                 Mp3MusicDiscsMod.class
                         .getProtectionDomain()

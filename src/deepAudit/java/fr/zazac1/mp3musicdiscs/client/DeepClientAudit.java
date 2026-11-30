@@ -46,21 +46,21 @@ public final class DeepClientAudit implements ClientModInitializer {
         try {
             if (++ticks > 18000) throw new AssertionError("Client QA timed out");
             if (!connecting) {
-                if (client.gui.screen() == null || client.gui.overlay() != null || ++stable < 40)
+                if (client.screen == null || client.getOverlay() != null || ++stable < 40)
                     return;
                 client.options.renderDistance().set(2);
                 client.options.simulationDistance().set(5);
                 client.options.framerateLimit().set(30);
                 if (Boolean.getBoolean("cmd.qa.paint-before-connect") && !bootPreview) {
-                    client.gui.setScreen(
+                    client.setScreen(
                             new DiscPaintScreen(null, new DiscDefinition.Appearance()));
                     QaEvidence.record(
                             "paint-before-world-join",
-                            !((ItemStack) QaEvidence.field(client.gui.screen(), "preview"))
+                            !((ItemStack) QaEvidence.field(client.screen, "preview"))
                                     .isEmpty(),
                             "Cold title preview initializes before joining the server",
                             true);
-                    client.gui.setScreen(new TitleScreen());
+                    client.setScreen(new TitleScreen());
                     bootPreview = true;
                     return;
                 }
@@ -140,16 +140,16 @@ public final class DeepClientAudit implements ClientModInitializer {
 
     private void act(Minecraft client, JsonObject action) throws Exception {
         String type = action.get("action").getAsString();
-        if (client.gui.screen() != null && !(client.gui.screen() instanceof TitleScreen))
-            client.gui.screen().onClose();
+        if (client.screen != null && !(client.screen instanceof TitleScreen))
+            client.screen.onClose();
         InteractionHand hand =
                 action.has("offhand") && action.get("offhand").getAsBoolean()
                         ? InteractionHand.OFF_HAND
                         : InteractionHand.MAIN_HAND;
         switch (type) {
             case "edit-save", "delete-upload" -> {
-                var home = ClientMusicNetwork.editor(client.gui.screen());
-                client.gui.setScreen(home);
+                var home = ClientMusicNetwork.editor(client.screen);
+                client.setScreen(home);
                 if (type.equals("edit-save"))
                     home.target.discs().stream()
                                     .filter(d -> d.id.equals("server-track"))
@@ -198,25 +198,25 @@ public final class DeepClientAudit implements ClientModInitializer {
                 }
             }
             case "upload-invalid" -> {
-                var home = ClientMusicNetwork.editor(client.gui.screen());
-                client.gui.setScreen(home);
+                var home = ClientMusicNetwork.editor(client.screen);
+                client.setScreen(home);
                 Path file = QaEvidence.ROOT.resolve("invalid.mp3");
                 Files.writeString(file, "not an MP3");
                 ClientMusicNetwork.importFile(file, home);
             }
             case "upload-audio" -> {
-                var home = ClientMusicNetwork.editor(client.gui.screen());
-                client.gui.setScreen(home);
+                var home = ClientMusicNetwork.editor(client.screen);
+                client.setScreen(home);
                 ClientMusicNetwork.importFile(Path.of(System.getProperty("cmd.qa.tone")), home);
             }
             case "share-export" -> {
-                var home = ClientMusicNetwork.editor(client.gui.screen());
-                client.gui.setScreen(home);
+                var home = ClientMusicNetwork.editor(client.screen);
+                client.setScreen(home);
                 ClientMusicNetwork.exportShare(QaEvidence.ROOT.resolve("operator-share.zip"));
             }
             case "share-ambiguous" -> {
-                var home = ClientMusicNetwork.editor(client.gui.screen());
-                client.gui.setScreen(home);
+                var home = ClientMusicNetwork.editor(client.screen);
+                client.setScreen(home);
                 var prepared = DiscShare.read(QaEvidence.ROOT.resolve("operator-share.zip"));
                 var imported = prepared.install(QaEvidence.ROOT.resolve("share-audio"));
                 imported.library("first", "First").addAll(imported.global_library);
@@ -227,8 +227,8 @@ public final class DeepClientAudit implements ClientModInitializer {
                 ClientMusicNetwork.importShare(file, home);
             }
             case "share-import" -> {
-                var home = ClientMusicNetwork.editor(client.gui.screen());
-                client.gui.setScreen(home);
+                var home = ClientMusicNetwork.editor(client.screen);
+                client.setScreen(home);
                 var prepared = DiscShare.read(QaEvidence.ROOT.resolve("operator-share.zip"));
                 var imported = prepared.install(QaEvidence.ROOT.resolve("share-audio"));
                 imported.global_library.stream()
@@ -242,12 +242,12 @@ public final class DeepClientAudit implements ClientModInitializer {
                 ClientMusicNetwork.importShare(file, home);
             }
             case "recover" -> {
-                var home = ClientMusicNetwork.editor(client.gui.screen());
-                client.gui.setScreen(home);
+                var home = ClientMusicNetwork.editor(client.screen);
+                client.setScreen(home);
                 ClientMusicNetwork.recoverShare();
             }
             case "paint-preview" ->
-                    client.gui.setScreen(
+                    client.setScreen(
                             new DiscPaintScreen(
                                     null,
                                     DiscDraft.copy(
@@ -300,7 +300,7 @@ public final class DeepClientAudit implements ClientModInitializer {
 
     private JsonObject snapshot(Minecraft client) throws Exception {
         var result = new JsonObject();
-        var screen = client.gui.screen();
+        var screen = client.screen;
         result.addProperty("screen", screen == null ? "world" : screen.getClass().getSimpleName());
         result.addProperty("active_world", WorldDiscAssignments.activeWorldId());
         if (screen instanceof DiscPaintScreen) {
@@ -374,7 +374,7 @@ public final class DeepClientAudit implements ClientModInitializer {
         Screenshot.grab(
                 client.gameDirectory,
                 name,
-                client.gameRenderer.mainRenderTarget(),
+                client.getMainRenderTarget(),
                 1,
                 message -> {
                     try {

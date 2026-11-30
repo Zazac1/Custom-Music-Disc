@@ -49,15 +49,15 @@ final class LootPlacementScreen extends MusicFormScreen {
     }
 
     @Override
-    protected void drawForm(net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my) {
+    protected void drawForm(net.minecraft.client.gui.GuiGraphics g, int mx, int my) {
         int x = fieldX(), y = panelY() + 26, w = fieldW(), nw = (w - 16) / 3;
-        g.text(font, fit(original.table, w), x, y + 5, MusicScreenStyle.ACCENT, false);
-        g.text(font, text("weight"), x, y + 56, MusicScreenStyle.MUTED, true);
-        g.text(font, text("minimum"), x + nw + 8, y + 56, MusicScreenStyle.MUTED, true);
-        g.text(font, text("maximum"), x + (nw + 8) * 2, y + 56, MusicScreenStyle.MUTED, true);
+        g.drawString(font, fit(original.table, w), x, y + 5, MusicScreenStyle.ACCENT, false);
+        g.drawString(font, text("weight"), x, y + 56, MusicScreenStyle.MUTED, true);
+        g.drawString(font, text("minimum"), x + nw + 8, y + 56, MusicScreenStyle.MUTED, true);
+        g.drawString(font, text("maximum"), x + (nw + 8) * 2, y + 56, MusicScreenStyle.MUTED, true);
         int lineY = y + 99;
         for (var line : font.split(text("placement_hint"), w)) {
-            g.text(font, line, x, lineY, MusicScreenStyle.MUTED, false);
+            g.drawString(font, line, x, lineY, MusicScreenStyle.MUTED, false);
             lineY += 10;
         }
     }
@@ -85,10 +85,10 @@ final class LootPlacementScreen extends MusicFormScreen {
             original.min_count = b;
             original.max_count = c;
             original.enabled = enabled;
-            minecraft.gui.setScreen(parent);
+            minecraft.setScreen(parent);
         } catch (IllegalArgumentException ex) {
             error = text("invalid_numbers").getString();
-            minecraft.gui.setScreen(this);
+            minecraft.setScreen(this);
         }
     }
 
@@ -98,10 +98,10 @@ final class LootPlacementScreen extends MusicFormScreen {
     }
 
     private void cancelForm() {
-        if (initial.equals(state())) minecraft.gui.setScreen(parent);
+        if (initial.equals(state())) minecraft.setScreen(parent);
         else
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     MusicConfirmationScreen.unsaved(
-                            this, this::applyAndClose, () -> minecraft.gui.setScreen(parent)));
+                            this, this::applyAndClose, () -> minecraft.setScreen(parent)));
     }
 }

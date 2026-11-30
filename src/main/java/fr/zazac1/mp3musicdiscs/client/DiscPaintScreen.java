@@ -5,7 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscPixels;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -136,7 +136,7 @@ final class DiscPaintScreen extends MusicScreen {
                         110,
                         wSide,
                         () ->
-                                minecraft.gui.setScreen(
+                                minecraft.setScreen(
                                         new DiscColourScreen(this, colour, next -> colour = next)));
         colourButton.setTooltip(Tooltip.create(text("paint.colour_hint")));
         int tile = wSide / 8;
@@ -162,7 +162,7 @@ final class DiscPaintScreen extends MusicScreen {
             addRenderableOnly((g, mx, my, d) -> {
                 g.nextStratum();
                 g.fill(bx + 3, by + 3, bx + tile - 5, by + 13, value);
-                if (colour == value) g.outline(bx, by, tile - 2, 16, MusicScreenStyle.ACCENT);
+                if (colour == value) g.renderOutline(bx, by, tile - 2, 16, MusicScreenStyle.ACCENT);
             });
         }
         Button reset =
@@ -233,11 +233,11 @@ final class DiscPaintScreen extends MusicScreen {
         updateActions();
     }
 
-    private void drawWorkspace(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    private void drawWorkspace(GuiGraphics g, int mx, int my, float delta) {
         heading(g);
         MusicScreenStyle.panel(g, 8, 58, sideX() - 8, height - 36);
         MusicScreenStyle.panel(g, sideX(), 58, width - 8, height - 36);
-        g.text(font, text("paint.canvas"), 14, 64, MusicScreenStyle.ACCENT, false);
+        g.drawString(font, text("paint.canvas"), 14, 64, MusicScreenStyle.ACCENT, false);
         int x = boardX(), y = boardY(), cell = cell(), size = boardSize();
         for (int py = 0; py < 16; py++)
             for (int px = 0; px < 16; px++) {
@@ -253,16 +253,16 @@ final class DiscPaintScreen extends MusicScreen {
             }
         if (grid)
             for (int n = 1; n < 16; n++) {
-                g.verticalLine(x + n * cell, y, y + size - 1, 0x55333333);
-                g.horizontalLine(x, x + size - 1, y + n * cell, 0x55333333);
+                g.vLine(x + n * cell, y, y + size - 1, 0x55333333);
+                g.hLine(x, x + size - 1, y + n * cell, 0x55333333);
             }
-        g.outline(x - 1, y - 1, size + 2, size + 2, MusicScreenStyle.BORDER);
+        g.renderOutline(x - 1, y - 1, size + 2, size + 2, MusicScreenStyle.BORDER);
         if (inside(mx, my, x, y, size, size))
-            g.outline(
+            g.renderOutline(
                     x + (mx - x) / cell * cell, y + (my - y) / cell * cell, cell, cell, 0xFFFFFFFF);
 
         if (height >= 320) {
-            g.text(
+            g.drawString(
                     font,
                     text("paint.in_game"),
                     sideX() + 8,
@@ -270,7 +270,7 @@ final class DiscPaintScreen extends MusicScreen {
                     MusicScreenStyle.MUTED,
                     false);
             int previewX = sideX() + (sideW() - 16) / 2;
-            if (!preview.isEmpty()) g.item(preview, previewX, height - 84);
+            if (!preview.isEmpty()) g.renderItem(preview, previewX, height - 84);
             else DiscPreview.draw(g, previewX, height - 84, 16, previewAppearance);
         }
     }
@@ -371,17 +371,17 @@ final class DiscPaintScreen extends MusicScreen {
     private void apply() {
         canvas.end();
         target.pixels = canvas.copy();
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 
     @Override
     public void onClose() {
         canvas.end();
         drawing = false;
-        if (Arrays.equals(initial, canvas.copy())) minecraft.gui.setScreen(parent);
+        if (Arrays.equals(initial, canvas.copy())) minecraft.setScreen(parent);
         else
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     MusicConfirmationScreen.unsaved(
-                            this, this::apply, () -> minecraft.gui.setScreen(parent)));
+                            this, this::apply, () -> minecraft.setScreen(parent)));
     }
 }

@@ -1,6 +1,6 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 
 /** Scrollbar geometry copied from Custom Recipes' list screens. */
 final class RecipeStyleScrollBar {
@@ -10,7 +10,7 @@ final class RecipeStyleScrollBar {
     private static final int TRACK_COLOR = 0xFF5A5A5A;
 
     static void draw(
-            GuiGraphicsExtractor context,
+            GuiGraphics context,
             int x,
             int top,
             int height,
@@ -20,7 +20,7 @@ final class RecipeStyleScrollBar {
         if (maxScroll <= 0 || height <= THUMB_HEIGHT) return;
         int thumbY = top + (height - THUMB_HEIGHT) * scroll / maxScroll;
         context.fill(x, top, x + TRACK_WIDTH, top + height, 0xFF202A32);
-        context.outline(x, top, TRACK_WIDTH, height, TRACK_COLOR);
+        context.renderOutline(x, top, TRACK_WIDTH, height, TRACK_COLOR);
         MusicSprites.draw(
                 context,
                 dragging ? MusicSprites.SCROLLER_ACTIVE : MusicSprites.SCROLLER_IDLE,

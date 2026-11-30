@@ -1,6 +1,6 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 
 /** A server save is complete only after its result and authoritative catalogue arrive. */
@@ -21,8 +21,8 @@ final class RemoteOperationScreen extends MusicScreen {
         back.active = operation.answered && !operation.success;
     }
 
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        super.extractRenderState(g, mx, my, delta);
+    public void render(GuiGraphics g, int mx, int my, float delta) {
+        super.render(g, mx, my, delta);
         heading(g);
         String message =
                 operation.answered && !operation.success
@@ -40,7 +40,7 @@ final class RemoteOperationScreen extends MusicScreen {
                 font.split(
                         net.minecraft.network.chat.Component.literal(message),
                         Math.min(360, width - 32))) {
-            g.centeredText(
+            g.drawCenteredString(
                     font,
                     line,
                     width / 2,

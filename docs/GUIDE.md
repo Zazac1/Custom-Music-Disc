@@ -1,4 +1,6 @@
-# Custom Music Disc — Fabric 26.3 guide
+# Custom Music Disc — Fabric 1.21.11 guide
+
+See [the current port report](../validation/PORTING.md) for this branch. Older release reports and screenshot scripts describe their original 26.3 environment.
 
 ## Editing discs
 
@@ -32,7 +34,7 @@ The visible product is **Custom Music Disc**. The internal Fabric identifier, re
 
 ## Development setup
 
-Install JDK 25 and run `./gradlew.bat build`. The bundled `libs/jlayer-1.0.1.jar` must remain available. Generated runtime profiles, caches, captured evidence and build outputs are ignored by Git.
+Install JDK 25 for Gradle/Loom and a JDK 21 compilation toolchain, then run `./gradlew.bat build`. Minecraft itself uses Java 21. The bundled `libs/jlayer-1.0.1.jar` must remain available. Generated runtime profiles, caches, captured evidence and build outputs are ignored by Git.
 
 ## Validation
 

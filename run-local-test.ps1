@@ -1,8 +1,12 @@
-param([switch]$PrepareAssetsOnly)
+param([switch]$PrepareAssetsOnly, [switch]$Offline)
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location -LiteralPath $projectRoot
+$minecraftVersion = ((Get-Content -LiteralPath (Join-Path $projectRoot 'gradle.properties') | Where-Object { $_ -match '^minecraft_version=' }) -split '=', 2)[1].Trim()
+$wrapperProperties = Get-Content -LiteralPath (Join-Path $projectRoot 'gradle/wrapper/gradle-wrapper.properties') -Raw
+$gradleVersion = [regex]::Match($wrapperProperties, 'gradle-([0-9.]+)-bin\.zip').Groups[1].Value
+if (-not $gradleVersion) { throw 'Version Gradle introuvable dans le wrapper.' }
 
 $javaRoots = @('C:\Program Files\Eclipse Adoptium', 'C:\Program Files\Java')
 $javaHome = @(
@@ -24,15 +28,19 @@ $env:JAVA_HOME = $javaHome
 # avoids a locked shared wrapper cache preventing the launcher from starting.
 $projectGradleCache = Join-Path $projectRoot '.gradle-user'
 function Test-GradleCache([string]$cache) {
-    return Test-Path -LiteralPath (Join-Path $cache 'wrapper\dists\gradle-9.5.1-bin\iq79hdu3mqx29lgffhp8bfmx\gradle-9.5.1\bin\gradle.bat')
+    $distributionRoot = Join-Path $cache "wrapper/dists/gradle-$gradleVersion-bin"
+    if (-not (Test-Path -LiteralPath $distributionRoot)) { return $false }
+    return [bool](Get-ChildItem -LiteralPath $distributionRoot -Directory | Where-Object {
+        Test-Path -LiteralPath (Join-Path $_.FullName "gradle-$gradleVersion/bin/gradle.bat")
+    })
 }
 $env:GRADLE_USER_HOME = $projectGradleCache
 if (-not (Test-GradleCache $projectGradleCache)) {
-    Write-Warning 'Cache Gradle 9.5.1 absent : une connexion Internet sera nécessaire au premier lancement.'
+    Write-Warning "Cache Gradle $gradleVersion absent : une connexion Internet sera nécessaire au premier lancement."
 }
 
 # Loom needs the same hashed assets as the Minecraft Launcher. Reuse whichever
-# local cache already contains 26.3 instead of trying to contact Mojang.
+# local cache already contains this target version before contacting Mojang.
 function Sync-LauncherAssetsToLoom {
     $assetSources = @(
         (Join-Path $env:APPDATA '.minecraft\assets'),
@@ -41,7 +49,7 @@ function Sync-LauncherAssetsToLoom {
     $sourceAssets = $null
     $index = $null
     foreach ($candidate in $assetSources) {
-        $found = Get-ChildItem -LiteralPath (Join-Path $candidate 'indexes') -Filter '26.3-*.json' -File -ErrorAction SilentlyContinue |
+        $found = Get-ChildItem -LiteralPath (Join-Path $candidate 'indexes') -Filter ($minecraftVersion + '-*.json') -File -ErrorAction SilentlyContinue |
             Sort-Object Name -Descending | Select-Object -First 1
         if ($null -ne $found) {
             $sourceAssets = $candidate
@@ -50,7 +58,7 @@ function Sync-LauncherAssetsToLoom {
         }
     }
     if ($null -eq $index) {
-        Write-Warning 'Assets 26.3 absents des caches locaux : Gradle les téléchargera au premier lancement.'
+        Write-Warning "Assets $minecraftVersion absents des caches locaux : Gradle les téléchargera au premier lancement."
         return $false
     }
 
@@ -77,13 +85,14 @@ function Sync-LauncherAssetsToLoom {
         Copy-Item -LiteralPath $source -Destination $destination
         $copied++
     }
-    Write-Host "Assets 26.3 synchronisés depuis $sourceAssets : $copied fichier(s) ajouté(s)."
+    Write-Host "Assets $minecraftVersion synchronisés depuis $sourceAssets : $copied fichier(s) ajouté(s)."
     return $true
 }
 
 $assetsCached = Sync-LauncherAssetsToLoom
 if ($PrepareAssetsOnly) { return }
-$offlineOption = if ($assetsCached) { '--offline' } else { '' }
+# Cached assets alone do not prove that Gradle dependencies are available offline.
+$offlineOption = if ($Offline) { '--offline' } else { '' }
 
 $serverPidFile = Join-Path $projectRoot 'run-server\.mp3musicdiscs-server-launcher.json'
 $worldLock = Join-Path $projectRoot 'run-server\world\session.lock'

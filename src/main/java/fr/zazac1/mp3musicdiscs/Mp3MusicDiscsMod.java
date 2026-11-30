@@ -5,7 +5,7 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
@@ -42,9 +42,9 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        PayloadTypeRegistry.serverboundPlay()
+        PayloadTypeRegistry.playC2S()
                 .register(DiscSelectionPayload.TYPE, DiscSelectionPayload.CODEC);
-        PayloadTypeRegistry.clientboundPlay()
+        PayloadTypeRegistry.playS2C()
                 .register(OpenMusicScreenPayload.TYPE, OpenMusicScreenPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(
                 DiscSelectionPayload.TYPE,
@@ -60,7 +60,7 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
                             .ifPresent(disc ->
                                     context.player().setItemInHand(hand, DiscStacks.create(disc)));
                 });
-        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES)
                 .register(entries -> {
                     entries.accept(EMPTY_MUSIC_DISC);
                     for (DiscDefinition disc : DiscLibrary.get())

@@ -1,7 +1,6 @@
 package fr.zazac1.mp3musicdiscs;
 
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
@@ -10,8 +9,8 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetCustomDataFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.ints.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
 
 /** Applies exactly the GUI-selected placements; no vanilla table name is hard-coded. */
 public final class LootInjection {
@@ -22,7 +21,7 @@ public final class LootInjection {
             Identifier table = key.identifier();
             // Like Custom Loot Tables, weights compete inside one pool. A separate pool for
             // each disc would guarantee every disc and make their weights ineffective.
-            var pool = LootPool.lootPool().setRolls(Holder.direct(new ConstantValue(1)));
+            var pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
             boolean hasEntries = false;
             for (DiscDefinition disc : DiscLibrary.get()) {
                 for (DiscDefinition.LootPlacement placement : disc.loot) {
@@ -41,14 +40,8 @@ public final class LootInjection {
                     int minimum = Math.clamp(placement.min_count, 1, 64);
                     int maximum = Math.clamp(placement.max_count, minimum, 64);
                     if (minimum != 1 || maximum != 1) {
-                        var count =
-                                new UniformGenerator(
-                                        Holder.direct(new ConstantValue(minimum)),
-                                        Holder.direct(new ConstantValue(maximum)));
-                        entry.apply(
-                                Holder.direct(
-                                        SetItemCountFunction.setCount(Holder.direct(count))
-                                                .build()));
+                        entry.apply(SetItemCountFunction.setCount(
+                                UniformGenerator.between(minimum, maximum)));
                     }
                     pool.add(entry);
                     hasEntries = true;

@@ -5,7 +5,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
@@ -235,16 +235,16 @@ abstract class DiscListScreen extends MusicScreen {
         updateRows();
     }
 
-    private void drawList(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    private void drawList(GuiGraphics g, int mx, int my, float delta) {
         scroll = Math.max(0, Math.min(scroll, maxScroll()));
         if (target() != null) DiscTargetBadge.draw(g, minecraft, target(), target().displayName());
         else {
             g.fill(8, 2, 34, 28, 0xFF535353);
             MusicSprites.draw(g, MusicSprites.DISC, 13, 7, 16, 16);
-            g.text(font, fit(title.getString(), width - 185), 40, 10, MusicScreenStyle.INK, false);
+            g.drawString(font, fit(title.getString(), width - 185), 40, 10, MusicScreenStyle.INK, false);
         }
         String found = text("disc_count", rows().size()).getString();
-        g.text(
+        g.drawString(
                 font,
                 found,
                 Math.max(40, width - 8 - font.width(found)),
@@ -252,7 +252,7 @@ abstract class DiscListScreen extends MusicScreen {
                 MusicScreenStyle.ACCENT,
                 false);
         g.fill(8, 30, width - 8, 48, 0xFF000000);
-        g.outline(8, 30, width - 16, 18, MusicScreenStyle.BORDER);
+        g.renderOutline(8, 30, width - 16, 18, MusicScreenStyle.BORDER);
         MusicScreenStyle.tablePanel(g, 8, HEADER, width - 8, rowsBottom());
         g.fill(9, HEADER + 1, width - 9, TOP, 0xAA202A24);
         for (int x :
@@ -264,29 +264,29 @@ abstract class DiscListScreen extends MusicScreen {
                     picker ? tableRight() : deleteX() - 4
                 })
             if (x > 8 && x < tableRight())
-                g.verticalLine(x, HEADER + 1, rowsBottom() - 2, MusicScreenStyle.DIVIDER);
-        g.horizontalLine(8, tableRight() - 1, TOP, MusicScreenStyle.BORDER);
-        g.centeredText(
+                g.vLine(x, HEADER + 1, rowsBottom() - 2, MusicScreenStyle.DIVIDER);
+        g.hLine(8, tableRight() - 1, TOP, MusicScreenStyle.BORDER);
+        g.drawCenteredString(
                 font,
                 text("disc_column"),
                 (8 + iconRight()) / 2,
                 HEADER + 4,
                 MusicScreenStyle.MUTED);
-        g.centeredText(
+        g.drawCenteredString(
                 font,
                 text("audio_column"),
                 (iconRight() + statusRight()) / 2,
                 HEADER + 4,
                 MusicScreenStyle.MUTED);
         if (!compact())
-            g.centeredText(
+            g.drawCenteredString(
                     font,
                     text("texture_column"),
                     (statusRight() + patternRight()) / 2,
                     HEADER + 4,
                     MusicScreenStyle.MUTED);
         label(g, "disc_title", patternRight() + 5, HEADER + 4);
-        g.centeredText(
+        g.drawCenteredString(
                 font,
                 text(picker ? "select" : "actions"),
                 (actionX() + (picker ? tableRight() : deleteX() - 4)) / 2,
@@ -302,7 +302,7 @@ abstract class DiscListScreen extends MusicScreen {
             if (hover) colour |= 0x22000000;
             g.fillGradient(
                     9, y, tableRight() - 1, y + ROW, colour, (colour & 0xFFFFFF) | 0x18000000);
-            if (selected) g.outline(9, y, width - 18, ROW, 0xFFFFFFFF);
+            if (selected) g.renderOutline(9, y, width - 18, ROW, 0xFFFFFFFF);
             DiscPreview.draw(g, 8 + (iconRight() - 8 - 16) / 2, y + 3, 16, disc.appearance);
             boolean ready =
                     !disc.source_mp3.isBlank() && !disc.audio_status.equals("import_failed");
@@ -314,7 +314,7 @@ abstract class DiscListScreen extends MusicScreen {
                     18,
                     18);
             if (!compact())
-                g.centeredText(
+                g.drawCenteredString(
                         font,
                         fit(
                                 text(disc.appearance.pixels == null
@@ -325,7 +325,7 @@ abstract class DiscListScreen extends MusicScreen {
                         (statusRight() + patternRight()) / 2,
                         y + 7,
                         MusicScreenStyle.INK);
-            g.text(
+            g.drawString(
                     font,
                     fit(disc.name, scrollbarX() - patternRight() - 10),
                     patternRight() + 5,
@@ -345,7 +345,7 @@ abstract class DiscListScreen extends MusicScreen {
         RecipeStyleScrollBar.draw(
                 g, scrollbarX(), TOP + 1, rowsBottom() - TOP - 2, scroll, maxScroll(), dragging);
         if (entries.isEmpty())
-            g.centeredText(
+            g.drawCenteredString(
                     font,
                     text(library().isEmpty() ? "empty" : "no_discs"),
                     width / 2,
@@ -355,17 +355,17 @@ abstract class DiscListScreen extends MusicScreen {
         if (disc != null) {
             int y = detailsY();
             MusicScreenStyle.tablePanel(g, 8, y, width - 8, height - 34);
-            g.text(font, text("disc_details"), 14, y + 7, MusicScreenStyle.ACCENT, false);
+            g.drawString(font, text("disc_details"), 14, y + 7, MusicScreenStyle.ACCENT, false);
             DiscPreview.draw(g, 16, y + 30, 32, disc.appearance);
-            g.text(font, fit(disc.name, width - 80), 58, y + 30, 0xFFFFEE88, false);
-            g.text(
+            g.drawString(font, fit(disc.name, width - 80), 58, y + 30, 0xFFFFEE88, false);
+            g.drawString(
                     font,
                     fit(disc.description, width - 80),
                     58,
                     y + 44,
                     MusicScreenStyle.MUTED,
                     false);
-            g.text(
+            g.drawString(
                     font,
                     fit(text("audio." + disc.audio_status).getString(), width - 80),
                     58,
@@ -376,7 +376,7 @@ abstract class DiscListScreen extends MusicScreen {
                 tooltip(g, disc.audio_error, mx, my);
         }
         if (!error.isBlank())
-            g.centeredText(
+            g.drawCenteredString(
                     font, fit(error, width - 32), width / 2, errorY(), MusicScreenStyle.DANGER);
     }
 
