@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-30",
+  "project_id": "Lpon90Qx",
+  "project_url": "https://modrinth.com/mod/custom-music-disc-cmd",
+  "project_status": "approved",
+  "version_id": "yNFWzl8I",
+  "version_number": "1.1.0+26.3",
+  "version_type": "release",
+  "version_status": "listed",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/yNFWzl8I",
+  "removed_modrinth_versions": [
+    {
+      "id": "ivX7Mt80",
+      "version": "1.0.0-alpha.1+26.3"
+    },
+    {
+      "id": "vsPzeZGb",
+      "version": "1.0.0-alpha"
+    }
+  ],
+  "only_one_modrinth_version": true,
+  "source_commit": "c2b99f51a72aa574a5e42fc48bd2fab4a0057587",
+  "source_tag": "v1.1.0+26.3",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.0%2B26.3",
+  "github_prerelease": false,
+  "file": "custommusicdisc-1.1.0+26.3.jar",
+  "bytes": 410984,
+  "sha256": "f1173a598970566c93413a129479ac9303da8f76bf86fe75cbfdc39a425f3ca3",
+  "sha512": "866f81bef73100567387d796e58f55d1ef17c21397df40b156e62856e7ce360ffa930f24cace366191c2b4f7677a0bb183e35547cb9546a079018341a8372c58",
+  "download_verified_from_both_platforms": true,
+  "gallery_images": 6,
+  "junit_tests": 23,
+  "release_brand_screenshots": 3
+}
