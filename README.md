@@ -8,13 +8,17 @@ Custom Music Disc provides a visual disc editor, a 16×16 texture painter, a Glo
 
 [Download on Modrinth](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/docs/GUIDE.md)
 
-## Supported development branch
+## Published versions
 
-| Loader | Minecraft | Source |
-| --- | --- | --- |
-| Fabric | 26.3 | [fabric/26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3) |
+| Loader | Minecraft | Java | Source | Download |
+| --- | --- | --- | --- | --- |
+| Fabric | 26.3 | 25 | [fabric/26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/l550ruZ3) |
+| Fabric | 26.2 | 25 | [fabric/26.2](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.2) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/pxh5VXbN) |
+| Fabric | 1.21.11 | 21 | [fabric/1.21.11](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.11) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/vn5sXu4y) |
+| Fabric | 1.21.1 | 21 | [fabric/1.21.1](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.1) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/ov6T5PHq) |
+| NeoForge | 1.21.1 | 21 | [neoforge/1.21.1](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/1.21.1) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/o892IHxn) |
 
-Requires Fabric API. Mod Menu is optional. From 1.1.1, multiplayer includes synchronized catalogues/audio, operator editing, positional jukebox playback and portable configuration backups. Install the mod on both server and clients.
+Fabric builds require Fabric API; Mod Menu is optional. NeoForge 1.21.1 requires NeoForge 21.1.235 or later. Multiplayer includes synchronized catalogues/audio, operator editing, positional jukebox playback and portable configuration backups. Install the matching Minecraft/loader build on both server and clients.
 
 See the [full feature overview and build instructions](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3#custom-music-disc).
 
