@@ -62,3 +62,8 @@ python validation/Verify-Port.py
 Le script de synthèse nécessite Pillow. Les scripts de test audio utilisent FFmpeg local pour produire leurs échantillons, sans le rendre obligatoire pour les joueurs. Exécuter les préparations Gradle avant les essais Minecraft : les fichiers de mappings peuvent être verrouillés sous Windows pendant une partie.
 
 Portée : Windows, serveur local et deux clients séparés. Les tests ne couvrent pas tous les menus, systèmes, modpacks ou fichiers MP3 possibles. Aucune release GitHub ou Modrinth n'a été créée pour ce portage.
+
+
+## Publication du 30 novembre 2026
+
+Release normale publiée sur [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/vn5sXu4y) et [GitHub](https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.2%2B1.21.11). Les deux téléchargements sont identiques au JAR validé. Le statut Modrinth est `listed`. Preuve : [PORTING-PUBLICATION.json](PORTING-PUBLICATION.json). Les résultats et notes de préparation ci-dessus restent datés.
