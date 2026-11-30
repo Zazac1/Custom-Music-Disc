@@ -18,7 +18,7 @@ Custom Music Disc brings your music collection into Minecraft with an in-game di
 - Copy discs between the Global Library and a world.
 - Automatically copy selected global discs into local worlds with **All worlds**.
 - Configure individual discs to appear in selected loaded loot tables.
-- Open the editor from the title screen, the single-player pause menu, Mod Menu (Fabric), or the Mods screen (NeoForge).
+- Open the editor from the title screen, the single-player pause menu, Mod Menu (Fabric), or the Mods screen (NeoForge/Forge).
 - Keep shortcut buttons aligned above Custom Recipe and Custom Loot Tables when installed together.
 - Edit dedicated-server discs as an operator, with synchronized catalogues, textures and MP3 audio.
 - Hear positional jukebox audio together, including multiple jukeboxes and listeners arriving mid-track.
@@ -62,8 +62,8 @@ Choose from the loot tables loaded by Minecraft and active datapacks, search for
 
 ## 🎮 Getting started
 
-1. Install the build for your Minecraft version and loader. **Fabric API** is required for Fabric builds; **Mod Menu** is optional. NeoForge builds require **NeoForge 21.1.235 or later**.
-2. Open the **CMD** button on the title screen or the single-player pause menu, or open the configuration from Mod Menu (Fabric) or the Mods screen (NeoForge).
+1. Install the build for your Minecraft version and loader. **Fabric API** is required for Fabric builds; **Mod Menu** is optional on Fabric. NeoForge 1.21.1 requires **NeoForge 21.1.235 or later**; Forge 1.20.1 requires **Forge 47.4.10 or later**.
+2. Open the **CMD** button on the title screen or the single-player pause menu, or open the configuration from Mod Menu (Fabric) or the Mods screen (NeoForge/Forge).
 3. Choose the Global Library or the world you want to edit.
 4. Import an MP3 using its full local file path.
 5. Rename the disc, paint its texture and save it.
@@ -82,6 +82,7 @@ Published **1.1.2** builds (choose the matching Minecraft version and loader):
 | 1.21.11 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/vn5sXu4y) |
 | 1.21.1 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/ov6T5PHq) |
 | 1.21.1 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/o892IHxn) |
+| 1.20.1 | Forge | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/mnn30feT) |
 
 For multiplayer, install the matching Minecraft/loader build on **both the server and every client**. Operators open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
