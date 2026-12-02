@@ -6,7 +6,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.*;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -208,7 +207,7 @@ public final class MusicServerNetwork {
                     if (peer.outgoing.size() >= 5) throw new IllegalArgumentException("Busy");
                     if (!peer.busy.isBlank()) throw new IllegalArgumentException("Busy");
                     var snapshot = DiscShare.oneLibrary(DiscLibrary.get());
-                    var server = player.level().getServer();
+                    var server = player.level.getServer();
                     peer.busy = request;
                     INSPECTOR.execute(() -> {
                         Path file = null;
@@ -359,7 +358,7 @@ public final class MusicServerNetwork {
                     Files.copy(file, staged, StandardCopyOption.REPLACE_EXISTING);
                     String world = WorldDiscAssignments.activeWorldId();
                     long revision = DiscLibrary.config().revision;
-                    var server = player.level().getServer();
+                    var server = player.level.getServer();
                     String request = chunk.transfer();
                     peer.busy = request;
                     INSPECTOR.execute(() -> {
@@ -505,7 +504,7 @@ public final class MusicServerNetwork {
                     target.addAll(replacement);
                 });
         if (saved) {
-            refreshInventories(player.level().getServer());
+            refreshInventories(player.level.getServer());
             WorldDiscAssignments.reload();
             sendCatalog(player, false);
         }
@@ -525,7 +524,7 @@ public final class MusicServerNetwork {
         if (DiscLibrary.find(id) != null) throw new IllegalArgumentException("ID collision");
         String world = WorldDiscAssignments.activeWorldId();
         long revision = DiscLibrary.config().revision;
-        var server = player.level().getServer();
+        var server = player.level.getServer();
         Path staged = Files.createTempFile(DiscLibrary.audioDirectory(), "audio-upload-", ".part");
         Files.copy(file, staged, StandardCopyOption.REPLACE_EXISTING);
         peer.busy = request;
@@ -589,8 +588,7 @@ public final class MusicServerNetwork {
     }
 
     private static MusicCatalog catalogFor(ServerPlayer player, List<DiscDefinition> discs) {
-        List<String> tables = player.level().getServer().getLootData()
-                .getKeys(net.minecraft.world.level.storage.loot.LootDataType.TABLE).stream().map(Object::toString).sorted().toList();
+        List<String> tables = player.level.getServer().getLootTables().getIds().stream().map(Object::toString).sorted().toList();
         return new MusicCatalog(
                 WorldDiscAssignments.activeWorldId(),
                 WorldDiscAssignments.activeWorldName(),

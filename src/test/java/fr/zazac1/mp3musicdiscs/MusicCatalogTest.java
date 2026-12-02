@@ -8,7 +8,7 @@ import java.util.List;
 
 class MusicCatalogTest {
     @Test
-    void publicCatalogueNeverSerializesPrivateSourcePaths() {
+    void publicCatalogueRoundTripsWithoutPrivateSourcePaths() {
         var d = new DiscDefinition();
         d.source_mp3 = "C:/private/server/music.mp3";
         d.audio_ogg = "C:/private/server/music.ogg";
@@ -25,6 +25,13 @@ class MusicCatalogTest {
         assertFalse(json.contains("private"));
         assertFalse(json.contains("source_mp3"));
         assertTrue(catalogue.fitsProtocol());
+        var decoded = MusicProtocol.JSON.fromJson(json, MusicCatalog.class);
+        assertEquals("world", decoded.worldId());
+        assertEquals("World", decoded.worldName());
+        assertEquals(1, decoded.revision());
+        assertTrue(decoded.canManage());
+        assertEquals(d.id, decoded.discs().get(0).id());
+        assertEquals(catalogue.lootTables(), decoded.lootTables());
     }
 
     @Test

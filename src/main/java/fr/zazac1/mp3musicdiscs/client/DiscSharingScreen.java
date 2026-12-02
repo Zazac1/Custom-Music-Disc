@@ -2,7 +2,7 @@ package fr.zazac1.mp3musicdiscs.client;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.minecraft.client.gui.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 
 import java.nio.file.Path;

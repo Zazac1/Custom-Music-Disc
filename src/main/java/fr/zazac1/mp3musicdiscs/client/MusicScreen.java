@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 

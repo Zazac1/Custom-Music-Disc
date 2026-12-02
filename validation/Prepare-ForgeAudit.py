@@ -43,12 +43,17 @@ def prepare(companions=False,build=True):
  java=project/'src/main/java/fr/zazac1/qa/Bootstrap.java';java.parent.mkdir(parents=True,exist_ok=True)
  java.write_text('package fr.zazac1.qa; @net.minecraftforge.fml.common.Mod("cmd_qa_bootstrap") public final class Bootstrap {}',encoding='utf-8')
  meta=project/'src/main/resources/META-INF/mods.toml';meta.parent.mkdir(parents=True,exist_ok=True)
- meta.write_text('modLoader="javafml"\nloaderVersion="[47,)"\nlicense="MIT"\n[[mods]]\nmodId="cmd_qa_bootstrap"\nversion="1.0.0"\ndisplayName="Isolated audit launcher"\n',encoding='utf-8')
- (project/'src/main/resources/pack.mcmeta').write_text(json.dumps({'pack':{'pack_format':15,'description':'Isolated audit launcher resources'}}),encoding='utf-8')
+ meta.write_text('modLoader="javafml"\nloaderVersion="[43,)"\nlicense="MIT"\n[[mods]]\nmodId="cmd_qa_bootstrap"\nversion="1.0.0"\ndisplayName="Isolated audit launcher"\n',encoding='utf-8')
+ (project/'src/main/resources/pack.mcmeta').write_text(json.dumps({'pack':{'pack_format':9,'description':'Isolated audit launcher resources'}}),encoding='utf-8')
  release=ROOT/'build/libs'/('custommusicdisc-'+props()['mod_version']+'.jar')
+ import tomllib
+ with zipfile.ZipFile(release) as archive:
+  meta=tomllib.loads(archive.read('META-INF/mods.toml').decode())
+  assert next(d for d in meta['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='['+props()['minecraft_version']+']'
+
  args=[str(ROOT/'gradlew.bat'),'-p',str(project),'exportQaLaunch','-PqaLaunchFile=qa-launch-'+('companions' if companions else 'candidate')+'.json','-PqaDigest='+stage('custommusicdisc',release),'--no-daemon','--console=plain']
  if companions:
-  args+=['-PqaCompanions','-PqaLootDigest='+stage('customloottables',ROOT.parent.parent/'CustomLootTables/Forge_1.20.1/build/libs/customloottables-1.2.6+1.20.1.jar'),'-PqaRecipeDigest='+stage('customrecipe',ROOT.parent.parent/'CustomRecipies/Forge_1.20.1/build/libs/customrecipe-1.5.3+1.20.1.jar')]
+  args+=['-PqaCompanions','-PqaLootDigest='+stage('customloottables',ROOT.parent.parent/'CustomLootTables/Forge_1.19.2/build/libs/customloottables-1.2.6+1.19.2.jar'),'-PqaRecipeDigest='+stage('customrecipe',ROOT.parent.parent/'CustomRecipies/Forge_1.19.2/build/libs/customrecipe-1.5.4+1.19.2.jar')]
  subprocess.run(args,cwd=ROOT,check=True)
  launch=project/('qa-launch-'+('companions' if companions else 'candidate')+'.json')
  document=bundle(json.loads(launch.read_text(encoding='utf-8')))

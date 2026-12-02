@@ -6,8 +6,8 @@ import fr.zazac1.mp3musicdiscs.client.MusicDiscsScreen;
 
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.ModList;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
@@ -54,7 +54,8 @@ public abstract class TitleScreenMixin extends Screen {
                                 CompanionShortcutLayout.BUTTON_SIZE,
                                 CompanionShortcutLayout.BUTTON_SIZE)
                         .build());
-        addRenderableOnly((g, mx, my, delta) -> {
+        addRenderableOnly((pose, mx, my, delta) -> {
+            var g = new fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics(pose);
             g.pose().translate(0, 0, 1);
             g.blit(ICON, x + 2, y + 2, 0, 0, 16, 16, 16, 16);
         });

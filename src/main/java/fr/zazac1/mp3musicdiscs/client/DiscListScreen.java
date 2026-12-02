@@ -5,10 +5,10 @@ import com.mojang.blaze3d.platform.InputConstants;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.Tooltip;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
 import fr.zazac1.mp3musicdiscs.client.input.KeyEvent;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
@@ -141,7 +141,7 @@ abstract class DiscListScreen extends MusicScreen {
     protected void init() {
         controls.clear();
         dragging = false;
-        addRenderableOnly(this::drawList);
+        addLegacyRenderable(this::drawList);
         search = new EditBox(font, 8, 30, width - 36, 18, text("disc_search"));
         search.setHint(text("disc_search"));
         search.setValue(query);

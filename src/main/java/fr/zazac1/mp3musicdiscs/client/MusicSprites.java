@@ -1,6 +1,6 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.ResourceLocation;

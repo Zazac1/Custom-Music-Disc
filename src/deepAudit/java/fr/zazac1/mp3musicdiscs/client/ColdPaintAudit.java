@@ -4,10 +4,9 @@ import fr.zazac1.mp3musicdiscs.*;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.components.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
 import net.minecraft.client.gui.screens.TitleScreen;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.ItemStack;
 
 import java.nio.file.*;
@@ -42,9 +41,19 @@ public final class ColdPaintAudit  {
                 QaEvidence.record(
                         "custom-item-defaults-before-painter",
                         defaults.getItem() instanceof net.minecraft.world.item.RecordItem,
-                        "1.20.1 record defaults are available from bootstrap",
+                        "1.19.2 record defaults are available from bootstrap",
                         ((net.minecraft.world.item.RecordItem)defaults.getItem()).getSound());
                 var home = MusicDiscsScreen.fromModMenu(client.screen);
+                client.setScreen(home);
+                var fixture=new DiscDefinition();fixture.id="qa-double-click";fixture.name="Double-click fixture";
+                DiscLibrary.config().global_library.add(fixture);
+                var library=new DiscLibraryScreen(home);
+                client.setScreen(library);
+                ((net.minecraft.client.gui.screens.Screen)library).mouseClicked(100,79,0);
+                ((net.minecraft.client.gui.screens.Screen)library).mouseClicked(100,79,0);
+                QaEvidence.record("legacy-native-double-click-opens-editor",client.screen instanceof DiscEditorScreen,
+                        "Two native 1.19.2 clicks open the selected library disc",client.screen.getClass().getSimpleName());
+                DiscLibrary.config().global_library.remove(fixture);
                 client.setScreen(home);
                 var disc = new DiscDefinition();
                 target = disc.appearance;

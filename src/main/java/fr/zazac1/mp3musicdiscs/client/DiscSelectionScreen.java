@@ -4,7 +4,7 @@ import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscSelectionPayload;
 
 
-import net.minecraft.client.gui.components.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;

@@ -34,13 +34,15 @@ def evidence(folder, role, expected):
     with zipfile.ZipFile(source['path']) as original,zipfile.ZipFile(artifact['runtime_path']) as runtime:
         assert all(original.read(n)==runtime.read(n) for n in original.namelist() if n.endswith('.class'))
     assert hashlib.sha256(Path(artifact['runtime_path']).read_bytes()).hexdigest()==artifact['sha256']
+    log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
+    assert "Invalid sounds.json" not in log and "Invalid volume" not in log, role
     provenance.append({"run": role, "release_sha256": digest,
                        "runtime_sha256": artifact["sha256"], "transformed_release_sha256": source["sha256"]})
     return artifact
 
 
 candidate = ROOT / "validation/runtime/deep-server-candidate/evidence"
-counts = {"core": 46, "restart": 4, "corrupt": 4, "future": 4, "legacy": 4,
+counts = {"core": 48, "restart": 4, "corrupt": 4, "future": 4, "legacy": 4,
           "codec": 10, "storage-bounds": 6, "external-recovery": 7,
           "null-placement": 5, "null-table": 5, "network": 48}
 for mode, count in counts.items():
@@ -54,7 +56,7 @@ for mode in ["clt-append", "clt-replace", "clt-empty"]:
 screenshots = []
 for phase in ["patched", "companions"]:
     folder = ROOT / f"validation/runtime/issue-1/{phase}/evidence"
-    artifact = evidence(folder, "paint-" + phase, 11)
+    artifact = evidence(folder, "paint-" + phase, 12)
     capture = folder / "cold-painter.png"
     assert capture.stat().st_mtime >= artifact["started_at"]
     image = Image.open(capture).convert("RGB")
@@ -82,14 +84,14 @@ with zipfile.ZipFile(jar) as archive:
     import tomllib
     manifest = tomllib.loads(archive.read("META-INF/mods.toml").decode())
     assert manifest["mods"][0]["version"] == version
-    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[1.20.1,1.20.2)'
+    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[1.19.2]'
     assert not any("Audit" in name or "QaEvidence" in name for name in archive.namelist())
 result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
           "base": "1.1.2+26.3 / 2f4e908", "version": version,
           "loader": "Forge", "minecraft": props["minecraft_version"],
           "jar": jar.name, "bytes": jar.stat().st_size, "sha256": digest,
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
-          "cold_painter_checks": 22, "pre_join_painter_checks": 2,
+          "cold_painter_checks": 24, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
           "scope": "Windows localhost dedicated server and two native clients. ForgeGradle remaps the actual SRG release JAR into official development names. A test-only bundle adds helpers and fixture data while preserving every transformed production class byte; it is loaded from isolated mods folders. A separate normal installed-server smoke test loads the clean distributed SRG JAR. Not a claim of every menu, platform, modpack or MP3 format being tested.",
           "published": False}

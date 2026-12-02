@@ -21,6 +21,8 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
     if document.get("loader") in ("neoforge","forge"):
         flags=[flag for flag in flags if not flag.startswith(('-Xmx','-Xms'))]
         flags+=['-Xmx1G' if side=='client' else '-Xmx768M','-XX:StackShadowPages=32','-Dfile.encoding=UTF-8']
+    # ForgeGradle exports quoted legacy Windows JVM properties; subprocess quotes each argument itself.
+    flags = [flag[1:-1] if len(flag) >= 2 and flag.startswith('"') and flag.endswith('"') else flag for flag in flags]
     flags += [f"-Dcmd.qa.root={EVIDENCE}", f"-Dcmd.qa.role={role}", f"-Dcmd.qa.mode={mode}"]
     flags += [f"-D{k}={v}" for k,v in (properties or {}).items()]
     args = extra or []
@@ -97,7 +99,7 @@ def run_case(mode):
     rows = json.loads(report.read_text(encoding="utf-8"))
     print(mode, {state:sum(r["status"]==state for r in rows) for state in ["PASS","FAIL"]}, flush=True)
     if any(row["status"]=="FAIL" for row in rows): raise RuntimeError(f"{mode}: assertions failed; inspect evidence")
-    expected={"core":46,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
+    expected={"core":48,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
     count=7 if mode.startswith("audio-") else 5 if mode.startswith("clt-") else expected[mode]
     if len(rows)!=count: raise RuntimeError(f"{mode}: incomplete run ({len(rows)}/{count} checks); inspect server log")
 

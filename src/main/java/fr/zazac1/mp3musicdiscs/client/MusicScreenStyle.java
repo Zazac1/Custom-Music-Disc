@@ -1,6 +1,6 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
 
 /** Reference table colours from Custom Recipe and Custom Loot Tables. */
 final class MusicScreenStyle {

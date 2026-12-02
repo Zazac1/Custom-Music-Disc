@@ -4,7 +4,7 @@ import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
-import net.minecraft.client.gui.components.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
 import net.minecraft.network.chat.Component;
 
 import java.util.List;
@@ -70,7 +70,7 @@ final class DiscLibraryScreen extends DiscListScreen {
                         });
         export = button("export_library", width - 212, detailsY() + 4, 96, this::exportSelected);
         export.setTooltip(
-                net.minecraft.client.gui.components.Tooltip.create(text("export_library_tooltip")));
+                fr.zazac1.mp3musicdiscs.client.compat.Tooltip.create(text("export_library_tooltip")));
         updateActions();
         if (DiscLibrary.remoteEditing()) libraryAction.visible = libraryAction.active = false;
     }
@@ -142,7 +142,7 @@ final class DiscLibraryScreen extends DiscListScreen {
                             || !parent.target.isWorld()
                             || DiscLibrary.config().importable(parent.target.id()) > 0;
             libraryAction.setTooltip(
-                    net.minecraft.client.gui.components.Tooltip.create(
+                    fr.zazac1.mp3musicdiscs.client.compat.Tooltip.create(
                             libraryAction.active
                                     ? libraryAction.getMessage()
                                     : text("nothing_to_import")));

@@ -68,8 +68,7 @@ public final class DeepClientAudit  {
                         new TitleScreen(),
                         client,
                         ServerAddress.parseString(address),
-                        new ServerData("Owned local QA", address, false),
-                        false);
+                        new ServerData("Owned local QA", address, false));
                 connecting = true;
                 return;
             }
@@ -252,8 +251,7 @@ public final class DeepClientAudit  {
                                             DiscLibrary.get().get(0).appearance,
                                             DiscDefinition.Appearance.class)));
             case "command" ->
-                    client.getConnection()
-                            .sendCommand(
+                    client.player.commandUnsigned(
                                     action.has("command")
                                             ? action.get("command").getAsString()
                                             : "custommusicdisc");

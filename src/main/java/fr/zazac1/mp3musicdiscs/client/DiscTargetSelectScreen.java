@@ -5,9 +5,9 @@ import com.mojang.blaze3d.platform.NativeImage;
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.texture.DynamicTexture;

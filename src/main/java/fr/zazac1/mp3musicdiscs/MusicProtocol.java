@@ -20,7 +20,7 @@ public final class MusicProtocol {
     public static final int CHUNK_BYTES = 24 * 1024,
             MAX_DOCUMENT = 4 * 1024 * 1024,
             MAX_AUDIO = 64 * 1024 * 1024;
-    public static final Gson JSON = new Gson();
+    public static final Gson JSON = LegacyCatalogJson.create();
 
     public record Message(String json) implements PacketPayload {
         public static final Type<Message> TYPE =

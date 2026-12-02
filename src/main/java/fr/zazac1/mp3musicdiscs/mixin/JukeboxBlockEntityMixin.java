@@ -21,8 +21,8 @@ public abstract class JukeboxBlockEntityMixin {
         if (level instanceof ServerLevel server) ServerDiscPlayback.observe(server, pos, box);
     }
 
-    @Inject(method = "setItem", at = @At("TAIL"))
-    private void custommusicdisc$changed(int slot, ItemStack item, CallbackInfo ci) {
+    @Inject(method = "setRecord", at = @At("TAIL"))
+    private void custommusicdisc$changed(ItemStack item, CallbackInfo ci) {
         var box = (JukeboxBlockEntity) (Object) this;
         if (box.getLevel() instanceof ServerLevel level)
             ServerDiscPlayback.changed(level, box.getBlockPos(), box);

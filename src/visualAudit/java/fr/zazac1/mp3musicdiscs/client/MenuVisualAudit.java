@@ -247,7 +247,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         interactionChecks.add(name);
     }
 
-    private static void press(net.minecraft.client.gui.components.Button button) {
+    private static void press(fr.zazac1.mp3musicdiscs.client.compat.Button button) {
         button.onPress(
                 new net.minecraft.client.input.InputWithModifiers() {
                     public int input() {
@@ -260,18 +260,18 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 });
     }
 
-    private static List<net.minecraft.client.gui.components.Button> buttons(Screen screen) {
+    private static List<fr.zazac1.mp3musicdiscs.client.compat.Button> buttons(Screen screen) {
         return screen.children().stream()
-                .filter(net.minecraft.client.gui.components.Button.class::isInstance)
-                .map(net.minecraft.client.gui.components.Button.class::cast)
+                .filter(fr.zazac1.mp3musicdiscs.client.compat.Button.class::isInstance)
+                .map(fr.zazac1.mp3musicdiscs.client.compat.Button.class::cast)
                 .filter(w -> w.visible)
                 .toList();
     }
 
-    private static net.minecraft.client.gui.components.EditBox firstField(Screen screen) {
+    private static fr.zazac1.mp3musicdiscs.client.compat.EditBox firstField(Screen screen) {
         return screen.children().stream()
-                .filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
-                .map(net.minecraft.client.gui.components.EditBox.class::cast)
+                .filter(fr.zazac1.mp3musicdiscs.client.compat.EditBox.class::isInstance)
+                .map(fr.zazac1.mp3musicdiscs.client.compat.EditBox.class::cast)
                 .findFirst()
                 .orElseThrow();
     }
@@ -611,7 +611,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         }
     }
 
-    private static void click(Screen screen, net.minecraft.client.gui.components.Button button) {
+    private static void click(Screen screen, fr.zazac1.mp3musicdiscs.client.compat.Button button) {
         var e =
                 new net.minecraft.client.input.MouseButtonEvent(
                         button.getX() + button.getWidth() / 2,
@@ -660,7 +660,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                         throw new AssertionError("Icon/text exceeds native button");
                 }
                 if (current instanceof MusicConfirmationScreen
-                        && a instanceof net.minecraft.client.gui.components.Button
+                        && a instanceof fr.zazac1.mp3musicdiscs.client.compat.Button
                         && Minecraft.getInstance().font.width(a.getMessage()) > a.getWidth() - 8)
                     throw new AssertionError(
                             "Confirmation label clipped: " + a.getMessage().getString());
@@ -677,8 +677,8 @@ public final class MenuVisualAudit implements ClientModInitializer {
         if (name.equals("mp3-06-disc-editor") || name.equals("mp3-20-compact-editor")) {
             var fields =
                     current.children().stream()
-                            .filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
-                            .map(net.minecraft.client.gui.components.EditBox.class::cast)
+                            .filter(fr.zazac1.mp3musicdiscs.client.compat.EditBox.class::isInstance)
+                            .map(fr.zazac1.mp3musicdiscs.client.compat.EditBox.class::cast)
                             .toList();
             if (!fields.get(1).getHighlighted().isEmpty() || fields.get(1).getCursorPosition() != 0)
                 throw new AssertionError(

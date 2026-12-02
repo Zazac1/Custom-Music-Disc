@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 
 import java.util.function.IntConsumer;
@@ -61,8 +61,8 @@ final class DiscColourScreen extends MusicFormScreen {
                                     .bounds(bx, by, cell - 2, 26)
                                     .build());
             b.setTooltip(
-                    net.minecraft.client.gui.components.Tooltip.create(text("colour." + name)));
-            addRenderableOnly((g, mx, my, d) ->
+                    fr.zazac1.mp3musicdiscs.client.compat.Tooltip.create(text("colour." + name)));
+            addLegacyRenderable((g, mx, my, d) ->
                     g.fill(bx + 4, by + 4, bx + cell - 6, by + 22, 0xFF000000 | colour));
         }
         input = new EditBox(font, x, y + 82, w - 40, 20, text("hex_colour"));
@@ -90,7 +90,7 @@ final class DiscColourScreen extends MusicFormScreen {
     }
 
     @Override
-    protected void drawForm(net.minecraft.client.gui.GuiGraphics g, int mx, int my) {
+    protected void drawForm(fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics g, int mx, int my) {
         int x = fieldX(), y = panelY() + 34;
         g.drawString(font, text("hex_colour"), x, y + 71, MusicScreenStyle.MUTED, true);
         String value = hex.startsWith("#") ? hex.substring(1) : hex;

@@ -5,9 +5,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscPixels;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import fr.zazac1.mp3musicdiscs.client.input.KeyEvent;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
@@ -74,7 +74,7 @@ final class DiscPaintScreen extends MusicScreen {
         canvas.end();
         drawing = false;
         toolButtons.clear();
-        addRenderableOnly(this::drawWorkspace);
+        addLegacyRenderable(this::drawWorkspace);
         int w = Math.min(88, (width - 42) / 4), start = (width - (4 * w + 18)) / 2;
         int i = 0;
         for (DiscPaintCanvas.Tool value : DiscPaintCanvas.Tool.values()) {
@@ -159,7 +159,7 @@ final class DiscPaintScreen extends MusicScreen {
                     Tooltip.create(
                             net.minecraft.network.chat.Component.literal(
                                     String.format("#%06X", value & 0xFFFFFF))));
-            addRenderableOnly((g, mx, my, d) -> {
+            addLegacyRenderable((g, mx, my, d) -> {
                 g.pose().translate(0, 0, 1);
                 g.fill(bx + 3, by + 3, bx + tile - 5, by + 13, value);
                 if (colour == value) g.renderOutline(bx, by, tile - 2, 16, MusicScreenStyle.ACCENT);
@@ -197,7 +197,7 @@ final class DiscPaintScreen extends MusicScreen {
                 this::onClose);
         iconButton("apply", MusicSprites.ACCEPT, width / 2 + 4, height - 28, 100, 20, this::apply);
         changed();
-        addRenderableOnly((g, mx, my, d) -> {
+        addLegacyRenderable((g, mx, my, d) -> {
             g.pose().translate(0, 0, 1);
             g.fill(sideX() + 10, 115, sideX() + 24, 125, colour);
         });

@@ -129,14 +129,28 @@ public final class DiscStorage {
     }
 
     public static void move(Path source, Path destination) throws IOException {
-        try {
-            Files.move(
-                    source,
-                    destination,
-                    StandardCopyOption.REPLACE_EXISTING,
-                    StandardCopyOption.ATOMIC_MOVE);
-        } catch (AtomicMoveNotSupportedException ignored) {
-            Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING);
+        // Windows scanners can briefly deny rename even after our own stream is closed.
+        // Retry only access denial, keeping the previous destination intact on failure.
+        for (int attempt = 0; ; attempt++) {
+            try {
+                try {
+                    Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING,
+                            StandardCopyOption.ATOMIC_MOVE);
+                } catch (AtomicMoveNotSupportedException unsupported) {
+                    Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING);
+                }
+                return;
+            } catch (AccessDeniedException denied) {
+                if (attempt == 4) throw denied;
+                try {
+                    Thread.sleep(10L << attempt);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    var failure = new IOException("Interrupted while retrying configuration rename", denied);
+                    failure.addSuppressed(interrupted);
+                    throw failure;
+                }
+            }
         }
     }
 

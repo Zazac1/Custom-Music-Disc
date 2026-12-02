@@ -3,8 +3,8 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
@@ -86,7 +86,7 @@ public final class MusicDiscsScreen extends MusicScreen {
     protected void init() {
         int w = Math.min(260, width - 32), x = (width - w) / 2;
         int top = Math.max(36, (height - 168) / 2);
-        addRenderableOnly((g, mx, my, d) -> {
+        addLegacyRenderable((g, mx, my, d) -> {
             g.drawCenteredString(font, title, width / 2, top - 27, MusicScreenStyle.INK);
             if (!error.isBlank())
                 g.drawCenteredString(
@@ -144,7 +144,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                                 .createNarration(s -> text(label))
                                 .bounds(x, y, w, 28)
                                 .build());
-        addRenderableOnly((g, mx, my, d) -> {
+        addLegacyRenderable((g, mx, my, d) -> {
             g.pose().translate(0, 0, 1);
             if (icon == null) MusicSprites.draw(g, MusicSprites.DISC, x + 12, y + 6, 16, 16);
             else g.renderItem(MusicDisplayStacks.stack(icon), x + 12, y + 6);

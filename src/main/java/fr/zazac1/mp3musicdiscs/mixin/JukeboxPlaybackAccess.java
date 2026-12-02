@@ -7,5 +7,6 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface JukeboxPlaybackAccess {
  @Accessor("tickCount") long custommusicdisc$ticks();
  @Accessor("recordStartedTick") long custommusicdisc$start();
- @Invoker("stopPlaying") void custommusicdisc$stop();
+ @Accessor("isPlaying") boolean custommusicdisc$isPlaying();
+ @Accessor("isPlaying") void custommusicdisc$setPlaying(boolean value);
 }

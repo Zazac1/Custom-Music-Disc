@@ -3,7 +3,7 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 
-import net.minecraft.client.gui.components.EditBox;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 
 final class DiscEditorScreen extends MusicScreen {
@@ -38,7 +38,7 @@ final class DiscEditorScreen extends MusicScreen {
         int leftW = Math.max(112, Math.min(280, (width - 36) * 2 / 5));
         int right = x + leftW + 12, rightW = width - right - 12;
         int lootY = bottom - 28, paintY = allowLoot ? lootY - 26 : lootY;
-        addRenderableOnly((g, mx, my, d) -> {
+        addLegacyRenderable((g, mx, my, d) -> {
             heading(g);
             MusicScreenStyle.panel(g, x, top, x + leftW, bottom);
             MusicScreenStyle.panel(g, right, top, right + rightW, bottom);
