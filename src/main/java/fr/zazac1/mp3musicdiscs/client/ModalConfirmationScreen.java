@@ -62,7 +62,7 @@ abstract class ModalConfirmationScreen extends Screen {
     }
 
     protected void cancelModal() {
-        minecraft.gui.setScreen(returnScreen);
+        minecraft.setScreen(returnScreen);
     }
 
     static boolean isCancelKey(int keyCode) {

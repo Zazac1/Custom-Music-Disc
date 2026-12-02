@@ -28,8 +28,8 @@ public final class ColdPaintAudit {
         try {
             if (++ticks > 3000) throw new AssertionError("Cold painter watchdog");
             if (stage == 0) {
-                if (!(client.gui.screen() instanceof TitleScreen)
-                        || client.gui.overlay() != null
+                if (!(client.screen instanceof TitleScreen)
+                        || client.getOverlay() != null
                         || ++stable < 40) return;
                 client.options.guiScale().set(2);
                 client.resizeGui();
@@ -37,7 +37,7 @@ public final class ColdPaintAudit {
                         "fresh-title-without-world",
                         client.getConnection() == null && client.getSingleplayerServer() == null,
                         "No previous world or connection",
-                        client.gui.screen().getClass().getSimpleName());
+                        client.screen.getClass().getSimpleName());
                 var holder =
                         BuiltInRegistries.ITEM
                                 .get(
@@ -57,14 +57,14 @@ public final class ColdPaintAudit {
                         .equals(Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation());
                 QaEvidence.record("native-archive-chooser-binding", chooserFromRelease && chooserVersion != null && !chooserVersion.isBlank(),
                         "Bundled TinyFD Java and native libraries load without opening a dialog", chooserVersion);
-                var home = MusicDiscsScreen.fromModMenu(client.gui.screen());
-                client.gui.setScreen(home);
+                var home = MusicDiscsScreen.fromModMenu(client.screen);
+                client.setScreen(home);
                 var disc = new DiscDefinition();
                 target = disc.appearance;
                 var editor = new DiscEditorScreen(home, disc, true);
-                client.gui.setScreen(editor);
+                client.setScreen(editor);
                 press(editor, "paint.open");
-                painter = (DiscPaintScreen) client.gui.screen();
+                painter = (DiscPaintScreen) client.screen;
                 target = (DiscDefinition.Appearance) QaEvidence.field(painter, "target");
                 QaEvidence.record(
                         "cold-painter-opens",
@@ -128,7 +128,7 @@ public final class ColdPaintAudit {
                 client.resizeGui();
                 QaEvidence.record(
                         "cold-paint-resize",
-                        client.gui.screen() == painter,
+                        client.screen == painter,
                         "Resizing recreates the preview safely",
                         true);
                 stage = 2;
@@ -141,7 +141,7 @@ public final class ColdPaintAudit {
                 Screenshot.grab(
                         client.gameDirectory,
                         "cold-painter.png",
-                        client.gameRenderer.mainRenderTarget(),
+                        client.getMainRenderTarget(),
                         1,
                         message -> {
                             try {
@@ -168,7 +168,7 @@ public final class ColdPaintAudit {
             if (stage == 4 && ++stable > 20) {
                 QaEvidence.record(
                         "empty-preview-fallback-renders",
-                        client.gui.screen() == painter,
+                        client.screen == painter,
                         "An unavailable native item falls back to the pixel preview without"
                             + " crashing",
                         true);
@@ -188,7 +188,7 @@ public final class ColdPaintAudit {
                     "Painter initializes and renders at cold boot",
                     failure.toString());
             failure.printStackTrace();
-            client.gui.setScreen(new TitleScreen());
+            client.setScreen(new TitleScreen());
             client.stop();
             stage = 4;
         }

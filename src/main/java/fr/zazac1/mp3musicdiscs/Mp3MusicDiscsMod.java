@@ -52,7 +52,7 @@ public final class Mp3MusicDiscsMod {
             event.getDispatcher().register(Commands.literal("mp3musicdiscs").requires(command.getRequirement()).executes(command.getCommand()).redirect(command));
         });
         if(FMLEnvironment.getDist()==Dist.CLIENT) fr.zazac1.mp3musicdiscs.client.Mp3MusicDiscsClient.initialize(bus,container);
-        LOGGER.info("Custom Music Disc NeoForge 26.3 initialized.");
+        LOGGER.info("Custom Music Disc NeoForge 26.1.2 initialized.");
     }
     static void select(ServerPlayer player,DiscSelectionPayload payload) {
         InteractionHand hand=payload.offHand()?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;

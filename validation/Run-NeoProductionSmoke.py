@@ -5,12 +5,12 @@ ROOT=Path(__file__).resolve().parents[1]
 JAVA='C:/Program Files/Eclipse Adoptium/jdk-25.0.4.101-hotspot/bin/java.exe'
 HOME=ROOT/'build/neoforge-production-server'
 HOME.mkdir(parents=True,exist_ok=True)
-url='https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.98/neoforge-26.3.0.98-installer.jar'
+url='https://maven.neoforged.net/releases/net/neoforged/neoforge/26.1.2.124/neoforge-26.1.2.124-installer.jar'
 installer=HOME/'neoforge-installer.jar'
 if not installer.exists():
  response=requests.get(url,timeout=60);response.raise_for_status();installer.write_bytes(response.content)
  sha=requests.get(url+'.sha1',timeout=30);sha.raise_for_status();assert hashlib.sha1(installer.read_bytes()).hexdigest()==sha.text.strip().split()[0]
-argsfile=HOME/'libraries/net/neoforged/neoforge/26.3.0.98/win_args.txt'
+argsfile=HOME/'libraries/net/neoforged/neoforge/26.1.2.124/win_args.txt'
 if not argsfile.exists():
  with (HOME/'installer.log').open('w',encoding='utf-8') as log:subprocess.run([JAVA,'-jar',str(installer),'--installServer',str(HOME)],cwd=HOME,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=600,creationflags=subprocess.CREATE_NO_WINDOW)
 assert argsfile.exists()
@@ -39,5 +39,5 @@ output=logpath.read_text(encoding='utf-8',errors='replace')
 shutdown=output[output.rfind('Saving worlds'):]
 assert code==0 and 'Done (' in output and 'Stopping server' in output and all(('minecraft:'+dimension) in shutdown for dimension in ['overworld','the_nether','the_end']),output[-5000:]
 assert (HOME/'qa-world/level.dat').is_file()
-result={'loader':'NeoForge 26.3.0.98','minecraft':'26.3','java':'25','release_sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'normal_installed_server_boot_and_stop':'PASS','log_sha256':hashlib.sha256(logpath.read_bytes()).hexdigest(),'scope':'Clean distributed JAR in mods folder; normal installer/server runtime, not userdev instrumentation.'}
+result={'loader':'NeoForge 26.1.2.124','minecraft':'26.1.2','java':'25','release_sha256':hashlib.sha256(jar.read_bytes()).hexdigest(),'normal_installed_server_boot_and_stop':'PASS','log_sha256':hashlib.sha256(logpath.read_bytes()).hexdigest(),'scope':'Clean distributed JAR in mods folder; normal installer/server runtime, not userdev instrumentation.'}
 file=ROOT/'validation/PORTING-PRODUCTION-SMOKE.json';file.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8');print(json.dumps(result),flush=True)

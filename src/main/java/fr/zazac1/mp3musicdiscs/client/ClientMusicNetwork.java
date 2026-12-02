@@ -122,7 +122,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                                 .toList()));
         try {
             var transfer = new MusicProtocol.Outbound("save", catalog.worldId(), data.toString());
-            pending = new Pending(Minecraft.getInstance().gui.screen());
+            pending = new Pending(Minecraft.getInstance().screen);
             pending.request = transfer.transfer;
             pending.total = transfer.total;
             OUTGOING.add(transfer);
@@ -134,7 +134,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     public static void importFile(Path file, Screen parent) {
         if (!VIEW.editing() || !catalog.canManage() || pending != null) return;
-        Pending operation = new Pending(Minecraft.getInstance().gui.screen());
+        Pending operation = new Pending(Minecraft.getInstance().screen);
         pending = operation;
         long connection = generation;
         long revision = mirror.revision;
@@ -193,7 +193,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     public static void exportShare(Path destination) {
         if (!VIEW.editing() || pending != null) return;
-        var operation = new Pending(Minecraft.getInstance().gui.screen());
+        var operation = new Pending(Minecraft.getInstance().screen);
         operation.next = operation.origin;
         operation.request = UUID.randomUUID().toString();
         operation.exportDestination = destination;
@@ -204,7 +204,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     public static void importShare(Path file, Screen next) {
         if (!VIEW.editing() || pending != null) return;
-        var operation = new Pending(Minecraft.getInstance().gui.screen());
+        var operation = new Pending(Minecraft.getInstance().screen);
         operation.next = next;
         operation.request = UUID.randomUUID().toString();
         pending = operation;
@@ -251,7 +251,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     public static void recoverShare() {
         if (!VIEW.editing() || pending != null) return;
-        var operation = new Pending(Minecraft.getInstance().gui.screen());
+        var operation = new Pending(Minecraft.getInstance().screen);
         operation.next = operation.origin;
         operation.request = UUID.randomUUID().toString();
         pending = operation;
@@ -396,10 +396,10 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         if (open) {
             var client = Minecraft.getInstance();
             if (client.getSingleplayerServer() != null)
-                client.gui.setScreen(MusicDiscsScreen.fromPauseMenu(client.gui.screen()));
+                client.setScreen(MusicDiscsScreen.fromPauseMenu(client.screen));
             else {
-                var screen = editor(client.gui.screen());
-                if (screen != null) client.gui.setScreen(screen);
+                var screen = editor(client.screen);
+                if (screen != null) client.setScreen(screen);
             }
         }
     }
@@ -512,9 +512,9 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         if (pending != null) {
             Pending value = pending;
             if (value.screen == null) {
-                if (value.next == null) value.next = client.gui.screen();
+                if (value.next == null) value.next = client.screen;
                 value.screen = new RemoteOperationScreen(value);
-                client.gui.setScreen(value.screen);
+                client.setScreen(value.screen);
             }
             if ((!value.answered || value.success)
                     && System.nanoTime() - value.progressAt > 60_000_000_000L) {
@@ -534,7 +534,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                                     .findFirst()
                                     .orElse(null);
                     if (disc != null) {
-                        client.gui.setScreen(new DiscEditorScreen(value.next, disc, true));
+                        client.setScreen(new DiscEditorScreen(value.next, disc, true));
                         return;
                     }
                 }
@@ -545,7 +545,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                         sharing.completed(
                                 MusicScreen.text("share.recovered", value.recovered).getString());
                 }
-                client.gui.setScreen(value.next);
+                client.setScreen(value.next);
             }
         }
         DiscAudioPlayer.tick(client);
@@ -553,7 +553,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     static void back(Pending value) {
         if (pending == value) pending = null;
-        Minecraft.getInstance().gui.setScreen(value.origin);
+        Minecraft.getInstance().setScreen(value.origin);
     }
 
     private static void reset() {

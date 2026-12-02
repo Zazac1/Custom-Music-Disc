@@ -18,7 +18,6 @@ record DiscPixelTint(int index) implements ItemTintSource {
     static final MapCodec<DiscPixelTint> CODEC =
             Codec.intRange(0, 255).fieldOf("index").xmap(DiscPixelTint::new, DiscPixelTint::index);
 
-
     private static final class Resolution {
         ItemStack stack;
         net.minecraft.world.item.component.CustomModelData data;

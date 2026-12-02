@@ -85,7 +85,7 @@ final class DiscColourScreen extends MusicFormScreen {
                         return;
                     }
                     apply.accept(0xFF000000 | Integer.parseInt(value, 16));
-                    minecraft.gui.setScreen(parent);
+                    minecraft.setScreen(parent);
                 });
     }
 

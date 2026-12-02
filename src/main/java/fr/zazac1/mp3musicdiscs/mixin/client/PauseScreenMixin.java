@@ -45,7 +45,7 @@ public abstract class PauseScreenMixin extends Screen {
                 Button.builder(
                                 Component.empty(),
                                 button ->
-                                        minecraft.gui.setScreen(
+                                        minecraft.setScreen(
                                                 MusicDiscsScreen.fromPauseMenu(
                                                         (Screen) (Object) this)))
                         .createNarration(s -> Component.literal("Custom Music Disc"))

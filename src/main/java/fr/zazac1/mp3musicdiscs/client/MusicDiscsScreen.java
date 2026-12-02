@@ -104,7 +104,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                         "select_target",
                         target.displayName(),
                         Items.MAP,
-                        () -> minecraft.gui.setScreen(new DiscTargetSelectScreen(this)));
+                        () -> minecraft.setScreen(new DiscTargetSelectScreen(this)));
         select.active = !targetLocked;
         if (targetLocked) select.setTooltip(Tooltip.create(text("current_world_locked")));
         homeEntry(
@@ -114,7 +114,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                 "library",
                 text("disc_count", target.discs().size()).getString(),
                 Items.BOOKSHELF,
-                () -> minecraft.gui.setScreen(new DiscLibraryScreen(this)));
+                () -> minecraft.setScreen(new DiscLibraryScreen(this)));
         homeEntry(
                 x,
                 top + 72,
@@ -123,7 +123,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                 null,
                 null,
                 () ->
-                        minecraft.gui.setScreen(
+                        minecraft.setScreen(
                                 new Mp3ImportScreen(this, allowLootConfiguration, target)));
         homeEntry(
                 x,
@@ -132,7 +132,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                 "share.title",
                 null,
                 Items.CHEST,
-                () -> minecraft.gui.setScreen(new DiscSharingScreen(this)));
+                () -> minecraft.setScreen(new DiscSharingScreen(this)));
         button("back", x, top + 148, w, this::onClose);
     }
 
@@ -168,6 +168,6 @@ public final class MusicDiscsScreen extends MusicScreen {
     @Override
     public void onClose() {
         ClientMusicNetwork.endEditing();
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 }

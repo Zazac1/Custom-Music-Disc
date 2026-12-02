@@ -109,7 +109,7 @@ final class Mp3ImportScreen extends MusicFormScreen {
                 error = text("import_failed").getString();
                 return;
             }
-            minecraft.gui.setScreen(new DiscEditorScreen(parent, disc, allowLoot));
+            minecraft.setScreen(new DiscEditorScreen(parent, disc, allowLoot));
         } catch (java.nio.file.InvalidPathException ex) {
             error = text("import_invalid").getString();
         } catch (Exception ex) {
