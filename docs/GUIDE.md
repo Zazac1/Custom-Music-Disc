@@ -44,18 +44,23 @@ Install JDK 21 and run `./gradlew.bat build`. The bundled `libs/jlayer-1.0.1.jar
 
 ## Validation
 
-The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Use the dedicated audit tasks for actual Minecraft rendering and runtime checks:
+The current NeoForge 1.21.11 checks and exact scope are recorded in [PORTING.md](../validation/PORTING.md). Use Java 21 for this branch:
 
-- `validation/Capture-Menus.ps1 -Phase worlds-fr -CaptureSet worlds-1-1-1-paint`: complete menu and painting capture flow.
-- `validation/Capture-ShortcutCompatibility.ps1`: installed companion-mod combinations.
-- `validation/Test-WorldScope.ps1`: two independent dedicated-server world scopes.
-- `python validation/Prepare-Logo.py`: regenerate packaged logo sizes from the tracked master under `art/logo/`.
+```powershell
+./gradlew.bat build compileDeepAuditJava --console=plain
+python validation/Prepare-NeoAudit.py
+python validation/Prepare-NeoAudit.py --companions
+python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network
+python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty
+python validation/Run-PaintRegression.py --phase patched
+python validation/Run-PaintRegression.py --phase companions
+python validation/Run-NeoProductionSmoke.py
+python validation/Verify-Port.py
+```
 
-- `validation/Run-PaintRegression.py --phase patched`: isolated title-screen painter regression after exporting its launch profile; see `validation/RELEASE-1.1.2.md`.
-- `validation/Prepare-DeepAudit.ps1`, then `python validation/Run-DeepServerAudit.py --variant candidate core restart corrupt future legacy null-placement null-table codec audio-encoder audio-no-encoder storage-bounds external-recovery network`: dedicated servers and two separate native clients against the actual candidate JAR.
-- `validation/Prepare-DeepAudit.ps1 -Companions`, then `python validation/Run-DeepServerAudit.py --variant companions core clt-append clt-replace clt-empty`: actual Custom Recipe/Custom Loot Tables compatibility.
+Prepare the launch profiles before opening clients. The test-only bundle preserves every production class byte and adds isolated instrumentation; the published JAR contains no helpers. Tests use disposable localhost profiles. TinyFD 3.3.3 and its platform libraries come from Minecraft. The normal installed-server test loads the clean distributed JAR. Local scripts point at this workstation's JDK/FFmpeg and companion directories; adjust paths elsewhere.
 
-The audit source sets are excluded from the normal mod JAR. They use disposable localhost profiles. Menu captures verify rendering and interaction; the deep audit separately verifies network editing, audio transfer/native playback, upload, sharing, recovery, permissions and invalid packets. Windows scripts currently point at the local JDK 21/FFmpeg installation and the adjacent companion projects; adjust those paths on another workstation. `--no-watch-fs` is required for isolated builds that use a source junction.
+Older Capture-Menus, shortcut/world screenshot scripts and AUDIT/RELEASE 1.1.x reports describe their original Fabric 26.3 environment. They were not rerun as this port's gate. Current coverage is targeted Windows testing, not every operating system, menu, modpack or MP3.
 
 ## Publication access
 
