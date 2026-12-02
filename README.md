@@ -8,7 +8,7 @@ Custom Music Disc brings your music collection into Minecraft with an in-game di
 
 [Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.8)
 
-> Port of the 1.1.2 main release to Fabric 1.21.8. See [the port validation report](validation/PORTING.md) for this branch. Older release reports refer to their original 26.3 builds.
+> Current release: 1.1.3 for Fabric 1.21.8, with the complete 1.1.2 feature set. See [the port validation report](validation/PORTING.md) for this branch. Older release reports refer to their original 26.3 builds.
 
 ## ✨ Features
 

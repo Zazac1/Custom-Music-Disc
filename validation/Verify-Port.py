@@ -38,6 +38,9 @@ def evidence(folder, role, expected):
         assert names and all(source.read(name) == snapshot.read(name) for name in names), role
     log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
     assert "Loading Minecraft 1.21.8 with Fabric Loader 0.20.1" in log, role
+    log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
+    assert "Invalid sounds.json" not in log and "Invalid volume" not in log, role
+    assert not any(token in log for token in ["Mixin apply failed", "InvalidInjectionException", "Failed to execute reload"]), role
     provenance.append({"run": role, "release_sha256": digest,
                        "runtime_sha256": artifact["sha256"], "runtime_source": transformed,
                        "unchanged_remapped_classes": len(names)})
