@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-03",
+  "version": "1.1.3+26.3",
+  "project_id": "Lpon90Qx",
+  "game_versions": [
+    "26.3"
+  ],
+  "loaders": [
+    "fabric"
+  ],
+  "modrinth_id": "VSoZhb2f",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/VSoZhb2f",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.3%2B26.3",
+  "source_commit": "6923be7af2c71390846e989a5689ce6945b92992",
+  "tag": "v1.1.3+26.3",
+  "jar": "custommusicdisc-1.1.3+26.3.jar",
+  "bytes": 1032894,
+  "sha256": "dcaa1cdcbaa504d895903c0a948c3940182cff669d1b499979aef6e0b472f5a8",
+  "sha512": "e4c6e75dd77b4b988ee55836c4c45abcf4ecacc4b3354beac55aa8931da5c275903f83fb2ae356b836e09b800eab20827319b7b68b7839b11feee3554df66424",
+  "download_verified_from_both_platforms": true,
+  "status": "listed"
+}
