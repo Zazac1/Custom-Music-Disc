@@ -1,3 +1,11 @@
+# Guide NeoForge 26.3
+
+This branch uses Java 25, NeoForge 26.3.0.98, NeoGradle 7.1.39 and Gradle 9.2.1. Build with `./gradlew.bat build`; launch the local client/server with `./run-local-test.ps1 -Mode Client` or `-Mode Server`. Configuration is accessible from the native Mods screen. Fabric API and Mod Menu are not required.
+
+Current target-specific checks and launch commands are documented in [validation/PORTING.md](../validation/PORTING.md). The inherited Fabric audit instructions below remain historical; do not use their results as NeoForge evidence.
+
+## Historical Fabric guide
+
 # Custom Music Disc — Fabric 26.3 guide
 
 ## Editing discs

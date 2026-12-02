@@ -4,9 +4,6 @@ import com.google.gson.*;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.*;
 import net.minecraft.client.gui.screens.*;
 import net.minecraft.client.multiplayer.ServerData;
@@ -20,7 +17,7 @@ import net.minecraft.world.phys.*;
 import java.nio.file.*;
 import java.util.*;
 
-public final class DeepClientAudit implements ClientModInitializer {
+public final class DeepClientAudit {
     private final String role = System.getProperty("cmd.qa.role");
     private int ticks, stable, delay;
     private boolean connecting, bootPreview;
@@ -39,7 +36,7 @@ public final class DeepClientAudit implements ClientModInitializer {
         d.source_mp3 = System.getProperty("cmd.qa.tone");
         c.global_library.add(d);
         DiscLibrary.save();
-        ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> tick(Minecraft.getInstance()));
     }
 
     private void tick(Minecraft client) {
@@ -48,6 +45,8 @@ public final class DeepClientAudit implements ClientModInitializer {
             if (!connecting) {
                 if (client.gui.screen() == null || client.gui.overlay() != null || ++stable < 40)
                     return;
+                // Keep both owned render surfaces visible during the native network test.
+                org.lwjgl.sdl.SDLVideo.SDL_SetWindowPosition(client.getWindow().handle(), role.equals("op") ? 8 : 980, 32);
                 client.options.renderDistance().set(2);
                 client.options.simulationDistance().set(5);
                 client.options.framerateLimit().set(30);
@@ -121,6 +120,13 @@ public final class DeepClientAudit implements ClientModInitializer {
             JsonObject action = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
             String id = action.get("id").getAsString();
             if (id.equals(last)) return;
+            // File controls can arrive before the corresponding inventory packet.
+            // Wait for the blank on the client before invoking native right-click.
+            if (action.get("action").getAsString().equals("selector")) {
+                var expectedHand = action.get("offhand").getAsBoolean()
+                        ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+                if (!client.player.getItemInHand(expectedHand).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) return;
+            }
             last = id;
             pending = action;
             error = "";
@@ -193,7 +199,7 @@ public final class DeepClientAudit implements ClientModInitializer {
                                             part.total(),
                                             part.offset(),
                                             part.bytes());
-                        ClientPlayNetworking.send(part);
+                        fr.zazac1.mp3musicdiscs.NeoNetworking.send(part);
                     }
                 }
             }
@@ -263,7 +269,7 @@ public final class DeepClientAudit implements ClientModInitializer {
             case "select" -> {
                 int times = action.has("times") ? action.get("times").getAsInt() : 1;
                 for (int i = 0; i < times; i++)
-                    ClientPlayNetworking.send(
+                    fr.zazac1.mp3musicdiscs.NeoNetworking.send(
                             new DiscSelectionPayload(
                                     action.get("disc").getAsString(),
                                     hand == InteractionHand.OFF_HAND));

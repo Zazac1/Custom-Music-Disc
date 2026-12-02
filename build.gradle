@@ -1,145 +1,93 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+    id 'java-library'
+    id 'net.neoforged.gradle.userdev' version '7.1.39'
     id 'maven-publish'
 }
 
 version = project.mod_version
 group = project.maven_group
-
 base { archivesName = 'custommusicdisc' }
 
-// Development-only visual comparison with the two companion mods.
-if (project.hasProperty('visualAudit')) {
-    sourceSets {
-        visualAudit {
-            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
-            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
-        }
+repositories { mavenCentral() }
+
+runs {
+    configureEach {
+        systemProperty 'forge.logging.markers', 'REGISTRIES'
+        systemProperty 'forge.logging.console.level', 'debug'
+        workingDirectory project.layout.projectDirectory.dir('run').dir(name)
+        modSource project.sourceSets.main
     }
+    client { }
+    server { argument '--nogui' }
 }
 
-if (project.hasProperty('worldAudit')) {
-    sourceSets {
-        worldAudit {
-            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
-            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
-        }
-    }
-    loom {
-        mods { 'mp3musicdiscs-world-audit' { sourceSet sourceSets.worldAudit } }
-        runs {
-            worldAuditServer {
-                server()
-                source sourceSets.worldAudit
-                runDir = project.findProperty('worldAuditRunDir') ?: 'validation/runtime/world-scope'
-                vmArgs '-Xmx1G', "-Dmp3.audit.world=${project.findProperty('auditWorld') ?: 'audit-a'}"
-                programArgs 'nogui'
-            }
-        }
-    }
-}
-
-repositories {
-    maven { name = 'Fabric'; url = 'https://maven.fabricmc.net/' }
-    maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/releases/' }
-    mavenCentral()
-}
-
-loom {
-    mods { "${project.mod_id}" { sourceSet sourceSets.main } }
-    runs {
-        client { runDir = 'run-client' }
-        server { runDir = 'run-server' }
-    }
-}
-
-// Separate launches prove the shortcuts with the actual installed mod combinations.
-if (project.hasProperty('shortcutAudit')) {
-    sourceSets {
-        shortcutAudit {
-            compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
-            runtimeClasspath += sourceSets.main.output + sourceSets.main.runtimeClasspath
-        }
-    }
-    if (!project.hasProperty('shortcutModMenu')) {
-        configurations.runtimeClasspath.exclude group: 'com.terraformersmc', module: 'modmenu'
-    }
-    dependencies {
-        def root = project.findProperty('companionRoot') ?: '../..'
-        def companions = project.findProperty('shortcutCompanions') ?: 'none'
-        if (companions in ['recipes', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomRecipies/Fabric_26.3/build/libs/customrecipe-1.5.3+26.3.jar")
-        if (companions in ['loot', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomLootTables/Fabric_26.3/build/libs/customloottables-1.2.6+26.3.jar")
-    }
-    loom {
-        mods { 'mp3musicdiscs-shortcut-audit' { sourceSet sourceSets.shortcutAudit } }
-        runs {
-            shortcutAuditClient {
-                client()
-                source sourceSets.shortcutAudit
-                runDir = project.findProperty('shortcutRunDir') ?: 'validation/runtime/shortcut-compat'
-                vmArgs '-Xmx2G', '-XX:StackShadowPages=32',
-                        "-Dmp3.shortcuts.case=${project.findProperty('shortcutCompanions') ?: 'none'}",
-                        "-Dmp3.shortcuts.modmenu=${project.hasProperty('shortcutModMenu')}",
-                        "-Dmp3.shortcuts.logo=${project.hasProperty('logoCapture')}",
-                        "-Dmp3.shortcuts.output=${project.findProperty('shortcutOutput') ?: 'validation/shortcuts'}"
-                programArgs '--width', '1920', '--height', '1080'
-            }
-        }
-    }
-}
-
-if (project.hasProperty('visualAudit')) {
-    dependencies {
-        def companionRoot = project.findProperty('companionRoot') ?: '../..'
-        visualAuditRuntimeOnly files("${companionRoot}/CustomRecipies/Fabric_26.3/build/libs/customrecipe-1.5.3+26.3.jar")
-        visualAuditRuntimeOnly files("${companionRoot}/CustomLootTables/Fabric_26.3/build/libs/customloottables-1.2.6+26.3.jar")
-    }
-    loom {
-        mods { 'mp3musicdiscs-visual-audit' { sourceSet sourceSets.visualAudit } }
-        runs {
-            visualAuditClient {
-                client()
-                source sourceSets.visualAudit
-                runDir = project.findProperty('auditRunDir') ?: 'validation/runtime/menu-audit'
-                vmArgs '-Xmx2G', '-XX:StackShadowPages=32', "-Dmp3.audit.output=${project.findProperty('auditOutput') ?: 'before'}"
-                programArgs '--width', '1920', '--height', '1080'
-            }
-        }
-    }
+configurations {
+    bundledTinyfd { transitive = false }
+    runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
-    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
-    // Pure Java MP3 decoder used while a generated OGG is prepared for Minecraft's sound system.
+    implementation "net.neoforged:neoforge:${project.neo_version}"
     implementation files('libs/jlayer-1.0.1.jar')
-    implementation include('org.lwjgl:lwjgl-tinyfd:3.4.3')
-    ['natives-windows', 'natives-windows-arm64', 'natives-linux', 'natives-linux-arm64', 'natives-linux-ppc64le', 'natives-macos', 'natives-macos-arm64'].each { classifier ->
+    // Minecraft 26.3 uses SDL; retain our cross-platform native archive chooser.
+    implementation 'org.lwjgl:lwjgl-tinyfd:3.4.3'
+    bundledTinyfd 'org.lwjgl:lwjgl-tinyfd:3.4.3'
+    ['natives-windows', 'natives-windows-arm64', 'natives-linux', 'natives-linux-arm64', 'natives-macos', 'natives-macos-arm64'].each { classifier ->
         runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
-        include "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
+        bundledTinyfd "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
     }
-    testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.10.0'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
-test { useJUnitPlatform() }
+tasks.named('test') {
+    useJUnitPlatform()
+    systemProperty 'mp3musicdiscs.testConfigDir', layout.buildDirectory.dir('test-config').get().asFile.absolutePath
+}
 
 processResources {
-    inputs.property 'version', project.version
-    filesMatching('fabric.mod.json') { expand 'version': project.version }
+    inputs.properties(version: project.version, minecraft_version_range: project.minecraft_version_range, neo_version: project.neo_version, loader_version_range: project.loader_version_range)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand 'version': project.version,
+                'minecraft_version_range': project.minecraft_version_range,
+                'neo_version': project.neo_version,
+                'loader_version_range': project.loader_version_range
+    }
 }
 
-tasks.withType(JavaCompile).configureEach { it.options.release = 25 }
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25; options.compilerArgs += ['-Xmaxerrs', '300']
+    options.encoding = 'UTF-8'
+}
+
+// NeoGradle otherwise starts the dedicated server with Gradle's closed input
+// stream. Keep the visible run-local-test terminal interactive so commands
+// such as `stop` and `/mp3musicdiscs` reach the Minecraft server console.
+tasks.withType(JavaExec).configureEach {
+    if (name == 'runServer') {
+        standardInput = System.in
+    }
+}
+
 java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
 
 jar {
-    from('LICENSE') { rename { "${it}_${project.mod_id}" } }
-    // Loom nests module dependencies only. JLayer is intentionally vendored,
-    // so unpack it into the mod JAR for both development and release runtime.
-    from({ zipTree('libs/jlayer-1.0.1.jar') }) {
-        exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from({ configurations.bundledTinyfd.collect { zipTree(it) } }) {
+        exclude 'META-INF/MANIFEST.MF', 'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', '**/module-info.class'
     }
+    manifest { attributes(['MixinConfigs': 'mp3musicdiscs.mixins.json']) }
+    from({ zipTree('libs/jlayer-1.0.1.jar') }) { exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA' }
+    from('LICENSE') { rename { "${it}_${project.mod_id}" } }
 }
+
+publishing { publications { mavenJava(MavenPublication) { artifact jar } } }
+
+
+
+
+// Isolated verification helpers are never included in the release JAR.
+sourceSets { deepAudit { compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath } }
+
+if (project.hasProperty('qaLaunchFile')) { apply from: 'validation/neoforge-audit.gradle' }

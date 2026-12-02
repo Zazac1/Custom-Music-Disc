@@ -4,7 +4,6 @@ import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.client.CompanionShortcutLayout;
 import fr.zazac1.mp3musicdiscs.client.MusicDiscsScreen;
 
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
@@ -30,14 +29,14 @@ public abstract class TitleScreenMixin extends Screen {
     @Inject(method = "init", at = @At("TAIL"))
     private void mp3musicdiscs$addHomeShortcut(CallbackInfo ci) {
         if (minecraft == null) return;
-        var loader = FabricLoader.getInstance();
+        var loader = net.neoforged.fml.ModList.get();
         int x = CompanionShortcutLayout.x(width);
         int y =
                 CompanionShortcutLayout.titleY(
                         height,
-                        loader.isModLoaded("customrecipe"),
-                        loader.isModLoaded("customloottables"),
-                        loader.isModLoaded("modmenu"));
+                        loader.isLoaded("customrecipe"),
+                        loader.isLoaded("customloottables"),
+                        loader.isLoaded("modmenu"));
         addRenderableWidget(
                 Button.builder(
                                 Component.empty(),

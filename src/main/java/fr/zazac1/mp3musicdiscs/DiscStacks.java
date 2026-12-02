@@ -21,7 +21,7 @@ public final class DiscStacks {
     private DiscStacks() {}
 
     public static ItemStack create(DiscDefinition disc) {
-        ItemStack stack = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC);
+        ItemStack stack = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
         CustomData.update(
                 DataComponents.CUSTOM_DATA, stack, tag -> tag.putString(DISC_ID, disc.id));
         applyAppearance(stack, disc);

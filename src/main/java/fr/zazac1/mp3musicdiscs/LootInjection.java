@@ -1,6 +1,8 @@
 package fr.zazac1.mp3musicdiscs;
 
-import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.event.LootTableLoadEvent;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
@@ -18,8 +20,8 @@ public final class LootInjection {
     private LootInjection() {}
 
     public static void initialize() {
-        LootTableEvents.MODIFY.register((key, builder, source, registries) -> {
-            Identifier table = key.identifier();
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, (LootTableLoadEvent event) -> {
+            Identifier table = event.getName();
             // Like Custom Loot Tables, weights compete inside one pool. A separate pool for
             // each disc would guarantee every disc and make their weights ineffective.
             var pool = LootPool.lootPool().setRolls(Holder.direct(new ConstantValue(1)));
@@ -31,7 +33,7 @@ public final class LootInjection {
                             || !table.toString().equals(placement.table)) continue;
                     CompoundTag data = DiscStacks.definitionData(disc);
                     var entry =
-                            LootItem.lootTableItem(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC)
+                            LootItem.lootTableItem(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get())
                                     .setWeight(Math.clamp(placement.weight, 1, 10000))
                                     .apply(SetCustomDataFunction.setCustomData(data))
                                     .apply(
@@ -54,7 +56,7 @@ public final class LootInjection {
                     hasEntries = true;
                 }
             }
-            if (hasEntries) builder.pool(pool.build());
+            if (hasEntries) event.getTable().addPool(pool.build());
         });
     }
 }

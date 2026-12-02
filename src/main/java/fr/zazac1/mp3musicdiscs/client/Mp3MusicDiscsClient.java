@@ -4,16 +4,9 @@ import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscStacks;
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.InteractionResult;
 
-@Environment(EnvType.CLIENT)
-public final class Mp3MusicDiscsClient implements ClientModInitializer {
+public final class Mp3MusicDiscsClient {
     static void refreshInventoryAppearance(DiscDefinition disc) {
         if (fr.zazac1.mp3musicdiscs.DiscLibrary.remoteEditing()) return;
         Minecraft client = Minecraft.getInstance();
@@ -39,28 +32,24 @@ public final class Mp3MusicDiscsClient implements ClientModInitializer {
         }
     }
 
-    @Override
-    public void onInitializeClient() {
-        DiscPixelTint.register();
+    public static void initialize(net.neoforged.bus.api.IEventBus bus, net.neoforged.fml.ModContainer container) {
+        bus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.ItemTintSources event) ->
+            event.register(net.minecraft.resources.Identifier.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "pixel"), DiscPixelTint.CODEC));
         ClientMusicNetwork.initialize();
-        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED
-                .register(client -> MusicSprites.registerTextures(client.getTextureManager()));
-        UseItemCallback.EVENT.register((player, world, hand) -> {
-            if (world.isClientSide()
-                    && player.getItemInHand(hand).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC)) {
-                Minecraft client = Minecraft.getInstance();
-                client.gui.setScreen(new DiscSelectionScreen(null, player, hand));
-                return InteractionResult.SUCCESS;
+        container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
+            (net.neoforged.neoforge.client.gui.IConfigScreenFactory)(mod,parent)->MusicDiscsScreen.fromModMenu(parent));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event)-> {
+            var client=Minecraft.getInstance();
+            if(!texturesReady && client.gui.screen()!=null && client.gui.overlay()==null) {
+                texturesReady=true; MusicSprites.registerTextures(client.getTextureManager());
             }
-            return InteractionResult.PASS;
         });
-        ClientPlayNetworking.registerGlobalReceiver(
-                fr.zazac1.mp3musicdiscs.OpenMusicScreenPayload.TYPE,
-                (payload, context) ->
-                        context.client()
-                                .gui
-                                .setScreen(
-                                        MusicDiscsScreen.fromServerCommand(
-                                                context.client().gui.screen())));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem event)-> {
+            if(event.getLevel().isClientSide() && event.getEntity().getItemInHand(event.getHand()).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) {
+                Minecraft.getInstance().gui.setScreen(new DiscSelectionScreen(null,event.getEntity(),event.getHand()));
+                event.setCanceled(true); event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+            }
+        });
     }
+    private static boolean texturesReady;
 }

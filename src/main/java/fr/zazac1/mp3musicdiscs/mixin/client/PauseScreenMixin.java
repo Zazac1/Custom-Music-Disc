@@ -4,7 +4,6 @@ import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.client.CompanionShortcutLayout;
 import fr.zazac1.mp3musicdiscs.client.MusicDiscsScreen;
 
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.PauseScreen;
@@ -33,15 +32,15 @@ public abstract class PauseScreenMixin extends Screen {
                 || minecraft.getSingleplayerServer() == null
                         && !fr.zazac1.mp3musicdiscs.client.ClientMusicNetwork.canOpenEditor())
             return;
-        var loader = FabricLoader.getInstance();
+        var loader = net.neoforged.fml.ModList.get();
         int buttonX = CompanionShortcutLayout.x(width);
         int buttonY =
                 CompanionShortcutLayout.pauseY(
                         height,
                         minecraft.getSingleplayerServer() != null
-                                && loader.isModLoaded("customrecipe"),
+                                && loader.isLoaded("customrecipe"),
                         minecraft.getSingleplayerServer() != null
-                                && loader.isModLoaded("customloottables"));
+                                && loader.isLoaded("customloottables"));
         addRenderableWidget(
                 Button.builder(
                                 Component.empty(),

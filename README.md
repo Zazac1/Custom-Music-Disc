@@ -6,7 +6,7 @@
 
 Custom Music Disc brings your music collection into Minecraft with an in-game disc library, a pixel-art texture editor and configurable loot placements. Keep a reusable Global Library and independent collections for each of your worlds.
 
-[Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3)
+[Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/26.3)
 
 ## ✨ Features
 
@@ -62,7 +62,7 @@ Choose from the loot tables loaded by Minecraft and active datapacks, search for
 
 ## 🎮 Getting started
 
-1. Install the build for your Minecraft version and loader. **Fabric API** is required for Fabric builds; **Mod Menu** is optional on Fabric. NeoForge 1.21.1 requires **NeoForge 21.1.235 or later**; Forge 1.20.1 requires **Forge 47.4.10 or later**.
+1. Install **NeoForge 26.3.0.98 or later**, **Java 25**, and this Minecraft 26.3 build. Fabric API and Mod Menu are not required.
 2. Open the **CMD** button on the title screen or the single-player pause menu, or open the configuration from Mod Menu (Fabric) or the Mods screen (NeoForge/Forge).
 3. Choose the Global Library or the world you want to edit.
 4. Import an MP3 using its full local file path.
@@ -73,18 +73,9 @@ You can also open the editor with `/custommusicdisc`. Dedicated-server access re
 
 ## 📦 Compatibility
 
-Published **1.1.2** builds (choose the matching Minecraft version and loader):
+This branch targets **NeoForge / Minecraft 26.3**, with **Java 25** and **NeoForge 26.3.0.98 or later**. Use the same loader/version build on the server and every client for multiplayer. FFmpeg is optional.
 
-| Minecraft | Loader | Java | Download |
-| --- | --- | --- | --- |
-| 26.3 | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/l550ruZ3) |
-| 26.2 | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/pxh5VXbN) |
-| 1.21.11 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/vn5sXu4y) |
-| 1.21.1 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/ov6T5PHq) |
-| 1.21.1 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/o892IHxn) |
-| 1.20.1 | Forge | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/mnn30feT) |
-
-For multiplayer, install the matching Minecraft/loader build on **both the server and every client**. Operators open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
+[Other Minecraft versions and loaders](https://modrinth.com/mod/custom-music-disc-cmd/versions) are distributed separately. Keep the existing `mp3musicdiscs` namespace and configuration files when updating.
 
 ## 💾 Backups and sharing
 
@@ -99,16 +90,16 @@ MP3 files are limited to **64 MiB each**; portable archives to **256 MiB**. Exis
 ## 🔗 Links
 
 - [Downloads and versions](https://modrinth.com/project/Lpon90Qx/versions)
-- [Source code — Fabric 26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3)
+- [Source code — NeoForge 26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/26.3)
 - [Issue tracker](https://github.com/Zazac1/Custom-Music-Disc/issues)
-- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/docs/GUIDE.md)
+- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/neoforge/26.3/docs/GUIDE.md)
 
-**By Zazac1** · [MIT License](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/LICENSE)
+**By Zazac1** · [MIT License](https://github.com/Zazac1/Custom-Music-Disc/blob/neoforge/26.3/LICENSE)
 
 ## Development
 
 ```powershell
-git clone --branch fabric/26.3 https://github.com/Zazac1/Custom-Music-Disc.git
+git clone --branch neoforge/26.3 https://github.com/Zazac1/Custom-Music-Disc.git
 cd Custom-Music-Disc
 ./gradlew.bat build
 ```

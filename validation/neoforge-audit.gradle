@@ -1,0 +1,23 @@
+// Export the real NeoForge launcher without project class/resource directories.
+// The only production mod in QA comes from the immutable release-derived bundle.
+tasks.register('exportQaLaunch') {
+ dependsOn { ['runClient','runServer'].collectMany { n -> tasks.named(n).get().taskDependencies.getDependencies(tasks.named(n).get()) } }
+ doLast {
+  def output=[loader:'neoforge']
+  ['client','server'].each { side ->
+   def run=tasks.named(side=='client'?'runClient':'runServer').get()
+   def classes=sourceSets.main.output.files.collect { it.canonicalFile }
+   output[side]=[classpath:run.classpath.files.findAll { !classes.contains(it.canonicalFile) && !it.name.startsWith('lwjgl-tinyfd-') }.collect { it.absolutePath }.join(File.pathSeparator),main:run.mainClass.get(),args:run.args + run.argumentProviders.collectMany { it.asArguments().toList() },jvm:run.allJvmArgs + run.jvmArguments.get() + run.jvmArgumentProviders.collectMany { it.asArguments().toList() },
+    environment:run.environment.findAll { k,v -> k in ['MCP_MAPPINGS'] }]
+  }
+  def original=file('build/libs/custommusicdisc-'+project.mod_version+'.jar')
+  def bundle=file('build/qa-bundle/custommusicdisc-'+project.mod_version+'-audit.jar')
+  def hash={ f -> java.security.MessageDigest.getInstance('SHA-256').digest(f.bytes).encodeHex().toString() }
+  output.artifact=[path:original.absolutePath,sha256:hash(original)]
+  output.bundle=[path:bundle.absolutePath,sha256:hash(bundle)]
+  output.companions=project.hasProperty('qaCompanions') ? [
+   file('../../CustomLootTables/NeoForge_26.3/build/libs/customloottables-1.2.6+26.3.jar').absolutePath,
+   file('../../CustomRecipies/NeoForge_26.3/build/libs/customrecipe-1.5.4+26.3.jar').absolutePath] : []
+  file(project.findProperty('qaLaunchFile') ?: 'qa-launch.json').text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(output))
+ }
+}

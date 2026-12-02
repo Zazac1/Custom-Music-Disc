@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -74,12 +73,7 @@ public final class MusicProtocol {
         }
     }
 
-    public static void register() {
-        PayloadTypeRegistry.serverboundPlay().register(Message.TYPE, Message.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(Message.TYPE, Message.CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(Chunk.TYPE, Chunk.CODEC);
-        PayloadTypeRegistry.clientboundPlay().register(Chunk.TYPE, Chunk.CODEC);
-    }
+    public static void register() {}
 
     public static void checkDepth(String json) {
         int depth = 0;

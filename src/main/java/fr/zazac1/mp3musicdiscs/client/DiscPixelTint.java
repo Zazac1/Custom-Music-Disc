@@ -7,7 +7,6 @@ import fr.zazac1.mp3musicdiscs.DiscPixels;
 import fr.zazac1.mp3musicdiscs.DiscStacks;
 
 import net.minecraft.client.color.item.ItemTintSource;
-import net.minecraft.client.color.item.ItemTintSources;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
@@ -19,10 +18,6 @@ record DiscPixelTint(int index) implements ItemTintSource {
     static final MapCodec<DiscPixelTint> CODEC =
             Codec.intRange(0, 255).fieldOf("index").xmap(DiscPixelTint::new, DiscPixelTint::index);
 
-    static void register() {
-        ItemTintSources.ID_MAPPER.put(
-                Identifier.fromNamespaceAndPath("mp3musicdiscs", "pixel"), CODEC);
-    }
 
     private static final class Resolution {
         ItemStack stack;

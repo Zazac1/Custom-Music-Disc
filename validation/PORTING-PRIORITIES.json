@@ -1,0 +1,132 @@
+{
+  "source": "Custom Recipe analytics export supplied by the project owner",
+  "period": {
+    "from": "2026-05-03",
+    "to": "2026-11-30"
+  },
+  "csv_sha256": "5c58a9287dd44e00c76714adbfc12c6105b828f2edb374b5eee14214421348f1",
+  "method": "Sum Downloads across mod releases and Loader rows using the explicit Minecraft and loader in Project version. Loader=Unknown still counts when that version label is explicit. Opaque version IDs are excluded. These are downloads, not unique users or an estimate of Custom Music Disc demand.",
+  "total_downloads": 9031,
+  "excluded_opaque_version_downloads": 33,
+  "excluded_opaque_version_rows": 14,
+  "ranking": [
+    {
+      "minecraft": "1.21.11",
+      "loader": "Fabric",
+      "downloads": 2374,
+      "playtime_seconds": 94345
+    },
+    {
+      "minecraft": "26.3",
+      "loader": "Fabric",
+      "downloads": 1652,
+      "playtime_seconds": 61065
+    },
+    {
+      "minecraft": "26.2",
+      "loader": "Fabric",
+      "downloads": 1083,
+      "playtime_seconds": 46196
+    },
+    {
+      "minecraft": "1.21.1",
+      "loader": "NeoForge",
+      "downloads": 961,
+      "playtime_seconds": 109703
+    },
+    {
+      "minecraft": "1.21.1",
+      "loader": "Fabric",
+      "downloads": 871,
+      "playtime_seconds": 34184
+    },
+    {
+      "minecraft": "1.20.1",
+      "loader": "Forge",
+      "downloads": 696,
+      "playtime_seconds": 24299
+    },
+    {
+      "minecraft": "26.3",
+      "loader": "NeoForge",
+      "downloads": 313,
+      "playtime_seconds": 1684
+    },
+    {
+      "minecraft": "1.20.1",
+      "loader": "Fabric",
+      "downloads": 305,
+      "playtime_seconds": 4452
+    },
+    {
+      "minecraft": "26.1.x",
+      "loader": "Fabric",
+      "downloads": 286,
+      "playtime_seconds": 3556
+    },
+    {
+      "minecraft": "1.21.11",
+      "loader": "NeoForge",
+      "downloads": 109,
+      "playtime_seconds": 0
+    },
+    {
+      "minecraft": "1.21.8",
+      "loader": "Fabric",
+      "downloads": 82,
+      "playtime_seconds": 1879
+    },
+    {
+      "minecraft": "1.21.10",
+      "loader": "Fabric",
+      "downloads": 76,
+      "playtime_seconds": 0
+    },
+    {
+      "minecraft": "26.1.2",
+      "loader": "NeoForge",
+      "downloads": 71,
+      "playtime_seconds": 903
+    },
+    {
+      "minecraft": "26.2",
+      "loader": "NeoForge",
+      "downloads": 52,
+      "playtime_seconds": 0
+    },
+    {
+      "minecraft": "1.16.5",
+      "loader": "Forge",
+      "downloads": 27,
+      "playtime_seconds": 0
+    },
+    {
+      "minecraft": "1.19.2",
+      "loader": "Forge",
+      "downloads": 23,
+      "playtime_seconds": 0
+    },
+    {
+      "minecraft": "1.18.2",
+      "loader": "Forge",
+      "downloads": 17,
+      "playtime_seconds": 0
+    }
+  ],
+  "first_batch": [
+    {
+      "minecraft": "1.21.11",
+      "loader": "Fabric"
+    },
+    {
+      "minecraft": "26.2",
+      "loader": "Fabric"
+    }
+  ],
+  "scope": "NeoForge 26.3 is the next remaining target in the supplied 2026-11-30 Custom Recipe ranking. The first_batch property remains historical.",
+  "current_target": {
+    "minecraft": "26.3",
+    "loader": "NeoForge",
+    "downloads": 313
+  }
+}

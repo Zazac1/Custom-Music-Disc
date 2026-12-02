@@ -5,8 +5,6 @@ import com.mojang.blaze3d.platform.NativeImage;
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -36,7 +34,6 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 
 /** Direct save-folder scan: no asynchronous vanilla world-list omissions. */
-@Environment(EnvType.CLIENT)
 final class DiscTargetSelectScreen extends Screen {
     // Vanilla world entries are compact: 32px thumbnail and three 12px text lines.
     private static final int ROW = 42;

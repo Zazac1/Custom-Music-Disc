@@ -1,6 +1,6 @@
 """Run isolated dedicated-server and two-client regressions against an actual mod JAR."""
 from pathlib import Path
-import argparse, hashlib, json, os, socket, subprocess, time, uuid, wave, math, struct
+import argparse, hashlib, json, os, socket, subprocess, time, uuid, wave, math, struct, shutil, zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "build/deep-server-project"
@@ -10,23 +10,52 @@ JAVA = Path("C:/Program Files/Eclipse Adoptium/jdk-25.0.4.101-hotspot/bin/java.e
 LAUNCH = PROJECT / 'qa-launch.json'
 
 def launch(side, role, mode, directory, extra=None, properties=None, process_env=None):
-    spec = json.loads(LAUNCH.read_text(encoding="utf-8"))[side]
+    document = json.loads(LAUNCH.read_text(encoding="utf-8"))
+    spec = document[side]
+    source = document.get("artifact")
+    if source:
+        assert hashlib.sha256(Path(source["path"]).read_bytes()).hexdigest() == source["sha256"], "Mod JAR changed; prepare the audit again"
     directory.mkdir(parents=True, exist_ok=True)
     log = (RUNTIME / (role + ".log")).open("w", encoding="utf-8")
-    flags = list(dict.fromkeys(flag for flag in spec["jvm"] if not flag.startswith("@")))
+    flags = list(spec["jvm"]) if document.get("loader")=="neoforge" else list(dict.fromkeys(flag for flag in spec["jvm"] if not flag.startswith("@")))
+    if document.get("loader")=="neoforge":
+        flags=[flag for flag in flags if not flag.startswith(('-Xmx','-Xms'))]
+        flags+=['-Xmx1G' if side=='client' else '-Xmx768M','-XX:StackShadowPages=32']
     flags += [f"-Dcmd.qa.root={EVIDENCE}", f"-Dcmd.qa.role={role}", f"-Dcmd.qa.mode={mode}"]
     flags += [f"-D{k}={v}" for k,v in (properties or {}).items()]
     args = extra or []
-    artifacts=[Path(part) for part in spec["classpath"].split(os.pathsep) if Path(part).name.startswith("custommusicdisc-") and part.endswith(".jar")]
-    assert len(artifacts)==1, "Expected exactly one actual mod JAR on the test classpath"
-    artifact=artifacts[0];data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
-    snapshot=ROOT/"build/qa-artifacts"/digest/artifact.name;snapshot.parent.mkdir(parents=True,exist_ok=True)
-    if not snapshot.exists():
-        temporary=snapshot.with_suffix("."+str(uuid.uuid4())+".tmp");temporary.write_bytes(data);temporary.replace(snapshot)
-    assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
-    classpath=spec["classpath"].replace(str(artifact),str(snapshot))
+    native=document.get("loader")=="neoforge"
+    if native:
+        artifact=Path(document["bundle"]["path"]);data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
+        assert digest==document["bundle"]["sha256"],"Audit bundle changed; prepare again"
+        with zipfile.ZipFile(source["path"]) as original,zipfile.ZipFile(artifact) as bundle:
+            assert all(original.read(n)==bundle.read(n) for n in original.namelist() if n.endswith('.class'))
+        mods=directory/'mods';mods.mkdir(exist_ok=True)
+        snapshot=mods/artifact.name
+        if not snapshot.exists() or snapshot.read_bytes()!=data:snapshot.write_bytes(data)
+        for companion in document.get('companions',[]):shutil.copy2(companion,mods/Path(companion).name)
+        classpath=spec['classpath']
+        overrides={arg for arg in args if arg.startswith('--')}
+        base=[];index=0
+        while index<len(spec['args']):
+            arg=spec['args'][index]
+            if arg in overrides:
+                index+=2 if index+1<len(spec['args']) and not spec['args'][index+1].startswith('--') else 1
+                continue
+            base.append(arg);index+=1
+        args=[*base,*args]
+        process_env=(process_env or os.environ).copy();process_env.update(spec.get('environment',{}))
+    else:
+        artifacts=[Path(part) for part in spec["classpath"].split(os.pathsep) if Path(part).name.startswith("custommusicdisc-") and part.endswith(".jar")]
+        assert len(artifacts)==1, "Expected exactly one actual mod JAR on the test classpath"
+        artifact=artifacts[0];data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
+        snapshot=ROOT/"build/qa-artifacts"/digest/artifact.name;snapshot.parent.mkdir(parents=True,exist_ok=True)
+        if not snapshot.exists():
+            temporary=snapshot.with_suffix("."+str(uuid.uuid4())+".tmp");temporary.write_bytes(data);temporary.replace(snapshot)
+        assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
+        classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
-    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"started_at":time.time()},indent=2),encoding="utf-8")
+    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log.close()
@@ -38,7 +67,7 @@ def properties(folder, port=0):
     (folder / "server.properties").write_text(
         f"level-name=qa-world\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port={port}\n"
         "view-distance=2\nsimulation-distance=2\nmax-players=4\nlevel-type=minecraft:flat\n"
-        "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\n", encoding="utf-8")
+        "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\ndifficulty=peaceful\ngamemode=creative\nforce-gamemode=true\n", encoding="utf-8")
 
 def run_case(mode):
     folder = RUNTIME / (("external-recovery-"+str(uuid.uuid4())) if mode=="external-recovery" else "core" if mode == "restart" else mode)
@@ -97,7 +126,7 @@ def network():
     for name in ["CMD_QA_OP", "CMD_QA_GUEST"]:
         identity=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
         for suffix in [".dat", ".dat_old"]:
-            player_file=serverdir/"qa-world/players/data"/(identity+suffix)
+            player_file=serverdir/"qa-world/playerdata"/(identity+suffix)
             assert player_file.resolve().is_relative_to(RUNTIME.resolve())
             player_file.unlink(missing_ok=True)
     processes=[launch("server","network-server","network",serverdir,["nogui"],{"cmd.qa.tone":tone})]
@@ -109,7 +138,7 @@ def network():
             time.sleep(0.2)
         for role,name in [("op","CMD_QA_OP"),("guest","CMD_QA_GUEST")]:
             profile=folder/role;profile.mkdir(parents=True,exist_ok=True)
-            (profile/"options.txt").write_text("lang:en_us\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
+            (profile/"options.txt").write_text("onboardAccessibility:false\nlang:en_us\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
             user_id=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
             processes.append(launch("client",role,"network",profile,["--username",name,"--uuid",user_id,"--gameDir",str(profile),"--width","960","--height","600"],{"cmd.qa.address":f"127.0.0.1:{port}","cmd.qa.tone":tone,"cmd.qa.paint-before-connect":"true"}))
         deadline=time.monotonic()+420
@@ -139,7 +168,7 @@ if __name__ == "__main__":
     if args.variant!='release':
         RUNTIME=ROOT/('validation/runtime/deep-server-'+args.variant)
         EVIDENCE=RUNTIME/'evidence'
-        LAUNCH=PROJECT/('qa-launch-'+args.variant+'.json')
+        LAUNCH=(ROOT/'build/deep-server-companions-project' if args.variant=='companions' else PROJECT)/('qa-launch-'+args.variant+'.json')
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     tone=RUNTIME/"tone.mp3"
     if not tone.exists():

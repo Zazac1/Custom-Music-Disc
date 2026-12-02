@@ -36,3 +36,7 @@ GITHUB_TOKEN
 # Python validation caches
 __pycache__/
 *.pyc
+
+/port-*.log
+
+/logs/

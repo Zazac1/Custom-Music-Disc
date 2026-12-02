@@ -2,8 +2,6 @@ package fr.zazac1.mp3musicdiscs;
 
 import com.google.gson.*;
 
-import net.fabricmc.loader.api.FabricLoader;
-
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
@@ -121,10 +119,7 @@ public final class DiscShare {
         root.addProperty("share_file_version", 1);
         root.addProperty(
                 "saved_with_mod_version",
-                FabricLoader.getInstance()
-                        .getModContainer("mp3musicdiscs")
-                        .map(c -> c.getMetadata().getVersion().getFriendlyString())
-                        .orElse("development"));
+                RuntimeInfo.version("mp3musicdiscs"));
         root.addProperty("saved_with_minecraft_version", "26.3");
         root.add("config", DiscStorage.JSON.toJsonTree(copy));
         byte[] manifest =

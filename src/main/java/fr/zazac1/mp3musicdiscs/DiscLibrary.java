@@ -3,8 +3,6 @@ package fr.zazac1.mp3musicdiscs;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import net.fabricmc.loader.api.FabricLoader;
-
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -17,9 +15,9 @@ public final class DiscLibrary {
 
     private static final class Storage {
         static final Path FILE =
-                FabricLoader.getInstance().getConfigDir().resolve("mp3musicdiscs.json");
+                net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
         static final Path AUDIO_DIRECTORY =
-                FabricLoader.getInstance().getConfigDir().resolve("mp3musicdiscs").resolve("audio");
+                net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs").resolve("audio");
     }
 
     private static DiscLibraryConfig config;

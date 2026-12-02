@@ -2,9 +2,6 @@ package fr.zazac1.mp3musicdiscs.client;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.Button;
@@ -16,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import java.nio.file.*;
 
 /** A fresh title-screen client must not rely on another mod binding all item components. */
-public final class ColdPaintAudit implements ClientModInitializer {
+public final class ColdPaintAudit {
     private int stable, ticks, stage;
     private DiscPaintScreen painter;
     private DiscDefinition.Appearance target;
@@ -24,7 +21,7 @@ public final class ColdPaintAudit implements ClientModInitializer {
 
     public void onInitializeClient() {
         if (!System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
-        ClientTickEvents.END_CLIENT_TICK.register(this::tick);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> tick(Minecraft.getInstance()));
     }
 
     private void tick(Minecraft client) {
@@ -45,16 +42,21 @@ public final class ColdPaintAudit implements ClientModInitializer {
                         BuiltInRegistries.ITEM
                                 .get(
                                         BuiltInRegistries.ITEM.getKey(
-                                                Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC))
+                                                Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get()))
                                 .orElseThrow();
                 boolean companions =
-                        FabricLoader.getInstance().isModLoaded("customrecipe")
-                                || FabricLoader.getInstance().isModLoaded("customloottables");
+                        net.neoforged.fml.ModList.get().isLoaded("customrecipe")
+                                || net.neoforged.fml.ModList.get().isLoaded("customloottables");
                 QaEvidence.record(
                         "unbound-custom-item-before-painter",
                         companions || !holder.areComponentsBound(),
                         "Standalone cold boot exposes unbound components",
                         holder.areComponentsBound());
+                String chooserVersion = org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_getGlobalChar("tinyfd_version");
+                boolean chooserFromRelease = org.lwjgl.util.tinyfd.TinyFileDialogs.class.getProtectionDomain().getCodeSource().getLocation()
+                        .equals(Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation());
+                QaEvidence.record("native-archive-chooser-binding", chooserFromRelease && chooserVersion != null && !chooserVersion.isBlank(),
+                        "Bundled TinyFD Java and native libraries load without opening a dialog", chooserVersion);
                 var home = MusicDiscsScreen.fromModMenu(client.gui.screen());
                 client.gui.setScreen(home);
                 var disc = new DiscDefinition();
@@ -111,7 +113,7 @@ public final class ColdPaintAudit implements ClientModInitializer {
                                 .get(BuiltInRegistries.ITEM.getKey(stack.getItem()))
                                 .orElseThrow()
                                 .components();
-                MusicDisplayStacks.stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC);
+                MusicDisplayStacks.stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
                 QaEvidence.record(
                         "bound-components-preserved",
                         components
