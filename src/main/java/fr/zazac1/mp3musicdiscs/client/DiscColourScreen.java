@@ -97,7 +97,7 @@ final class DiscColourScreen extends MusicFormScreen {
         if (value.matches("[a-fA-F0-9]{6}")) {
             int colour = 0xFF000000 | Integer.parseInt(value, 16);
             g.fill(x + fieldW() - 32, y + 82, x + fieldW(), y + 102, colour);
-            g.renderOutline(x + fieldW() - 32, y + 82, 32, 20, MusicScreenStyle.BORDER);
+            g.submitOutline(x + fieldW() - 32, y + 82, 32, 20, MusicScreenStyle.BORDER);
         }
     }
 }

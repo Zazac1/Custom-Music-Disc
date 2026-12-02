@@ -162,7 +162,7 @@ final class DiscPaintScreen extends MusicScreen {
             addRenderableOnly((g, mx, my, d) -> {
                 g.nextStratum();
                 g.fill(bx + 3, by + 3, bx + tile - 5, by + 13, value);
-                if (colour == value) g.renderOutline(bx, by, tile - 2, 16, MusicScreenStyle.ACCENT);
+                if (colour == value) g.submitOutline(bx, by, tile - 2, 16, MusicScreenStyle.ACCENT);
             });
         }
         Button reset =
@@ -256,9 +256,9 @@ final class DiscPaintScreen extends MusicScreen {
                 g.vLine(x + n * cell, y, y + size - 1, 0x55333333);
                 g.hLine(x, x + size - 1, y + n * cell, 0x55333333);
             }
-        g.renderOutline(x - 1, y - 1, size + 2, size + 2, MusicScreenStyle.BORDER);
+        g.submitOutline(x - 1, y - 1, size + 2, size + 2, MusicScreenStyle.BORDER);
         if (inside(mx, my, x, y, size, size))
-            g.renderOutline(
+            g.submitOutline(
                     x + (mx - x) / cell * cell, y + (my - y) / cell * cell, cell, cell, 0xFFFFFFFF);
 
         if (height >= 320) {

@@ -48,6 +48,7 @@ public final class DeepClientAudit implements ClientModInitializer {
             if (!connecting) {
                 if (client.screen == null || client.getOverlay() != null || ++stable < 40)
                     return;
+                org.lwjgl.glfw.GLFW.glfwSetWindowPos(client.getWindow().handle(),role.equals("op")?8:980,32);
                 client.options.renderDistance().set(2);
                 client.options.simulationDistance().set(5);
                 client.options.framerateLimit().set(30);
@@ -121,6 +122,10 @@ public final class DeepClientAudit implements ClientModInitializer {
             JsonObject action = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
             String id = action.get("id").getAsString();
             if (id.equals(last)) return;
+            if(action.get("action").getAsString().equals("selector")) {
+                var expectedHand=action.get("offhand").getAsBoolean()?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
+                if(!client.player.getItemInHand(expectedHand).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC)) return;
+            }
             last = id;
             pending = action;
             error = "";

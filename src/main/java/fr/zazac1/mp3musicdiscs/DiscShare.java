@@ -257,7 +257,7 @@ public final class DiscShare {
                 for (var loot : disc.loot)
                     if (loot == null
                             || loot.table == null
-                            || net.minecraft.resources.Identifier.tryParse(loot.table) == null
+                            || net.minecraft.resources.ResourceLocation.tryParse(loot.table) == null
                             || loot.weight < 1
                             || loot.weight > 10000
                             || loot.min_count < 1

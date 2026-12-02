@@ -8,7 +8,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -69,7 +69,7 @@ public final class WorldScopeAudit implements ModInitializer {
                 var tableKey =
                         ResourceKey.create(
                                 Registries.LOOT_TABLE,
-                                Identifier.parse("minecraft:chests/simple_dungeon"));
+                                ResourceLocation.parse("minecraft:chests/simple_dungeon"));
                 var table = server.reloadableRegistries().getLootTable(tableKey);
                 var ops = RegistryOps.create(JsonOps.INSTANCE, server.registryAccess());
                 String json =

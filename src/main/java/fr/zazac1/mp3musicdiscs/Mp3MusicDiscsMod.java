@@ -14,11 +14,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permission;
-import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -34,9 +32,9 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
     public static final SoundEvent PLACEHOLDER_SOUND =
             Registry.register(
                     BuiltInRegistries.SOUND_EVENT,
-                    Identifier.fromNamespaceAndPath(MOD_ID, "music_disc_placeholder"),
+                    ResourceLocation.fromNamespaceAndPath(MOD_ID, "music_disc_placeholder"),
                     SoundEvent.createVariableRangeEvent(
-                            Identifier.fromNamespaceAndPath(MOD_ID, "music_disc_placeholder")));
+                            ResourceLocation.fromNamespaceAndPath(MOD_ID, "music_disc_placeholder")));
     public static final Item CUSTOM_MUSIC_DISC = RegistryHolder.registerDisc();
     public static final Item EMPTY_MUSIC_DISC = RegistryHolder.registerEmptyDisc();
 
@@ -78,11 +76,7 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
                                     // a gamemaster.
                                     .requires(source ->
                                             environment != Commands.CommandSelection.DEDICATED
-                                                    || source.permissions()
-                                                            .hasPermission(
-                                                                    new Permission.HasCommandLevel(
-                                                                            PermissionLevel
-                                                                                    .GAMEMASTERS)))
+                                                    || source.hasPermission(2))
                                     .executes(context -> openMusicScreen(context.getSource())));
             dispatcher.register(
                     Commands.literal("mp3musicdiscs")
@@ -109,7 +103,7 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
 
     private static final class RegistryHolder {
         private static Item registerDisc() {
-            Identifier itemId = Identifier.fromNamespaceAndPath(MOD_ID, "custom_music_disc");
+            ResourceLocation itemId = ResourceLocation.fromNamespaceAndPath(MOD_ID, "custom_music_disc");
             return Registry.register(
                     BuiltInRegistries.ITEM,
                     itemId,
@@ -120,12 +114,12 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
                                     .jukeboxPlayable(
                                             ResourceKey.create(
                                                     Registries.JUKEBOX_SONG,
-                                                    Identifier.fromNamespaceAndPath(
+                                                    ResourceLocation.fromNamespaceAndPath(
                                                             MOD_ID, "custom_disc")))));
         }
 
         private static Item registerEmptyDisc() {
-            Identifier itemId = Identifier.fromNamespaceAndPath(MOD_ID, "empty_music_disc");
+            ResourceLocation itemId = ResourceLocation.fromNamespaceAndPath(MOD_ID, "empty_music_disc");
             return Registry.register(
                     BuiltInRegistries.ITEM,
                     itemId,

@@ -28,9 +28,11 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
     if not snapshot.exists():
         temporary=snapshot.with_suffix("."+str(uuid.uuid4())+".tmp");temporary.write_bytes(data);temporary.replace(snapshot)
     assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
+    runtime_source=document.get("runtime_artifact")
+    if runtime_source:assert runtime_source["sha256"]==digest,"Transformed mod JAR changed after preparation"
     classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
-    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"started_at":time.time()},indent=2),encoding="utf-8")
+    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"runtime_source":document.get("runtime_artifact"),"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log.close()
@@ -42,7 +44,7 @@ def properties(folder, port=0):
     (folder / "server.properties").write_text(
         f"level-name=qa-world\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port={port}\n"
         "view-distance=2\nsimulation-distance=2\nmax-players=4\nlevel-type=minecraft:flat\n"
-        "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\n", encoding="utf-8")
+        "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\ndifficulty=peaceful\nspawn-monsters=false\nspawn-animals=false\n", encoding="utf-8")
 
 def run_case(mode):
     folder = RUNTIME / (("external-recovery-"+str(uuid.uuid4())) if mode=="external-recovery" else "core" if mode == "restart" else mode)
@@ -113,7 +115,7 @@ def network():
             time.sleep(0.2)
         for role,name in [("op","CMD_QA_OP"),("guest","CMD_QA_GUEST")]:
             profile=folder/role;profile.mkdir(parents=True,exist_ok=True)
-            (profile/"options.txt").write_text("lang:en_us\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
+            (profile/"options.txt").write_text("lang:en_us\nonboardAccessibility:false\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
             user_id=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
             processes.append(launch("client",role,"network",profile,["--username",name,"--uuid",user_id,"--gameDir",str(profile),"--width","960","--height","600"],{"cmd.qa.address":f"127.0.0.1:{port}","cmd.qa.tone":tone,"cmd.qa.paint-before-connect":"true"}))
         deadline=time.monotonic()+420

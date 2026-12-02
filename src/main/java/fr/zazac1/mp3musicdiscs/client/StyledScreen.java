@@ -9,7 +9,7 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -33,10 +33,9 @@ abstract class StyledScreen extends Screen {
     private boolean customTooltipRequestedLastFrame;
 
     protected StyledScreen(Component title) {
-        super(
-                Minecraft.getInstance(),
-                Minecraft.getInstance() == null ? null : Minecraft.getInstance().font,
-                title);
+        super(title);
+        this.minecraft = Minecraft.getInstance();
+        this.font = minecraft == null ? null : minecraft.font;
     }
 
     @Override

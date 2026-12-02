@@ -252,7 +252,7 @@ abstract class DiscListScreen extends MusicScreen {
                 MusicScreenStyle.ACCENT,
                 false);
         g.fill(8, 30, width - 8, 48, 0xFF000000);
-        g.renderOutline(8, 30, width - 16, 18, MusicScreenStyle.BORDER);
+        g.submitOutline(8, 30, width - 16, 18, MusicScreenStyle.BORDER);
         MusicScreenStyle.tablePanel(g, 8, HEADER, width - 8, rowsBottom());
         g.fill(9, HEADER + 1, width - 9, TOP, 0xAA202A24);
         for (int x :
@@ -302,7 +302,7 @@ abstract class DiscListScreen extends MusicScreen {
             if (hover) colour |= 0x22000000;
             g.fillGradient(
                     9, y, tableRight() - 1, y + ROW, colour, (colour & 0xFFFFFF) | 0x18000000);
-            if (selected) g.renderOutline(9, y, width - 18, ROW, 0xFFFFFFFF);
+            if (selected) g.submitOutline(9, y, width - 18, ROW, 0xFFFFFFFF);
             DiscPreview.draw(g, 8 + (iconRight() - 8 - 16) / 2, y + 3, 16, disc.appearance);
             boolean ready =
                     !disc.source_mp3.isBlank() && !disc.audio_status.equals("import_failed");

@@ -1,4 +1,4 @@
-# Custom Music Disc — Fabric 1.21.11 guide
+# Custom Music Disc — Fabric 1.21.10 guide
 
 See [the current port report](../validation/PORTING.md) for this branch. Older release reports and screenshot scripts describe their original 26.3 environment.
 
@@ -38,18 +38,15 @@ Install JDK 25 for Gradle/Loom and a JDK 21 compilation toolchain, then run `./g
 
 ## Validation
 
-The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Use the dedicated audit tasks for actual Minecraft rendering and runtime checks:
+The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. This branch's reproducible release gate is documented in [PORTING.md](../validation/PORTING.md).
 
-- `validation/Capture-Menus.ps1 -Phase worlds-fr -CaptureSet worlds-1-1-1-paint`: complete menu and painting capture flow.
-- `validation/Capture-ShortcutCompatibility.ps1`: installed companion-mod combinations.
-- `validation/Test-WorldScope.ps1`: two independent dedicated-server world scopes.
-- `python validation/Prepare-Logo.py`: regenerate packaged logo sizes from the tracked master under `art/logo/`.
+1. Run `./gradlew.bat build` with JDK 25; compilation uses the JDK 21 toolchain.
+2. Export the candidate classpaths with `validation/Prepare-DeepAudit.ps1` and companion classpaths with `validation/Prepare-DeepAudit.ps1 -Companions` before starting Minecraft. The exact local companion JARs are declared in `validation/deep-audit.gradle`.
+3. Run `python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network` and `python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty`.
+4. Copy `qa-launch-candidate.json` to `qa-launch-paint-patched.json` in `build/deep-server-project/`, and `qa-launch-companions.json` to `qa-launch-paint-companions.json` in `build/deep-server-companions-project/`. Run `python validation/Run-PaintRegression.py --phase patched` and the same command with `--phase companions`.
+5. Run `python validation/Run-FabricProductionSmoke.py` for the unmodified distributed JAR on a normally installed server, then `python validation/Verify-Port.py` to verify current evidence.
 
-- `validation/Run-PaintRegression.py --phase patched`: isolated title-screen painter regression after exporting its launch profile; see `validation/RELEASE-1.1.2.md`.
-- `validation/Prepare-DeepAudit.ps1`, then `python validation/Run-DeepServerAudit.py --variant candidate core restart corrupt future legacy null-placement null-table codec audio-encoder audio-no-encoder storage-bounds external-recovery network`: dedicated servers and two separate native clients against the actual candidate JAR.
-- `validation/Prepare-DeepAudit.ps1 -Companions`, then `python validation/Run-DeepServerAudit.py --variant companions core clt-append clt-replace clt-empty`: actual Custom Recipe/Custom Loot Tables compatibility.
-
-The audit source sets are excluded from the normal mod JAR. They use disposable localhost profiles. Menu captures verify rendering and interaction; the deep audit separately verifies network editing, audio transfer/native playback, upload, sharing, recovery, permissions and invalid packets. Windows scripts currently point at the local JDK 25/FFmpeg installation and the adjacent companion projects; adjust those paths on another workstation. `--no-watch-fs` is required for isolated builds that use a source junction.
+The native tests use Java 21, disposable localhost profiles and an immutable copy of Loom's remapped release artifact. Their provenance includes both the distributed JAR digest and remapped runtime digest. The production smoke test independently loads the clean intermediary JAR from the server's `mods` directory. Helpers are excluded from the distributed JAR. Cold tests also exercise TinyFD supplied by Minecraft and native single/double-click events in the disc library. Paths point at the local Windows Java and FFmpeg installations; adapt them on another workstation. Older standalone capture scripts and historical 26.3 reports are not the current release gate.
 
 ## Publication access
 

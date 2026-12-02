@@ -28,10 +28,26 @@ def evidence(folder, role, expected):
     checks.extend({"run": role, **row} for row in rows)
     artifact = read(folder / f"{role}-artifact.json")
     assert artifact.get("release_sha256", artifact["sha256"]) == digest, role
+    runtime = Path(artifact["runtime_path"])
+    transformed = artifact["runtime_source"]
+    transformed_path = Path(transformed["path"])
+    assert hashlib.sha256(transformed_path.read_bytes()).hexdigest() == transformed["sha256"] == artifact["sha256"], role
+    assert hashlib.sha256(runtime.read_bytes()).hexdigest() == artifact["sha256"], role
+    with zipfile.ZipFile(transformed_path) as source, zipfile.ZipFile(runtime) as snapshot:
+        names = [name for name in source.namelist() if name.endswith(".class")]
+        assert names and all(source.read(name) == snapshot.read(name) for name in names), role
+    log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
+    assert "Loading Minecraft 1.21.10 with Fabric Loader 0.20.1" in log, role
+    assert "Invalid sounds.json" not in log and "Invalid volume" not in log, role
     provenance.append({"run": role, "release_sha256": digest,
-                       "runtime_sha256": artifact["sha256"]})
+                       "runtime_sha256": artifact["sha256"], "runtime_source": transformed,
+                       "unchanged_remapped_classes": len(names)})
     return artifact
 
+
+smoke = read(ROOT / "validation/PORTING-PRODUCTION-SMOKE.json")
+assert smoke["release_sha256"] == digest and smoke["normal_installed_server_boot_and_stop"] == "PASS"
+assert smoke["minecraft"] == "1.21.10" and smoke["java"] == "21"
 
 candidate = ROOT / "validation/runtime/deep-server-candidate/evidence"
 counts = {"core": 43, "restart": 4, "corrupt": 4, "future": 4, "legacy": 4,
@@ -48,7 +64,7 @@ for mode in ["clt-append", "clt-replace", "clt-empty"]:
 screenshots = []
 for phase in ["patched", "companions"]:
     folder = ROOT / f"validation/runtime/issue-1/{phase}/evidence"
-    artifact = evidence(folder, "paint-" + phase, 11)
+    artifact = evidence(folder, "paint-" + phase, 13)
     capture = folder / "cold-painter.png"
     assert capture.stat().st_mtime >= artifact["started_at"]
     image = Image.open(capture).convert("RGB")
@@ -76,16 +92,22 @@ with zipfile.ZipFile(jar) as archive:
     manifest = json.loads(archive.read("fabric.mod.json"))
     assert manifest["version"] == version
     assert manifest["depends"]["minecraft"] == props["minecraft_version"]
+    assert manifest["depends"]["java"] == ">=21"
+    assert manifest["icon"] in archive.namelist()
+    sound_metadata = json.loads(archive.read("assets/mp3musicdiscs/sounds.json"))
+    assert all(sound.get("volume", 1) > 0 for entry in sound_metadata.values()
+               for sound in entry.get("sounds", []) if isinstance(sound, dict))
+    assert not any(name.startswith("org/lwjgl/") for name in archive.namelist())
     assert not any("Audit" in name or "QaEvidence" in name for name in archive.namelist())
 result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
           "base": "1.1.2+26.3 / 2f4e908", "version": version,
           "loader": "Fabric", "minecraft": props["minecraft_version"],
           "jar": jar.name, "bytes": jar.stat().st_size, "sha256": digest,
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
-          "cold_painter_checks": 22, "pre_join_painter_checks": 2,
+          "cold_painter_checks": 26, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
-          "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on 1.21.11). Not a claim of every menu, platform, modpack or MP3 format being tested.",
-          "published": False}
+          "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on 1.21.10). Not a claim of every menu, platform, modpack or MP3 format being tested.",
+          "production_server_smoke": smoke, "published": False}
 output = ROOT / "validation/PORTING-AUDIT.json"
 output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(json.dumps({key: value for key, value in result.items()

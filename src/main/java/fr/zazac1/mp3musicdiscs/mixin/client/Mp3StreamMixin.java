@@ -4,7 +4,7 @@ import fr.zazac1.mp3musicdiscs.client.DiscAudioPlayer;
 
 import net.minecraft.client.sounds.AudioStream;
 import net.minecraft.client.sounds.SoundBufferLibrary;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.*;
@@ -16,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 public abstract class Mp3StreamMixin {
     @Inject(method = "getStream", at = @At("HEAD"), cancellable = true)
     private void custommusicdisc$stream(
-            Identifier id,
+            ResourceLocation id,
             boolean looping,
             CallbackInfoReturnable<CompletableFuture<AudioStream>> ci) {
         var stream = DiscAudioPlayer.stream(id);

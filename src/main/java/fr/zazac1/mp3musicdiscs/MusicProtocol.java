@@ -8,7 +8,7 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -25,7 +25,7 @@ public final class MusicProtocol {
 
     public record Message(String json) implements CustomPacketPayload {
         public static final Type<Message> TYPE =
-                new Type<>(Identifier.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "music_rpc"));
+                new Type<>(ResourceLocation.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "music_rpc"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Message> CODEC =
                 StreamCodec.of(
                         (b, p) -> b.writeUtf(p.json, 8192), b -> new Message(b.readUtf(8192)));
@@ -45,7 +45,7 @@ public final class MusicProtocol {
             byte[] bytes)
             implements CustomPacketPayload {
         public static final Type<Chunk> TYPE =
-                new Type<>(Identifier.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "music_chunk"));
+                new Type<>(ResourceLocation.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "music_chunk"));
         public static final StreamCodec<RegistryFriendlyByteBuf, Chunk> CODEC =
                 StreamCodec.of(
                         (b, p) -> {

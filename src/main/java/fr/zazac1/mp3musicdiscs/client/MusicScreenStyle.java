@@ -10,12 +10,12 @@ final class MusicScreenStyle {
 
     static void panel(GuiGraphics g, int x, int y, int right, int bottom) {
         g.fill(x, y, right, bottom, 0x99141A20);
-        g.renderOutline(x, y, right - x, bottom - y, 0xFF40506A);
+        g.submitOutline(x, y, right - x, bottom - y, 0xFF40506A);
     }
 
     static void tablePanel(GuiGraphics g, int x, int y, int right, int bottom) {
         g.fill(x, y, right, bottom, 0x99141A20);
-        g.renderOutline(x, y, right - x, bottom - y, BORDER);
+        g.submitOutline(x, y, right - x, bottom - y, BORDER);
     }
 
     private MusicScreenStyle() {}

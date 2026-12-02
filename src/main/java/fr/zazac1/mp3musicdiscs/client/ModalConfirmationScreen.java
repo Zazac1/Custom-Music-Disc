@@ -24,10 +24,9 @@ abstract class ModalConfirmationScreen extends Screen {
     protected final Screen returnScreen;
 
     protected ModalConfirmationScreen(Component title, Screen returnScreen) {
-        super(
-                Minecraft.getInstance(),
-                Minecraft.getInstance() == null ? null : Minecraft.getInstance().font,
-                title);
+        super(title);
+        this.minecraft = Minecraft.getInstance();
+        this.font = minecraft == null ? null : minecraft.font;
         this.returnScreen = returnScreen;
     }
 

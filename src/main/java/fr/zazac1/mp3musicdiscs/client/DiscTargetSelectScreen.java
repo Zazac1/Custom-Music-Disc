@@ -18,7 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 
 import java.io.IOException;
@@ -196,8 +196,8 @@ final class DiscTargetSelectScreen extends Screen {
         if (!Files.isRegularFile(iconPath)) return null;
         try (InputStream input = Files.newInputStream(iconPath)) {
             NativeImage image = NativeImage.read(input);
-            Identifier textureId =
-                    Identifier.fromNamespaceAndPath(
+            ResourceLocation textureId =
+                    ResourceLocation.fromNamespaceAndPath(
                             Mp3MusicDiscsMod.MOD_ID,
                             "dynamic/target_worlds/" + id.replaceAll("[^a-z0-9_./-]", "_"));
             WorldIcon icon = new WorldIcon(textureId, image.getWidth(), image.getHeight());
@@ -419,7 +419,7 @@ final class DiscTargetSelectScreen extends Screen {
         minecraft.setScreen(parent);
     }
 
-    private record WorldIcon(Identifier id, int width, int height) {}
+    private record WorldIcon(ResourceLocation id, int width, int height) {}
 
     private record WorldDetails(
             String name, String lastPlayed, long lastPlayedAt, String description) {}

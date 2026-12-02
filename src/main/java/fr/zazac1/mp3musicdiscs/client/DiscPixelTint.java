@@ -10,7 +10,7 @@ import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.color.item.ItemTintSources;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 
@@ -21,7 +21,7 @@ record DiscPixelTint(int index) implements ItemTintSource {
 
     static void register() {
         ItemTintSources.ID_MAPPER.put(
-                Identifier.fromNamespaceAndPath("mp3musicdiscs", "pixel"), CODEC);
+                ResourceLocation.fromNamespaceAndPath("mp3musicdiscs", "pixel"), CODEC);
     }
 
     private static final class Resolution {

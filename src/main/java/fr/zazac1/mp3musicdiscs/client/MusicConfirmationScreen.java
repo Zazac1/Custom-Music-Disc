@@ -77,7 +77,7 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
         g.fill(0, 0, width, height, 0x98000000);
         int w = panelWidth(), h = unsaved ? 92 : 110, x = (width - w) / 2, y = (height - h) / 2;
         g.fill(x, y, x + w, y + h, 0xFF181B1E);
-        g.renderOutline(x, y, w, h, 0xFF6E7678);
+        g.submitOutline(x, y, w, h, 0xFF6E7678);
         g.drawCenteredString(font, title, width / 2, y + 12, 0xFFFFFFFF);
         if (unsaved) {
             g.drawCenteredString(font, MusicScreen.text("unsaved.line1"), width / 2, y + 28, 0xFFE0E6E3);

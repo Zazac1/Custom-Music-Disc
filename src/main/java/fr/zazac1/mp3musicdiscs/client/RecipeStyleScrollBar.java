@@ -20,7 +20,7 @@ final class RecipeStyleScrollBar {
         if (maxScroll <= 0 || height <= THUMB_HEIGHT) return;
         int thumbY = top + (height - THUMB_HEIGHT) * scroll / maxScroll;
         context.fill(x, top, x + TRACK_WIDTH, top + height, 0xFF202A32);
-        context.renderOutline(x, top, TRACK_WIDTH, height, TRACK_COLOR);
+        context.submitOutline(x, top, TRACK_WIDTH, height, TRACK_COLOR);
         MusicSprites.draw(
                 context,
                 dragging ? MusicSprites.SCROLLER_ACTIVE : MusicSprites.SCROLLER_IDLE,

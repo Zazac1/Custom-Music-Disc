@@ -9,7 +9,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.List;
 import java.util.Locale;
@@ -189,7 +189,7 @@ final class LootConfigurationScreen extends MusicScreen {
     }
 
     private void addTypedTable() {
-        Identifier id = Identifier.tryParse(query.trim());
+        ResourceLocation id = ResourceLocation.tryParse(query.trim());
         if (id == null || query.isBlank()) {
             error = text("invalid_table").getString();
             return;
@@ -219,7 +219,7 @@ final class LootConfigurationScreen extends MusicScreen {
     private void drawTables(GuiGraphics g, int mx, int my, float d) {
         heading(g);
         g.fill(8, 30, width - 112, 52, 0xFF000000);
-        g.renderOutline(8, 30, width - 120, 22, MusicScreenStyle.BORDER);
+        g.submitOutline(8, 30, width - 120, 22, MusicScreenStyle.BORDER);
         sourceScroll = Math.max(0, Math.min(sourceScroll, maxScroll(false)));
         selectedScroll = Math.max(0, Math.min(selectedScroll, maxScroll(true)));
         drawPanel(g, mx, my, false);
@@ -260,7 +260,7 @@ final class LootConfigurationScreen extends MusicScreen {
                     x + contentW + 1,
                     y + ROW - 1,
                     right && id.equals(selectedId) ? 0x99506A82 : hover ? 0x6640506A : 0x33202A32);
-            if (right && id.equals(selectedId)) g.renderOutline(x + 1, y, contentW, ROW - 1, 0xFFFFFFFF);
+            if (right && id.equals(selectedId)) g.submitOutline(x + 1, y, contentW, ROW - 1, 0xFFFFFFFF);
             MusicSprites.draw(
                     g, active ? MusicSprites.ACCEPT : MusicSprites.ADD, x + 4, y + 3, 16, 16);
             int colour =

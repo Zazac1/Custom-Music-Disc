@@ -45,9 +45,27 @@ public final class ColdPaintAudit implements ClientModInitializer {
                 QaEvidence.record(
                         "custom-item-defaults-before-painter",
                         defaults.has(DataComponents.JUKEBOX_PLAYABLE),
-                        "1.21.11 item defaults are available from bootstrap",
+                        "1.21.10 item defaults are available from bootstrap",
                         defaults.get(DataComponents.JUKEBOX_PLAYABLE));
+                String chooserVersion = org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_getGlobalChar("tinyfd_version");
+                var chooserSource=org.lwjgl.util.tinyfd.TinyFileDialogs.class.getProtectionDomain().getCodeSource().getLocation();
+                boolean chooserFromMinecraft=chooserSource.toString().contains("lwjgl-tinyfd")
+                        && !chooserSource.equals(Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation());
+                QaEvidence.record("native-archive-chooser-binding",chooserFromMinecraft && chooserVersion!=null && !chooserVersion.isBlank()
+                                && org.lwjgl.Version.getVersion().startsWith("3.3.3"),
+                        "Minecraft's matching TinyFD Java/native binding loads without a dialog",
+                        java.util.Map.of("native_version",String.valueOf(chooserVersion),"source",chooserSource.toString()));
                 var home = MusicDiscsScreen.fromModMenu(client.screen);
+                client.setScreen(home);
+                var fixture=new DiscDefinition();fixture.id="qa-double-click";fixture.name="Double-click fixture";
+                DiscLibrary.config().global_library.add(fixture);
+                var library=new DiscLibraryScreen(home);
+                client.setScreen(library);
+                library.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(100,79,new net.minecraft.client.input.MouseButtonInfo(0,0)), false);
+                library.mouseClicked(new net.minecraft.client.input.MouseButtonEvent(100,79,new net.minecraft.client.input.MouseButtonInfo(0,0)), true);
+                QaEvidence.record("native-double-click-opens-editor",client.screen instanceof DiscEditorScreen,
+                        "Native single and double-click events open the selected library disc",client.screen.getClass().getSimpleName());
+                DiscLibrary.config().global_library.remove(fixture);
                 client.setScreen(home);
                 var disc = new DiscDefinition();
                 target = disc.appearance;
@@ -107,8 +125,8 @@ public final class ColdPaintAudit implements ClientModInitializer {
                                 == stack.getItem().components(),
                         "Display helpers do not replace an already bound component map",
                         true);
-                painter.resize(320, 240);
-                painter.resize(640, 360);
+                painter.resize(client,320,240);
+                painter.resize(client,640,360);
                 client.resizeDisplay();
                 QaEvidence.record(
                         "cold-paint-resize",
@@ -189,15 +207,6 @@ public final class ColdPaintAudit implements ClientModInitializer {
                                         .equals(MusicScreen.text(key).getString()))
                         .findFirst()
                         .orElseThrow();
-        button.onPress(
-                new net.minecraft.client.input.InputWithModifiers() {
-                    public int input() {
-                        return 0;
-                    }
-
-                    public int modifiers() {
-                        return 0;
-                    }
-                });
+        button.onPress(new net.minecraft.client.input.MouseButtonInfo(0,0));
     }
 }
