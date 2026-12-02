@@ -9,7 +9,7 @@ import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Util;
+import net.minecraft.Util;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 /** Shared styling base which keeps Minecraft's native blurred/world background visible. */
-abstract class StyledScreen extends Screen {
+abstract class StyledScreen extends LegacyInputScreen {
     private static final long TOOLTIP_DELAY_MS = 350L;
     private static final int TOOLTIP_MOVE_TOLERANCE = 6;
     private static final Duration SUPPRESSED_TOOLTIP_DELAY = Duration.ofDays(1);

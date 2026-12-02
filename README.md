@@ -6,9 +6,9 @@
 
 Custom Music Disc brings your music collection into Minecraft with an in-game disc library, a pixel-art texture editor and configurable loot placements. Keep a reusable Global Library and independent collections for each of your worlds.
 
-[Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.11)
+[Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.8)
 
-> Port of the 1.1.2 main release to Fabric 1.21.11. See [the port validation report](validation/PORTING.md) for this branch. Older release reports refer to their original 26.3 builds.
+> Port of the 1.1.2 main release to Fabric 1.21.8. See [the port validation report](validation/PORTING.md) for this branch. Older release reports refer to their original 26.3 builds.
 
 ## ✨ Features
 
@@ -75,7 +75,7 @@ You can also open the editor with `/custommusicdisc`. Dedicated-server access re
 
 ## 📦 Compatibility
 
-This development line targets **Fabric / Minecraft 1.21.11** and requires **Java 21**. Choose a download matching your Minecraft version.
+This development line targets **Fabric / Minecraft 1.21.8** and requires **Java 21**. Choose a download matching your Minecraft version.
 
 Install **Custom Music Disc 1.1.1 or later on both the server and every client** for multiplayer. Operators open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
@@ -92,16 +92,16 @@ MP3 files are limited to **64 MiB each**; portable archives to **256 MiB**. Exis
 ## 🔗 Links
 
 - [Downloads and versions](https://modrinth.com/project/Lpon90Qx/versions)
-- [Source code — Fabric 26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3)
+- [Source code — Fabric 1.21.8](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.8)
 - [Issue tracker](https://github.com/Zazac1/Custom-Music-Disc/issues)
-- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/docs/GUIDE.md)
+- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/1.21.8/docs/GUIDE.md)
 
-**By Zazac1** · [MIT License](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/LICENSE)
+**By Zazac1** · [MIT License](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/1.21.8/LICENSE)
 
 ## Development
 
 ```powershell
-git clone --branch fabric/26.3 https://github.com/Zazac1/Custom-Music-Disc.git
+git clone --branch fabric/1.21.8 https://github.com/Zazac1/Custom-Music-Disc.git
 cd Custom-Music-Disc
 ./gradlew.bat build
 ```

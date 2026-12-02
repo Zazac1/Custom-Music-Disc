@@ -8,11 +8,11 @@ dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${project.hasProperty('qaCompanions') ? '0.20.1' : project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.hasProperty('qaCompanions') ? '0.141.6+1.21.11' : project.fabric_api_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     modImplementation files(project.findProperty('qaJar') ?: "../../build/libs/custommusicdisc-${project.mod_version}.jar")
     if(project.hasProperty('qaCompanions')) {
-        modImplementation files('../../../../CustomLootTables/Fabric_1.21.11/build/libs/customloottables-1.2.6+1.21.11.jar')
-        modImplementation files('../../../../CustomRecipies/Fabric_1.21.11/build/libs/customrecipe-1.5.3+1.21.11.jar')
+        modImplementation files('../../../../CustomLootTables/Fabric_1.21.8/build/libs/customloottables-1.2.6+1.21.8.jar')
+        modImplementation files('../../../../CustomRecipies/Fabric_1.21.8/build/libs/customrecipe-1.5.4+1.21.8.jar')
     }
 }
 loom {
@@ -36,6 +36,9 @@ tasks.register('exportQaLaunch') {
         def inputJar = file(project.findProperty('qaJar') ?: "../../build/libs/custommusicdisc-${project.mod_version}.jar")
         export.artifact = [path:inputJar.absolutePath,
             sha256:java.security.MessageDigest.getInstance('SHA-256').digest(inputJar.bytes).encodeHex().toString()]
+        def transformed=tasks.named('runServer').get().classpath.files.findAll { it.name.startsWith('custommusicdisc-') && it.name.endsWith('.jar') }
+        assert transformed.size()==1
+        export.runtime_artifact=[path:transformed[0].absolutePath,sha256:java.security.MessageDigest.getInstance('SHA-256').digest(transformed[0].bytes).encodeHex().toString()]
         file(project.findProperty('qaLaunchFile') ?: 'qa-launch.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(export))
     }
 }

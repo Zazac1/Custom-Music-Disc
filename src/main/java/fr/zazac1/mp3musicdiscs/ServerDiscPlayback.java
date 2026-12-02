@@ -93,7 +93,7 @@ public final class ServerDiscPlayback {
                             MusicProtocol.message(
                                     "play",
                                     "dimension",
-                                    key.level.dimension().identifier().toString(),
+                                    key.level.dimension().location().toString(),
                                     "x",
                                     key.pos.getX(),
                                     "y",
@@ -112,7 +112,7 @@ public final class ServerDiscPlayback {
                             MusicProtocol.message(
                                     "stop",
                                     "dimension",
-                                    key.level.dimension().identifier().toString(),
+                                    key.level.dimension().location().toString(),
                                     "x",
                                     key.pos.getX(),
                                     "y",
@@ -136,7 +136,7 @@ public final class ServerDiscPlayback {
                         MusicProtocol.message(
                                 "stop",
                                 "dimension",
-                                key.level.dimension().identifier().toString(),
+                                key.level.dimension().location().toString(),
                                 "x",
                                 key.pos.getX(),
                                 "y",

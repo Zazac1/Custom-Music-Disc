@@ -5,10 +5,9 @@ import com.google.gson.*;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.networking.v1.*;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.Permissions;
 
 import java.nio.file.*;
 import java.util.*;
@@ -104,7 +103,7 @@ public final class MusicServerNetwork {
     }
 
     public static boolean canManage(ServerPlayer player) {
-        return player.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER);
+        return player.hasPermissions(2);
     }
 
     public static void librarySaved() {
@@ -484,7 +483,7 @@ public final class MusicServerNetwork {
             for (var placement : entry.loot())
                 if (placement == null
                         || placement.table == null
-                        || Identifier.tryParse(placement.table) == null
+                        || ResourceLocation.tryParse(placement.table) == null
                         || placement.weight < 1
                         || placement.weight > 10000
                         || placement.min_count < 1
@@ -603,7 +602,7 @@ public final class MusicServerNetwork {
                         .lookup()
                         .lookupOrThrow(Registries.LOOT_TABLE)
                         .listElementIds()
-                        .map(key -> key.identifier().toString())
+                        .map(key -> key.location().toString())
                         .sorted()
                         .toList();
         return new MusicCatalog(

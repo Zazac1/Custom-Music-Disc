@@ -9,7 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 
 import java.io.IOException;
@@ -51,8 +51,8 @@ final class DiscTargetBadge {
                 context.renderItem(MusicDisplayStacks.stack(Items.GRASS_BLOCK), x + 4, y + 4);
             }
         } else {
-            Identifier globe =
-                    Identifier.fromNamespaceAndPath(
+            ResourceLocation globe =
+                    ResourceLocation.fromNamespaceAndPath(
                             Mp3MusicDiscsMod.MOD_ID, "textures/gui/world_globe.png");
             context.blit(RenderPipelines.GUI_TEXTURED, globe, x + 4, y + 4, 0, 0, 16, 16, 16, 16);
         }
@@ -88,8 +88,8 @@ final class DiscTargetBadge {
             if (!Files.isRegularFile(iconPath)) return missing(target.id());
             try (InputStream input = Files.newInputStream(iconPath)) {
                 NativeImage image = NativeImage.read(input);
-                Identifier id =
-                        Identifier.fromNamespaceAndPath(
+                ResourceLocation id =
+                        ResourceLocation.fromNamespaceAndPath(
                                 Mp3MusicDiscsMod.MOD_ID,
                                 "dynamic/world_icons/"
                                         + target.id().replaceAll("[^a-z0-9_./-]", "_"));
@@ -111,7 +111,7 @@ final class DiscTargetBadge {
         return null;
     }
 
-    private record WorldIcon(Identifier id, int width, int height) {}
+    private record WorldIcon(ResourceLocation id, int width, int height) {}
 
     private DiscTargetBadge() {}
 }

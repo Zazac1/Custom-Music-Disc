@@ -322,7 +322,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             client.gui.setScreen(library);
             firstField(library).setValue("");
             library.mouseClicked(
-                    new net.minecraft.client.input.MouseButtonEvent(
+                    new fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent(
                             200, 72, new net.minecraft.client.input.MouseButtonInfo(1, 0)),
                     false);
             if (library.selected() == null || !library.selected().id.equals("audit-disc-0"))
@@ -340,7 +340,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 throw new AssertionError("Palette choices must remain staged until Apply");
             firstField(current).setValue(before);
             if (!current.mouseClicked(
-                            new net.minecraft.client.input.MouseButtonEvent(
+                            new fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent(
                                     0, 0, new net.minecraft.client.input.MouseButtonInfo(1, 0)),
                             false)
                     || client.gui.screen() != current)
@@ -359,7 +359,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         if (name.equals("mp3-14-world-selector")) {
             firstField(current).setValue("Creative");
             current.mouseClicked(
-                    new net.minecraft.client.input.MouseButtonEvent(
+                    new fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent(
                             current.width / 2,
                             90,
                             new net.minecraft.client.input.MouseButtonInfo(1, 0)),
@@ -461,7 +461,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             if (!(client.gui.screen() instanceof MusicConfirmationScreen modal))
                 throw new AssertionError("Unsaved exit requires a modal");
             if (!modal.mouseClicked(
-                            new net.minecraft.client.input.MouseButtonEvent(
+                            new fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent(
                                     0, 0, new net.minecraft.client.input.MouseButtonInfo(1, 0)),
                             false)
                     || client.gui.screen() != modal)
@@ -486,13 +486,13 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 y = (int) member(screen, "boardY"),
                 cell = (int) member(screen, "cell");
         var down =
-                new net.minecraft.client.input.MouseButtonEvent(
+                new fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent(
                         x + cell / 2,
                         y + cell / 2,
                         new net.minecraft.client.input.MouseButtonInfo(1, 0));
         screen.mouseClicked(down, false);
         screen.mouseDragged(
-                new net.minecraft.client.input.MouseButtonEvent(
+                new fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent(
                         x + cell * 15 + cell / 2,
                         y + cell * 15 + cell / 2,
                         new net.minecraft.client.input.MouseButtonInfo(1, 0)),
@@ -613,7 +613,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
 
     private static void click(Screen screen, net.minecraft.client.gui.components.Button button) {
         var e =
-                new net.minecraft.client.input.MouseButtonEvent(
+                new fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent(
                         button.getX() + button.getWidth() / 2,
                         button.getY() + button.getHeight() / 2,
                         new net.minecraft.client.input.MouseButtonInfo(1, 0));
@@ -709,7 +709,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                             .orElseThrow();
             current.setFocused(button);
             if (!current.keyPressed(
-                            new net.minecraft.client.input.KeyEvent(
+                            new fr.zazac1.mp3musicdiscs.client.input.KeyEvent(
                                     com.mojang.blaze3d.platform.InputConstants.KEY_RETURN, 0, 0))
                     || !(Minecraft.getInstance().gui.screen() instanceof MusicConfirmationScreen))
                 throw new AssertionError("Keyboard Enter did not activate the focused cross");
@@ -717,7 +717,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                     .gui
                     .screen()
                     .keyPressed(
-                            new net.minecraft.client.input.KeyEvent(
+                            new fr.zazac1.mp3musicdiscs.client.input.KeyEvent(
                                     com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE, 0, 0));
             if (Minecraft.getInstance().gui.screen() != current)
                 throw new AssertionError("Escape must return to the library");

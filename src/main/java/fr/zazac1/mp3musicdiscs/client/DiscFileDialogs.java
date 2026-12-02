@@ -121,8 +121,8 @@ final class DiscFileDialogs {
         try {
             Minecraft client = Minecraft.getInstance();
             if (client != null && client.getWindow() != null) {
-                GLFW.glfwShowWindow(client.getWindow().handle());
-                GLFW.glfwFocusWindow(client.getWindow().handle());
+                GLFW.glfwShowWindow(client.getWindow().getWindow());
+                GLFW.glfwFocusWindow(client.getWindow().getWindow());
             }
         } catch (Throwable ignored) {
             // Focus restoration must not turn a successful import/export into an error.

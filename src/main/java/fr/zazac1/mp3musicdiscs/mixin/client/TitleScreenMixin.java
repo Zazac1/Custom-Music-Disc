@@ -10,7 +10,7 @@ import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,8 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /** Keeps the requested home shortcut above whichever companion shortcuts are visible. */
 @Mixin(TitleScreen.class)
 public abstract class TitleScreenMixin extends Screen {
-    private static final Identifier ICON =
-            Identifier.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "textures/gui/mod_logo.png");
+    private static final ResourceLocation ICON =
+            ResourceLocation.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "textures/gui/mod_logo.png");
 
     protected TitleScreenMixin(Component title) {
         super(title);

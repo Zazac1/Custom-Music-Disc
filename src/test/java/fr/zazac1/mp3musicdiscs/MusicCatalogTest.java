@@ -28,7 +28,7 @@ class MusicCatalogTest {
     }
 
     @Test
-    void checksEncodedUtf8BytesAndLootIdentifiersBeforeCommittingAConfiguration() {
+    void checksEncodedUtf8BytesAndLootResourceLocationsBeforeCommittingAConfiguration() {
         var d = new DiscDefinition();
         d.description = "音".repeat(1_500_000);
         assertFalse(

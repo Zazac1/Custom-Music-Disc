@@ -1,15 +1,15 @@
 {
-  "validated_at_utc": "2026-11-30T15:12:04.502159+00:00",
+  "validated_at_utc": "2026-12-02T19:50:04.408559+00:00",
   "base": "1.1.2+26.3 / 2f4e908",
-  "version": "1.1.2+1.21.11",
+  "version": "1.1.2+1.21.8",
   "loader": "Fabric",
-  "minecraft": "1.21.11",
-  "jar": "custommusicdisc-1.1.2+1.21.11.jar",
-  "bytes": 889696,
-  "sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
+  "minecraft": "1.21.8",
+  "jar": "custommusicdisc-1.1.2+1.21.8.jar",
+  "bytes": 518816,
+  "sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
   "unit_tests": 51,
   "server_and_network_checks": 155,
-  "cold_painter_checks": 22,
+  "cold_painter_checks": 26,
   "pre_join_painter_checks": 2,
   "checks": [
     {
@@ -17,7 +17,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "core-server",
@@ -67,70 +67,70 @@
     },
     {
       "run": "core-server",
-      "case": "permission-ALL",
+      "case": "permission-0",
       "status": "PASS",
       "expected": "Only gamemaster or higher: false",
       "observed": false
     },
     {
       "run": "core-server",
-      "case": "alias-permission-ALL",
+      "case": "alias-permission-0",
       "status": "PASS",
       "expected": "Alias matches primary permission",
       "observed": false
     },
     {
       "run": "core-server",
-      "case": "permission-MODERATORS",
+      "case": "permission-1",
       "status": "PASS",
       "expected": "Only gamemaster or higher: false",
       "observed": false
     },
     {
       "run": "core-server",
-      "case": "alias-permission-MODERATORS",
+      "case": "alias-permission-1",
       "status": "PASS",
       "expected": "Alias matches primary permission",
       "observed": false
     },
     {
       "run": "core-server",
-      "case": "permission-GAMEMASTERS",
+      "case": "permission-2",
       "status": "PASS",
       "expected": "Only gamemaster or higher: true",
       "observed": true
     },
     {
       "run": "core-server",
-      "case": "alias-permission-GAMEMASTERS",
+      "case": "alias-permission-2",
       "status": "PASS",
       "expected": "Alias matches primary permission",
       "observed": true
     },
     {
       "run": "core-server",
-      "case": "permission-ADMINS",
+      "case": "permission-3",
       "status": "PASS",
       "expected": "Only gamemaster or higher: true",
       "observed": true
     },
     {
       "run": "core-server",
-      "case": "alias-permission-ADMINS",
+      "case": "alias-permission-3",
       "status": "PASS",
       "expected": "Alias matches primary permission",
       "observed": true
     },
     {
       "run": "core-server",
-      "case": "permission-OWNERS",
+      "case": "permission-4",
       "status": "PASS",
       "expected": "Only gamemaster or higher: true",
       "observed": true
     },
     {
       "run": "core-server",
-      "case": "alias-permission-OWNERS",
+      "case": "alias-permission-4",
       "status": "PASS",
       "expected": "Alias matches primary permission",
       "observed": true
@@ -166,8 +166,8 @@
       "status": "PASS",
       "expected": "Weight 999 is substantially more likely than weight 1",
       "observed": {
-        "weight999_rolls": 999,
-        "weight1_rolls": 1,
+        "weight999_rolls": 997,
+        "weight1_rolls": 3,
         "samples": 1000
       }
     },
@@ -375,7 +375,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "restart-server",
@@ -403,7 +403,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "corrupt-server",
@@ -434,7 +434,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "future-server",
@@ -465,7 +465,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "legacy-server",
@@ -495,7 +495,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "codec-server",
@@ -565,7 +565,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "storage-bounds-server",
@@ -586,7 +586,7 @@
       "case": "oversized-save-preserves-revision",
       "status": "PASS",
       "expected": "Failed save restores its revision",
-      "observed": 4
+      "observed": 2
     },
     {
       "run": "storage-bounds-server",
@@ -607,7 +607,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "external-recovery-server",
@@ -656,7 +656,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "null-placement-server",
@@ -691,7 +691,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "null-table-server",
@@ -726,7 +726,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "network-server",
@@ -786,7 +786,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -814,7 +814,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -842,7 +842,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1355,7 +1355,7 @@
         "id": "19",
         "error": "",
         "server_alive": true,
-        "server_position": "(120.5, 23.144413168878387, 0.5)",
+        "server_position": "(120.5, 25.170218350513085, 0.5)",
         "server_main": "",
         "server_off": ""
       }
@@ -1500,7 +1500,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1684,7 +1684,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1738,7 +1738,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1766,7 +1766,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1794,7 +1794,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1822,7 +1822,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-63cb06b5-622e-33ff-a8c2-d79f2ea26d31",
+        "target": "world-9f59d280-eb39-31a2-8228-6202c30ba583",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1894,7 +1894,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/6cc3d28537cd473768d04e118e9902c561d189071596b9c6f79aa41986072fb2/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "clt-append-server",
@@ -1932,7 +1932,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/6cc3d28537cd473768d04e118e9902c561d189071596b9c6f79aa41986072fb2/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "clt-replace-server",
@@ -1947,8 +1947,8 @@
       "status": "PASS",
       "expected": "CLT overlay preserves append or owns replace/empty semantics",
       "observed": {
-        "discs": 0,
-        "diamonds": 2
+        "diamonds": 2,
+        "discs": 0
       }
     },
     {
@@ -1970,7 +1970,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Published release JAR, not project classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.11/build/qa-artifacts/6cc3d28537cd473768d04e118e9902c561d189071596b9c6f79aa41986072fb2/custommusicdisc-1.1.2+1.21.11-9c5c8015-d357579224.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.8/build/qa-artifacts/489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24/custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar"
     },
     {
       "run": "clt-empty-server",
@@ -1985,8 +1985,8 @@
       "status": "PASS",
       "expected": "CLT overlay preserves append or owns replace/empty semantics",
       "observed": {
-        "discs": 0,
-        "diamonds": 0
+        "diamonds": 0,
+        "discs": 0
       }
     },
     {
@@ -2014,12 +2014,29 @@
       "run": "paint-patched",
       "case": "custom-item-defaults-before-painter",
       "status": "PASS",
-      "expected": "1.21.11 item defaults are available from bootstrap",
+      "expected": "1.21.8 item defaults are available from bootstrap",
       "observed": {
         "song": {
           "contents": {}
         }
       }
+    },
+    {
+      "run": "paint-patched",
+      "case": "native-archive-chooser-binding",
+      "status": "PASS",
+      "expected": "Minecraft's matching TinyFD Java/native binding loads without a dialog",
+      "observed": {
+        "native_version": "3.13.3",
+        "source": "file:/C:/Users/isaac/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar"
+      }
+    },
+    {
+      "run": "paint-patched",
+      "case": "legacy-native-double-click-opens-editor",
+      "status": "PASS",
+      "expected": "Two native 1.21.8 clicks open the selected library disc",
+      "observed": "DiscEditorScreen"
     },
     {
       "run": "paint-patched",
@@ -2616,12 +2633,29 @@
       "run": "paint-companions",
       "case": "custom-item-defaults-before-painter",
       "status": "PASS",
-      "expected": "1.21.11 item defaults are available from bootstrap",
+      "expected": "1.21.8 item defaults are available from bootstrap",
       "observed": {
         "song": {
           "contents": {}
         }
       }
+    },
+    {
+      "run": "paint-companions",
+      "case": "native-archive-chooser-binding",
+      "status": "PASS",
+      "expected": "Minecraft's matching TinyFD Java/native binding loads without a dialog",
+      "observed": {
+        "native_version": "3.13.3",
+        "source": "file:/C:/Users/isaac/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar"
+      }
+    },
+    {
+      "run": "paint-companions",
+      "case": "legacy-native-double-click-opens-editor",
+      "status": "PASS",
+      "expected": "Two native 1.21.8 clicks open the selected library disc",
+      "observed": "DiscEditorScreen"
     },
     {
       "run": "paint-companions",
@@ -3211,107 +3245,209 @@
   "provenance": [
     {
       "run": "core-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "restart-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "corrupt-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "future-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "legacy-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "codec-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "storage-bounds-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "external-recovery-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "null-placement-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "null-table-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "network-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "op",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "guest",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "clt-append-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "6cc3d28537cd473768d04e118e9902c561d189071596b9c6f79aa41986072fb2"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-companions-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "clt-replace-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "6cc3d28537cd473768d04e118e9902c561d189071596b9c6f79aa41986072fb2"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-companions-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "clt-empty-server",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "6cc3d28537cd473768d04e118e9902c561d189071596b9c6f79aa41986072fb2"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-companions-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "paint-patched",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "0545bcca85786d8f242153ec9a179d982969e46aefd9a52d0a241cc98e9e37d0"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "d559c9196dfe696febdbb84a30b37608605d0713da350afd602eb963fbff77fc"
+      },
+      "unchanged_remapped_classes": 165
     },
     {
       "run": "paint-companions",
-      "release_sha256": "d357579224284a0050c60d798499915bc19c09398529eda75d9c5170b116962c",
-      "runtime_sha256": "6cc3d28537cd473768d04e118e9902c561d189071596b9c6f79aa41986072fb2"
+      "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+      "runtime_sha256": "489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24",
+      "runtime_source": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.8\\build\\deep-server-companions-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.2+1.21.8-5a831a47\\586462568c\\custommusicdisc-1.1.2+1.21.8-5a831a47-586462568c.jar",
+        "sha256": "489346f0580777acd7b9844ce32753c5bca2fb2e8b12f43c2fe3603393077c24"
+      },
+      "unchanged_remapped_classes": 165
     }
   ],
   "screenshots": [
     {
       "phase": "patched",
-      "sha256": "32041738c5ed09e4ebf349b538b9ef1d36d3ab731be19d415e8ea7e79add1e6a",
+      "sha256": "8af24663d306935d5347d64b92f6e65b2b0cb4cbd3fdc21cf3cd5c5d3a61b12c",
       "label_and_close_icon_checks": "PASS"
     },
     {
       "phase": "companions",
-      "sha256": "119574034664bacef9e90df3a2bf889dc5c3c2998564171889edf0be22aece0b",
+      "sha256": "90160778d05f21f7e303902538c167137d18e7c46163cf98fd6ed50f23b3fefe",
       "label_and_close_icon_checks": "PASS"
     }
   ],
-  "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on 1.21.11). Not a claim of every menu, platform, modpack or MP3 format being tested.",
+  "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on 1.21.8). Not a claim of every menu, platform, modpack or MP3 format being tested.",
+  "production_server_smoke": {
+    "loader": "Fabric 0.20.1",
+    "minecraft": "1.21.8",
+    "java": "21",
+    "release_sha256": "586462568c6840e89a8c7ebddd1169c85edd653f2e5412e43fecda0b6b84c14a",
+    "normal_installed_server_boot_and_stop": "PASS",
+    "log_sha256": "3c078f851307aacfbb323f7ab468d4ef791ef26f35d4f4cb44ed031819418b11",
+    "fabric_api_sha256": "24c2c9c7fa1f969982ddf142a5f17b356b88a5eb1cb1ece9c287a588f3451233",
+    "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/1.21.8/0.20.1/1.1.2/server/jar",
+    "launcher_sha256": "5a75c21a7c3d98881cd710c913773206e2b77318ba3d61d94ceec7252118fb69",
+    "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
+  },
   "published": false
 }
