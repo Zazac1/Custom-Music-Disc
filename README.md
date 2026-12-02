@@ -73,7 +73,7 @@ You can also open the editor with `/custommusicdisc`. Dedicated-server access re
 
 ## 📦 Compatibility
 
-Published **1.1.2** builds (choose the matching Minecraft version and loader):
+Published builds (choose the matching Minecraft version and loader):
 
 | Minecraft | Loader | Java | Download |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Published **1.1.2** builds (choose the matching Minecraft version and loader):
 | 26.1.2 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/DHBTy7Dd) |
 | 1.21.11 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/vn5sXu4y) |
 | 1.21.11 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/UkDBTcef) |
-| 1.21.8 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/M565gn3y) |
+| 1.21.8 | Fabric | 21 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/XYKAXnmj) |
 | 1.21.10 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/vib0j1lM) |
 | 1.21.1 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/ov6T5PHq) |
 | 1.21.1 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/o892IHxn) |
