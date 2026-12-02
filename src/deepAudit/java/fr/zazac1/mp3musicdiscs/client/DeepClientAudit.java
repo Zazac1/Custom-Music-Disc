@@ -74,6 +74,9 @@ public final class DeepClientAudit  {
             }
             if (pending != null) {
                 if (--delay > 0) return;
+                // Follow the UI: wait for the operation result and authoritative catalogue.
+                if (ClientMusicNetwork.pending != null
+                        && (!ClientMusicNetwork.pending.answered || ClientMusicNetwork.pending.success)) return;
                 var result = snapshot(client);
                 result.addProperty("id", pending.get("id").getAsString());
                 result.addProperty("error", error);

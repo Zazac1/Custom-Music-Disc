@@ -25,15 +25,28 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
     flags += [f"-D{k}={v}" for k,v in (properties or {}).items()]
     args = extra or []
     native=document.get("loader")=="neoforge"
+    companion_evidence=[]
     if native:
         artifact=Path(document["bundle"]["path"]);data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
         assert digest==document["bundle"]["sha256"],"Audit bundle changed; prepare again"
         with zipfile.ZipFile(source["path"]) as original,zipfile.ZipFile(artifact) as bundle:
             assert all(original.read(n)==bundle.read(n) for n in original.namelist() if n.endswith('.class'))
         mods=directory/'mods';mods.mkdir(exist_ok=True)
+        assert mods.resolve().is_relative_to((ROOT/'validation/runtime').resolve())
+        companions=document.get('companions',[])
+        expected_names={artifact.name}|{Path(companion).name for companion in companions}
+        # Private QA profiles may retain older remapped versions after a rebuild.
+        for previous in mods.glob('*.jar'):
+            if previous.name in expected_names:continue
+            assert previous.name.startswith(('custommusicdisc-','customrecipe-','customloottables-','cloth-config-')),previous
+            assert previous.resolve().parent==mods.resolve()
+            previous.unlink()
+
         snapshot=mods/artifact.name
         if not snapshot.exists() or snapshot.read_bytes()!=data:snapshot.write_bytes(data)
-        for companion in document.get('companions',[]):shutil.copy2(companion,mods/Path(companion).name)
+        for companion in companions:shutil.copy2(companion,mods/Path(companion).name)
+        assert {file.name for file in mods.glob('*.jar')}==expected_names
+        companion_evidence=[{'name':Path(companion).name,'sha256':hashlib.sha256((mods/Path(companion).name).read_bytes()).hexdigest()} for companion in companions]
         classpath=spec['classpath']
         overrides={arg for arg in args if arg.startswith('--')}
         base=[];index=0
@@ -55,7 +68,7 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
         assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
         classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
-    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"started_at":time.time()},indent=2),encoding="utf-8")
+    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"companions":companion_evidence,"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log.close()
