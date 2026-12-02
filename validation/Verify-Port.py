@@ -34,6 +34,9 @@ def evidence(folder, role, expected):
     with zipfile.ZipFile(source['path']) as original,zipfile.ZipFile(artifact['runtime_path']) as runtime:
         assert all(original.read(n)==runtime.read(n) for n in original.namelist() if n.endswith('.class'))
     assert hashlib.sha256(Path(artifact['runtime_path']).read_bytes()).hexdigest()==artifact['sha256']
+    log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
+    assert "Invalid sounds.json" not in log and "Invalid volume" not in log, role
+    assert not any(token in log for token in ["Mixin apply failed", "InvalidInjectionException", "Failed to execute reload"]), role
     provenance.append({"run": role, "release_sha256": digest,
                        "runtime_sha256": artifact["sha256"], "transformed_release_sha256": source["sha256"]})
     return artifact
@@ -54,7 +57,7 @@ for mode in ["clt-append", "clt-replace", "clt-empty"]:
 screenshots = []
 for phase in ["patched", "companions"]:
     folder = ROOT / f"validation/runtime/issue-1/{phase}/evidence"
-    artifact = evidence(folder, "paint-" + phase, 11)
+    artifact = evidence(folder, "paint-" + phase, 12)
     capture = folder / "cold-painter.png"
     assert capture.stat().st_mtime >= artifact["started_at"]
     image = Image.open(capture).convert("RGB")
@@ -103,7 +106,7 @@ result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isofo
           "loader": "Fabric", "minecraft": props["minecraft_version"],
           "jar": jar.name, "bytes": jar.stat().st_size, "sha256": digest,
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
-          "cold_painter_checks": 22, "pre_join_painter_checks": 2,
+          "cold_painter_checks": 24, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
           "scope": "Windows localhost dedicated server and two native Fabric clients. Loom remaps the actual distributed intermediary JAR into Mojang development names. Each tested runtime artifact is frozen with SHA-256 provenance. An additional normal installed Fabric server loads the unmodified distributed JAR. Not an exhaustive guarantee for every platform, modpack, menu or MP3 format.",
           "published": False}
