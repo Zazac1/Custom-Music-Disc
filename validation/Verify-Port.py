@@ -28,6 +28,9 @@ def evidence(folder, role, expected):
     checks.extend({"run": role, **row} for row in rows)
     artifact = read(folder / f"{role}-artifact.json")
     assert artifact.get("release_sha256", artifact["sha256"]) == digest, role
+    log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
+    assert "Invalid sounds.json" not in log and "Invalid volume" not in log, role
+    assert not any(token in log for token in ["Mixin apply failed", "InvalidInjectionException", "Failed to execute reload"]), role
     provenance.append({"run": role, "release_sha256": digest,
                        "runtime_sha256": artifact["sha256"]})
     return artifact
@@ -48,7 +51,7 @@ for mode in ["clt-append", "clt-replace", "clt-empty"]:
 screenshots = []
 for phase in ["patched", "companions"]:
     folder = ROOT / f"validation/runtime/issue-1/{phase}/evidence"
-    artifact = evidence(folder, "paint-" + phase, 11)
+    artifact = evidence(folder, "paint-" + phase, 12)
     capture = folder / "cold-painter.png"
     assert capture.stat().st_mtime >= artifact["started_at"]
     image = Image.open(capture).convert("RGB")
@@ -82,10 +85,13 @@ result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isofo
           "loader": "Fabric", "minecraft": props["minecraft_version"],
           "jar": jar.name, "bytes": jar.stat().st_size, "sha256": digest,
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
-          "cold_painter_checks": 22, "pre_join_painter_checks": 2,
+          "cold_painter_checks": 24, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
           "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on Minecraft 1.21.1). Not a claim of every menu, platform, modpack or MP3 format being tested.",
           "published": False}
+smoke=read(ROOT/'validation/PORTING-PRODUCTION-SMOKE.json')
+assert smoke['release_sha256']==digest and smoke['normal_installed_server_boot_and_stop']=='PASS'
+result['production_server_smoke']=smoke
 output = ROOT / "validation/PORTING-AUDIT.json"
 output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(json.dumps({key: value for key, value in result.items()
