@@ -1,65 +1,43 @@
-# Premier lot de portages — 30 novembre 2026
+# Portage Fabric 26.1.x — 2 décembre 2026
 
-Cette branche porte **Custom Music Disc 1.1.2 sur Fabric / Minecraft 26.2** depuis `fabric/26.3`, commit `2f4e908`. Les rapports `AUDIT-1.1.x.json`, `RELEASE-1.1.x.md` et `PUBLICATION-1.1.x.json` hérités restent des preuves historiques de la 26.3. Ils ne prouvent pas la publication de ce portage.
+**Validation terminée le 2 décembre 2026 : 560 vérifications ciblées réussies**, plus les démarrages et arrêts du JAR propre sur trois serveurs installés normalement. Le même fichier dessert Minecraft 26.1, 26.1.1 et 26.1.2. La suite unitaire commune de 51 tests est comptée une seule fois.
 
-## Choix des cibles
+| Minecraft | Serveur et réseau natifs | Modes CLT | Peinture | Aperçus avant connexion | Serveur installé |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 26.1 | 92 + 48 | Non disponible | 22 | 2 | PASS |
+| 26.1.1 | 92 + 48 | Non disponible | 22 | 2 | PASS |
+| 26.1.2 | 92 + 48 | 15 | 22 | 2 | PASS |
 
-L'export Custom Recipe fourni par le propriétaire couvre le 3 mai au 30 novembre 2026. Le classement additionne les téléchargements de toutes les versions du mod pour chaque couple Minecraft/chargeur explicitement présent dans le nom de version. Les lignes `Loader=Unknown` comptent lorsque ce nom identifie clairement la cible. Les 14 lignes à identifiant opaque, représentant 33 téléchargements, sont exclues. Le total se réconcilie : 8 998 téléchargements identifiés + 33 exclus = 9 031.
+Custom Recipe 1.5.4+26.1.x est testé sur les trois versions. Custom Loot Tables 1.2.6 déclare exactement 26.1.2 et aucune version du projet ne cible 26.1/26.1.1 dans les métadonnées consultées. Les modes ajout/remplacement/vide sont donc vérifiés sur 26.1.2. Le refus attendu du chargeur sur les deux anciennes versions représente deux contrôles supplémentaires, conservés avec les hashes de journaux. Aucun JAR, source ou champ de dépendance des compagnons n'a été modifié. Détails : `PORTING-COMPANION-AVAILABILITY.json`.
 
-| Cible | Téléchargements | Traitement |
-| --- | ---: | --- |
-| Fabric 1.21.11 | 2 374 | Premier lot, branche `fabric/1.21.11` |
-| Fabric 26.3 | 1 652 | Version principale existante |
-| Fabric 26.2 | 1 083 | Premier lot, cette branche |
-| NeoForge 1.21.1 | 961 | Priorité suivante dans le classement général |
-| Fabric 1.21.1 | 871 | Cible suivante pour Fabric |
-| Forge 1.20.1 | 696 | Autre portage de chargeur à prévoir |
+JAR `custommusicdisc-1.1.2+26.1.x.jar`, **878990 octets**, SHA-256 `9cbb93243cf042f33998a049f257c855d9d846b77c5afa5faadb9e0fa9361bcc`. Les rapports vérifient l'identité réelle de Minecraft dans chaque journal, le SHA de chaque lancement, les textes de boutons et le confinement de la croix. [Capture de peinture](../docs/images/port-painter.png).
 
-Ce sont des téléchargements cumulés de Custom Recipe, pas des utilisateurs uniques ni une mesure directe de la demande pour Custom Music Disc. La période favorise aussi les versions disponibles plus longtemps. Calcul reproductible : `python validation/Analyze-VersionDemand.py <export.csv> --output validation/PORTING-PRIORITIES.json`. Le rapport conserve le SHA-256 de l'export, sans recopier les données privées dans le dépôt.
+Ce worktree `Fabric_26.1.x/`, branche `fabric/26.1.x`, dérive du port Fabric 26.2 `b6c046b`. Le produit reste Custom Music Disc 1.1.2 et la référence principale reste `fabric/26.3`.
 
-## Adaptations
+## Périmètre
 
-- Même bibliothèque globale/par monde, fichiers de configuration, protections de sauvegarde, partage ZIP et protocole multijoueur que la 1.1.2.
-- API de fournisseurs numériques du butin adaptée à la 26.2 : constantes et intervalles directs, comme dans le projet Custom Loot Tables correspondant. Les poids et quantités restent testés par génération réelle.
-- Résolution du son natif adaptée à `AbstractSoundInstance.resolve`, avec un événement propre à chaque lecture.
-- Retour au premier plan après un sélecteur de fichier via GLFW. TinyFD correspond au LWJGL 3.4.1 de Minecraft 26.2, sans imposer la bibliothèque SDL de la 26.3.
-- Environnements de validation isolés pour les variantes avec et sans compagnons.
+Rejoindre toutes les variantes de Custom Recipe, en conservant toutes les fonctions : bibliothèques globale et par monde, sauvegardes et récupération, partage ZIP avec audio, peinture, butin pondéré et multijoueur avec éditeur opérateur. La famille Fabric 26.1.x comprend 26.1, 26.1.1 et 26.1.2, comme le compagnon. Les 286 téléchargements de cette famille dans l'export Custom Recipe du 3 mai au 30 novembre 2026 motivent sa priorité ; ce ne sont pas des utilisateurs uniques ni une estimation de la demande du présent mod.
 
-Compilation : JDK 25, Gradle 9.5.1, Loom 1.17.13, Fabric Loader 0.19.5, API 0.158.0+26.2. Essais avec compagnons : Loader 0.20.1, API 0.161.0+26.2, Custom Recipe 1.5.3 et Custom Loot Tables 1.2.6 pour 26.2.
+## Adaptations et références
 
-## Vérifications actuelles
+- Fabric Loader 0.20.1, Fabric API 0.155.3+26.1.2, Loom 1.17.13, Gradle 9.5.1, Java 25. Les métadonnées officielles Minecraft requièrent Java 25 pour les trois versions ; la release officielle Fabric API annonce les trois versions également.
+- La navigation des menus et l'écran courant utilisent les méthodes/champs de Minecraft 26.1, conformément aux sources actuelles de Custom Recipe `Fabric_26.1.x/` et Custom Loot Tables `Fabric_26.1.2/`. Les boutons, textes et conventions d'interaction restent ceux de la bibliothèque existante.
+- LWJGL/TinyFD 3.4.1, GLFW et son natif, sans bibliothèque SDL de la 26.3. La ressource silencieuse garde un volume valide de 1 ; son contenu audio reste silencieux.
+- Les environnements d'audit sont séparés par version et par présence des compagnons. Les canaux de contrôle des essais attendent réellement l'inventaire client avant le clic sur un disque vierge. Les fenêtres des deux clients sont placées côte à côte dans les seuls profils de QA.
+- Les préparations Gradle des six profils sont terminées avant les jeux. Chaque lancement conserve un SHA-256 du JAR distribué et de sa copie de test ; aucun helper n'est inclus dans le JAR publié.
 
-| Vérification | Résultat |
-| --- | ---: |
-| Tests unitaires | 51 / 51 |
-| Serveur dédié : butin, mondes, persistance, corruption, formats futurs, codecs et limites | 92 / 92 |
-| Deux clients natifs : droits, catalogue, audio, jukebox, import/export et récupération distante | 48 / 48 |
-| Custom Loot Tables : ajout, remplacement et table vide | 15 / 15 |
-| Peinture avant tout monde, sans puis avec les compagnons | 11 + 11 |
-| Peinture avant connexion des deux clients | 2 / 2 |
-
-Les deux captures vérifient aussi la présence des textes de boutons et le confinement de la croix dans son bouton. Rapport actuel : [PORTING-AUDIT.json](PORTING-AUDIT.json). Capture : [éditeur de peinture](../docs/images/port-painter.png).
-
-Commandes depuis cette branche :
+## Commandes
 
 ```powershell
-./gradlew.bat build --no-watch-fs --console=plain
-./validation/Prepare-DeepAudit.ps1
-python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network
-Copy-Item build/deep-server-project/qa-launch-candidate.json build/deep-server-project/qa-launch-paint-patched.json
-python validation/Run-PaintRegression.py --phase patched
-./validation/Prepare-DeepAudit.ps1 -Companions
-python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty
-Copy-Item build/deep-server-companions-project/qa-launch-companions.json build/deep-server-companions-project/qa-launch-paint-companions.json
-python validation/Run-PaintRegression.py --phase companions
-python validation/Verify-Port.py
+./gradlew.bat build --console=plain
+foreach ($mc in @('26.1.2','26.1','26.1.1')) {
+    ./validation/Prepare-DeepAudit.ps1 -Minecraft $mc
+    ./validation/Prepare-DeepAudit.ps1 -Minecraft $mc -Companions
+    python validation/Run-FabricProductionSmoke.py --minecraft $mc
+}
+python validation/Run-PortMatrix.py
 ```
 
-Le script de synthèse nécessite Pillow. Les scripts de test audio utilisent FFmpeg local pour produire leurs échantillons, sans le rendre obligatoire pour les joueurs. Exécuter les préparations Gradle avant les essais Minecraft : les fichiers de mappings peuvent être verrouillés sous Windows pendant une partie.
+Pillow vérifie les captures ; FFmpeg local produit les échantillons des tests et reste facultatif pour les joueurs. Les rapports `PORTING-AUDIT-<version>.json` et la synthèse `PORTING-AUDIT.json` sont établis après tous les contrôles. `PORTING-PUBLICATION.json` sera créé seulement après vérification des téléchargements GitHub et Modrinth.
 
-Portée : Windows, serveur local et deux clients séparés. Les tests ne couvrent pas tous les menus, systèmes, modpacks ou fichiers MP3 possibles. Aucune release GitHub ou Modrinth n'a été créée pour ce portage.
-
-
-## Publication du 30 novembre 2026
-
-Release normale publiée sur [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/pxh5VXbN) et [GitHub](https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.2%2B26.2). Les deux téléchargements sont identiques au JAR validé. Le statut Modrinth est `listed`. Preuve : [PORTING-PUBLICATION.json](PORTING-PUBLICATION.json). Les résultats et notes de préparation ci-dessus restent datés.
+Portée : Windows, serveur local et deux clients séparés pour chaque version. Aucun test ne prétend couvrir tous les systèmes, menus, modpacks ou fichiers MP3 possibles.

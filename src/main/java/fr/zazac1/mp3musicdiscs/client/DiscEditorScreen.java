@@ -94,14 +94,14 @@ final class DiscEditorScreen extends MusicScreen {
                 right + 6,
                 paintY,
                 rightW - 12,
-                () -> minecraft.gui.setScreen(new DiscPaintScreen(this, draft.appearance)));
+                () -> minecraft.setScreen(new DiscPaintScreen(this, draft.appearance)));
         if (allowLoot)
             button(
                     "loot",
                     right + 6,
                     lootY,
                     rightW - 12,
-                    () -> minecraft.gui.setScreen(new LootConfigurationScreen(this, draft)));
+                    () -> minecraft.setScreen(new LootConfigurationScreen(this, draft)));
         iconButton(
                 "cancel",
                 MusicSprites.REJECT,
@@ -120,14 +120,14 @@ final class DiscEditorScreen extends MusicScreen {
                 this::saveAndClose);
         if (openLoot) {
             openLoot = false;
-            minecraft.gui.setScreen(new LootConfigurationScreen(this, draft));
+            minecraft.setScreen(new LootConfigurationScreen(this, draft));
         }
     }
 
     private void saveAndClose() {
         if (draft.name.trim().isEmpty()) {
             error = text("name_required").getString();
-            minecraft.gui.setScreen(this);
+            minecraft.setScreen(this);
             return;
         }
         draft.name = draft.name.trim();
@@ -137,20 +137,20 @@ final class DiscEditorScreen extends MusicScreen {
         if (!DiscLibrary.save()) {
             DiscDraft.apply(backup, original);
             error = text("save_failed").getString();
-            minecraft.gui.setScreen(this);
+            minecraft.setScreen(this);
             return;
         }
         Mp3MusicDiscsClient.refreshInventoryAppearance(original);
         fr.zazac1.mp3musicdiscs.WorldDiscAssignments.reload();
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 
     @Override
     public void onClose() {
-        if (initial.equals(DiscDraft.state(draft))) minecraft.gui.setScreen(parent);
+        if (initial.equals(DiscDraft.state(draft))) minecraft.setScreen(parent);
         else
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     MusicConfirmationScreen.unsaved(
-                            this, this::saveAndClose, () -> minecraft.gui.setScreen(parent)));
+                            this, this::saveAndClose, () -> minecraft.setScreen(parent)));
     }
 }

@@ -41,13 +41,13 @@ final class DiscSharingScreen extends MusicScreen {
                 y + 56,
                 w,
                 () ->
-                        minecraft.gui.setScreen(
+                        minecraft.setScreen(
                                 new MusicConfirmationScreen(
                                         this,
                                         text("share.recover"),
                                         text("share.recover_confirm"),
                                         () -> {
-                                            minecraft.gui.setScreen(this);
+                                            minecraft.setScreen(this);
                                             if (DiscLibrary.remoteEditing())
                                                 ClientMusicNetwork.recoverShare();
                                             else {
@@ -80,13 +80,13 @@ final class DiscSharingScreen extends MusicScreen {
             path = path.resolveSibling(path.getFileName() + ".zip");
         final Path destination = path;
         if (java.nio.file.Files.exists(path))
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     new MusicConfirmationScreen(
                             this,
                             text("share.export"),
                             text("share.overwrite"),
                             () -> {
-                                minecraft.gui.setScreen(this);
+                                minecraft.setScreen(this);
                                 write(destination);
                             },
                             () -> {},
@@ -120,13 +120,13 @@ final class DiscSharingScreen extends MusicScreen {
                             failed(text("remote.error.ambiguous_library").getString());
                             return;
                         }
-                    minecraft.gui.setScreen(
+                    minecraft.setScreen(
                             new MusicConfirmationScreen(
                                     this,
                                     text("share.import"),
                                     text("share.import_confirm", prepared.count()),
                                     () -> {
-                                        minecraft.gui.setScreen(this);
+                                        minecraft.setScreen(this);
                                         if (DiscLibrary.remoteEditing()) {
                                             ClientMusicNetwork.importShare(path, parent);
                                             return;
@@ -197,6 +197,6 @@ final class DiscSharingScreen extends MusicScreen {
 
     @Override
     public void onClose() {
-        if (!busy) minecraft.gui.setScreen(parent);
+        if (!busy) minecraft.setScreen(parent);
     }
 }

@@ -10,7 +10,11 @@ JAVA = Path("C:/Program Files/Eclipse Adoptium/jdk-25.0.4.101-hotspot/bin/java.e
 LAUNCH = PROJECT / 'qa-launch.json'
 
 def launch(side, role, mode, directory, extra=None, properties=None, process_env=None):
-    spec = json.loads(LAUNCH.read_text(encoding="utf-8"))[side]
+    document = json.loads(LAUNCH.read_text(encoding="utf-8"))
+    spec = document[side]
+    source = document.get("artifact")
+    if source:
+        assert hashlib.sha256(Path(source["path"]).read_bytes()).hexdigest() == source["sha256"], "Mod JAR changed; prepare the audit again"
     directory.mkdir(parents=True, exist_ok=True)
     log = (RUNTIME / (role + ".log")).open("w", encoding="utf-8")
     flags = list(dict.fromkeys(flag for flag in spec["jvm"] if not flag.startswith("@")))
@@ -26,7 +30,7 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
     assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
     classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
-    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"started_at":time.time()},indent=2),encoding="utf-8")
+    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log.close()
@@ -38,7 +42,7 @@ def properties(folder, port=0):
     (folder / "server.properties").write_text(
         f"level-name=qa-world\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port={port}\n"
         "view-distance=2\nsimulation-distance=2\nmax-players=4\nlevel-type=minecraft:flat\n"
-        "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\n", encoding="utf-8")
+        "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\ndifficulty=peaceful\nspawn-monsters=false\nspawn-animals=false\n", encoding="utf-8")
 
 def run_case(mode):
     folder = RUNTIME / (("external-recovery-"+str(uuid.uuid4())) if mode=="external-recovery" else "core" if mode == "restart" else mode)
@@ -97,7 +101,7 @@ def network():
     for name in ["CMD_QA_OP", "CMD_QA_GUEST"]:
         identity=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
         for suffix in [".dat", ".dat_old"]:
-            player_file=serverdir/"qa-world/players/data"/(identity+suffix)
+            player_file=serverdir/"qa-world/playerdata"/(identity+suffix)
             assert player_file.resolve().is_relative_to(RUNTIME.resolve())
             player_file.unlink(missing_ok=True)
     processes=[launch("server","network-server","network",serverdir,["nogui"],{"cmd.qa.tone":tone})]
@@ -109,7 +113,7 @@ def network():
             time.sleep(0.2)
         for role,name in [("op","CMD_QA_OP"),("guest","CMD_QA_GUEST")]:
             profile=folder/role;profile.mkdir(parents=True,exist_ok=True)
-            (profile/"options.txt").write_text("lang:en_us\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
+            (profile/"options.txt").write_text("lang:en_us\nonboardAccessibility:false\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
             user_id=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))
             processes.append(launch("client",role,"network",profile,["--username",name,"--uuid",user_id,"--gameDir",str(profile),"--width","960","--height","600"],{"cmd.qa.address":f"127.0.0.1:{port}","cmd.qa.tone":tone,"cmd.qa.paint-before-connect":"true"}))
         deadline=time.monotonic()+420
@@ -134,12 +138,15 @@ def network():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--variant', choices=['candidate','companions'], default='candidate')
+    parser.add_argument('--minecraft', choices=['26.1','26.1.1','26.1.2'], default='26.1.2')
     parser.add_argument("cases", nargs="*", default=["core", "restart", "corrupt", "future", "legacy"])
     args=parser.parse_args()
+    suffix='' if args.minecraft=='26.1.2' else '-'+args.minecraft
     if args.variant!='release':
-        RUNTIME=ROOT/('validation/runtime/deep-server-'+args.variant)
+        RUNTIME=ROOT/('validation/runtime/deep-server-'+args.variant+suffix)
         EVIDENCE=RUNTIME/'evidence'
-        LAUNCH=(ROOT/'build/deep-server-companions-project' if args.variant=='companions' else PROJECT)/('qa-launch-'+args.variant+'.json')
+        project='deep-server-companions'+suffix+'-project' if args.variant=='companions' else 'deep-server'+suffix+'-project'
+        LAUNCH=ROOT/'build'/project/('qa-launch-'+args.variant+'.json')
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     tone=RUNTIME/"tone.mp3"
     if not tone.exists():

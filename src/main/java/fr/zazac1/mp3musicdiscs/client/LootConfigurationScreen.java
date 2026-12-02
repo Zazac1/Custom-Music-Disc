@@ -289,13 +289,13 @@ final class LootConfigurationScreen extends MusicScreen {
     }
 
     private void editSelected() {
-        if (selected() != null) minecraft.gui.setScreen(new LootPlacementScreen(this, selected()));
+        if (selected() != null) minecraft.setScreen(new LootPlacementScreen(this, selected()));
     }
 
     private void removeSelected() {
         var p = selected();
         if (p == null) return;
-        minecraft.gui.setScreen(
+        minecraft.setScreen(
                 new MusicConfirmationScreen(
                         this,
                         text("remove.title"),
@@ -303,7 +303,7 @@ final class LootConfigurationScreen extends MusicScreen {
                         () -> {
                             draft.loot.remove(p);
                             selectedId = null;
-                            minecraft.gui.setScreen(this);
+                            minecraft.setScreen(this);
                         },
                         () -> {},
                         false));
@@ -324,16 +324,16 @@ final class LootConfigurationScreen extends MusicScreen {
 
     private void applyAndClose() {
         target.loot = DiscDraft.copy(draft).loot;
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 
     @Override
     public void onClose() {
-        if (initial.equals(DiscDraft.state(draft))) minecraft.gui.setScreen(parent);
+        if (initial.equals(DiscDraft.state(draft))) minecraft.setScreen(parent);
         else
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     MusicConfirmationScreen.unsaved(
-                            this, this::applyAndClose, () -> minecraft.gui.setScreen(parent)));
+                            this, this::applyAndClose, () -> minecraft.setScreen(parent)));
     }
 
     @Override

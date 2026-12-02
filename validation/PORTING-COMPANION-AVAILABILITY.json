@@ -1,0 +1,28 @@
+{
+  "project": "jVEQlVlt",
+  "source_url": "https://github.com/Zazac1/Custom-Loot-Tables/",
+  "checked_on": "2026-12-02",
+  "authenticated_owner_metadata": true,
+  "availability": [
+    {
+      "minecraft": "26.1",
+      "versions": []
+    },
+    {
+      "minecraft": "26.1.1",
+      "versions": []
+    },
+    {
+      "minecraft": "26.1.2",
+      "versions": [
+        {
+          "id": "rDzNdbSE",
+          "version_number": "1.2.6-26.1.2-(Fabric)",
+          "game_versions": [
+            "26.1.2"
+          ]
+        }
+      ]
+    }
+  ]
+}

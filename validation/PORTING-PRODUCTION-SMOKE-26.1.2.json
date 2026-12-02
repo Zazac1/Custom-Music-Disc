@@ -1,0 +1,12 @@
+{
+  "loader": "Fabric 0.20.1",
+  "minecraft": "26.1.2",
+  "java": "25",
+  "release_sha256": "9cbb93243cf042f33998a049f257c855d9d846b77c5afa5faadb9e0fa9361bcc",
+  "normal_installed_server_boot_and_stop": "PASS",
+  "log_sha256": "392db578e72e3490340a6309a74d3fca33237ce66badeeee2efc586703962022",
+  "fabric_api_sha256": "7fe7bea3dbb7b2e9ff998ab583130cd62fab22ab8a5229656ff14b2e648c91dd",
+  "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/26.1.2/0.20.1/1.1.2/server/jar",
+  "launcher_sha256": "bf21cc61abfeb4bb13897ddc2c8b2e630ed0e8fe01a3b619b6b3e33f114e8736",
+  "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
+}

@@ -1,4 +1,4 @@
-# Custom Music Disc — Fabric 26.2 guide
+# Custom Music Disc — Fabric 26.1.x guide
 
 See [the current port report](../validation/PORTING.md) for this branch. Older release reports and screenshot scripts describe their original 26.3 environment.
 
@@ -38,18 +38,19 @@ Install JDK 25 and run `./gradlew.bat build`. The bundled `libs/jlayer-1.0.1.jar
 
 ## Validation
 
-The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Use the dedicated audit tasks for actual Minecraft rendering and runtime checks:
+Prepare both isolated launch profiles for each Minecraft version before running clients on Windows:
 
-- `validation/Capture-Menus.ps1 -Phase worlds-fr -CaptureSet worlds-1-1-1-paint`: complete menu and painting capture flow.
-- `validation/Capture-ShortcutCompatibility.ps1`: installed companion-mod combinations.
-- `validation/Test-WorldScope.ps1`: two independent dedicated-server world scopes.
-- `python validation/Prepare-Logo.py`: regenerate packaged logo sizes from the tracked master under `art/logo/`.
+```powershell
+foreach ($mc in @('26.1.2','26.1','26.1.1')) {
+    ./validation/Prepare-DeepAudit.ps1 -Minecraft $mc
+    ./validation/Prepare-DeepAudit.ps1 -Minecraft $mc -Companions
+}
+python validation/Run-PortMatrix.py
+```
 
-- `validation/Run-PaintRegression.py --phase patched`: isolated title-screen painter regression after exporting its launch profile; see `validation/RELEASE-1.1.2.md`.
-- `validation/Prepare-DeepAudit.ps1`, then `python validation/Run-DeepServerAudit.py --variant candidate core restart corrupt future legacy null-placement null-table codec audio-encoder audio-no-encoder storage-bounds external-recovery network`: dedicated servers and two separate native clients against the actual candidate JAR.
-- `validation/Prepare-DeepAudit.ps1 -Companions`, then `python validation/Run-DeepServerAudit.py --variant companions core clt-append clt-replace clt-empty`: actual Custom Recipe/Custom Loot Tables compatibility.
+The matrix loads the same frozen release JAR on every version. It runs the full dedicated-server, persistence, invalid-data, two-client network, cold-painter suites separately. Custom Recipe is included on all three versions. Custom Loot Tables 1.2.6 declares only 26.1.2: its append/replace/empty overlays run there, and its expected loader rejection on 26.1/26.1.1 is recorded separately. The shared 51-test unit suite is counted once. `Run-FabricProductionSmoke.py --minecraft <version>` separately boots the unmodified distributed JAR on the official Fabric installed-server launcher. The matrix verifier requires those production reports and validates the artifact hashes and rendered button labels/close-icon bounds.
 
-The audit source sets are excluded from the normal mod JAR. They use disposable localhost profiles. Menu captures verify rendering and interaction; the deep audit separately verifies network editing, audio transfer/native playback, upload, sharing, recovery, permissions and invalid packets. Windows scripts currently point at the local JDK 25/FFmpeg installation and the adjacent companion projects; adjust those paths on another workstation. `--no-watch-fs` is required for isolated builds that use a source junction.
+Test helpers are excluded from the published JAR. All game profiles are disposable and restricted to localhost. Local paths point at this workstation's JDK 25, FFmpeg and adjacent companion projects. Older menu-capture and `AUDIT-1.1.x` reports remain historical 26.3 evidence; they do not prove this port's coverage. See [the current port report](../validation/PORTING.md) for verified results and scope.
 
 ## Publication access
 

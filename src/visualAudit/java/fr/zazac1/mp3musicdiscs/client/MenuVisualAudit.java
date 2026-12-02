@@ -52,7 +52,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         try {
             if (++ticks > 24000) throw new IllegalStateException("Capture watchdog exceeded");
             if (!prepared) {
-                if (client.gui.screen() == null || client.gui.overlay() != null) {
+                if (client.screen == null || client.gui.overlay() != null) {
                     stable = 0;
                     return;
                 }
@@ -111,7 +111,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 }
                 current = scenario.screen.get();
                 prepareParents(current, client);
-                client.gui.setScreen(current);
+                client.setScreen(current);
                 if (after) verifyCurrent(client, scenario.name);
                 if (polish && scenario.name.equals("mp3-26-delete-focus")) {
                     current.setFocused(
@@ -139,9 +139,9 @@ public final class MenuVisualAudit implements ClientModInitializer {
             }
             if (settle-- > 0) return;
             if (!requested) {
-                if (client.gui.screen() != current)
+                if (client.screen != current)
                     throw new IllegalStateException(
-                            "Unexpected active screen " + client.gui.screen());
+                            "Unexpected active screen " + client.screen);
                 requested = true;
                 captured = false;
                 captureError = "";
@@ -227,7 +227,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
     private static void prepareParents(Screen screen, Minecraft client) {
         if (screen instanceof ModalConfirmationScreen modal) {
             prepareParents(modal.returnScreen, client);
-            client.gui.setScreen(modal.returnScreen);
+            client.setScreen(modal.returnScreen);
         }
     }
 
@@ -316,10 +316,10 @@ public final class MenuVisualAudit implements ClientModInitializer {
             if (actions.size() != 1)
                 throw new AssertionError("Search must leave exactly one visible row action");
             press(actions.getFirst());
-            if (!(client.gui.screen() instanceof LootConfigurationScreen target)
+            if (!(client.screen instanceof LootConfigurationScreen target)
                     || !((DiscDefinition) member(target, "target")).id.equals("audit-disc-11"))
                 throw new AssertionError("Filtered row action opened the wrong music disc");
-            client.gui.setScreen(library);
+            client.setScreen(library);
             firstField(library).setValue("");
             library.mouseClicked(
                     new net.minecraft.client.input.MouseButtonEvent(
@@ -336,14 +336,14 @@ public final class MenuVisualAudit implements ClientModInitializer {
         if (name.equals("mp3-07-colour-picker")) {
             var before = firstField(current).getValue();
             press(buttons(current).getFirst());
-            if (client.gui.screen() != current || firstField(current).getValue().equals(before))
+            if (client.screen != current || firstField(current).getValue().equals(before))
                 throw new AssertionError("Palette choices must remain staged until Apply");
             firstField(current).setValue(before);
             if (!current.mouseClicked(
                             new net.minecraft.client.input.MouseButtonEvent(
                                     0, 0, new net.minecraft.client.input.MouseButtonInfo(1, 0)),
                             false)
-                    || client.gui.screen() != current)
+                    || client.screen != current)
                 throw new AssertionError("Colour form leaked a background click");
             passed("Colour palette stages changes, and modal captures background input");
         }
@@ -364,14 +364,14 @@ public final class MenuVisualAudit implements ClientModInitializer {
                             90,
                             new net.minecraft.client.input.MouseButtonInfo(1, 0)),
                     false);
-            if (!(client.gui.screen() instanceof MusicDiscsScreen chosen)
+            if (!(client.screen instanceof MusicDiscsScreen chosen)
                     || !chosen.target.name().equals("Creative Workshop"))
                 throw new AssertionError("World search/click picked the wrong world");
             if (DiscLibrary.get().size() != 13
                     || !WorldDiscAssignments.activeWorldName().equals("Moonlight Survival"))
                 throw new AssertionError(
                         "Selecting an editor target changed the running world's discs");
-            client.gui.setScreen(current);
+            client.setScreen(current);
             firstField(current).setValue("");
             passed("World search opens the selected save without changing the running world");
         }
@@ -403,7 +403,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             var backup = new ArrayList<>(world);
             int added = DiscLibrary.config().importable(home.target.id());
             press(buttons(current).getFirst());
-            if (!(client.gui.screen() instanceof DiscLibraryScreen result)
+            if (!(client.screen instanceof DiscLibraryScreen result)
                     || !result.target().id().equals(home.target.id())
                     || world.size() != backup.size() + added)
                 throw new AssertionError(
@@ -411,7 +411,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             world.clear();
             world.addAll(backup);
             DiscLibrary.save();
-            client.gui.setScreen(current);
+            client.setScreen(current);
             passed("Confirming global import adds independent copies to the chosen world");
         }
         if (name.equals("mp3-17-export-confirmation")) {
@@ -422,7 +422,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 throw new AssertionError("World export must create a fresh global template");
             global.removeLast();
             DiscLibrary.save();
-            client.gui.setScreen(current);
+            client.setScreen(current);
             passed("Confirmed world export creates a separate global template");
         }
         if (name.equals("mp3-09-loot-placement")) {
@@ -451,26 +451,26 @@ public final class MenuVisualAudit implements ClientModInitializer {
                                             .equals(MusicScreen.text("paint.open").getString()))
                             .findFirst()
                             .orElseThrow());
-            if (!(client.gui.screen() instanceof DiscPaintScreen))
+            if (!(client.screen instanceof DiscPaintScreen))
                 throw new AssertionError("Paint action must open pixel editor");
-            client.gui.screen().onClose();
-            if (client.gui.screen() != current
+            client.screen.onClose();
+            if (client.screen != current
                     || !firstField(current).getValue().equals("Audit unsaved name"))
                 throw new AssertionError("Paint navigation lost the name");
             current.onClose();
-            if (!(client.gui.screen() instanceof MusicConfirmationScreen modal))
+            if (!(client.screen instanceof MusicConfirmationScreen modal))
                 throw new AssertionError("Unsaved exit requires a modal");
             if (!modal.mouseClicked(
                             new net.minecraft.client.input.MouseButtonEvent(
                                     0, 0, new net.minecraft.client.input.MouseButtonInfo(1, 0)),
                             false)
-                    || client.gui.screen() != modal)
+                    || client.screen != modal)
                 throw new AssertionError("Modal leaked a background click");
             modal.onClose();
-            if (client.gui.screen() != current)
+            if (client.screen != current)
                 throw new AssertionError("Cancel must restore the editor");
             DiscDraft.apply(original, draft);
-            client.gui.setScreen(current);
+            client.setScreen(current);
             passed(
                     "Paint navigation preserves text; unsaved exit is modal; cancel"
                             + " preserves the draft");
@@ -526,14 +526,14 @@ public final class MenuVisualAudit implements ClientModInitializer {
                         .findFirst()
                         .orElseThrow();
         click(screen, colourButton);
-        client.gui.screen().onClose();
-        if (client.gui.screen() != screen || canvas.colour(0, 0) != 0xFFF9FFFE)
+        client.screen.onClose();
+        if (client.screen != screen || canvas.colour(0, 0) != 0xFFF9FFFE)
             throw new AssertionError("Colour navigation lost painted pixels");
         screen.onClose();
-        if (!(client.gui.screen() instanceof MusicConfirmationScreen))
+        if (!(client.screen instanceof MusicConfirmationScreen))
             throw new AssertionError("Dirty painting must prompt on Cancel");
-        client.gui.screen().onClose();
-        if (client.gui.screen() != screen)
+        client.screen.onClose();
+        if (client.screen != screen)
             throw new AssertionError("Cancel unsaved dialog must return to painting");
         passed("Colour picker and dirty-exit modal preserve the painted draft");
         click(
@@ -548,7 +548,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         if (target.pixels == null || target.pixels[0] != 0xFFF9FFFE)
             throw new AssertionError("Apply did not transfer pixels");
         target.pixels = original;
-        client.gui.setScreen(screen);
+        client.setScreen(screen);
         canvas.replace(original); // restore the capture fixture
         passed("Apply transfers an independent painted image to the parent draft");
     }
@@ -687,14 +687,14 @@ public final class MenuVisualAudit implements ClientModInitializer {
         }
         if (name.equals("mp3-01-home")) {
             click(current, buttons(current).get(1));
-            if (!(Minecraft.getInstance().gui.screen() instanceof DiscLibraryScreen))
+            if (!(Minecraft.getInstance().screen instanceof DiscLibraryScreen))
                 throw new AssertionError("Home library action");
-            Minecraft.getInstance().gui.setScreen(current);
+            Minecraft.getInstance().setScreen(current);
             click(current, buttons(current).get(2));
-            if (!(Minecraft.getInstance().gui.screen() instanceof Mp3ImportScreen))
+            if (!(Minecraft.getInstance().screen instanceof Mp3ImportScreen))
                 throw new AssertionError("Home import action");
-            Minecraft.getInstance().gui.screen().onClose();
-            if (Minecraft.getInstance().gui.screen() != current)
+            Minecraft.getInstance().screen.onClose();
+            if (Minecraft.getInstance().screen != current)
                 throw new AssertionError("Import cancel must return home");
             passed("Native home clicks open the library/import and Cancel returns home");
         }
@@ -711,15 +711,14 @@ public final class MenuVisualAudit implements ClientModInitializer {
             if (!current.keyPressed(
                             new net.minecraft.client.input.KeyEvent(
                                     com.mojang.blaze3d.platform.InputConstants.KEY_RETURN, 0, 0))
-                    || !(Minecraft.getInstance().gui.screen() instanceof MusicConfirmationScreen))
+                    || !(Minecraft.getInstance().screen instanceof MusicConfirmationScreen))
                 throw new AssertionError("Keyboard Enter did not activate the focused cross");
             Minecraft.getInstance()
-                    .gui
-                    .screen()
+                    .screen
                     .keyPressed(
                             new net.minecraft.client.input.KeyEvent(
                                     com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE, 0, 0));
-            if (Minecraft.getInstance().gui.screen() != current)
+            if (Minecraft.getInstance().screen != current)
                 throw new AssertionError("Escape must return to the library");
             passed("Keyboard focus and Enter activate the delete cross; Escape cancels safely");
         }
@@ -734,12 +733,12 @@ public final class MenuVisualAudit implements ClientModInitializer {
                             .findFirst()
                             .orElseThrow();
             click(current, delete);
-            if (!(Minecraft.getInstance().gui.screen() instanceof MusicConfirmationScreen modal)
+            if (!(Minecraft.getInstance().screen instanceof MusicConfirmationScreen modal)
                     || !((net.minecraft.network.chat.Component) member(modal, "message"))
                             .getString()
                             .contains("Home again"))
                 throw new AssertionError("Filtered delete cross targets the wrong disc");
-            Minecraft.getInstance().gui.screen().onClose();
+            Minecraft.getInstance().screen.onClose();
             var clear =
                     buttons(current).stream()
                             .filter(b ->
@@ -1076,7 +1075,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             lazy(
                     "mp3-16-import-confirmation",
                     () -> {
-                        client.gui.setScreen(globalLibrary);
+                        client.setScreen(globalLibrary);
                         press(
                                 buttons(globalLibrary).stream()
                                         .filter(b ->
@@ -1087,12 +1086,12 @@ public final class MenuVisualAudit implements ClientModInitializer {
                                                                         .getString()))
                                         .findFirst()
                                         .orElseThrow());
-                        return client.gui.screen();
+                        return client.screen;
                     });
             lazy(
                     "mp3-17-export-confirmation",
                     () -> {
-                        client.gui.setScreen(selected);
+                        client.setScreen(selected);
                         press(
                                 buttons(selected).stream()
                                         .filter(b ->
@@ -1103,14 +1102,14 @@ public final class MenuVisualAudit implements ClientModInitializer {
                                                                         .getString()))
                                         .findFirst()
                                         .orElseThrow());
-                        return client.gui.screen();
+                        return client.screen;
                     });
             lazy(
                     "mp3-18-import-error",
                     () -> {
                         var form = new Mp3ImportScreen(home, true);
-                        client.gui.setScreen(home);
-                        client.gui.setScreen(form);
+                        client.setScreen(home);
+                        client.setScreen(form);
                         press(buttons(form).getLast());
                         return form;
                     });
@@ -1132,7 +1131,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                     "mp3-26-delete-focus",
                     () -> {
                         var list = new DiscLibraryScreen(home);
-                        client.gui.setScreen(list);
+                        client.setScreen(list);
                         list.setFocused(
                                 buttons(list).stream()
                                         .filter(b ->

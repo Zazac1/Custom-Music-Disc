@@ -85,10 +85,10 @@ final class LootPlacementScreen extends MusicFormScreen {
             original.min_count = b;
             original.max_count = c;
             original.enabled = enabled;
-            minecraft.gui.setScreen(parent);
+            minecraft.setScreen(parent);
         } catch (IllegalArgumentException ex) {
             error = text("invalid_numbers").getString();
-            minecraft.gui.setScreen(this);
+            minecraft.setScreen(this);
         }
     }
 
@@ -98,10 +98,10 @@ final class LootPlacementScreen extends MusicFormScreen {
     }
 
     private void cancelForm() {
-        if (initial.equals(state())) minecraft.gui.setScreen(parent);
+        if (initial.equals(state())) minecraft.setScreen(parent);
         else
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     MusicConfirmationScreen.unsaved(
-                            this, this::applyAndClose, () -> minecraft.gui.setScreen(parent)));
+                            this, this::applyAndClose, () -> minecraft.setScreen(parent)));
     }
 }

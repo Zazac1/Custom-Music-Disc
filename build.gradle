@@ -67,8 +67,8 @@ if (project.hasProperty('shortcutAudit')) {
     dependencies {
         def root = project.findProperty('companionRoot') ?: '../..'
         def companions = project.findProperty('shortcutCompanions') ?: 'none'
-        if (companions in ['recipes', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomRecipies/Fabric_26.2/build/libs/customrecipe-1.5.3+26.2.jar")
-        if (companions in ['loot', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomLootTables/Fabric_26.2/build/libs/customloottables-1.2.6+26.2.jar")
+        if (companions in ['recipes', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomRecipies/Fabric_26.1.x/build/libs/customrecipe-1.5.4+26.1.x.jar")
+        if (companions in ['loot', 'both']) shortcutAuditRuntimeOnly files("${root}/CustomLootTables/Fabric_26.1.2/build/libs/customloottables-1.2.6+26.1.2.jar")
     }
     loom {
         mods { 'mp3musicdiscs-shortcut-audit' { sourceSet sourceSets.shortcutAudit } }
@@ -91,8 +91,8 @@ if (project.hasProperty('shortcutAudit')) {
 if (project.hasProperty('visualAudit')) {
     dependencies {
         def companionRoot = project.findProperty('companionRoot') ?: '../..'
-        visualAuditRuntimeOnly files("${companionRoot}/CustomRecipies/Fabric_26.2/build/libs/customrecipe-1.5.3+26.2.jar")
-        visualAuditRuntimeOnly files("${companionRoot}/CustomLootTables/Fabric_26.2/build/libs/customloottables-1.2.6+26.2.jar")
+        visualAuditRuntimeOnly files("${companionRoot}/CustomRecipies/Fabric_26.1.x/build/libs/customrecipe-1.5.4+26.1.x.jar")
+        visualAuditRuntimeOnly files("${companionRoot}/CustomLootTables/Fabric_26.1.2/build/libs/customloottables-1.2.6+26.1.2.jar")
     }
     loom {
         mods { 'mp3musicdiscs-visual-audit' { sourceSet sourceSets.visualAudit } }

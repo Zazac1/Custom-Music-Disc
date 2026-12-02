@@ -62,7 +62,7 @@ final class DiscTargetSelectScreen extends Screen {
     }
 
     private void selectTarget(DiscTarget target) {
-        minecraft.gui.setScreen(selectedScreen.apply(target));
+        minecraft.setScreen(selectedScreen.apply(target));
     }
 
     @Override
@@ -92,7 +92,7 @@ final class DiscTargetSelectScreen extends Screen {
         addRenderableWidget(
                 Button.builder(
                                 Component.translatable("mp3musicdiscs.back"),
-                                b -> minecraft.gui.setScreen(parent))
+                                b -> minecraft.setScreen(parent))
                         .bounds(width / 2 - 55, height - 28, 110, 20)
                         .build());
     }
@@ -416,7 +416,7 @@ final class DiscTargetSelectScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 
     private record WorldIcon(Identifier id, int width, int height) {}

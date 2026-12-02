@@ -46,7 +46,7 @@ final class DiscLibraryScreen extends DiscListScreen {
                 footerW,
                 20,
                 () ->
-                        minecraft.gui.setScreen(
+                        minecraft.setScreen(
                                 new Mp3ImportScreen(
                                         this, parent.allowLootConfiguration, target())));
         libraryAction =
@@ -79,7 +79,7 @@ final class DiscLibraryScreen extends DiscListScreen {
         if (DiscLibrary.remoteEditing()) return;
         if (globalPicker && parent.target.isWorld()) {
             int count = DiscLibrary.config().importable(parent.target.id());
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     new MusicConfirmationScreen(
                             this,
                             text("add_from_library"),
@@ -91,17 +91,17 @@ final class DiscLibraryScreen extends DiscListScreen {
                                                         parent.target.id(),
                                                         parent.target.name()))) {
                                     error = text("save_failed").getString();
-                                    minecraft.gui.setScreen(this);
+                                    minecraft.setScreen(this);
                                 } else {
                                     WorldDiscAssignments.reload();
-                                    minecraft.gui.setScreen(new DiscLibraryScreen(parent));
+                                    minecraft.setScreen(new DiscLibraryScreen(parent));
                                 }
                             },
                             () -> {},
                             false));
-        } else if (target().isWorld()) minecraft.gui.setScreen(new DiscLibraryScreen(parent, true));
+        } else if (target().isWorld()) minecraft.setScreen(new DiscLibraryScreen(parent, true));
         else
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     new DiscTargetSelectScreen(
                             this,
                             next -> {
@@ -115,7 +115,7 @@ final class DiscLibraryScreen extends DiscListScreen {
     private void exportSelected() {
         DiscDefinition disc = selected();
         if (disc == null || !target().isWorld()) return;
-        minecraft.gui.setScreen(
+        minecraft.setScreen(
                 new MusicConfirmationScreen(
                         this,
                         text("export_library"),
@@ -123,7 +123,7 @@ final class DiscLibraryScreen extends DiscListScreen {
                         () -> {
                             if (!DiscLibrary.change(config -> config.exportToLibrary(disc)))
                                 error = text("save_failed").getString();
-                            minecraft.gui.setScreen(this);
+                            minecraft.setScreen(this);
                         },
                         () -> {},
                         false));
@@ -178,7 +178,7 @@ final class DiscLibraryScreen extends DiscListScreen {
     @Override
     protected void configureLoot(DiscDefinition disc) {
         if (target().isWorld())
-            minecraft.gui.setScreen(new DiscEditorScreen(this, disc, true, true));
+            minecraft.setScreen(new DiscEditorScreen(this, disc, true, true));
         else {
             if (!DiscLibrary.change(
                     config -> {
@@ -191,12 +191,12 @@ final class DiscLibraryScreen extends DiscListScreen {
 
     @Override
     protected void activate(DiscDefinition disc) {
-        minecraft.gui.setScreen(new DiscEditorScreen(this, disc, parent.allowLootConfiguration));
+        minecraft.setScreen(new DiscEditorScreen(this, disc, parent.allowLootConfiguration));
     }
 
     @Override
     protected void deleteDisc(DiscDefinition disc) {
-        minecraft.gui.setScreen(
+        minecraft.setScreen(
                 new MusicConfirmationScreen(
                         this,
                         text("delete.title"),
@@ -212,7 +212,7 @@ final class DiscLibraryScreen extends DiscListScreen {
                                 if (disc.id.equals(selectedId)) selectedId = null;
                                 WorldDiscAssignments.reload();
                             }
-                            minecraft.gui.setScreen(this);
+                            minecraft.setScreen(this);
                         },
                         () -> {},
                         false));
@@ -220,7 +220,7 @@ final class DiscLibraryScreen extends DiscListScreen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(
+        minecraft.setScreen(
                 globalPicker && parent.target.isWorld() ? new DiscLibraryScreen(parent) : parent);
     }
 }

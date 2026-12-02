@@ -49,7 +49,7 @@ public final class Mp3MusicDiscsClient implements ClientModInitializer {
             if (world.isClientSide()
                     && player.getItemInHand(hand).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC)) {
                 Minecraft client = Minecraft.getInstance();
-                client.gui.setScreen(new DiscSelectionScreen(null, player, hand));
+                client.setScreen(new DiscSelectionScreen(null, player, hand));
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.PASS;
@@ -58,9 +58,8 @@ public final class Mp3MusicDiscsClient implements ClientModInitializer {
                 fr.zazac1.mp3musicdiscs.OpenMusicScreenPayload.TYPE,
                 (payload, context) ->
                         context.client()
-                                .gui
                                 .setScreen(
                                         MusicDiscsScreen.fromServerCommand(
-                                                context.client().gui.screen())));
+                                                context.client().screen)));
     }
 }

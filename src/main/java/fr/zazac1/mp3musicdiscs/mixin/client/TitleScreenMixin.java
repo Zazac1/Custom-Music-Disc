@@ -42,7 +42,7 @@ public abstract class TitleScreenMixin extends Screen {
                 Button.builder(
                                 Component.empty(),
                                 b ->
-                                        minecraft.gui.setScreen(
+                                        minecraft.setScreen(
                                                 MusicDiscsScreen.fromModMenu(
                                                         (Screen) (Object) this)))
                         .createNarration(s -> Component.literal("Custom Music Disc"))

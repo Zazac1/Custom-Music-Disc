@@ -52,7 +52,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
             if (++ticks > 9000)
                 throw new AssertionError("Shortcut audit timeout at stage " + stage);
             if (stage == 0) {
-                if (client.gui.screen() == null || client.gui.overlay() != null) {
+                if (client.screen == null || client.gui.overlay() != null) {
                     stable = 0;
                     return;
                 }
@@ -86,7 +86,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                 tag.put("Data", data);
                 net.minecraft.nbt.NbtIo.writeCompressed(tag, world);
                 screen = new TitleScreen();
-                client.gui.setScreen(screen);
+                client.setScreen(screen);
                 verify(client, false);
                 settle = 35;
                 stage = 1;
@@ -138,7 +138,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                 }
                 if (++stable < 70) return;
                 screen = new PauseScreen(true);
-                client.gui.setScreen(screen);
+                client.setScreen(screen);
                 verify(client, true);
                 settle = 25;
                 stage = 4;
@@ -152,7 +152,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                                     modsClass
                                             .getConstructor(Screen.class)
                                             .newInstance(new TitleScreen());
-                    client.gui.setScreen(screen);
+                    client.setScreen(screen);
                     ((net.minecraft.client.gui.components.EditBox) get(screen, "searchBox"))
                             .setValue("Custom Music Disc");
                     Object list = get(screen, "modList");
@@ -164,10 +164,10 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                     modsClass
                             .getMethod("safelyOpenConfigScreen", String.class)
                             .invoke(screen, "mp3musicdiscs");
-                    if (!(client.gui.screen() instanceof MusicDiscsScreen home))
+                    if (!(client.screen instanceof MusicDiscsScreen home))
                         throw new AssertionError("Mod Menu config button did not open the library");
                     home.onClose();
-                    if (client.gui.screen() != screen)
+                    if (client.screen != screen)
                         throw new AssertionError("Mod Menu config did not return to its parent");
                     checks.add(
                             "Mod Menu: filtered real entry, selected icon and native config"
@@ -256,14 +256,14 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                 new MouseButtonEvent(own.getX() + 10, own.getY() + 10, new MouseButtonInfo(1, 0));
         if (!screen.mouseClicked(click, false))
             throw new AssertionError("Shortcut did not capture click");
-        if (!(client.gui.screen() instanceof MusicDiscsScreen home))
+        if (!(client.screen instanceof MusicDiscsScreen home))
             throw new AssertionError("Shortcut did not open MP3 editor");
         if (pause
                 && (!(boolean) get(home, "targetLocked")
                         || !home.target.id().equals(WorldDiscAssignments.activeWorldId())))
             throw new AssertionError("Pause editor did not lock the loaded world");
         home.onClose();
-        if (client.gui.screen() != screen)
+        if (client.screen != screen)
             throw new AssertionError("Back did not restore source screen");
         checks.add(
                 (pause ? "Pause" : "Title")
@@ -278,7 +278,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
     }
 
     private void capture(Minecraft client, String name) throws Exception {
-        if (client.gui.screen() != screen)
+        if (client.screen != screen)
             throw new AssertionError("Unexpected screen before capture");
         String fileName = combo + (withModMenu ? "-modmenu" : "") + "-" + name + ".png";
         var record = new JsonObject();

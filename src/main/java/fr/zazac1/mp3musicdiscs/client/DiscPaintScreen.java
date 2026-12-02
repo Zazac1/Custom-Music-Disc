@@ -136,7 +136,7 @@ final class DiscPaintScreen extends MusicScreen {
                         110,
                         wSide,
                         () ->
-                                minecraft.gui.setScreen(
+                                minecraft.setScreen(
                                         new DiscColourScreen(this, colour, next -> colour = next)));
         colourButton.setTooltip(Tooltip.create(text("paint.colour_hint")));
         int tile = wSide / 8;
@@ -371,17 +371,17 @@ final class DiscPaintScreen extends MusicScreen {
     private void apply() {
         canvas.end();
         target.pixels = canvas.copy();
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 
     @Override
     public void onClose() {
         canvas.end();
         drawing = false;
-        if (Arrays.equals(initial, canvas.copy())) minecraft.gui.setScreen(parent);
+        if (Arrays.equals(initial, canvas.copy())) minecraft.setScreen(parent);
         else
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     MusicConfirmationScreen.unsaved(
-                            this, this::apply, () -> minecraft.gui.setScreen(parent)));
+                            this, this::apply, () -> minecraft.setScreen(parent)));
     }
 }
