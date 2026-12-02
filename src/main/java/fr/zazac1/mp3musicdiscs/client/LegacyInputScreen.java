@@ -7,7 +7,16 @@ import net.minecraft.network.chat.Component;
 /** Routes the 1.21.1 input callbacks to the shared editor's event handlers. */
 abstract class LegacyInputScreen extends Screen {
     protected LegacyInputScreen(Component title) { super(title); }
-    @Override public boolean mouseClicked(double x, double y, int button) { return mouseClicked(new MouseButtonEvent(x,y,button), false); }
+    private long lastClickTime=-1000L;
+    private int lastClickButton=-1;
+    private double lastClickX,lastClickY;
+    @Override public boolean mouseClicked(double x,double y,int button) {
+        long now=net.minecraft.Util.getMillis();
+        boolean twice=button==lastClickButton && now-lastClickTime<250L
+                && Math.abs(x-lastClickX)<4 && Math.abs(y-lastClickY)<4;
+        lastClickTime=now;lastClickButton=button;lastClickX=x;lastClickY=y;
+        return mouseClicked(new MouseButtonEvent(x,y,button),twice);
+    }
     @Override public boolean mouseReleased(double x, double y, int button) { return mouseReleased(new MouseButtonEvent(x,y,button)); }
     @Override public boolean mouseDragged(double x, double y, int button, double dx, double dy) { return mouseDragged(new MouseButtonEvent(x,y,button),dx,dy); }
     @Override public boolean keyPressed(int key, int scanCode, int modifiers) { return keyPressed(new KeyEvent(key,scanCode,modifiers)); }

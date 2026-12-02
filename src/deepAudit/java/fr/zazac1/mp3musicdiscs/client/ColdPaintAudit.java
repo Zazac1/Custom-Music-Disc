@@ -46,6 +46,16 @@ public final class ColdPaintAudit  {
                         ((net.minecraft.world.item.RecordItem)defaults.getItem()).getSound());
                 var home = MusicDiscsScreen.fromModMenu(client.screen);
                 client.setScreen(home);
+                var fixture=new DiscDefinition();fixture.id="qa-double-click";fixture.name="Double-click fixture";
+                DiscLibrary.config().global_library.add(fixture);
+                var library=new DiscLibraryScreen(home);
+                client.setScreen(library);
+                ((net.minecraft.client.gui.screens.Screen)library).mouseClicked(100,79,0);
+                ((net.minecraft.client.gui.screens.Screen)library).mouseClicked(100,79,0);
+                QaEvidence.record("legacy-native-double-click-opens-editor",client.screen instanceof DiscEditorScreen,
+                        "Two native 1.20.1 clicks open the selected library disc",client.screen.getClass().getSimpleName());
+                DiscLibrary.config().global_library.remove(fixture);
+                client.setScreen(home);
                 var disc = new DiscDefinition();
                 target = disc.appearance;
                 var editor = new DiscEditorScreen(home, disc, true);

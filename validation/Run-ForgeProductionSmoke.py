@@ -14,9 +14,15 @@ argsfile=HOME/'libraries/net/minecraftforge/forge/1.20.1-47.4.10/win_args.txt'
 if not argsfile.exists():
  with (HOME/'installer.log').open('w',encoding='utf-8') as log:subprocess.run([JAVA,'-jar',str(installer),'--installServer',str(HOME)],cwd=HOME,stdout=log,stderr=subprocess.STDOUT,check=True,timeout=600,creationflags=subprocess.CREATE_NO_WINDOW)
 assert argsfile.exists()
-props=dict(line.split('=',1) for line in (ROOT/'gradle.properties').read_text().splitlines() if '=' in line and not line.startswith('#'))
+props=dict(line.split('=',1) for line in (ROOT/'gradle.properties').read_text(encoding='utf-8').splitlines() if '=' in line and not line.startswith('#'))
 jar=ROOT/'build/libs'/('custommusicdisc-'+props['mod_version']+'.jar')
-mods=HOME/'mods';mods.mkdir(exist_ok=True);shutil.copy2(jar,mods/jar.name)
+mods=HOME/'mods';mods.mkdir(exist_ok=True)
+assert mods.resolve().is_relative_to(ROOT.resolve())
+for previous in mods.glob('custommusicdisc-*.jar'):
+ if previous.name!=jar.name:previous.unlink()
+shutil.copy2(jar,mods/jar.name)
+assert {entry.name for entry in mods.glob('*.jar')}=={jar.name}
+
 (HOME/'eula.txt').write_text('eula=true\n',encoding='utf-8')
 (HOME/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-name=qa-world\nview-distance=2\nsimulation-distance=2\n',encoding='utf-8')
 logpath=HOME/'production-smoke.log'

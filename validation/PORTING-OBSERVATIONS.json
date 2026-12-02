@@ -1,0 +1,13 @@
+{
+  "verified_at_utc": "2026-12-02T23:22:36.058737+00:00",
+  "release_sha256": "1800c70ea6fb67b1eebb55f917910a92868274caeafb15821b2a7bfe835b02f5",
+  "final_network_checks": 48,
+  "selector_inventory_wait_ticks": 0,
+  "selector_dispatched_with_blank": true,
+  "notes": [
+    "An initial simultaneous login attempt timed out for the operator before play state while the guest joined. Its cause was not established; the failed-attempt logs and a Java thread dump were retained locally.",
+    "A second complete run returned 47/48 PASS: the blank-disc selector did not open. That attempt did not record the held item at dispatch, so inventory timing remains a hypothesis rather than a proven cause.",
+    "The test helper now waits for the actual server-provided blank in the client hand before performing exactly one native use-item click, with a 200-tick failure bound. The final run passed all 48 network assertions, observed zero inventory-wait ticks, and opened the real selector containing the server track.",
+    "All three attempts used the same clean release JAR. These diagnostics changed only the test helper; no production networking change was inferred from them."
+  ]
+}

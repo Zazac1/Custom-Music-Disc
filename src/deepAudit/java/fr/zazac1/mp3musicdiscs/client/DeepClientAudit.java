@@ -24,6 +24,8 @@ public final class DeepClientAudit  {
     private String last = "";
     private JsonObject pending;
     private String error = "";
+    private int selectorInventoryWaitTicks;
+    private boolean selectorDispatchedWithBlank;
 
     public void onInitializeClient() {
         if (System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
@@ -75,7 +77,14 @@ public final class DeepClientAudit  {
             }
             if (pending != null) {
                 if (--delay > 0) return;
+                // Follow the UI: wait for the operation result and authoritative catalogue.
+                if (ClientMusicNetwork.pending != null
+                        && (!ClientMusicNetwork.pending.answered || ClientMusicNetwork.pending.success)) return;
                 var result = snapshot(client);
+                if (pending.get("action").getAsString().equals("selector")) {
+                    result.addProperty("selector_inventory_wait_ticks", selectorInventoryWaitTicks);
+                    result.addProperty("selector_dispatched_with_blank", selectorDispatchedWithBlank);
+                }
                 result.addProperty("id", pending.get("id").getAsString());
                 result.addProperty("error", error);
                 if (pending.get("action").getAsString().equals("command")
@@ -119,6 +128,18 @@ public final class DeepClientAudit  {
             JsonObject action = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
             String id = action.get("id").getAsString();
             if (id.equals(last)) return;
+            if (action.get("action").getAsString().equals("selector")) {
+                InteractionHand selectionHand = action.get("offhand").getAsBoolean()
+                        ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+                // The control file can arrive before Minecraft's inventory packet.
+                // Wait for the real held stack, then perform exactly one native click.
+                if (!client.player.getItemInHand(selectionHand).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) {
+                    if (++selectorInventoryWaitTicks > 200)
+                        throw new AssertionError("Server blank-disc inventory update did not arrive");
+                    return;
+                }
+                selectorDispatchedWithBlank = true;
+            }
             last = id;
             pending = action;
             error = "";

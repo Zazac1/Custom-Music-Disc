@@ -28,12 +28,16 @@ def evidence(folder, role, expected):
     checks.extend({"run": role, **row} for row in rows)
     artifact = read(folder / f"{role}-artifact.json")
     assert artifact.get("release_sha256", artifact["sha256"]) == digest, role
+    assert (folder / f"{role}-results.json").stat().st_mtime >= artifact["started_at"], f"{role}: stale results"
     import zipfile
     source=artifact['runtime_source']
     assert hashlib.sha256(Path(source['path']).read_bytes()).hexdigest()==source['sha256']
     with zipfile.ZipFile(source['path']) as original,zipfile.ZipFile(artifact['runtime_path']) as runtime:
         assert all(original.read(n)==runtime.read(n) for n in original.namelist() if n.endswith('.class'))
     assert hashlib.sha256(Path(artifact['runtime_path']).read_bytes()).hexdigest()==artifact['sha256']
+    log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
+    assert "Invalid sounds.json" not in log and "Invalid volume" not in log, role
+    assert not any(token in log for token in ["Mixin apply failed", "InvalidInjectionException", "Failed to execute reload"]), role
     provenance.append({"run": role, "release_sha256": digest,
                        "runtime_sha256": artifact["sha256"], "transformed_release_sha256": source["sha256"]})
     return artifact
@@ -54,7 +58,7 @@ for mode in ["clt-append", "clt-replace", "clt-empty"]:
 screenshots = []
 for phase in ["patched", "companions"]:
     folder = ROOT / f"validation/runtime/issue-1/{phase}/evidence"
-    artifact = evidence(folder, "paint-" + phase, 11)
+    artifact = evidence(folder, "paint-" + phase, 12)
     capture = folder / "cold-painter.png"
     assert capture.stat().st_mtime >= artifact["started_at"]
     image = Image.open(capture).convert("RGB")
@@ -89,7 +93,7 @@ result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isofo
           "loader": "Forge", "minecraft": props["minecraft_version"],
           "jar": jar.name, "bytes": jar.stat().st_size, "sha256": digest,
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
-          "cold_painter_checks": 22, "pre_join_painter_checks": 2,
+          "cold_painter_checks": 24, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
           "scope": "Windows localhost dedicated server and two native clients. ForgeGradle remaps the actual SRG release JAR into official development names. A test-only bundle adds helpers and fixture data while preserving every transformed production class byte; it is loaded from isolated mods folders. A separate normal installed-server smoke test loads the clean distributed SRG JAR. Not a claim of every menu, platform, modpack or MP3 format being tested.",
           "published": False}

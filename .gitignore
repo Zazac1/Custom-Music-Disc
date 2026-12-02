@@ -42,3 +42,4 @@ __pycache__/
 
 # Native loader logs
 /logs/
+patch-*.log
