@@ -53,7 +53,7 @@ def prepare(companions=False,build=True,recipe_jar=None):
 
  args=[str(ROOT/'gradlew.bat'),'-p',str(project),'exportQaLaunch','-PqaLaunchFile=qa-launch-'+('companions' if companions else 'candidate')+'.json','-PqaDigest='+stage('custommusicdisc',release),'--no-daemon','--console=plain']
  if companions:
-  args+=['-PqaCompanions','-PqaLootDigest='+stage('customloottables',ROOT.parent.parent/'CustomLootTables/Forge_1.16.5/build/libs/customloottables-1.2.6+1.16.5.jar'),'-PqaRecipeDigest='+stage('customrecipe',Path(recipe_jar).resolve() if recipe_jar else ROOT.parent.parent/'CustomRecipies/Forge_1.16.5/build/libs/customrecipe-1.5.4+1.16.5.jar')]
+  args+=['-PqaCompanions','-PqaLootDigest='+stage('customloottables',ROOT.parent.parent/'CustomLootTables/Forge_1.16.5/build/libs/customloottables-1.2.6+1.16.5.jar'),'-PqaRecipeDigest='+stage('customrecipe',Path(recipe_jar).resolve() if recipe_jar else ROOT.parent.parent/'CustomRecipies/Forge_1.16.5/build/libs/customrecipe-1.5.5+1.16.5.jar')]
  subprocess.run(args,cwd=ROOT,check=True)
  launch=project/('qa-launch-'+('companions' if companions else 'candidate')+'.json')
  document=bundle(json.loads(launch.read_text(encoding='utf-8')))

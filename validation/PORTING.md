@@ -4,8 +4,8 @@ Port of the complete Custom Music Disc 1.1.2 feature set through the verified Fo
 
 ## Release artifact
 
-- `custommusicdisc-1.1.2+1.16.5-forge.jar`, 563305 bytes.
-- SHA-256: `8e8482d174d4dc8a741dda1b3e7a39cff493ccb295bdf1474753f69d2643b7a7`.
+- `custommusicdisc-1.1.2+1.16.5-forge.jar`, 616403 bytes.
+- SHA-256: `c5936a178bdfe171e14b89d35e11191dd9511dba3951047ac5893a9c2cb7f7ef`.
 - Minecraft Java 8, Forge 36.2.42, ForgeGradle 6.0.54, Gradle 8.9.
 - Install the matching build on both the server and every client. Configuration is available from the native Forge Mods screen.
 
@@ -38,7 +38,7 @@ Compilation uses JDK 17 with Jabel 1.0.0 and Java 8 API/bytecode targeting. Unit
 
 Actual companion JARs: Custom Recipe 1.5.5+1.16.5, Custom Loot Tables 1.2.6+1.16.5, Cloth Config 4.17.132 on the companion client classpath. Native screenshot checks confirm button labels and close-icon bounds. Logs contain no rejected sound-resource/volume warnings.
 
-ForgeGradle remaps the clean SRG artifact to runtime SHA-256 `231201e9ac141d630323a94132fe0f9c2665e065c07362a9eee7aa8d2c32cc57`. QA bundle SHA-256 `20b3ab8cf35a08b46b479c2487414fd18de202919d4a576a03d8e5f6d6cd5d35` preserves all 203 transformed production classes byte for byte. Helpers are excluded from the distributed JAR. Independently, the official Forge installer/server loads the clean SRG JAR and shuts down normally; log SHA-256 `0878949ac0734721d989c9157e37ac915886d940f69af6f262f7227a22cdeeca`.
+ForgeGradle remaps the clean SRG artifact to runtime SHA-256 `8ed6a048e0c9fcde95de06330e2fdefa3236a1620952cad60c80a7c81f49f3c6`. QA bundle SHA-256 `8d77a62fb8b8776a3eb476f13f279ca88c0ba23b9d2ee51f0ee45e5da43ed366` preserves all 203 transformed production classes byte for byte. Helpers are excluded from the distributed JAR. Independently, the official Forge installer/server loads the clean SRG JAR and shuts down normally; log SHA-256 `19ec447b76dbe8f663d071e430c27393227ef00199673764a9487ff8cc955f41`.
 
 See [the guide](../docs/GUIDE.md#validation) for current commands. Tests use isolated Windows localhost profiles and two native Java 8 clients. This coverage does not claim every operating system, menu, modpack or MP3 encoding. Publication receipts are recorded only after both downloads are verified.
 
@@ -47,3 +47,5 @@ See [the guide](../docs/GUIDE.md#validation) for current commands. Tests use iso
 A second network run installs CMD, official Custom Recipe 1.5.5 and Custom Loot Tables 1.2.6 on the server and both graphical Minecraft clients. All 48 network assertions and two cold pre-join previews pass, in addition to the 237 standard assertions above. The exact companion hashes and per-actor provenance are recorded in [PORTING-COMPANION-NETWORK.json](PORTING-COMPANION-NETWORK.json).
 
 When combining this port with Custom Recipe, use **1.5.5 or later**. The official 1.5.4 server reload defect was independently reproduced without CMD; the owner reviewed and fixed it in [the official 1.5.5 release](https://modrinth.com/mod/custom-recipes-mod/version/wC5NJgOb). Final companion tests use that downloaded public JAR, not the earlier private test copy.
+
+The transparent 512-pixel equalizer logo is included in both icon.png and the title/pause shortcut texture. Metadata and both compiled shortcut references are verified; [BRANDING-EQUALIZER.json](BRANDING-EQUALIZER.json) records the exact PNG and JAR hashes.
