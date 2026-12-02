@@ -6,8 +6,8 @@ import fr.zazac1.mp3musicdiscs.client.MusicDiscsScreen;
 
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.ModList;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -45,16 +45,17 @@ public abstract class PauseScreenMixin extends Screen {
                                 && loader.isLoaded("customloottables"));
         addRenderableWidget(
                 Button.builder(
-                                Component.empty(),
+                                fr.zazac1.mp3musicdiscs.Texts.empty(),
                                 button ->
                                         minecraft.setScreen(
                                                 MusicDiscsScreen.fromPauseMenu(
                                                         (Screen) (Object) this)))
-                        .createNarration(s -> Component.literal("Custom Music Disc"))
-                        .tooltip(Tooltip.create(Component.literal("Custom Music Disc")))
+                        .createNarration(s -> fr.zazac1.mp3musicdiscs.Texts.literal("Custom Music Disc"))
+                        .tooltip(Tooltip.create(fr.zazac1.mp3musicdiscs.Texts.literal("Custom Music Disc")))
                         .bounds(buttonX, buttonY, 20, 20)
                         .build());
-        addRenderableOnly((graphics, mouseX, mouseY, delta) -> {
+        addRenderableOnly((pose, mouseX, mouseY, delta) -> {
+            var graphics = new fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics(pose);
             graphics.pose().translate(0, 0, 1);
             graphics.blit(ICON, buttonX + 2, buttonY + 2, 0, 0, 16, 16, 16, 16);
         });

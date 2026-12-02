@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
 
 /** A server save is complete only after its result and authoritative catalogue arrive. */
 final class RemoteOperationScreen extends MusicScreen {
@@ -38,7 +38,7 @@ final class RemoteOperationScreen extends MusicScreen {
         int y = height / 2 - 20;
         for (var line :
                 font.split(
-                        net.minecraft.network.chat.Component.literal(message),
+                        fr.zazac1.mp3musicdiscs.Texts.literal(message),
                         Math.min(360, width - 32))) {
             g.drawCenteredString(
                     font,

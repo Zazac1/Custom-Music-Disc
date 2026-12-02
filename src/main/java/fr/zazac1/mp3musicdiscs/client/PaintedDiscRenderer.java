@@ -9,20 +9,20 @@ import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
 import net.minecraft.world.item.ItemStack;
 
 /** The same 256 painted voxels as the modern model, including genuinely empty pixels. */
 public final class PaintedDiscRenderer extends BlockEntityWithoutLevelRenderer {
     private static final ResourceLocation PIXEL = new ResourceLocation("mp3musicdiscs", "textures/item/paint_pixel.png");
     public PaintedDiscRenderer() { super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels()); }
-    public static void install(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
-        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
+    public static void install(java.util.function.Consumer<net.minecraftforge.client.IItemRenderProperties> consumer) {
+        consumer.accept(new net.minecraftforge.client.IItemRenderProperties() {
             private PaintedDiscRenderer renderer;
-            @Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {if(renderer==null) renderer=new PaintedDiscRenderer();return renderer;}
+            @Override public BlockEntityWithoutLevelRenderer getItemStackRenderer() {if(renderer==null) renderer=new PaintedDiscRenderer();return renderer;}
         });
     }
-    @Override public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
+    @Override public void renderByItem(ItemStack stack, ItemTransforms.TransformType context, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
         int[] pixels = DiscStacks.pixels(stack);
         VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(PIXEL));
         var pose = poses.last();

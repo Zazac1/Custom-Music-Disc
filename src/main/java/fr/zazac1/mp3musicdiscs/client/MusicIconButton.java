@@ -1,9 +1,9 @@
 package fr.zazac1.mp3musicdiscs.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -21,11 +21,11 @@ final class MusicIconButton extends Button {
             ResourceLocation icon,
             boolean iconOnly,
             Runnable action) {
-        super(x, y, w, h, label, b -> action.run(), DEFAULT_NARRATION);
+        super(x, y, w, h, label, b -> action.run());
         this.icon = icon;
         this.iconOnly = iconOnly;
         setTooltip(Tooltip.create(label));
-        setTooltipDelay(350);
+
     }
 
     record Content(int iconX, int iconY, int iconSize, int textX, int textY, String label) {}
@@ -60,10 +60,11 @@ final class MusicIconButton extends Button {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics g, int mx, int my, float delta) {
+    public void renderButton(com.mojang.blaze3d.vertex.PoseStack pose, int mx, int my, float delta) {
+        GuiGraphics g = new GuiGraphics(pose);
         Component label = getMessage();
-        setMessage(Component.empty());
-        super.renderWidget(g, mx, my, delta);
+        setMessage(fr.zazac1.mp3musicdiscs.Texts.empty());
+        super.renderButton(pose, mx, my, delta);
         setMessage(label);
         g.pose().translate(0, 0, 1);
         Content c = content();

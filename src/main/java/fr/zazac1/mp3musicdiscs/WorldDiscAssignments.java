@@ -64,7 +64,7 @@ public final class WorldDiscAssignments {
             server.execute(() -> {
                 if (server != activeServer) return;
                 server.getCommands()
-                        .performPrefixedCommand(
+                        .performCommand(
                                 server.createCommandSourceStack().withSuppressedOutput(), "reload");
             });
     }

@@ -22,7 +22,7 @@ public final class BlankMusicDiscItem extends Item {
             java.util.List<Component> lines,
             TooltipFlag flag) {
         lines.add(
-                Component.literal("Right-click in the air to choose a track.")
+                fr.zazac1.mp3musicdiscs.Texts.literal("Right-click in the air to choose a track.")
                         .withStyle(ChatFormatting.GRAY));
     }
 }

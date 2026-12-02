@@ -1,9 +1,9 @@
 {
-  "loader": "Forge 47.4.10",
-  "minecraft": "1.20.1",
+  "loader": "Forge 40.3.12",
+  "minecraft": "1.18.2",
   "java": "17",
-  "release_sha256": "a6afb15ba94a2c7b0552855b27fbb083925480660a64b11230e490560c6a1500",
+  "release_sha256": "5409d9b7231a0dd13f5b09535df8559533c0e9c2848069f7757d69913b4acf81",
   "normal_installed_server_boot_and_stop": "PASS",
-  "log_sha256": "7ab00c0f4a744814aa0def92eb035f66b6e818e377a0383a3fdb2222328c288f",
+  "log_sha256": "7f87b606d0cdabca0f88d1a63465a6f75f8fc1be27faf8254d803768576f4387",
   "scope": "Clean distributed SRG JAR in mods folder; normal installer/server runtime, not userdev instrumentation."
 }

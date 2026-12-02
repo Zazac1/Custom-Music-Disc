@@ -12,7 +12,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -153,7 +153,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                                             .getConstructor(Screen.class)
                                             .newInstance(new TitleScreen());
                     client.gui.setScreen(screen);
-                    ((net.minecraft.client.gui.components.EditBox) get(screen, "searchBox"))
+                    ((fr.zazac1.mp3musicdiscs.client.compat.EditBox) get(screen, "searchBox"))
                             .setValue("Custom Music Disc");
                     Object list = get(screen, "modList");
                     Object entry = list.getClass().getMethod("getEntry", int.class).invoke(list, 0);

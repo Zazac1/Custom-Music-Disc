@@ -1,36 +1,16 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Renderable;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.narration.NarratableEntry;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.LegacyScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.network.chat.Component;
-import net.minecraft.Util;
 
-import java.time.Duration;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-/** Shared styling base which keeps Minecraft's native blurred/world background visible. */
+/** Matches Custom Recipes' background policy for editor and modal screens. */
 abstract class StyledScreen extends LegacyInputScreen {
-    private static final long TOOLTIP_DELAY_MS = 350L;
-    private static final int TOOLTIP_MOVE_TOLERANCE = 6;
-    private static final Duration SUPPRESSED_TOOLTIP_DELAY = Duration.ofDays(1);
-
-    private AbstractWidget hoveredTooltipWidget;
-    private long widgetHoverStartedAt;
-    private int widgetTooltipAnchorX;
-    private int widgetTooltipAnchorY;
-    private String hoveredTooltipKey;
-    private long tooltipHoverStartedAt;
-    private int tooltipAnchorX;
-    private int tooltipAnchorY;
-    private boolean customTooltipRequestedLastFrame;
+    protected int backgroundMouseX;
+    protected int backgroundMouseY;
 
     protected StyledScreen(Component title) {
         super(title);
@@ -38,104 +18,37 @@ abstract class StyledScreen extends LegacyInputScreen {
 
     @Override
     public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
+        backgroundMouseX = mouseX;
+        backgroundMouseY = mouseY;
         renderBackground(context, mouseX, mouseY, delta);
         super.render(context, mouseX, mouseY, delta);
     }
 
-    @Override
-    protected <T extends GuiEventListener & Renderable & NarratableEntry> T addRenderableWidget(
-            T drawableElement) {
-        if (drawableElement instanceof AbstractWidget widget) {
-            widget.setTooltipDelay((int)SUPPRESSED_TOOLTIP_DELAY.toMillis());
-        }
-        return super.addRenderableWidget(drawableElement);
+    public void renderBackground(GuiGraphics context, int mouseX, int mouseY, float delta) {
+        renderBackground(context);
     }
 
     @Override
-    public void renderBackground(
-            GuiGraphics context, int mouseX, int mouseY, float delta) {
-        updateWidgetTooltipDelay(mouseX, mouseY);
-        if (!customTooltipRequestedLastFrame) resetCustomTooltipDelay();
-        customTooltipRequestedLastFrame = false;
-        super.renderBackground(context, mouseX, mouseY, delta);
+    public void renderBackground(GuiGraphics context) {
+        if (usesVanillaBackground()) super.renderBackground(context);
+        else context.fillGradient(0,0,width,height,0xC0101010,0xD0101010);
     }
 
-    private void updateWidgetTooltipDelay(int mouseX, int mouseY) {
-        AbstractWidget hovered = null;
-        for (GuiEventListener child : children()) {
-            if (child instanceof AbstractWidget widget && widget.isMouseOver(mouseX, mouseY)) {
-                hovered = widget;
-                break;
-            }
-        }
+    /** World/settings screens keep Minecraft's blur; editors draw one dark layer. */
+    protected boolean usesVanillaBackground() { return false; }
 
-        long now = Util.getMillis();
-        int dx = mouseX - widgetTooltipAnchorX;
-        int dy = mouseY - widgetTooltipAnchorY;
-        boolean movedTooFar = dx * dx + dy * dy > TOOLTIP_MOVE_TOLERANCE * TOOLTIP_MOVE_TOLERANCE;
-        if (hovered != hoveredTooltipWidget || movedTooFar) {
-            hoveredTooltipWidget = hovered;
-            widgetHoverStartedAt = now;
-            widgetTooltipAnchorX = mouseX;
-            widgetTooltipAnchorY = mouseY;
-        }
-
-        boolean ready = hovered != null && now - widgetHoverStartedAt >= TOOLTIP_DELAY_MS;
-        for (GuiEventListener child : children()) {
-            if (child instanceof AbstractWidget widget) {
-                widget.setTooltipDelay(
-                        ready && widget == hovered ? 0 : (int)SUPPRESSED_TOOLTIP_DELAY.toMillis());
-            }
-        }
+    protected void clearAndInit() {
+        clearWidgets();
+        init();
     }
 
-    /**
-     * Custom Recipe-style bounded tooltips: long technical descriptions wrap instead of spanning
-     * the screen.
-     */
-    protected final void drawWrappedTooltip(
-            GuiGraphics context, List<Component> lines, int mouseX, int mouseY) {
-        drawDelayedTooltip(context, lines, mouseX, mouseY, false);
+    protected void drawWrappedTooltip(GuiGraphics context, List<? extends Component> lines,
+                                      int mouseX, int mouseY) {
+        context.renderComponentTooltip(font, new java.util.ArrayList<>(lines), mouseX, mouseY);
     }
 
-    /** Item names are immediate; their technical details use the regular hover delay. */
-    protected final void drawProgressiveItemTooltip(
-            GuiGraphics context, List<Component> lines, int mouseX, int mouseY) {
-        drawDelayedTooltip(context, lines, mouseX, mouseY, true);
-    }
-
-    private void drawDelayedTooltip(
-            GuiGraphics context,
-            List<Component> lines,
-            int mouseX,
-            int mouseY,
-            boolean showFirstLineImmediately) {
-        if (lines.isEmpty()) return;
-        customTooltipRequestedLastFrame = true;
-        String tooltipKey =
-                lines.stream().map(Component::getString).collect(Collectors.joining("\u0000"));
-        int dx = mouseX - tooltipAnchorX;
-        int dy = mouseY - tooltipAnchorY;
-        boolean movedTooFar = dx * dx + dy * dy > TOOLTIP_MOVE_TOLERANCE * TOOLTIP_MOVE_TOLERANCE;
-        if (!tooltipKey.equals(hoveredTooltipKey) || movedTooFar) {
-            hoveredTooltipKey = tooltipKey;
-            tooltipHoverStartedAt = Util.getMillis();
-            tooltipAnchorX = mouseX;
-            tooltipAnchorY = mouseY;
-        }
-        boolean ready = Util.getMillis() - tooltipHoverStartedAt >= TOOLTIP_DELAY_MS;
-        if (!ready && !showFirstLineImmediately) return;
-        List<Component> visibleLines = ready ? lines : List.of(lines.get(0));
-
-        int maxWidth = Math.max(120, Math.min(300, width - 32));
-        var wrapped = new ArrayList<net.minecraft.util.FormattedCharSequence>();
-        for (Component line : visibleLines) wrapped.addAll(font.split(line, maxWidth));
-        context.renderTooltip(
-                font, wrapped, DefaultTooltipPositioner.INSTANCE, mouseX, mouseY);
-    }
-
-    private void resetCustomTooltipDelay() {
-        hoveredTooltipKey = null;
-        tooltipHoverStartedAt = 0L;
+    protected void drawProgressiveItemTooltip(GuiGraphics context, List<? extends Component> lines,
+                                              int mouseX, int mouseY) {
+        drawWrappedTooltip(context, lines, mouseX, mouseY);
     }
 }

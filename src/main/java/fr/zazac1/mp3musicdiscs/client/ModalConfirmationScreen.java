@@ -3,7 +3,7 @@ package fr.zazac1.mp3musicdiscs.client;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
@@ -35,7 +35,7 @@ abstract class ModalConfirmationScreen extends LegacyInputScreen {
         renderInert(
                 returnScreen.children(),
                 (mouseX, mouseY) ->
-                        returnScreen.render(context, mouseX, mouseY, delta));
+                        returnScreen.render(context.pose(), mouseX, mouseY, delta));
     }
 
     static void renderInert(Iterable<? extends GuiEventListener> elements, InertRenderer renderer) {

@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -97,6 +97,6 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
-        returnScreen.renderBackground(g);
+        returnScreen.renderBackground(g.pose());
     }
 }

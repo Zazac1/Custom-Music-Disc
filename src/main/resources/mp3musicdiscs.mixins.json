@@ -12,7 +12,6 @@
   },
   "mixins": [
     "JukeboxBlockEntityMixin",
-    "JukeboxPlaybackAccess",
     "ForgeLootTableInputMixin"
   ],
   "refmap": "mp3musicdiscs.refmap.json",

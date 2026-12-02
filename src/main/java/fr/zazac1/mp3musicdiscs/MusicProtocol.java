@@ -20,14 +20,14 @@ public final class MusicProtocol {
     public static final int CHUNK_BYTES = 24 * 1024,
             MAX_DOCUMENT = 4 * 1024 * 1024,
             MAX_AUDIO = 64 * 1024 * 1024;
-    public static final Gson JSON = new Gson();
+    public static final Gson JSON = LegacyCatalogJson.create();
 
     public record Message(String json) implements PacketPayload {
         public static final Type<Message> TYPE =
                 new Type<>(new ResourceLocation(Mp3MusicDiscsMod.MOD_ID, "music_rpc"));
         public static final PacketCodec<FriendlyByteBuf, Message> CODEC =
                 PacketCodec.of(
-                        (b, p) -> b.writeUtf(p.json, 8192), b -> new Message(b.readUtf(8192)));
+                        (b, p) -> LegacyPacketStrings.write(b,p.json,8192), b -> new Message(b.readUtf(8192)));
 
         public Type<? extends PacketPayload> type() {
             return TYPE;
@@ -50,10 +50,10 @@ public final class MusicProtocol {
                         (b, p) -> {
                             if (p.bytes.length > CHUNK_BYTES)
                                 throw new IllegalArgumentException("Chunk exceeds protocol limit");
-                            b.writeUtf(p.kind, 16);
-                            b.writeUtf(p.transfer, 36);
-                            b.writeUtf(p.resource, 64);
-                            b.writeUtf(p.digest, 64);
+                            LegacyPacketStrings.write(b,p.kind,16);
+                            LegacyPacketStrings.write(b,p.transfer,36);
+                            LegacyPacketStrings.write(b,p.resource,64);
+                            LegacyPacketStrings.write(b,p.digest,64);
                             b.writeVarInt(p.total);
                             b.writeVarInt(p.offset);
                             b.writeByteArray(p.bytes);

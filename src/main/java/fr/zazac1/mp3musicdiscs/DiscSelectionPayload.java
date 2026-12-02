@@ -12,7 +12,7 @@ public record DiscSelectionPayload(String discId, boolean offHand) implements Pa
     public static final PacketCodec<FriendlyByteBuf, DiscSelectionPayload> CODEC =
             PacketCodec.of(
                     (buffer, payload) -> {
-                        buffer.writeUtf(payload.discId, 64);
+                        LegacyPacketStrings.write(buffer,payload.discId,64);
                         buffer.writeBoolean(payload.offHand);
                     },
                     buffer -> new DiscSelectionPayload(buffer.readUtf(64), buffer.readBoolean()));

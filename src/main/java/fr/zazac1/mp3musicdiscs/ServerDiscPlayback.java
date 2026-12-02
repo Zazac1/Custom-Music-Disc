@@ -36,8 +36,8 @@ public final class ServerDiscPlayback {
 
     public static void observe(ServerLevel level, BlockPos pos, JukeboxBlockEntity box) {
         Key key = new Key(level, pos.immutable());
-        String id = DiscStacks.id(box.getFirstItem());
-        if (id.isBlank() || !box.isRecordPlaying()) {
+        String id = DiscStacks.id(box.getRecord());
+        if (id.isBlank() || !((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$isPlaying()) {
             stop(key);
             return;
         }
@@ -60,7 +60,7 @@ public final class ServerDiscPlayback {
     }
 
     private static long elapsed(JukeboxBlockEntity box) {
-        var access=(fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box;
+        var access=(fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box;
         return Math.max(0,access.custommusicdisc$ticks()-access.custommusicdisc$start());
     }
     public static void tick(MinecraftServer server) {
@@ -69,21 +69,22 @@ public final class ServerDiscPlayback {
             Playing playing = entry.getValue();
             if (!key.level.hasChunkAt(key.pos)
                     || !(key.level.getBlockEntity(key.pos) instanceof JukeboxBlockEntity box)
-                    || !DiscStacks.id(box.getFirstItem()).equals(playing.disc)
-                    || !box.isRecordPlaying()) {
+                    || !DiscStacks.id(box.getRecord()).equals(playing.disc)
+                    || !((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$isPlaying()) {
                 stop(key);
                 continue;
             }
             long elapsed = key.level.getGameTime() - playing.start;
             if (elapsed >= Math.ceil(playing.duration * 20) + 2) {
-                ((fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box).custommusicdisc$stop();
+                ((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$setPlaying(false);
+                key.level.levelEvent(1010,key.pos,0);
                 stop(key);
                 continue;
             }
             if (key.level.getGameTime() % 10 != 0) continue;
             for (var player : server.getPlayerList().getPlayers()) {
                 boolean near =
-                        player.level() == key.level
+                        player.level == key.level
                                 && player.distanceToSqr(
                                                 key.pos.getX() + 0.5,
                                                 key.pos.getY() + 0.5,

@@ -147,8 +147,7 @@ public final class DiscAudioPlayer {
             super(
                     new ResourceLocation(
                             Mp3MusicDiscsMod.MOD_ID, "runtime/" + hash + "/" + ticks),
-                    SoundSource.RECORDS,
-                    SoundInstance.createUnseededRandom());
+                    SoundSource.RECORDS);
             x = pos.getX() + 0.5;
             y = pos.getY() + 0.5;
             z = pos.getZ() + 0.5;
@@ -158,8 +157,8 @@ public final class DiscAudioPlayer {
             sound =
                     new Sound(
                             location.toString(),
-                            ConstantFloat.of(1),
-                            ConstantFloat.of(1),
+                            1.0F,
+                            1.0F,
                             1,
                             Sound.Type.FILE,
                             true,

@@ -43,8 +43,8 @@ public final class Mp3MusicDiscsClient  {
             }
         });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem event)-> {
-            if(event.getLevel().isClientSide() && event.getEntity().getItemInHand(event.getHand()).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) {
-                Minecraft.getInstance().setScreen(new DiscSelectionScreen(null,event.getEntity(),event.getHand()));
+            if(event.getWorld().isClientSide() && event.getPlayer().getItemInHand(event.getHand()).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) {
+                Minecraft.getInstance().setScreen(new DiscSelectionScreen(null,event.getPlayer(),event.getHand()));
                 event.setCanceled(true); event.setCancellationResult(InteractionResult.SUCCESS);
             }
         });

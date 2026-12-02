@@ -4,7 +4,6 @@ import com.google.gson.*;
 
 import net.minecraft.core.BlockPos;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.*;
 import net.minecraft.server.MinecraftServer;
 
@@ -179,7 +178,7 @@ public final class DeepServerAudit  {
         if (Set.of("core", "network", "null-placement", "null-table").contains(MODE)
                 || MODE.startsWith("clt-")) seed();
         if (MODE.startsWith("clt-")) seedCompanion();
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent event) -> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(event.getServer());});
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ServerTickEvent event) -> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(net.minecraftforge.server.ServerLifecycleHooks.getCurrentServer());});
         Runtime.getRuntime()
                 .addShutdownHook(
                         new Thread(() ->
@@ -349,10 +348,29 @@ public final class DeepServerAudit  {
                 "Only the running world's discs are active",
                 active.stream().map(d -> d.id).toList());
         var playableStack=DiscStacks.create(DiscLibrary.get().get(0));
-        QaEvidence.record("music-disc-item-tag",playableStack.is(net.minecraft.tags.ItemTags.MUSIC_DISCS),"1.20.1 identifies custom records through the vanilla music_discs tag",playableStack.getItem().toString());
-        var emptyJukebox=new net.minecraft.world.level.block.entity.JukeboxBlockEntity(BlockPos.ZERO,Blocks.JUKEBOX.defaultBlockState());
-        QaEvidence.record("hopper-jukebox-accepts-disc",emptyJukebox.canPlaceItem(0,playableStack),"Native jukebox insertion accepts the custom record from an automation container",true);
-        QaEvidence.record("blank-disc-recipe-loaded",server.getRecipeManager().byKey(new ResourceLocation("mp3musicdiscs:empty_music_disc")).isPresent(),"The blank disc crafting recipe loads on 1.20.1",true);
+        QaEvidence.record("music-disc-item-tag",playableStack.is(net.minecraft.tags.ItemTags.MUSIC_DISCS),"1.19.2 identifies custom records through the vanilla music_discs tag",playableStack.getItem().toString());
+        var qaLevel = server.overworld();
+        var qaBoxPos = new BlockPos(0, 65, 0);
+        var qaTop = qaBoxPos.above(); var qaBottom = qaBoxPos.below();
+        qaLevel.setBlockAndUpdate(qaBoxPos, Blocks.JUKEBOX.defaultBlockState());
+        qaLevel.setBlockAndUpdate(qaTop, Blocks.HOPPER.defaultBlockState());
+        qaLevel.setBlockAndUpdate(qaBottom, Blocks.HOPPER.defaultBlockState());
+        var box = (net.minecraft.world.level.block.entity.JukeboxBlockEntity)qaLevel.getBlockEntity(qaBoxPos);
+        var topHopper = (net.minecraft.world.level.block.entity.HopperBlockEntity)qaLevel.getBlockEntity(qaTop);
+        var bottomHopper = (net.minecraft.world.level.block.entity.HopperBlockEntity)qaLevel.getBlockEntity(qaBottom);
+        topHopper.setItem(0, playableStack.copy());
+        net.minecraft.world.level.block.entity.HopperBlockEntity.pushItemsTick(qaLevel,qaTop,qaLevel.getBlockState(qaTop),topHopper);
+        boolean inserted = topHopper.isEmpty() && DiscStacks.id(box.getRecord()).equals(DiscStacks.id(playableStack));
+        ((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$setPlaying(false);
+        net.minecraft.world.level.block.entity.HopperBlockEntity.pushItemsTick(qaLevel,qaBottom,qaLevel.getBlockState(qaBottom),bottomHopper);
+        boolean extracted = box.getRecord().isEmpty() && DiscStacks.id(bottomHopper.getItem(0)).equals(DiscStacks.id(playableStack));
+        QaEvidence.record("hopper-jukebox-accepts-disc",inserted && extracted,
+                "Actual top and bottom hoppers insert and extract the same custom record through the Forge bridge",
+                Map.of("inserted",inserted,"extracted",extracted));
+        qaLevel.setBlockAndUpdate(qaTop,Blocks.AIR.defaultBlockState());
+        qaLevel.setBlockAndUpdate(qaBottom,Blocks.AIR.defaultBlockState());
+        qaLevel.setBlockAndUpdate(qaBoxPos,Blocks.AIR.defaultBlockState());
+        QaEvidence.record("blank-disc-recipe-loaded",server.getRecipeManager().byKey(new ResourceLocation("mp3musicdiscs:empty_music_disc")).isPresent(),"The blank disc crafting recipe loads on 1.19.2",true);
         var commands = server.getCommands().getDispatcher().getRoot();
         var primary = commands.getChild("custommusicdisc");
         var legacy = commands.getChild("mp3musicdiscs");
@@ -383,11 +401,10 @@ public final class DeepServerAudit  {
         }
         var key =
                 new ResourceLocation("minecraft:chests/simple_dungeon");
-        var table = server.getLootData().getLootTable(key);
+        var table = server.getLootTables().get(key);
         var params =
-                new LootParams.Builder(server.overworld())
-                        .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
-                        .create(LootContextParamSets.CHEST);
+                new LootContext.Builder(server.overworld())
+                        .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0));
         int low = 0,
                 high = 0,
                 lowRolls = 0,
@@ -399,7 +416,7 @@ public final class DeepServerAudit  {
         for (int i = 0; i < 1000; i++) {
             int quantity = 0, lightQuantity = 0;
             for (ItemStack stack :
-                    table.getRandomItems(params, ((long) i + 1) * 0x9E3779B97F4A7C15L)) {
+                    table.getRandomItems(params.withOptionalRandomSeed(((long) i + 1) * 0x9E3779B97F4A7C15L).create(LootContextParamSets.CHEST))) {
                 String id = DiscStacks.id(stack);
                 if (id.equals("light")) {
                     low += stack.getCount();
@@ -443,14 +460,14 @@ public final class DeepServerAudit  {
         for (String name :
                 List.of("fixed1", "fixed64", "range64", "inverted", "clamped", "disabled")) {
             var fixture =
-                    server.getLootData()
-                            .getLootTable(
+                    server.getLootTables()
+                            .get(
                                     new ResourceLocation("cmd-deep-audit:" + name));
             int observedMin = Integer.MAX_VALUE, observedMax = 0;
             for (int seed = 0; seed < 300; seed++) {
                 int total =
                         fixture
-                                .getRandomItems(params, ((long) seed + 1) * 0x9E3779B97F4A7C15L)
+                                .getRandomItems(params.withOptionalRandomSeed(((long) seed + 1) * 0x9E3779B97F4A7C15L).create(LootContextParamSets.CHEST))
                                 .stream()
                                 .mapToInt(ItemStack::getCount)
                                 .sum();
@@ -474,13 +491,13 @@ public final class DeepServerAudit  {
                     Map.of("min", observedMin, "max", observedMax, "samples", 300));
         }
         var balanced =
-                server.getLootData()
-                        .getLootTable(
+                server.getLootTables()
+                        .get(
                                 new ResourceLocation("cmd-deep-audit:balanced"));
         int first = 0, third = 0;
         for (int seed = 0; seed < 10000; seed++)
             for (var stack :
-                    balanced.getRandomItems(params, ((long) seed + 1) * 0x9E3779B97F4A7C15L)) {
+                    balanced.getRandomItems(params.withOptionalRandomSeed(((long) seed + 1) * 0x9E3779B97F4A7C15L).create(LootContextParamSets.CHEST))) {
                 if (DiscStacks.id(stack).equals("balanced-one")) first += stack.getCount();
                 if (DiscStacks.id(stack).equals("balanced-three")) third += stack.getCount();
             }
@@ -543,6 +560,34 @@ public final class DeepServerAudit  {
                 disk.global_library.size() == before + 120,
                 "120 concurrent additions persist without JSON corruption or lost entries",
                 disk.global_library.size() - before);
+        Path folder = net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get();
+        Path lockSource = folder.resolve("qa-rename-source.txt");
+        Path lockTarget = folder.resolve("qa-rename-target.txt");
+        Files.writeString(lockSource, "new"); Files.writeString(lockTarget, "old");
+        var transientLock = java.nio.channels.FileChannel.open(lockTarget,
+                StandardOpenOption.READ, com.sun.nio.file.ExtendedOpenOption.NOSHARE_DELETE);
+        var releaseLock = new Thread(() -> {
+            try { Thread.sleep(35); transientLock.close(); }
+            catch (Exception failure) { throw new RuntimeException(failure); }
+        });
+        releaseLock.start();
+        try { DiscStorage.move(lockSource, lockTarget); }
+        finally { releaseLock.join(); transientLock.close(); }
+        QaEvidence.record("storage-transient-sharing-lock",
+                Files.readString(lockTarget).equals("new") && !Files.exists(lockSource),
+                "A briefly denied Windows rename commits after bounded retries", Files.readString(lockTarget));
+        Files.writeString(lockSource, "replacement");
+        boolean denied = false;
+        try (var permanentLock = java.nio.channels.FileChannel.open(lockTarget,
+                StandardOpenOption.READ, com.sun.nio.file.ExtendedOpenOption.NOSHARE_DELETE)) {
+            try { DiscStorage.move(lockSource, lockTarget); }
+            catch (AccessDeniedException expected) { denied = true; }
+        }
+        QaEvidence.record("storage-permanent-sharing-lock-preserves",
+                denied && Files.readString(lockTarget).equals("new")
+                        && Files.readString(lockSource).equals("replacement"),
+                "A persistent lock fails without replacing the prior destination or losing the source", denied);
+        Files.delete(lockSource); Files.delete(lockTarget);
     }
 
     private void storage(MinecraftServer server) throws Exception {
@@ -612,15 +657,14 @@ public final class DeepServerAudit  {
                     DiscLibrary.get().stream().map(d -> d.id).toList());
         if (MODE.startsWith("null-")) {
             var fixture =
-                    server.getLootData()
-                            .getLootTable(
+                    server.getLootTables()
+                            .get(
                                     new ResourceLocation("cmd-deep-audit:fixed1"));
             var params =
-                    new LootParams.Builder(server.overworld())
-                            .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
-                            .create(LootContextParamSets.CHEST);
+                    new LootContext.Builder(server.overworld())
+                            .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0));
             int amount =
-                    fixture.getRandomItems(params, 42L).stream()
+                    fixture.getRandomItems(params.withOptionalRandomSeed(42L).create(LootContextParamSets.CHEST)).stream()
                             .mapToInt(ItemStack::getCount)
                             .sum();
             QaEvidence.record(
@@ -631,14 +675,13 @@ public final class DeepServerAudit  {
         }
         if (MODE.startsWith("clt-")) {
             var table =
-                    server.getLootData()
-                            .getLootTable(
+                    server.getLootTables()
+                            .get(
                                     new ResourceLocation("cmd-deep-audit:fixed1"));
             var params =
-                    new LootParams.Builder(server.overworld())
-                            .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0))
-                            .create(LootContextParamSets.CHEST);
-            var drops = table.getRandomItems(params, 42L);
+                    new LootContext.Builder(server.overworld())
+                            .withParameter(LootContextParams.ORIGIN, new Vec3(0, 64, 0));
+            var drops = table.getRandomItems(params.withOptionalRandomSeed(42L).create(LootContextParamSets.CHEST));
             int discs =
                     drops.stream()
                             .filter(s -> !DiscStacks.id(s).isBlank())
@@ -691,12 +734,12 @@ public final class DeepServerAudit  {
                     .setBlockAndUpdate(new BlockPos(0, 65, 0), Blocks.JUKEBOX.defaultBlockState());
             for (var p : List.of(op, guest))
                 server.getCommands()
-                        .performPrefixedCommand(
+                        .performCommand(
                                 server.createCommandSourceStack().withSuppressedOutput(),
                                 "gamemode creative " + p.getScoreboardName());
             for (var p : List.of(op, guest))
                 server.getCommands()
-                        .performPrefixedCommand(
+                        .performCommand(
                                 server.createCommandSourceStack().withSuppressedOutput(),
                                 "tp " + p.getScoreboardName() + " 0.5 65 2.5");
             QaEvidence.record(
@@ -739,12 +782,12 @@ public final class DeepServerAudit  {
                 case "empty" -> player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
                 case "far" ->
                         server.getCommands()
-                                .performPrefixedCommand(
+                                .performCommand(
                                         server.createCommandSourceStack().withSuppressedOutput(),
                                         "tp " + player.getScoreboardName() + " 120.5 65 0.5");
                 case "near" ->
                         server.getCommands()
-                                .performPrefixedCommand(
+                                .performCommand(
                                         server.createCommandSourceStack().withSuppressedOutput(),
                                         "tp " + player.getScoreboardName() + " 0.5 65 2.5");
                 case "stone" ->
@@ -914,7 +957,7 @@ public final class DeepServerAudit  {
                 case "remote-disc-selector" -> {
                     ok =
                             observed.has("selector_ids")
-                                    && observed.getAsJsonArray("selector_ids").asList().stream()
+                                    && java.util.stream.StreamSupport.stream(observed.getAsJsonArray("selector_ids").spliterator(),false)
                                             .anyMatch(v -> v.getAsString().equals("server-track"));
                     expected = "Blank-disc selector lists the server's active tracks";
                 }
@@ -981,10 +1024,10 @@ public final class DeepServerAudit  {
                     var box =
                             (net.minecraft.world.level.block.entity.JukeboxBlockEntity)
                                     server.overworld().getBlockEntity(new BlockPos(0, 65, 0));
-                    boolean playing = box.isRecordPlaying();
+                    boolean playing = ((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$isPlaying();
                     observed.addProperty("server_song_playing", playing);
                     observed.addProperty(
-                            "server_song_ticks", (((fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box).custommusicdisc$ticks()-((fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box).custommusicdisc$start()));
+                            "server_song_ticks", (((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$ticks()-((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$start()));
                     ok = !playing && !observed.get("audio_player_active").getAsBoolean();
                     expected =
                             "After the 25-second source ends, native jukebox playback also"

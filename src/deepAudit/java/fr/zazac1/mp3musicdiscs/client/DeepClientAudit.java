@@ -47,9 +47,9 @@ public final class DeepClientAudit  {
                     return;
                 // Keep both render surfaces visible: fully occluded GLFW windows may stall driver swaps.
                 org.lwjgl.glfw.GLFW.glfwSetWindowPos(client.getWindow().getWindow(),role.equals("op")?8:980,32);
-                client.options.renderDistance().set(2);
-                client.options.simulationDistance().set(5);
-                client.options.framerateLimit().set(30);
+                client.options.renderDistance=2;
+                client.options.simulationDistance=5;
+                client.options.framerateLimit=30;
                 if (Boolean.getBoolean("cmd.qa.paint-before-connect") && !bootPreview) {
                     client.setScreen(
                             new DiscPaintScreen(null, new DiscDefinition.Appearance()));
@@ -68,8 +68,7 @@ public final class DeepClientAudit  {
                         new TitleScreen(),
                         client,
                         ServerAddress.parseString(address),
-                        new ServerData("Owned local QA", address, false),
-                        false);
+                        new ServerData("Owned local QA", address, false));
                 connecting = true;
                 return;
             }
@@ -252,12 +251,8 @@ public final class DeepClientAudit  {
                                             DiscLibrary.get().get(0).appearance,
                                             DiscDefinition.Appearance.class)));
             case "command" ->
-                    client.getConnection()
-                            .sendCommand(
-                                    action.has("command")
-                                            ? action.get("command").getAsString()
-                                            : "custommusicdisc");
-            case "selector" -> client.gameMode.useItem(client.player, hand);
+                    client.player.chat("/"+(action.has("command") ? action.get("command").getAsString() : "custommusicdisc"));
+            case "selector" -> client.gameMode.useItem(client.player, client.level, hand);
             case "select" -> {
                 int times = action.has("times") ? action.get("times").getAsInt() : 1;
                 for (int i = 0; i < times; i++)
@@ -284,6 +279,7 @@ public final class DeepClientAudit  {
                 int x = type.equals("jukebox-second") ? 1 : 0;
                 client.gameMode.useItemOn(
                         client.player,
+                        client.level,
                         hand,
                         new BlockHitResult(
                                 new Vec3(x + 0.5, 65.5, 0.5),

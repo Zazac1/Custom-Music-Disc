@@ -1,4 +1,4 @@
-# Custom Music Disc — Forge 1.20.1 guide
+# Custom Music Disc — Forge 1.18.2 guide
 
 See [the current port report](../validation/PORTING.md) for this branch. Older release reports and screenshot scripts describe their original 26.3 environment.
 
@@ -38,17 +38,23 @@ Install JDK 17 for Gradle/ForgeGradle and a JDK 17 compilation toolchain, then r
 
 ## Validation
 
-The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Current Forge commands and results are listed in [PORTING.md](../validation/PORTING.md).
+The current Forge 1.18.2 gate and exact scope are recorded in [PORTING.md](../validation/PORTING.md). Use Java 17:
 
-- `python validation/Prepare-ForgeAudit.py`, then `python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network`.
-- `python validation/Run-PaintRegression.py --phase patched`: fresh-title painter regression.
-- `python validation/Prepare-ForgeAudit.py --companions`, then `python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty` and `python validation/Run-PaintRegression.py --phase companions`.
-- `python validation/Verify-Port.py`: reconcile current runtime evidence, screenshots, unit tests and release-JAR identity.
-- `python validation/Prepare-Logo.py`: regenerate packaged logo sizes from the tracked master under `art/logo/`.
+```powershell
+./gradlew.bat build compileDeepAuditJava --console=plain
+python validation/Prepare-ForgeAudit.py
+python validation/Prepare-ForgeAudit.py --companions --skip-build
+python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network
+python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty
+python validation/Run-PaintRegression.py --phase patched
+python validation/Run-PaintRegression.py --phase companions
+python validation/Run-ForgeProductionSmoke.py
+python validation/Verify-Port.py
+```
 
-ForgeGradle transforms the actual distributed SRG JAR into development names. The audit bundle preserves every transformed production class byte and adds only test helpers, fixture data and test-mod metadata. The clean distributed JAR is separately tested on a normal installed Forge server. The published JAR excludes those helpers. All runs use disposable localhost profiles; scripts point at the local JDK 17/FFmpeg and adjacent companion projects. Adjust those paths on another workstation.
+Prepare all classpaths before launching Minecraft on Windows. The publisher distributes the clean SRG JAR. ForgeGradle remaps that exact artifact into official development names, then the QA bundle adds isolated helpers while preserving every remapped production class byte. The independent installed-server test loads the unmodified distributed JAR. Current tests include real hopper insertion/extraction, native double-click input, and temporary/persistent Windows rename locks. Local paths refer to this workstation's JDK, FFmpeg and actual companion JARs; adapt them elsewhere.
 
-Older menu/shortcut/world-capture scripts and `AUDIT-1.1.x` / `RELEASE-1.1.x` reports are inherited from Fabric 26.3. They have not been adapted or rerun for this native Forge branch and must not be treated as its current validation. Current coverage is targeted Windows/localhost regression testing, not every menu, platform, modpack or MP3 format.
+Older screenshot scripts and 26.3 release reports remain historical. The current gate covers isolated Windows localhost servers and two native clients, not every operating system, menu, modpack or MP3 encoding.
 
 ## Publication access
 

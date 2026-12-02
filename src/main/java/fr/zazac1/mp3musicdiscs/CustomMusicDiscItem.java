@@ -11,10 +11,17 @@ import java.util.function.Consumer;
 
 public final class CustomMusicDiscItem extends net.minecraft.world.item.RecordItem {
     public CustomMusicDiscItem(Properties properties) {
-        super(1, Mp3MusicDiscsMod.PLACEHOLDER_SOUND, properties, 24*60*60);
+        super(1, Mp3MusicDiscsMod.PLACEHOLDER_SOUND, properties);
     }
 
-    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+    @Override public void fillItemCategory(net.minecraft.world.item.CreativeModeTab tab,
+            net.minecraft.core.NonNullList<ItemStack> items) {
+        if (tab == net.minecraft.world.item.CreativeModeTab.TAB_MISC
+                || tab == net.minecraft.world.item.CreativeModeTab.TAB_SEARCH)
+            for (var disc : DiscLibrary.get()) items.add(DiscStacks.create(disc));
+    }
+
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.IItemRenderProperties> consumer) {
         fr.zazac1.mp3musicdiscs.client.PaintedDiscRenderer.install(consumer);
     }
     @Override
@@ -22,8 +29,8 @@ public final class CustomMusicDiscItem extends net.minecraft.world.item.RecordIt
         DiscDefinition disc = DiscStacks.find(stack);
         String name = DiscStacks.displayName(stack, disc);
         return name == null
-                ? Component.translatable("item.mp3musicdiscs.custom_music_disc")
-                : Component.literal(name);
+                ? fr.zazac1.mp3musicdiscs.Texts.translatable("item.mp3musicdiscs.custom_music_disc")
+                : fr.zazac1.mp3musicdiscs.Texts.literal(name);
     }
 
     @Override
@@ -35,9 +42,9 @@ public final class CustomMusicDiscItem extends net.minecraft.world.item.RecordIt
         DiscDefinition disc = DiscStacks.find(stack);
         String description = DiscStacks.description(stack, disc);
         if (!description.isBlank())
-            lines.add(Component.literal(description).withStyle(ChatFormatting.GRAY));
+            lines.add(fr.zazac1.mp3musicdiscs.Texts.literal(description).withStyle(ChatFormatting.GRAY));
         String status = DiscStacks.audioStatus(stack, disc);
         if (!status.equals("ready"))
-            lines.add(Component.literal("Audio: " + status).withStyle(ChatFormatting.YELLOW));
+            lines.add(fr.zazac1.mp3musicdiscs.Texts.literal("Audio: " + status).withStyle(ChatFormatting.YELLOW));
     }
 }

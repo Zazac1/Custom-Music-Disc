@@ -4,7 +4,7 @@ import fr.zazac1.mp3musicdiscs.AudioConversion;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 
-import net.minecraft.client.gui.components.EditBox;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 
 import java.nio.file.Files;
@@ -40,7 +40,7 @@ final class Mp3ImportScreen extends MusicFormScreen {
     protected void init() {
         path = new EditBox(font, fieldX(), panelY() + 65, fieldW(), 20, text("file_path"));
         path.setMaxLength(4096);
-        path.setHint(net.minecraft.network.chat.Component.literal("C:/Music/track.mp3"));
+        path.setHint(fr.zazac1.mp3musicdiscs.Texts.literal("C:/Music/track.mp3"));
         path.setValue(value);
         path.setResponder(v -> {
             value = v;
@@ -53,7 +53,7 @@ final class Mp3ImportScreen extends MusicFormScreen {
     }
 
     @Override
-    protected void drawForm(net.minecraft.client.gui.GuiGraphics g, int mx, int my) {
+    protected void drawForm(fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics g, int mx, int my) {
         int x = fieldX(), y = panelY();
         g.drawString(
                 font,

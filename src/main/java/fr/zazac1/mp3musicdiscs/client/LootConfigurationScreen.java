@@ -4,9 +4,9 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
 import net.minecraft.resources.ResourceLocation;
@@ -160,7 +160,7 @@ final class LootConfigurationScreen extends MusicScreen {
                                 : VANILLA_SOURCES);
         draft.loot.forEach(p -> ids.add(p.table));
         catalog = List.copyOf(ids);
-        addRenderableOnly(this::drawTables);
+        addLegacyRenderable(this::drawTables);
         EditBox search = new EditBox(font, 8, 30, width - 120, 22, text("search"));
         search.setHint(text("search"));
         search.setMaxLength(256);
@@ -196,7 +196,7 @@ final class LootConfigurationScreen extends MusicScreen {
         }
         addTable(id.toString());
         query = "";
-        rebuildWidgets();
+        clearWidgets(); init();
     }
 
     private void addTable(String id) {

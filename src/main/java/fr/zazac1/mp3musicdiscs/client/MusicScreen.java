@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
@@ -13,7 +13,7 @@ abstract class MusicScreen extends StyledScreen {
     }
 
     static net.minecraft.network.chat.MutableComponent text(String key, Object... args) {
-        return Component.translatable("mp3musicdiscs." + key, args);
+        return fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs." + key, args);
     }
 
     protected Button button(String key, int x, int y, int w, Runnable action) {
@@ -51,7 +51,7 @@ abstract class MusicScreen extends StyledScreen {
     }
 
     protected void tooltip(GuiGraphics g, String value, int mx, int my) {
-        drawWrappedTooltip(g, java.util.List.of(Component.literal(value)), mx, my);
+        drawWrappedTooltip(g, java.util.List.of(fr.zazac1.mp3musicdiscs.Texts.literal(value)), mx, my);
     }
 
     protected boolean inside(double mx, double my, int x, int y, int w, int h) {

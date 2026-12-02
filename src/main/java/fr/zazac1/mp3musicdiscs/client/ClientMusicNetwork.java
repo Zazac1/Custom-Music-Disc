@@ -57,12 +57,12 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     public static void initialize() {
         DiscLibrary.remoteView(VIEW);
-        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event)-> {
+        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggedInEvent event)-> {
             generation++;
             if(fr.zazac1.mp3musicdiscs.ForgeNetworking.clientCanSend(MusicProtocol.Message.TYPE))
                 fr.zazac1.mp3musicdiscs.ForgeNetworking.send(MusicProtocol.message("hello"));
         });
-        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event)->reset());
+        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggedOutEvent event)->reset());
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event)-> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(Minecraft.getInstance());});
     }
 
