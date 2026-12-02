@@ -62,7 +62,7 @@ Choose from the loot tables loaded by Minecraft and active datapacks, search for
 
 ## 🎮 Getting started
 
-1. Install the build for your Minecraft version and loader. **Fabric API** is required for Fabric builds; **Mod Menu** is optional on Fabric. NeoForge 26.3 requires **NeoForge 26.3.0.98 or later**. NeoForge 26.1.2 requires **NeoForge 26.1.2.124 or later**. NeoForge 1.21.11 requires **NeoForge 21.11.45 or later**. NeoForge 1.21.1 requires **NeoForge 21.1.235 or later**. Forge 1.20.1 requires **Forge 47.4.10 or later**.
+1. Install the build for your Minecraft version and loader. **Fabric API** is required for Fabric builds; **Mod Menu** is optional on Fabric. NeoForge 26.3 requires **NeoForge 26.3.0.98 or later**. NeoForge 26.2 requires **NeoForge 26.2.0.93 or later**. NeoForge 26.1.2 requires **NeoForge 26.1.2.124 or later**. NeoForge 1.21.11 requires **NeoForge 21.11.45 or later**. NeoForge 1.21.1 requires **NeoForge 21.1.235 or later**. Forge 1.20.1 requires **Forge 47.4.10 or later**.
 2. Open the **CMD** button on the title screen or the single-player pause menu, or open the configuration from Mod Menu (Fabric) or the Mods screen (NeoForge/Forge).
 3. Choose the Global Library or the world you want to edit.
 4. Import an MP3 using its full local file path.
@@ -80,6 +80,7 @@ Published **1.1.2** builds (choose the matching Minecraft version and loader):
 | 26.3 | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/l550ruZ3) |
 | 26.3 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/GgxvfIR2) |
 | 26.2 | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/pxh5VXbN) |
+| 26.2 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/RuNV7Wnf) |
 | 26.1.x | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/oHf9czpm) |
 | 26.1.2 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/DHBTy7Dd) |
 | 1.21.11 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/vn5sXu4y) |
