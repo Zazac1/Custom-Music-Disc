@@ -15,6 +15,7 @@ Custom Music Disc provides a visual disc editor, a 16×16 texture painter, a Glo
 | Fabric | 26.3 | 25 | [fabric/26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/l550ruZ3) |
 | NeoForge | 26.3 | 25 | [neoforge/26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/26.3) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/GgxvfIR2) |
 | Fabric | 26.2 | 25 | [fabric/26.2](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.2) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/pxh5VXbN) |
+| NeoForge | 26.2 | 25 | [neoforge/26.2](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/26.2) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/RuNV7Wnf) |
 | Fabric | 26.1.x | 25 | [fabric/26.1.x](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.1.x) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/oHf9czpm) |
 | NeoForge | 26.1.2 | 25 | [neoforge/26.1.2](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/26.1.2) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/DHBTy7Dd) |
 | Fabric | 1.21.11 | 21 | [fabric/1.21.11](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.11) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/vn5sXu4y) |
