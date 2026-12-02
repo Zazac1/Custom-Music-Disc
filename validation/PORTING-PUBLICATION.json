@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "version": "1.1.2+1.16.5-forge",
+  "project_id": "Lpon90Qx",
+  "game_versions": [
+    "1.16.5"
+  ],
+  "loaders": [
+    "forge"
+  ],
+  "modrinth_id": "5e1W11H4",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/5e1W11H4",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.2%2B1.16.5-forge",
+  "source_commit": "5abb37dcc65635591b0d9dfb3076017a7f7958ba",
+  "tag": "v1.1.2+1.16.5-forge",
+  "jar": "custommusicdisc-1.1.2+1.16.5-forge.jar",
+  "bytes": 616403,
+  "sha256": "c5936a178bdfe171e14b89d35e11191dd9511dba3951047ac5893a9c2cb7f7ef",
+  "sha512": "2d06dddf25ef8680bc43e440f4c22cd93492f431a813c5fbe21d096e57ff4b8e10157b0ce7e6cb34b52759d242a456562d537f7ff2a8244d869d56928155278b",
+  "download_verified_from_both_platforms": true,
+  "status": "listed"
+}
