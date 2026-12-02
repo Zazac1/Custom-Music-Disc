@@ -7,7 +7,7 @@ import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionResult;
 
-public final class Mp3MusicDiscsClient  {
+public final class Mp3MusicDiscsClient implements net.fabricmc.api.ClientModInitializer {
     static void refreshInventoryAppearance(DiscDefinition disc) {
         if (fr.zazac1.mp3musicdiscs.DiscLibrary.remoteEditing()) return;
         Minecraft client = Minecraft.getInstance();
@@ -33,20 +33,19 @@ public final class Mp3MusicDiscsClient  {
         }
     }
 
-    public static void initialize(net.minecraftforge.eventbus.api.IEventBus bus) {
-        ClientMusicNetwork.initialize();
-        net.minecraftforge.common.MinecraftForge.registerConfigScreen((client,parent)->MusicDiscsScreen.fromModMenu(parent));
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event)-> {
-            var client=Minecraft.getInstance();
+    @Override public void onInitializeClient() {
+        FabricClientPackets.initialize(); ClientMusicNetwork.initialize(); PaintedDiscRenderer.install();
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client->{
             if(!texturesReady && client.screen!=null && client.getOverlay()==null) {
                 texturesReady=true; MusicSprites.registerTextures(client.getTextureManager());
             }
         });
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem event)-> {
-            if(event.getLevel().isClientSide() && event.getEntity().getItemInHand(event.getHand()).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) {
-                Minecraft.getInstance().setScreen(new DiscSelectionScreen(null,event.getEntity(),event.getHand()));
-                event.setCanceled(true); event.setCancellationResult(InteractionResult.SUCCESS);
+        net.fabricmc.fabric.api.event.player.UseItemCallback.EVENT.register((player,world,hand)->{
+            if(world.isClientSide() && player.getItemInHand(hand).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC)) {
+                Minecraft.getInstance().setScreen(new DiscSelectionScreen(null,player,hand));
+                return net.minecraft.world.InteractionResultHolder.success(player.getItemInHand(hand));
             }
+            return net.minecraft.world.InteractionResultHolder.pass(player.getItemInHand(hand));
         });
     }
     private static boolean texturesReady;

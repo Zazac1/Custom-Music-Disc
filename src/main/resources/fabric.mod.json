@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "mp3musicdiscs",
+  "version": "${version}",
+  "name": "Custom Music Disc",
+  "description": "Create, paint and organize your own Minecraft music discs from local MP3 files.",
+  "authors": [
+    "Zazac1"
+  ],
+  "license": "MIT",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod"
+    ],
+    "client": [
+      "fr.zazac1.mp3musicdiscs.client.Mp3MusicDiscsClient"
+    ],
+    "modmenu": [
+      "fr.zazac1.mp3musicdiscs.client.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "mp3musicdiscs.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "contact": {
+    "homepage": "https://modrinth.com/project/Lpon90Qx",
+    "sources": "https://github.com/Zazac1/Custom-Music-Disc",
+    "issues": "https://github.com/Zazac1/Custom-Music-Disc/issues"
+  }
+}

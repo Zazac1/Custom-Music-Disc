@@ -1,0 +1,1 @@
+{"schemaVersion": 1, "id": "cmd-deep-audit", "version": "1.0.0", "name": "CMD isolated server QA", "environment": "*", "entrypoints": {"main": ["fr.zazac1.mp3musicdiscs.DeepServerAudit"], "client": ["fr.zazac1.mp3musicdiscs.client.DeepClientAudit", "fr.zazac1.mp3musicdiscs.client.ColdPaintAudit"]}, "depends": {"mp3musicdiscs": ">=1.1.0", "fabric-api": "*"}}

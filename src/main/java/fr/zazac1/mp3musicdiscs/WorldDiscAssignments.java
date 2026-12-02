@@ -1,7 +1,6 @@
 package fr.zazac1.mp3musicdiscs;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.server.*;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.storage.LevelResource;
 
@@ -18,8 +17,7 @@ public final class WorldDiscAssignments {
     private WorldDiscAssignments() {}
 
     public static void initialize() {
-        MinecraftForge.EVENT_BUS.addListener((ServerStartingEvent event) -> {
-            var server=event.getServer();
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
             activeWorldId = worldId(server.getWorldPath(LevelResource.ROOT));
             activeWorldName = server.getWorldData().getLevelName();
             if (activeWorldName == null || activeWorldName.isBlank())
@@ -33,8 +31,8 @@ public final class WorldDiscAssignments {
             DiscLibrary.save();
         });
         // Data packs load before SERVER_STARTING knows the save path.
-        MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> reload());
-        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> reload());
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
             activeServer = null;
             activeWorldId = "";
             activeWorldName = "";

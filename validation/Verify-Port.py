@@ -67,10 +67,23 @@ for phase in ["patched", "companions"]:
         white = sum(min(image.getpixel((x, y))) >= 225
                     for x in range(box[0], box[2]) for y in range(box[1], box[3]))
         assert white >= 40, f"{phase}: missing {name} label ({white} pixels)"
-    # The red close icon must stay inside its 100x20 logical-pixel footer button.
-    red = [(x, y) for y in range(530, 720) for x in range(1280)
-           if (lambda p: p[0] > 120 and p[1] < 75 and p[2] < 75)(image.getpixel((x, y)))]
-    assert red and all(432 <= x < 632 and 664 <= y < 704 for x, y in red), phase
+    # Follow the red connected component anchored inside the close button.
+    # The 26.3 panorama can also contain unrelated red pixels outside the footer.
+    red = {(x, y) for y in range(530, 720) for x in range(1280)
+           if (lambda p: p[0] > 120 and p[1] < 75 and p[2] < 75)(image.getpixel((x, y)))}
+    inside = lambda point: 432 <= point[0] < 632 and 664 <= point[1] < 704
+    icon = {point for point in red if inside(point)}
+    assert len(icon) >= 64, f"{phase}: missing close icon"
+    pending = list(icon)
+    while pending:
+        x, y = pending.pop()
+        for dx in [-1, 0, 1]:
+            for dy in [-1, 0, 1]:
+                point = (x + dx, y + dy)
+                if point in red and point not in icon:
+                    icon.add(point)
+                    pending.append(point)
+    assert all(inside(point) for point in icon), f"{phase}: close icon exceeds its button"
     screenshots.append({"phase": phase, "sha256": hashlib.sha256(capture.read_bytes()).hexdigest(),
                         "label_and_close_icon_checks": "PASS"})
 
@@ -79,19 +92,20 @@ assert sum(int(s.attrib["tests"]) for s in suites) == 51
 assert all(int(s.attrib["failures"]) == 0 and int(s.attrib["errors"]) == 0
            and int(s.attrib["skipped"]) == 0 for s in suites)
 with zipfile.ZipFile(jar) as archive:
-    import tomllib
-    manifest = tomllib.loads(archive.read("META-INF/mods.toml").decode())
-    assert manifest["mods"][0]["version"] == version
-    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[1.20.1,1.20.2)'
+    manifest=json.loads(archive.read("fabric.mod.json"))
+    assert manifest["version"]==version
+    assert manifest["depends"]["minecraft"]==props["minecraft_version"]
+    assert manifest["depends"]["java"]==">=17"
+    assert "META-INF/mods.toml" not in archive.namelist()
     assert not any("Audit" in name or "QaEvidence" in name for name in archive.namelist())
 result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
           "base": "1.1.2+26.3 / 2f4e908", "version": version,
-          "loader": "Forge", "minecraft": props["minecraft_version"],
+          "loader": "Fabric", "minecraft": props["minecraft_version"],
           "jar": jar.name, "bytes": jar.stat().st_size, "sha256": digest,
           "unit_tests": 51, "server_and_network_checks": sum(counts.values()) + 15,
           "cold_painter_checks": 22, "pre_join_painter_checks": 2,
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
-          "scope": "Windows localhost dedicated server and two native clients. ForgeGradle remaps the actual SRG release JAR into official development names. A test-only bundle adds helpers and fixture data while preserving every transformed production class byte; it is loaded from isolated mods folders. A separate normal installed-server smoke test loads the clean distributed SRG JAR. Not a claim of every menu, platform, modpack or MP3 format being tested.",
+          "scope": "Windows localhost dedicated server and two native Fabric clients. Loom remaps the actual distributed intermediary JAR into Mojang development names. Each tested runtime artifact is frozen with SHA-256 provenance. An additional normal installed Fabric server loads the unmodified distributed JAR. Not an exhaustive guarantee for every platform, modpack, menu or MP3 format.",
           "published": False}
 production=read(ROOT/'validation/PORTING-PRODUCTION-SMOKE.json')
 assert production['release_sha256']==digest and production['normal_installed_server_boot_and_stop']=='PASS'

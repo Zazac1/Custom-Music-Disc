@@ -11,9 +11,9 @@ public final class DiscCountFunction extends LootItemConditionalFunction {
  private DiscCountFunction(LootItemCondition[] conditions,int minimum,int maximum) {
   super(conditions);this.minimum=Maths.clamp(minimum,1,64);this.maximum=Maths.clamp(maximum,this.minimum,64);
  }
- @Override public LootItemFunctionType getType() {return Mp3MusicDiscsMod.DISC_COUNT_FUNCTION.get();}
+ @Override public LootItemFunctionType getType() {return Mp3MusicDiscsMod.DISC_COUNT_FUNCTION;}
  @Override public ItemStack run(ItemStack stack,LootContext context) {
-  if(stack.is(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get())) stack.setCount(minimum+context.getRandom().nextInt(maximum-minimum+1));
+  if(stack.is(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC)) stack.setCount(minimum+context.getRandom().nextInt(maximum-minimum+1));
   return stack;
  }
  public static final class Serializer extends LootItemConditionalFunction.Serializer<DiscCountFunction> {

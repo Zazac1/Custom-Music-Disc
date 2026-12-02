@@ -1,113 +1,25 @@
-buildscript {
-    repositories {
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
-    }
-    dependencies {
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
-    }
-}
-
-plugins {
-    id 'net.minecraftforge.gradle' version '6.0.54'
-    id 'maven-publish'
-}
-
-apply plugin: 'org.spongepowered.mixin'
-
-version = project.mod_version
-group = project.maven_group
-base { archivesName = 'custommusicdisc' }
-
-minecraft {
-    mappings channel: 'official', version: project.minecraft_version
-    copyIdeResources = true
-    runs {
-        configureEach {
-            workingDirectory project.file('run')
-            property 'forge.logging.markers', 'REGISTRIES'
-            property 'forge.logging.console.level', 'debug'
-            // The manifest registers this for packaged builds; userdev runs
-            // need the config explicitly so client mixins are applied too.
-            arg '-mixin.config=mp3musicdiscs.mixins.json'
-            mods { "${project.mod_id}" { source sourceSets.main } }
-        }
-        client { }
-        server { workingDirectory project.file('run/server'); args '--nogui' }
-    }
-}
-
-repositories {
-    mavenCentral()
-}
-
+plugins { id 'net.fabricmc.fabric-loom-remap' version "${loom_version}"; id 'maven-publish' }
+version=project.mod_version
+group=project.maven_group
+base { archivesName='custommusicdisc' }
+repositories { maven { url='https://maven.fabricmc.net/' }; maven { url='https://maven.terraformersmc.com/releases/' }; mavenCentral() }
 dependencies {
-    minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
-    implementation files('libs/jlayer-1.0.1.jar')
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
-    testImplementation platform('org.junit:junit-bom:5.10.3')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+ minecraft "com.mojang:minecraft:${project.minecraft_version}"
+ mappings loom.officialMojangMappings()
+ modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+ modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+ modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
+ implementation files('libs/jlayer-1.0.1.jar')
+ testImplementation platform('org.junit:junit-bom:5.10.3')
+ testImplementation 'org.junit.jupiter:junit-jupiter'
+ testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
-
-mixin {
-    add sourceSets.main, 'mp3musicdiscs.refmap.json'
-    config 'mp3musicdiscs.mixins.json'
-}
-
-processResources {
-    inputs.property 'version', project.version
-    filesMatching('META-INF/mods.toml') { expand 'version': project.version }
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.release = 17; options.compilerArgs += ['-Xmaxerrs','400']
-    options.encoding = 'UTF-8'
-}
-
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand 'version':project.version } }
+tasks.withType(JavaCompile).configureEach { options.release=17; options.encoding='UTF-8'; options.compilerArgs+=['-Xmaxerrs','400'] }
+java { toolchain.languageVersion=JavaLanguageVersion.of(17) }
 test { useJUnitPlatform() }
-
-// ForgeGradle otherwise gives runServer an empty input stream: commands typed
-// in the development terminal never reach Minecraft's dedicated-server console.
-tasks.withType(JavaExec).configureEach {
-    if (name == 'runServer') {
-        standardInput = System.in
-    }
-}
-
-// ForgeGradle exposes these tasks without descriptions.  Development tools
-// that read `gradlew tasks --all` use the standard "task - description"
-// format to discover launch targets, so advertise both targets explicitly.
-tasks.configureEach {
-    if (name == 'runClient') {
-        group = 'ForgeGradle runs'
-        description = 'Launches the Custom Music Disc development client.'
-    } else if (name == 'runServer') {
-        group = 'ForgeGradle runs'
-        description = 'Launches the Custom Music Disc development server.'
-    }
-}
-java { toolchain.languageVersion = JavaLanguageVersion.of(17) }
-
+loom { runs { client { runDir 'run/client' }; server { runDir 'run/server' } } }
 jar {
-    manifest { attributes([
-        'Specification-Title': project.mod_id,
-        'Specification-Vendor': 'zazac1',
-        'Specification-Version': '1',
-        'Implementation-Title': project.name,
-        'Implementation-Version': project.jar.archiveVersion,
-        'Implementation-Vendor': 'zazac1',
-        'MixinConfigs': 'mp3musicdiscs.mixins.json'
-    ]) }
-    from({ zipTree('libs/jlayer-1.0.1.jar') }) { exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA' }
-    from('LICENSE') { rename { "${it}_${project.mod_id}" } }
+ from('LICENSE') { rename { "${it}_${project.mod_id}" } }
+ from({zipTree('libs/jlayer-1.0.1.jar')}) { exclude 'META-INF/*.SF','META-INF/*.DSA','META-INF/*.RSA' }
 }
-
-publishing {
-    publications { mavenJava(MavenPublication) { artifact jar } }
-    repositories { }
-}
-
-jar.finalizedBy('reobfJar')
-
-
-sourceSets { deepAudit { compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath } }

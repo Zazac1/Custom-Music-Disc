@@ -1,10 +1,10 @@
-# Custom Music Disc — Forge 1.20.1 guide
+# Custom Music Disc — Fabric 1.20.1 guide
 
 See [the current port report](../validation/PORTING.md) for this branch. Older release reports and screenshot scripts describe their original 26.3 environment.
 
 ## Editing discs
 
-Use the title-screen or pause-menu CMD shortcut, the Forge Mods configuration screen, or `/custommusicdisc`. The pause shortcut edits the current save. The title-screen entry remembers your selected library.
+Use the title-screen or pause-menu CMD shortcut, the Mod Menu configuration screen, or `/custommusicdisc`. The pause shortcut edits the current save. The title-screen entry remembers your selected library.
 
 Import a local MP3 with its full path. Conversion runs in the background and the library shows the result. Open a disc to edit its name, description, texture and loot placements. Save the disc editor to persist changes.
 
@@ -16,7 +16,7 @@ Global discs are reusable templates. Import them into a world, export world disc
 
 ## Multiplayer
 
-Install the same 1.1.1+ Forge build on the server and clients. Operators use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
+Install the same 1.1.1+ Fabric build on the server and clients. Operators use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
 
 Players select server tracks using a Blank Music Disc. Nearby clients download verified audio automatically and hear native positional playback on the Records channel. Two jukeboxes can play together; moving away, changing dimension, removing a disc or ending a track stops its sound. Returning listeners seek to the current playback time. FFmpeg is optional: the bundled decoder plays MP3 directly through Minecraft’s sound engine.
 
@@ -34,21 +34,21 @@ The visible product is **Custom Music Disc**. The internal mod identifier, regis
 
 ## Development setup
 
-Install JDK 17 for Gradle/ForgeGradle and a JDK 17 compilation toolchain, then run `./gradlew.bat build`. Minecraft itself uses Java 17. The bundled `libs/jlayer-1.0.1.jar` must remain available. Generated runtime profiles, caches, captured evidence and build outputs are ignored by Git.
+Install JDK 25 for Gradle/Loom and a JDK 17 compilation toolchain, then run `./gradlew.bat build`. Minecraft itself uses Java 17. The bundled `libs/jlayer-1.0.1.jar` must remain available. Generated runtime profiles, caches, captured evidence and build outputs are ignored by Git.
 
 ## Validation
 
-The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Current Forge commands and results are listed in [PORTING.md](../validation/PORTING.md).
+The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Current Fabric commands and results are listed in [PORTING.md](../validation/PORTING.md).
 
-- `python validation/Prepare-ForgeAudit.py`, then `python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network`.
+- `./validation/Prepare-DeepAudit.ps1`, then `python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network`.
 - `python validation/Run-PaintRegression.py --phase patched`: fresh-title painter regression.
-- `python validation/Prepare-ForgeAudit.py --companions`, then `python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty` and `python validation/Run-PaintRegression.py --phase companions`.
+- `./validation/Prepare-DeepAudit.ps1 -Companions`, then `python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty` and `python validation/Run-PaintRegression.py --phase companions`.
 - `python validation/Verify-Port.py`: reconcile current runtime evidence, screenshots, unit tests and release-JAR identity.
 - `python validation/Prepare-Logo.py`: regenerate packaged logo sizes from the tracked master under `art/logo/`.
 
-ForgeGradle transforms the actual distributed SRG JAR into development names. The audit bundle preserves every transformed production class byte and adds only test helpers, fixture data and test-mod metadata. The clean distributed JAR is separately tested on a normal installed Forge server. The published JAR excludes those helpers. All runs use disposable localhost profiles; scripts point at the local JDK 17/FFmpeg and adjacent companion projects. Adjust those paths on another workstation.
+Loom remaps the actual distributed intermediary JAR into Mojang development names. Every runtime artifact is frozen with SHA-256 provenance, and test helpers remain in a separate source set. The clean distributed JAR is separately tested on a normal installed Fabric server with Fabric API. The published JAR excludes all QA helpers. All runs use disposable localhost profiles; scripts point at the local JDK 17/FFmpeg and adjacent companion projects. Adjust those paths on another workstation.
 
-Older menu/shortcut/world-capture scripts and `AUDIT-1.1.x` / `RELEASE-1.1.x` reports are inherited from Fabric 26.3. They have not been adapted or rerun for this native Forge branch and must not be treated as its current validation. Current coverage is targeted Windows/localhost regression testing, not every menu, platform, modpack or MP3 format.
+Older menu/shortcut/world-capture scripts and `AUDIT-1.1.x` / `RELEASE-1.1.x` reports are inherited from Fabric 26.3. They have not been adapted or rerun for this native Fabric branch and must not be treated as its current validation. Current coverage is targeted Windows/localhost regression testing, not every menu, platform, modpack or MP3 format.
 
 ## Publication access
 

@@ -57,8 +57,8 @@ final class DiscLibraryScreen extends DiscListScreen {
                         width - 148,
                         2,
                         140,
+                        16,
                         this::openGlobal);
-        libraryAction.setHeight(16);
         edit =
                 button(
                         "edit",

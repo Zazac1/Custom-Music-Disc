@@ -17,7 +17,7 @@ import net.minecraft.world.phys.*;
 import java.nio.file.*;
 import java.util.*;
 
-public final class DeepClientAudit  {
+public final class DeepClientAudit implements net.fabricmc.api.ClientModInitializer {
     private final String role = System.getProperty("cmd.qa.role");
     private int ticks, stable, delay;
     private boolean connecting, bootPreview;
@@ -36,7 +36,7 @@ public final class DeepClientAudit  {
         d.source_mp3 = System.getProperty("cmd.qa.tone");
         c.global_library.add(d);
         DiscLibrary.save();
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event) -> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(Minecraft.getInstance());});
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(this::tick);
     }
 
     private void tick(Minecraft client) {
@@ -119,6 +119,11 @@ public final class DeepClientAudit  {
             JsonObject action = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
             String id = action.get("id").getAsString();
             if (id.equals(last)) return;
+            // The action file can precede the inventory network update.
+            if(action.get("action").getAsString().equals("selector")) {
+                var hand=action.get("offhand").getAsBoolean()?InteractionHand.OFF_HAND:InteractionHand.MAIN_HAND;
+                if(!client.player.getItemInHand(hand).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC)) return;
+            }
             last = id;
             pending = action;
             error = "";
@@ -191,7 +196,7 @@ public final class DeepClientAudit  {
                                             part.total(),
                                             part.offset(),
                                             part.bytes());
-                        ForgeNetworking.send(part);
+                        FabricNetworking.send(part);
                     }
                 }
             }
@@ -261,7 +266,7 @@ public final class DeepClientAudit  {
             case "select" -> {
                 int times = action.has("times") ? action.get("times").getAsInt() : 1;
                 for (int i = 0; i < times; i++)
-                    ForgeNetworking.send(
+                    FabricNetworking.send(
                             new DiscSelectionPayload(
                                     action.get("disc").getAsString(),
                                     hand == InteractionHand.OFF_HAND));

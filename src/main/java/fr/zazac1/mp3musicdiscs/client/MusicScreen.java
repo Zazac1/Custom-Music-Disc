@@ -17,8 +17,11 @@ abstract class MusicScreen extends StyledScreen {
     }
 
     protected Button button(String key, int x, int y, int w, Runnable action) {
-        return addRenderableWidget(
-                Button.builder(text(key), b -> action.run()).bounds(x, y, w, 20).build());
+        return button(key,x,y,w,20,action);
+    }
+
+    protected Button button(String key,int x,int y,int w,int h,Runnable action) {
+        return addRenderableWidget(Button.builder(text(key),b->action.run()).bounds(x,y,w,h).build());
     }
 
     protected Button iconButton(

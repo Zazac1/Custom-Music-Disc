@@ -14,9 +14,6 @@ public final class CustomMusicDiscItem extends net.minecraft.world.item.RecordIt
         super(1, Mp3MusicDiscsMod.PLACEHOLDER_SOUND, properties, 24*60*60);
     }
 
-    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
-        fr.zazac1.mp3musicdiscs.client.PaintedDiscRenderer.install(consumer);
-    }
     @Override
     public Component getName(ItemStack stack) {
         DiscDefinition disc = DiscStacks.find(stack);

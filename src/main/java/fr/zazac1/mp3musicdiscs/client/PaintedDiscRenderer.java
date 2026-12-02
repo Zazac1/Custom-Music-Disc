@@ -16,12 +16,13 @@ import net.minecraft.world.item.ItemStack;
 public final class PaintedDiscRenderer extends BlockEntityWithoutLevelRenderer {
     private static final ResourceLocation PIXEL = new ResourceLocation("mp3musicdiscs", "textures/item/paint_pixel.png");
     public PaintedDiscRenderer() { super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels()); }
-    public static void install(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
-        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
-            private PaintedDiscRenderer renderer;
-            @Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {if(renderer==null) renderer=new PaintedDiscRenderer();return renderer;}
+    public static void install() {
+        net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry.INSTANCE.register(fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC,(stack,context,poses,buffers,light,overlay)->{
+            if(renderer==null) renderer=new PaintedDiscRenderer();
+            renderer.renderByItem(stack,context,poses,buffers,light,overlay);
         });
     }
+    private static PaintedDiscRenderer renderer;
     @Override public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
         int[] pixels = DiscStacks.pixels(stack);
         VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(PIXEL));

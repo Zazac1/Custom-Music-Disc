@@ -57,7 +57,7 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
         assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
         classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
-    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"runtime_source":document.get("runtime_artifact",source),"started_at":time.time()},indent=2),encoding="utf-8")
+    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"runtime_source":document.get("runtime_artifact",{"path":str(artifact),"sha256":digest}),"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log.close()

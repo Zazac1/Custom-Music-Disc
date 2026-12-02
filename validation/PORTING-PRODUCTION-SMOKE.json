@@ -1,9 +1,12 @@
 {
-  "loader": "Forge 47.4.10",
+  "loader": "Fabric 0.20.1",
   "minecraft": "1.20.1",
   "java": "17",
-  "release_sha256": "a6afb15ba94a2c7b0552855b27fbb083925480660a64b11230e490560c6a1500",
+  "release_sha256": "15707161241ff18b24ba94b14fdd319e33a28086c6f435f2ac1390935c729435",
   "normal_installed_server_boot_and_stop": "PASS",
-  "log_sha256": "7ab00c0f4a744814aa0def92eb035f66b6e818e377a0383a3fdb2222328c288f",
-  "scope": "Clean distributed SRG JAR in mods folder; normal installer/server runtime, not userdev instrumentation."
+  "log_sha256": "cf1e2972b2c17f3d1ca3696b5d5cfa62a7dfe773a2d347d9dca7e5276f94aa25",
+  "fabric_api_sha256": "4056979ccaa1012354dfff14f39fdb085aefb3f1e0224ff45c3af41e4ffed5fd",
+  "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/1.20.1/0.20.1/1.1.2/server/jar",
+  "launcher_sha256": "91bc2142c1fc9ddfac4819612dc74c5759a4c8ef4bb4897f70d289b70ba8787d",
+  "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
 }

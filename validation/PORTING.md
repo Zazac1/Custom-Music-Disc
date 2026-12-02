@@ -1,36 +1,24 @@
-# Troisième lot de portages — 30 novembre 2026
+# Portage Fabric 1.20.1 — 2 décembre 2026
 
-Cette branche porte **Custom Music Disc 1.1.2 sur Forge / Minecraft 1.20.1** depuis `fabric/26.3`, commit `2f4e908`. Les rapports `AUDIT-1.1.x.json`, `RELEASE-1.1.x.md` et `PUBLICATION-1.1.x.json` hérités restent des preuves historiques de la 26.3. Ils ne prouvent pas la publication de ce portage.
+Cette branche porte **Custom Music Disc 1.1.2 sur Fabric / Minecraft 1.20.1**. La référence fonctionnelle principale reste `fabric/26.3`. La base Minecraft 1.20.1 vient du port Forge validé `d3dc50bb8dd47405f4c1db9687f038e89fea3a98` ; la nouvelle branche a été créée depuis sa documentation de publication `fbe1106`.
 
-## Choix des cibles
+## Priorité et références
 
-L'export Custom Recipe fourni par le propriétaire couvre le 3 mai au 30 novembre 2026. Le classement additionne les téléchargements de toutes les versions du mod pour chaque couple Minecraft/chargeur explicitement présent dans le nom de version. Les lignes `Loader=Unknown` comptent lorsque ce nom identifie clairement la cible. Les 14 lignes à identifiant opaque, représentant 33 téléchargements, sont exclues. Le total se réconcilie : 8 998 téléchargements identifiés + 33 exclus = 9 031.
+Fabric 1.20.1 représente **305 téléchargements** dans l'export Custom Recipe du 3 mai au 30 novembre 2026, après les sept variantes déjà publiées. Il s'agit de téléchargements cumulés, pas d'utilisateurs uniques ni d'une estimation de la demande de Custom Music Disc. Le calcul et le SHA-256 du CSV privé restent dans `PORTING-PRIORITIES.json` ; le CSV n'est pas publié.
 
-| Cible | Téléchargements | Traitement |
-| --- | ---: | --- |
-| Fabric 1.21.11 | 2 374 | Publié, branche `fabric/1.21.11` |
-| Fabric 26.3 | 1 652 | Version principale existante |
-| Fabric 26.2 | 1 083 | Publié, branche `fabric/26.2` |
-| NeoForge 1.21.1 | 961 | Publié, branche `neoforge/1.21.1` |
-| Fabric 1.21.1 | 871 | Publié, branche `fabric/1.21.1` |
-| Forge 1.20.1 | 696 | Troisième lot, cette branche |
-
-Ce sont des téléchargements cumulés de Custom Recipe, pas des utilisateurs uniques ni une mesure directe de la demande pour Custom Music Disc. La période favorise aussi les versions disponibles plus longtemps. Calcul reproductible : `python validation/Analyze-VersionDemand.py <export.csv> --output validation/PORTING-PRIORITIES.json`. Le rapport conserve le SHA-256 de l'export, sans recopier les données privées dans le dépôt.
+Les intégrations ont été comparées aux sources actuelles de Custom Recipe et Custom Loot Tables dans leurs projets `Fabric_1.20.1/` : cycle de vie des mondes, sauvegardes, menus, canaux réseau et injection du butin. Les anciens rapports `AUDIT-1.1.x`, `RELEASE-1.1.x` et `PUBLICATION-1.1.x` hérités concernent leurs versions 26.3 et restent historiques.
 
 ## Adaptations
 
-- Branche `forge/1.20.1`, base du port NeoForge 1.21.1 `2a5a589`, lui-même issu de la 1.1.2 principale. Les anciens rapports restent historiques.
-- Java 17, Forge 47.4.10, ForgeGradle 6.0.54 et Gradle 8.9 ; mêmes choix que les compagnons Forge correspondants.
-- Registres différés, événements Forge, commandes et `SimpleChannel`. Les messages conservent leurs limites, leur validation et l'autorité du serveur. Référence : [SimpleImpl](https://docs.minecraftforge.net/en/1.20.1/networking/simpleimpl/).
-- Remplacement des composants d'objets par le NBT, en conservant les identifiants, noms, descriptions et 256 pixels peints. `RecordItem` et le tag vanilla `music_discs` assurent la compatibilité du disque avec le jukebox et les entonnoirs ; les durées sont pilotées par l'audio réel.
-- Peinture via `BlockEntityWithoutLevelRenderer` et `IClientItemExtensions`, avec transparence et faces latérales. Événements clavier/souris, défilement, infobulles, ressources et recette adaptés à 1.20.1 ; métadonnées de pack au format 15.
-- Préparation du JSON des vraies ressources dans `LootDataType.deserialize`, méthode ajoutée par Forge, avant les overlays finaux. Ce point couvre aussi les datapacks et évite de réinjecter dans le décodage synthétique des pools de Custom Loot Tables.
-- Fonction de quantité dédiée, bornée de 1 à 64 : le `set_count` vanilla de 1.20.1 réduit sinon les disques non empilables à un seul exemplaire. Le tirage pondéré reste unique, puis le moteur répartit la quantité en piles valides.
-- Les helpers d'audit sont ajoutés au JAR transformé par ForgeGradle, jamais au paquet publié. Les SHA distinguent le JAR SRG distribué, le JAR transformé et le bundle de test ; toutes les classes de production transformées sont conservées octet pour octet.
-- Le lanceur réutilise l'expansion de paramètres de `MinecraftRunTask.exec` de ForgeGradle. Les variables exportées se limitent à MOD_CLASSES et MCP_MAPPINGS. Les profils de test désactivent seulement l'écran d'accueil d'accessibilité dans leurs propres options.
-- Essais compagnons : Custom Recipe 1.5.3 et Custom Loot Tables 1.2.6 ; Cloth Config 11.1.136 est ajouté uniquement aux clients, car Custom Recipe Forge le requiert.
+- Branche `fabric/1.20.1`. Fabric Loader 0.20.1, Fabric API 0.92.9+1.20.1, Loom 1.19.6, Gradle 9.8.2. Gradle tourne sur JDK 25 ; compilation et jeux sur Java 17. Mod Menu 7.2.2 reste facultatif.
+- Registres, événements et commandes Fabric. Les anciens canaux 1.20.1 encodent les mêmes messages bornés, décodés avant leur traitement sur le thread du jeu. Les classes clientes restent séparées de l'initialisation du serveur dédié.
+- NBT des objets, texture peinte de 256 pixels, recette au format 1.20.1, tag vanilla `music_discs`, insertion dans les jukebox et les entonnoirs. Les identifiants internes et chemins de configuration restent compatibles.
+- Rendu natif via `BuiltinItemRendererRegistry` et `BlockEntityWithoutLevelRenderer`, avec transparence et faces latérales. Les boutons conservent leurs dimensions ; le petit bouton de bibliothèque est construit directement à 16 pixels de hauteur.
+- Le premier essai a trouvé qu'un callback Fabric MODIFY réajoutait un disque après le remplacement d'une table par Custom Loot Tables. L'injection finale prépare le JSON des vraies ressources dans `LootDataType.deserialize`, avant les overlays Fabric. Les modes ajout, remplacement et vide sont vérifiés en jeu ; le décodage synthétique des pools du compagnon n'est pas réinjecté.
+- La fonction de quantité dédiée conserve des tirages de 1 à 64 disques non empilables. Le tirage pondéré reste unique, puis Minecraft répartit les objets en piles valides.
+- Les scripts d'audit chargent le JAR distribué remappé par Loom, jamais les classes de production du projet. Chaque lancement conserve son SHA-256 et une copie immuable ; les helpers restent dans une source de test séparée, absente du JAR publié.
 
-## Vérifications actuelles
+## Validation du JAR publié
 
 | Vérification | Résultat |
 | --- | ---: |
@@ -40,26 +28,26 @@ Ce sont des téléchargements cumulés de Custom Recipe, pas des utilisateurs un
 | Custom Loot Tables : ajout, remplacement et table vide | 15 / 15 |
 | Peinture avant tout monde, sans puis avec les compagnons | 11 + 11 |
 | Peinture avant connexion des deux clients | 2 / 2 |
-| JAR distribué sur serveur Forge installé normalement : démarrage et arrêt | PASS |
+| JAR distribué sur serveur Fabric installé normalement : démarrage et arrêt | PASS |
 
-Les deux captures vérifient aussi la présence des textes de boutons et le confinement de la croix dans son bouton. Rapport actuel : [PORTING-AUDIT.json](PORTING-AUDIT.json). Capture : [éditeur de peinture](../docs/images/port-painter.png).
+**233 vérifications ciblées** réussies, plus le démarrage et l'arrêt du serveur installé normalement. Les compagnons testés sont Custom Recipe 1.5.4+1.20.1 et Custom Loot Tables 1.2.6+1.20.1. Les captures vérifient les textes de boutons et le confinement de la croix dans son bouton. Rapport : [PORTING-AUDIT.json](PORTING-AUDIT.json). Capture : [éditeur de peinture](../docs/images/port-painter.png).
 
-Commandes depuis cette branche :
+Commandes depuis cette branche, après avoir sélectionné JDK 25 pour Gradle :
 
 ```powershell
 ./gradlew.bat build --console=plain
-python validation/Prepare-ForgeAudit.py
-python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network
+./validation/Prepare-DeepAudit.ps1
+./validation/Prepare-DeepAudit.ps1 -Companions
 Copy-Item build/deep-server-project/qa-launch-candidate.json build/deep-server-project/qa-launch-paint-patched.json
-python validation/Run-PaintRegression.py --phase patched
-python validation/Prepare-ForgeAudit.py --companions
-python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty
 Copy-Item build/deep-server-companions-project/qa-launch-companions.json build/deep-server-companions-project/qa-launch-paint-companions.json
+python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network
+python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty
+python validation/Run-PaintRegression.py --phase patched
 python validation/Run-PaintRegression.py --phase companions
-python validation/Run-ForgeProductionSmoke.py
+python validation/Run-FabricProductionSmoke.py
 python validation/Verify-Port.py
 ```
 
-Le script de synthèse nécessite Pillow. Les scripts de test audio utilisent FFmpeg local pour produire leurs échantillons, sans le rendre obligatoire pour les joueurs. Exécuter les préparations Gradle avant les essais Minecraft.
+Préparer les deux classpaths avant de lancer les clients Windows. Pillow sert à vérifier les captures. Les tests produisent leurs échantillons avec FFmpeg local ; FFmpeg reste facultatif pour les joueurs.
 
-Portée : Windows, serveur local et deux clients séparés. Les tests ne couvrent pas tous les menus, systèmes, modpacks ou fichiers MP3 possibles. Le rapport est établi avant publication ; les identifiants de publication sont consignés séparément dans `PORTING-PUBLICATION.json`.
+Portée : Windows, serveur local et deux clients séparés. Ces essais ne couvrent pas tous les menus, systèmes, modpacks ou fichiers MP3 possibles. Le rapport est établi avant publication ; les identifiants vérifiés sont consignés ensuite dans `PORTING-PUBLICATION.json`.

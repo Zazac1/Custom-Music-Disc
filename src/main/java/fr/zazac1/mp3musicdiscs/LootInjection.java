@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs;
 import com.google.gson.*;
 import net.minecraft.resources.ResourceLocation;
-/** Extends the decoded JSON before Forge and CLT apply their final overlays, including datapacks. */
+/** Prepare resource JSON before Fabric and CLT overlays; replacement and empty tables remain authoritative. */
 public final class LootInjection {
  public static void initialize() {}
  public static JsonElement prepare(ResourceLocation table,JsonElement original) {

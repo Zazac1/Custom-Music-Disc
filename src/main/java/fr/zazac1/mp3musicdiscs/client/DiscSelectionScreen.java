@@ -44,9 +44,9 @@ final class DiscSelectionScreen extends DiscListScreen {
 
     @Override
     protected void activate(DiscDefinition disc) {
-        if (!disc.isPlayable() || !fr.zazac1.mp3musicdiscs.ForgeNetworking.clientCanSend(DiscSelectionPayload.TYPE)) return;
+        if (!disc.isPlayable() || !fr.zazac1.mp3musicdiscs.FabricNetworking.clientCanSend(DiscSelectionPayload.TYPE)) return;
         // The server validates and replaces the held blank disc; never invent a client-only stack.
-        fr.zazac1.mp3musicdiscs.ForgeNetworking.send(
+        fr.zazac1.mp3musicdiscs.FabricNetworking.send(
                 new DiscSelectionPayload(disc.id, hand == InteractionHand.OFF_HAND));
         minecraft.setScreen(parent);
     }

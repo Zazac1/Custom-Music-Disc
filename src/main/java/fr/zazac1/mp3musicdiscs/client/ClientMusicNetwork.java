@@ -4,12 +4,9 @@ import com.google.gson.*;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 
-import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.fml.ModList;
+import net.fabricmc.loader.api.FabricLoader;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 
@@ -21,7 +18,7 @@ import java.util.concurrent.*;
 public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
     private static final ClientMusicNetwork VIEW = new ClientMusicNetwork();
     private static final Path CACHE =
-            FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs/remote-audio");
+            FabricLoader.getInstance().getConfigDir().resolve("mp3musicdiscs/remote-audio");
     private static final Map<String, Path> AUDIO = new ConcurrentHashMap<>();
     private static final Map<String, Long> REQUESTED = new ConcurrentHashMap<>();
     private static final Map<String, MusicProtocol.Incoming> INCOMING = new HashMap<>();
@@ -57,13 +54,12 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     public static void initialize() {
         DiscLibrary.remoteView(VIEW);
-        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event)-> {
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.JOIN.register((handler,sender,client)->{
             generation++;
-            if(fr.zazac1.mp3musicdiscs.ForgeNetworking.clientCanSend(MusicProtocol.Message.TYPE))
-                fr.zazac1.mp3musicdiscs.ForgeNetworking.send(MusicProtocol.message("hello"));
+            if(FabricNetworking.clientCanSend(MusicProtocol.Message.TYPE)) FabricNetworking.send(MusicProtocol.message("hello"));
         });
-        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event)->reset());
-        MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event)-> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(Minecraft.getInstance());});
+        net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents.DISCONNECT.register((handler,client)->reset());
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(ClientMusicNetwork::tick);
     }
 
     public boolean connected() {
@@ -164,7 +160,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                             operation.importId = id;
                             operation.total = transfer.total;
                             operation.next = parent;
-                            fr.zazac1.mp3musicdiscs.ForgeNetworking.send(
+                            fr.zazac1.mp3musicdiscs.FabricNetworking.send(
                                     MusicProtocol.message(
                                             "import",
                                             "request",
@@ -200,7 +196,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         operation.request = UUID.randomUUID().toString();
         operation.exportDestination = destination;
         pending = operation;
-        fr.zazac1.mp3musicdiscs.ForgeNetworking.send(
+        fr.zazac1.mp3musicdiscs.FabricNetworking.send(
                 MusicProtocol.message("share-export", "request", operation.request));
     }
 
@@ -230,7 +226,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                                 return;
                             }
                             operation.total = transfer.total;
-                            fr.zazac1.mp3musicdiscs.ForgeNetworking.send(
+                            fr.zazac1.mp3musicdiscs.FabricNetworking.send(
                                     MusicProtocol.message(
                                             "share-import",
                                             "request",
@@ -257,7 +253,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         operation.next = operation.origin;
         operation.request = UUID.randomUUID().toString();
         pending = operation;
-        fr.zazac1.mp3musicdiscs.ForgeNetworking.send(
+        fr.zazac1.mp3musicdiscs.FabricNetworking.send(
                 MusicProtocol.message(
                         "recover", "request", operation.request, "revision", mirror.revision));
     }
@@ -471,13 +467,13 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
     }
 
     public static void requestAudio(String hash) {
-        if (!MusicProtocol.hash(hash) || !fr.zazac1.mp3musicdiscs.ForgeNetworking.clientCanSend(MusicProtocol.Message.TYPE))
+        if (!MusicProtocol.hash(hash) || !fr.zazac1.mp3musicdiscs.FabricNetworking.clientCanSend(MusicProtocol.Message.TYPE))
             return;
         long now = System.nanoTime();
         Long last = REQUESTED.get(hash);
         if (last != null && now - last < 10_000_000_000L) return;
         REQUESTED.put(hash, now);
-        fr.zazac1.mp3musicdiscs.ForgeNetworking.send(MusicProtocol.message("audio", "hash", hash));
+        fr.zazac1.mp3musicdiscs.FabricNetworking.send(MusicProtocol.message("audio", "hash", hash));
     }
 
     private static void tick(Minecraft client) {
@@ -491,7 +487,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 var transfer = OUTGOING.peek();
                 var part = transfer.next();
                 if (part != null) {
-                    fr.zazac1.mp3musicdiscs.ForgeNetworking.send(part);
+                    fr.zazac1.mp3musicdiscs.FabricNetworking.send(part);
                     if (pending != null) {
                         pending.sent += part.bytes().length;
                         pending.progressAt = System.nanoTime();

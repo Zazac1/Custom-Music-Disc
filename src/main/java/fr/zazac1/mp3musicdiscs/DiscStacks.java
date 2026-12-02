@@ -20,7 +20,7 @@ public final class DiscStacks {
     private DiscStacks() {}
 
     public static ItemStack create(DiscDefinition disc) {
-        ItemStack stack = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
+        ItemStack stack = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC);
         stack.getOrCreateTag().putString(DISC_ID,disc.id);
         applyAppearance(stack, disc);
         return stack;

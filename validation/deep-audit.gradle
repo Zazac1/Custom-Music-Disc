@@ -1,0 +1,41 @@
+plugins { id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" }
+version = '1.0.0'
+group = 'fr.zazac1.qa'
+sourceSets.main.java.srcDirs = ['src/java']
+sourceSets.main.resources.srcDirs = ['src/resources']
+repositories { maven { url = 'https://maven.fabricmc.net/' }; mavenCentral() }
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.hasProperty('qaCompanions') ? '0.20.1' : project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.hasProperty('qaCompanions') ? '0.92.9+1.20.1' : project.fabric_api_version}"
+    modImplementation files(project.findProperty('qaJar') ?: "../../build/libs/custommusicdisc-${project.mod_version}.jar")
+    if(project.hasProperty('qaCompanions')) {
+        modImplementation files('../../../../CustomLootTables/Fabric_1.20.1/build/libs/customloottables-1.2.6+1.20.1.jar')
+        modImplementation files('../../../../CustomRecipies/Fabric_1.20.1/build/libs/customrecipe-1.5.4+1.20.1.jar')
+    }
+}
+loom {
+    mods { 'cmd-deep-audit' { sourceSet sourceSets.main } }
+    runs {
+        server { runDir '../../validation/runtime/deep-server/server'; vmArgs '-Xmx768M', '-XX:StackShadowPages=32'; programArgs 'nogui' }
+        client { runDir '../../validation/runtime/deep-server/client'; vmArgs '-Xmx1G', '-XX:StackShadowPages=32'; programArgs '--width', '960', '--height', '600' }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+java { toolchain.languageVersion = JavaLanguageVersion.of(17) }
+tasks.register('exportQaLaunch') {
+    dependsOn 'classes', 'configureClientLaunch', 'downloadAssets'
+    doLast {
+        def export = [:]
+        ['client','server'].each { side ->
+            def task = tasks.named(side == 'client' ? 'runClient' : 'runServer').get()
+            export[side] = [classpath:task.classpath.asPath, main:task.mainClass.get(), args:task.args,
+                jvm:task.allJvmArgs + task.internalJvmArgs.get()]
+        }
+        def inputJar = file(project.findProperty('qaJar') ?: "../../build/libs/custommusicdisc-${project.mod_version}.jar")
+        export.artifact = [path:inputJar.absolutePath,
+            sha256:java.security.MessageDigest.getInstance('SHA-256').digest(inputJar.bytes).encodeHex().toString()]
+        file(project.findProperty('qaLaunchFile') ?: 'qa-launch.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(export))
+    }
+}

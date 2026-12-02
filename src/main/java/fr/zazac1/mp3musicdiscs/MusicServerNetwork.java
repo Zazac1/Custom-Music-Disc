@@ -2,10 +2,6 @@ package fr.zazac1.mp3musicdiscs;
 
 import com.google.gson.*;
 
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.server.*;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -65,32 +61,25 @@ public final class MusicServerNetwork {
     }
 
     public static void initialize() {
-        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) sendCatalog(player,false);
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.JOIN.register((handler,sender,server)->sendCatalog(handler.player,false));
+        net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents.DISCONNECT.register((handler,server)->{
+            ServerDiscPlayback.disconnected(handler.player.getUUID());
+            var peer=PEERS.remove(handler.player.getUUID());if(peer!=null)peer.close();
         });
-        MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
-            ServerDiscPlayback.disconnected(event.getEntity().getUUID());
-            var peer=PEERS.remove(event.getEntity().getUUID()); if(peer!=null)peer.close();
-        });
-        MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
-            var server=event.getServer();
-            for (var d : DiscLibrary.get())
-                if (d.audio_status.equals("converting")) d.audio_status = "not_converted";
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STARTED.register(server->{
+            for(var d:DiscLibrary.get()) if(d.audio_status.equals("converting")) d.audio_status="not_converted";
             inspectMissing(server);
         });
-        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
-            PEERS.values().forEach(Peer::close);
-            PEERS.clear();
-            INSPECTING.clear();
-            ServerDiscPlayback.clear();
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPED.register(server->{
+            PEERS.values().forEach(Peer::close);PEERS.clear();INSPECTING.clear();ServerDiscPlayback.clear();
         });
-        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event)-> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(event.getServer());});
+        net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_SERVER_TICK.register(MusicServerNetwork::tick);
     }
 
     public static boolean supported(ServerPlayer player) {
         try {
-            return ForgeNetworking.serverCanSend(player, MusicProtocol.Chunk.TYPE)
-                    && ForgeNetworking.serverCanSend(player, MusicProtocol.Message.TYPE);
+            return FabricNetworking.serverCanSend(player, MusicProtocol.Chunk.TYPE)
+                    && FabricNetworking.serverCanSend(player, MusicProtocol.Message.TYPE);
         } catch (RuntimeException disconnected) {
             return false;
         }
@@ -111,7 +100,7 @@ public final class MusicServerNetwork {
     }
 
     public static void send(ServerPlayer player, MusicProtocol.Message message) {
-        if (supported(player)) ForgeNetworking.send(player, message);
+        if (supported(player)) FabricNetworking.send(player, message);
     }
 
     private static Peer peer(ServerPlayer player) {
@@ -698,7 +687,7 @@ public final class MusicServerNetwork {
                 try {
                     var transfer = peer.outgoing.peek();
                     var part = transfer.next();
-                    if (part != null) ForgeNetworking.send(player, part);
+                    if (part != null) FabricNetworking.send(player, part);
                     if (transfer.done()) {
                         transfer.close();
                         peer.outgoing.remove();

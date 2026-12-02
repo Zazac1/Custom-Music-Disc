@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import java.nio.file.*;
 
 /** A fresh title-screen client must not rely on another mod binding all item components. */
-public final class ColdPaintAudit  {
+public final class ColdPaintAudit implements net.fabricmc.api.ClientModInitializer {
     private int stable, ticks, stage;
     private DiscPaintScreen painter;
     private DiscDefinition.Appearance target;
@@ -21,7 +21,7 @@ public final class ColdPaintAudit  {
 
     public void onInitializeClient() {
         if (!System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
-        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event) -> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(Minecraft.getInstance());});
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(this::tick);
     }
 
     private void tick(Minecraft client) {
@@ -38,7 +38,7 @@ public final class ColdPaintAudit  {
                         client.getConnection() == null && client.getSingleplayerServer() == null,
                         "No previous world or connection",
                         client.screen.getClass().getSimpleName());
-                var defaults = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
+                var defaults = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC);
                 QaEvidence.record(
                         "custom-item-defaults-before-painter",
                         defaults.getItem() instanceof net.minecraft.world.item.RecordItem,
@@ -101,7 +101,7 @@ public final class ColdPaintAudit  {
                         "Painting does not save the parent draft",
                         target.pixels == null);
                 var paintedTag=stack.getTag().copy();
-                MusicDisplayStacks.stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
+                MusicDisplayStacks.stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC);
                 QaEvidence.record(
                         "existing-painted-nbt-preserved",
                         paintedTag.equals(stack.getTag()),
