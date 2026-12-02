@@ -1,9 +1,9 @@
 package fr.zazac1.mp3musicdiscs;
 
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.server.*;
+import net.minecraftforge.fml.event.server.*;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.storage.FolderName;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
@@ -18,11 +18,11 @@ public final class WorldDiscAssignments {
     private WorldDiscAssignments() {}
 
     public static void initialize() {
-        MinecraftForge.EVENT_BUS.addListener((ServerStartingEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((FMLServerStartingEvent event) -> {
             var server=event.getServer();
-            activeWorldId = worldId(server.getWorldPath(LevelResource.ROOT));
+            activeWorldId = worldId(server.getWorldPath(FolderName.ROOT));
             activeWorldName = server.getWorldData().getLevelName();
-            if (activeWorldName == null || activeWorldName.isBlank())
+            if (activeWorldName == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(activeWorldName))
                 activeWorldName = "Current world";
             activeServer = server;
             DiscLibraryConfig config = DiscLibrary.config();
@@ -33,8 +33,8 @@ public final class WorldDiscAssignments {
             DiscLibrary.save();
         });
         // Data packs load before SERVER_STARTING knows the save path.
-        MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> reload());
-        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((FMLServerStartedEvent event) -> reload());
+        MinecraftForge.EVENT_BUS.addListener((FMLServerStoppedEvent event) -> {
             activeServer = null;
             activeWorldId = "";
             activeWorldName = "";
@@ -64,7 +64,7 @@ public final class WorldDiscAssignments {
             server.execute(() -> {
                 if (server != activeServer) return;
                 server.getCommands()
-                        .performPrefixedCommand(
+                        .performCommand(
                                 server.createCommandSourceStack().withSuppressedOutput(), "reload");
             });
     }

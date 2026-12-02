@@ -11,7 +11,7 @@ import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.ModList;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screen.Screen;
 
 import java.nio.file.*;
 import java.util.*;
@@ -34,7 +34,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
             });
     private static MusicCatalog catalog;
     private static DiscLibraryConfig mirror;
-    private static List<DiscDefinition> runtime = List.of();
+    private static List<DiscDefinition> runtime = fr.zazac1.mp3musicdiscs.Java8.list();
     private static String authoritative = "";
     private static boolean editing;
     private static long generation;
@@ -57,12 +57,12 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     public static void initialize() {
         DiscLibrary.remoteView(VIEW);
-        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingIn event)-> {
+        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggedInEvent event)-> {
             generation++;
             if(fr.zazac1.mp3musicdiscs.ForgeNetworking.clientCanSend(MusicProtocol.Message.TYPE))
                 fr.zazac1.mp3musicdiscs.ForgeNetworking.send(MusicProtocol.message("hello"));
         });
-        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut event)->reset());
+        MinecraftForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggedOutEvent event)->reset());
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent event)-> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(Minecraft.getInstance());});
     }
 
@@ -100,7 +100,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
     }
 
     public static List<String> lootTables() {
-        return catalog == null ? List.of() : catalog.lootTables();
+        return catalog == null ? fr.zazac1.mp3musicdiscs.Java8.list() : catalog.lootTables();
     }
 
     public static MusicDiscsScreen editor(Screen parent) {
@@ -121,7 +121,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 MusicProtocol.JSON.toJsonTree(
                         mirror.library(catalog.worldId(), catalog.worldName()).stream()
                                 .map(MusicCatalog.Entry::of)
-                                .toList()));
+                                .collect(java.util.stream.Collectors.toList())));
         try {
             var transfer = new MusicProtocol.Outbound("save", catalog.worldId(), data.toString());
             pending = new Pending(Minecraft.getInstance().screen);
@@ -278,13 +278,13 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 case "result" -> {
                     if (pending == null) return;
                     String request = MusicProtocol.text(value, "request", 36);
-                    if (!request.isBlank() && !request.equals(pending.request)) return;
+                    if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(request) && !request.equals(pending.request)) return;
                     if (value.has("added")) pending.recovered = value.get("added").getAsInt();
                     pending.answered = true;
                     pending.success = value.get("success").getAsBoolean();
                     pending.code = MusicProtocol.text(value, "code", 64);
                     pending.revision = value.get("revision").getAsLong();
-                    if (!pending.success && !authoritative.isBlank())
+                    if (!pending.success && !fr.zazac1.mp3musicdiscs.Java8.isBlank(authoritative))
                         mergeMirror(MusicProtocol.JSON.fromJson(authoritative, MusicCatalog.class));
                 }
             }
@@ -360,7 +360,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 } else
                     apply(
                             MusicProtocol.JSON.fromJson(
-                                    MusicProtocol.object(Files.readString(file)),
+                                    MusicProtocol.object(fr.zazac1.mp3musicdiscs.Java8.readString(file)),
                                     MusicCatalog.class),
                             chunk.kind().equals("catalog-open"));
             } finally {
@@ -393,7 +393,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         if (catalog != null && value.revision() < catalog.revision()) return;
         catalog = value;
         authoritative = MusicProtocol.JSON.toJson(value);
-        runtime = value.discs().stream().map(d -> d.view(CACHE)).toList();
+        runtime = value.discs().stream().map(d -> d.view(CACHE)).collect(java.util.stream.Collectors.toList());
         if (!editing || pending != null) mergeMirror(value);
         if (open) {
             var client = Minecraft.getInstance();
@@ -455,8 +455,8 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
             return null;
         }
         for (var disc : DiscLibrary.get())
-            if (hash.equals(disc.audio_hash) && !disc.source_mp3.isBlank()) {
-                Path local = Path.of(disc.source_mp3);
+            if (hash.equals(disc.audio_hash) && !fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.source_mp3)) {
+                Path local = java.nio.file.Paths.get(disc.source_mp3);
                 if (Files.isRegularFile(local)) {
                     AUDIO.put(hash, local);
                     return local;
@@ -529,7 +529,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                     && catalog != null
                     && catalog.revision() >= value.revision) {
                 pending = null;
-                if (!value.importId.isBlank()) {
+                if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(value.importId)) {
                     var disc =
                             mirror.library(catalog.worldId(), catalog.worldName()).stream()
                                     .filter(d -> d.id.equals(value.importId))
@@ -563,7 +563,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         editing = false;
         catalog = null;
         mirror = null;
-        runtime = List.of();
+        runtime = fr.zazac1.mp3musicdiscs.Java8.list();
         authoritative = "";
         pending = null;
         INCOMING.values().forEach(MusicProtocol.Incoming::close);

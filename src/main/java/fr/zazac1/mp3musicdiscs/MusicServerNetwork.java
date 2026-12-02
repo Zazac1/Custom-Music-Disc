@@ -3,13 +3,12 @@ package fr.zazac1.mp3musicdiscs;
 import com.google.gson.*;
 
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.server.*;
+import net.minecraftforge.fml.event.server.*;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.entity.player.ServerPlayerEntity;
 
 import java.nio.file.*;
 import java.util.*;
@@ -66,28 +65,28 @@ public final class MusicServerNetwork {
 
     public static void initialize() {
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
-            if (event.getEntity() instanceof ServerPlayer player) sendCatalog(player,false);
+            if (event.getEntity() instanceof ServerPlayerEntity player) sendCatalog(player,false);
         });
         MinecraftForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
             ServerDiscPlayback.disconnected(event.getEntity().getUUID());
             var peer=PEERS.remove(event.getEntity().getUUID()); if(peer!=null)peer.close();
         });
-        MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((FMLServerStartedEvent event) -> {
             var server=event.getServer();
             for (var d : DiscLibrary.get())
                 if (d.audio_status.equals("converting")) d.audio_status = "not_converted";
             inspectMissing(server);
         });
-        MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+        MinecraftForge.EVENT_BUS.addListener((FMLServerStoppedEvent event) -> {
             PEERS.values().forEach(Peer::close);
             PEERS.clear();
             INSPECTING.clear();
             ServerDiscPlayback.clear();
         });
-        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event)-> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(event.getServer());});
+        MinecraftForge.EVENT_BUS.addListener((TickEvent.ServerTickEvent event)-> {if(event.phase==net.minecraftforge.event.TickEvent.Phase.END) tick(net.minecraftforge.fml.server.ServerLifecycleHooks.getCurrentServer());});
     }
 
-    public static boolean supported(ServerPlayer player) {
+    public static boolean supported(ServerPlayerEntity player) {
         try {
             return ForgeNetworking.serverCanSend(player, MusicProtocol.Chunk.TYPE)
                     && ForgeNetworking.serverCanSend(player, MusicProtocol.Message.TYPE);
@@ -96,7 +95,7 @@ public final class MusicServerNetwork {
         }
     }
 
-    public static boolean canManage(ServerPlayer player) {
+    public static boolean canManage(ServerPlayerEntity player) {
         return player.hasPermissions(2);
     }
 
@@ -104,21 +103,21 @@ public final class MusicServerNetwork {
         dirty = true;
     }
 
-    public static boolean openEditor(ServerPlayer player) {
+    public static boolean openEditor(ServerPlayerEntity player) {
         if (!supported(player)) return false;
         sendCatalog(player, true);
         return true;
     }
 
-    public static void send(ServerPlayer player, MusicProtocol.Message message) {
+    public static void send(ServerPlayerEntity player, MusicProtocol.Message message) {
         if (supported(player)) ForgeNetworking.send(player, message);
     }
 
-    private static Peer peer(ServerPlayer player) {
+    private static Peer peer(ServerPlayerEntity player) {
         return PEERS.computeIfAbsent(player.getUUID(), id -> new Peer());
     }
 
-    private static void result(ServerPlayer player, String request, boolean success, String code) {
+    private static void result(ServerPlayerEntity player, String request, boolean success, String code) {
         send(
                 player,
                 MusicProtocol.message(
@@ -133,7 +132,7 @@ public final class MusicServerNetwork {
                         DiscLibrary.config().revision));
     }
 
-    static void message(ServerPlayer player, MusicProtocol.Message payload) {
+    static void message(ServerPlayerEntity player, MusicProtocol.Message payload) {
         if (!supported(player) || !peer(player).rpc()) return;
         try {
             JsonObject message = MusicProtocol.object(payload.json());
@@ -166,7 +165,7 @@ public final class MusicServerNetwork {
                                     UUID.randomUUID().toString(),
                                     hash,
                                     hash,
-                                    Path.of(disc.source_mp3)));
+                                    java.nio.file.Paths.get(disc.source_mp3)));
                 }
                 case "import" -> {
                     String request = MusicProtocol.text(message, "request", 36);
@@ -184,11 +183,11 @@ public final class MusicServerNetwork {
                             || size < 1
                             || size > MusicProtocol.MAX_AUDIO
                             || peer.upload != null
-                            || !peer.busy.isBlank()
+                            || !fr.zazac1.mp3musicdiscs.Java8.isBlank(peer.busy)
                             || DiscLibrary.find(id) != null)
                         throw new IllegalArgumentException("Invalid import");
                     String name = MusicProtocol.text(message, "name", 128);
-                    if (name.isBlank()) throw new IllegalArgumentException("Missing name");
+                    if (fr.zazac1.mp3musicdiscs.Java8.isBlank(name)) throw new IllegalArgumentException("Missing name");
                     if (message.get("revision").getAsLong() != DiscLibrary.config().revision) {
                         result(player, request, false, "conflict");
                         sendCatalog(player, false);
@@ -206,9 +205,9 @@ public final class MusicServerNetwork {
                     }
                     Peer peer = peer(player);
                     if (peer.outgoing.size() >= 5) throw new IllegalArgumentException("Busy");
-                    if (!peer.busy.isBlank()) throw new IllegalArgumentException("Busy");
+                    if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(peer.busy)) throw new IllegalArgumentException("Busy");
                     var snapshot = DiscShare.oneLibrary(DiscLibrary.get());
-                    var server = player.level().getServer();
+                    var server = player.level.getServer();
                     peer.busy = request;
                     INSPECTOR.execute(() -> {
                         Path file = null;
@@ -257,7 +256,7 @@ public final class MusicServerNetwork {
                         return;
                     }
                     Peer peer = peer(player);
-                    if (!peer.busy.isBlank()
+                    if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(peer.busy)
                             || peer.upload != null
                             || message.get("revision").getAsLong()
                                     != DiscLibrary.config().revision) {
@@ -304,14 +303,14 @@ public final class MusicServerNetwork {
         }
     }
 
-    static void chunk(ServerPlayer player, MusicProtocol.Chunk chunk) {
+    static void chunk(ServerPlayerEntity player, MusicProtocol.Chunk chunk) {
         Peer peer = peer(player);
         if (!canManage(player)) {
             result(player, chunk.transfer(), false, "permission_denied");
             return;
         }
         try {
-            if (!peer.busy.isBlank()) throw new IllegalArgumentException("Busy");
+            if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(peer.busy)) throw new IllegalArgumentException("Busy");
             if (!peer.permit(chunk.bytes().length))
                 throw new IllegalArgumentException("Transfer rate exceeded");
             boolean upload = chunk.kind().equals("upload"),
@@ -346,7 +345,7 @@ public final class MusicServerNetwork {
             Path file = peer.incoming.finish();
             try {
                 if (save)
-                    save(player, MusicProtocol.object(Files.readString(file)), chunk.transfer());
+                    save(player, MusicProtocol.object(fr.zazac1.mp3musicdiscs.Java8.readString(file)), chunk.transfer());
                 else if (share) {
                     if (peer.upload.get("revision").getAsLong() != DiscLibrary.config().revision) {
                         result(player, chunk.transfer(), false, "conflict");
@@ -359,7 +358,7 @@ public final class MusicServerNetwork {
                     Files.copy(file, staged, StandardCopyOption.REPLACE_EXISTING);
                     String world = WorldDiscAssignments.activeWorldId();
                     long revision = DiscLibrary.config().revision;
-                    var server = player.level().getServer();
+                    var server = player.level.getServer();
                     String request = chunk.transfer();
                     peer.busy = request;
                     INSPECTOR.execute(() -> {
@@ -438,7 +437,7 @@ public final class MusicServerNetwork {
         }
     }
 
-    private static void save(ServerPlayer player, JsonObject message, String request) {
+    private static void save(ServerPlayerEntity player, JsonObject message, String request) {
         if (!canManage(player)) {
             result(player, request, false, "permission_denied");
             return;
@@ -463,7 +462,7 @@ public final class MusicServerNetwork {
             if (original == null
                     || !ids.add(entry.id())
                     || entry.name() == null
-                    || entry.name().isBlank()
+                    || fr.zazac1.mp3musicdiscs.Java8.isBlank(entry.name())
                     || entry.name().length() > 128
                     || entry.description() == null
                     || entry.description().length() > 4096
@@ -505,14 +504,14 @@ public final class MusicServerNetwork {
                     target.addAll(replacement);
                 });
         if (saved) {
-            refreshInventories(player.level().getServer());
+            refreshInventories(player.level.getServer());
             WorldDiscAssignments.reload();
             sendCatalog(player, false);
         }
         result(player, request, saved, saved ? "ok" : "write_failed");
     }
 
-    private static void finishImport(ServerPlayer player, Peer peer, Path file, String request)
+    private static void finishImport(ServerPlayerEntity player, Peer peer, Path file, String request)
             throws Exception {
         JsonObject upload = peer.upload;
         if (!canManage(player)
@@ -525,7 +524,7 @@ public final class MusicServerNetwork {
         if (DiscLibrary.find(id) != null) throw new IllegalArgumentException("ID collision");
         String world = WorldDiscAssignments.activeWorldId();
         long revision = DiscLibrary.config().revision;
-        var server = player.level().getServer();
+        var server = player.level.getServer();
         Path staged = Files.createTempFile(DiscLibrary.audioDirectory(), "audio-upload-", ".part");
         Files.copy(file, staged, StandardCopyOption.REPLACE_EXISTING);
         peer.busy = request;
@@ -588,19 +587,18 @@ public final class MusicServerNetwork {
         });
     }
 
-    private static MusicCatalog catalogFor(ServerPlayer player, List<DiscDefinition> discs) {
-        List<String> tables = player.level().getServer().getLootData()
-                .getKeys(net.minecraft.world.level.storage.loot.LootDataType.TABLE).stream().map(Object::toString).sorted().toList();
+    private static MusicCatalog catalogFor(ServerPlayerEntity player, List<DiscDefinition> discs) {
+        List<String> tables = player.level.getServer().getLootTables().getIds().stream().map(Object::toString).sorted().collect(java.util.stream.Collectors.toList());
         return new MusicCatalog(
                 WorldDiscAssignments.activeWorldId(),
                 WorldDiscAssignments.activeWorldName(),
                 DiscLibrary.config().revision,
                 canManage(player),
-                discs.stream().map(MusicCatalog.Entry::of).toList(),
+                discs.stream().map(MusicCatalog.Entry::of).collect(java.util.stream.Collectors.toList()),
                 tables);
     }
 
-    public static void sendCatalog(ServerPlayer player, boolean open) {
+    public static void sendCatalog(ServerPlayerEntity player, boolean open) {
         if (!supported(player) || open && !canManage(player)) return;
         try {
             MusicCatalog catalog = catalogFor(player, DiscLibrary.get());
@@ -627,7 +625,7 @@ public final class MusicServerNetwork {
 
     private static void refreshInventories(MinecraftServer server) {
         for (var player : server.getPlayerList().getPlayers()) {
-            for (var stack : player.getInventory().items) {
+            for (var stack : player.inventory.items) {
                 var d = DiscLibrary.find(DiscStacks.id(stack));
                 if (d != null) DiscStacks.applyAppearance(stack, d);
             }
@@ -639,7 +637,7 @@ public final class MusicServerNetwork {
 
     private static void inspectMissing(MinecraftServer server) {
         for (var disc : new ArrayList<>(DiscLibrary.get())) {
-            if (disc.source_mp3.isBlank()
+            if (fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.source_mp3)
                     || disc.audio_status.equals("import_failed")
                     || disc.audio_status.equals("converting")) continue;
             if (MusicProtocol.hash(disc.audio_hash)
@@ -649,7 +647,7 @@ public final class MusicServerNetwork {
             if (!INSPECTING.add(key)) continue;
             INSPECTOR.execute(() -> {
                 try {
-                    var info = AudioConversion.inspect(Path.of(disc.source_mp3));
+                    var info = AudioConversion.inspect(java.nio.file.Paths.get(disc.source_mp3));
                     server.execute(() -> {
                         if (WorldDiscAssignments.server() != server) return;
                         disc.audio_hash = info.hash();
@@ -684,7 +682,7 @@ public final class MusicServerNetwork {
         for (var player : server.getPlayerList().getPlayers()) {
             Peer peer = PEERS.get(player.getUUID());
             if (peer == null) continue;
-            if (!peer.busy.isBlank() && ticks % 20 == 0)
+            if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(peer.busy) && ticks % 20 == 0)
                 send(player, MusicProtocol.message("processing", "request", peer.busy));
             if (peer.upload != null
                     && peer.incoming == null

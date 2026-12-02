@@ -38,7 +38,7 @@ public final class DiscLibraryConfig {
         if (result.global_library == null) result.global_library = new ArrayList<>();
         if (result.world_libraries == null) result.world_libraries = new LinkedHashMap<>();
         if (result.world_names == null) result.world_names = new LinkedHashMap<>();
-        if (result.default_editor_target_id == null || result.default_editor_target_id.isBlank())
+        if (result.default_editor_target_id == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(result.default_editor_target_id))
             result.default_editor_target_id = "global";
         normalize(result.global_library);
         result.world_libraries.replaceAll(
@@ -53,15 +53,15 @@ public final class DiscLibraryConfig {
     }
 
     public List<DiscDefinition> library(String targetId, String name) {
-        if (targetId == null || targetId.isBlank() || targetId.equals("global"))
+        if (targetId == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(targetId) || targetId.equals("global"))
             return global_library;
-        if (name != null && !name.isBlank()) world_names.put(targetId, name);
+        if (name != null && !fr.zazac1.mp3musicdiscs.Java8.isBlank(name)) world_names.put(targetId, name);
         return world_libraries.computeIfAbsent(targetId, key -> new ArrayList<>());
     }
 
     /** Existing stacks retain their IDs in the first opened world after migration. */
     public void recoverLegacy(String worldId, String name) {
-        if (!legacy_recovery_pending || worldId == null || worldId.isBlank()) return;
+        if (!legacy_recovery_pending || worldId == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(worldId)) return;
         List<DiscDefinition> world = library(worldId, name);
         for (DiscDefinition source : global_library) {
             if (world.stream().noneMatch(disc -> disc.id.equals(source.id))) {
@@ -81,7 +81,7 @@ public final class DiscLibraryConfig {
     }
 
     public int importLibrary(String worldId, String name) {
-        if (worldId == null || worldId.isBlank() || worldId.equals("global")) return 0;
+        if (worldId == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(worldId) || worldId.equals("global")) return 0;
         List<DiscDefinition> world = library(worldId, name);
         int added = 0;
         for (DiscDefinition source : global_library) {
@@ -95,7 +95,7 @@ public final class DiscLibraryConfig {
 
     /** Automatic templates are added once; later world edits stay independent. */
     public boolean synchronizeAutomatic(String worldId, String name) {
-        if (worldId == null || worldId.isBlank() || worldId.equals("global")) return false;
+        if (worldId == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(worldId) || worldId.equals("global")) return false;
         List<DiscDefinition> world = library(worldId, name);
         boolean changed =
                 world.removeIf(disc ->
@@ -132,7 +132,7 @@ public final class DiscLibraryConfig {
 
     /** Copies share cached files, including a conversion that finishes after an import. */
     public void updateAudioResult(DiscDefinition source) {
-        if (source.source_mp3 == null || source.source_mp3.isBlank()) return;
+        if (source.source_mp3 == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(source.source_mp3)) return;
         java.util.stream.Stream.concat(
                         global_library.stream(),
                         world_libraries.values().stream().flatMap(List::stream))

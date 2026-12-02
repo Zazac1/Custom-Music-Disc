@@ -1,0 +1,14 @@
+{
+  "profile": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Forge_1.16.5\\build\\recipe-isolation-patched-925ccf5b-731c-4b71-b0b0-626a9b3def0f",
+  "source_jar": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Forge_1.16.5\\build\\recipe-patch-project\\build\\libs\\customrecipe-1.5.4+1.16.5.jar",
+  "sha256": "40aac27bf729b637dc3f40138bd9cc5fbebfc33a6034fa4b74755a15a0512373",
+  "exit_code": 0,
+  "cmd_present": false,
+  "label": "patched",
+  "ready": true,
+  "reload_attempted": true,
+  "reload_count": 3,
+  "mixin_failure": false,
+  "log_sha256": "0e50fd4b177713e94faeaeb6e36840b19374a058cd9ed6c89bc6aaa29f514dff",
+  "counter_clarification": "reload_count counts ResourceManager loads, including startup; the isolation script sent ONE explicit reload command, not three."
+}

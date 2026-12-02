@@ -27,5 +27,5 @@ print(json.dumps({'phase':args.phase,'exit_code':code,'passed':len(rows)-len(fai
 if args.expect_failure:
     assert len(failed)==1 and 'Components not bound yet' in failed[0]['observed'],'Expected the published component-binding failure'
 else:
-    assert code==0 and not failed and len(rows)==11,'Incomplete or failed painter regression'
+    assert code==0 and not failed and len(rows)==12,'Incomplete or failed painter regression'
     assert (deep.EVIDENCE/'cold-painter.png').is_file(),'Missing native screenshot'

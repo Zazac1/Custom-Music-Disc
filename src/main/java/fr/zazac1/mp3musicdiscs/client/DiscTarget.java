@@ -5,6 +5,8 @@ import fr.zazac1.mp3musicdiscs.DiscLibrary;
 
 import java.util.List;
 
+@com.github.bsideup.jabel.Desugar
+
 record DiscTarget(String id, String name) {
     static final DiscTarget GLOBAL = new DiscTarget("global", "");
 

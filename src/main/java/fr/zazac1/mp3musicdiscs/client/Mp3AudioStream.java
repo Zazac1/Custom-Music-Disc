@@ -2,7 +2,7 @@ package fr.zazac1.mp3musicdiscs.client;
 
 import javazoom.jl.decoder.*;
 
-import net.minecraft.client.sounds.AudioStream;
+import net.minecraft.client.audio.IAudioStream;
 
 import org.lwjgl.system.MemoryUtil;
 
@@ -13,7 +13,7 @@ import java.nio.file.*;
 import javax.sound.sampled.AudioFormat;
 
 /** Incremental PCM decoding for Minecraft's native streaming/positional sound engine. */
-final class Mp3AudioStream implements AudioStream {
+final class Mp3AudioStream implements IAudioStream {
     private final Bitstream stream;
     private final Decoder decoder = new Decoder();
     private AudioFormat format;
@@ -81,7 +81,7 @@ final class Mp3AudioStream implements AudioStream {
                 output.put(frame, position, count);
                 position += count;
             }
-            return output.flip();
+            output.flip(); return output;
         } catch (IOException error) {
             MemoryUtil.memFree(output);
             throw error;

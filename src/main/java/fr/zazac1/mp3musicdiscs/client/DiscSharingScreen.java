@@ -2,8 +2,8 @@ package fr.zazac1.mp3musicdiscs.client;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import net.minecraft.client.gui.screen.Screen;
 
 import java.nio.file.Path;
 
@@ -182,7 +182,7 @@ final class DiscSharingScreen extends MusicScreen {
     public void tick() {
         super.tick();
         for (var child : children())
-            if (child instanceof net.minecraft.client.gui.components.AbstractWidget widget)
+            if (child instanceof net.minecraft.client.gui.widget.Widget widget)
                 widget.active = !busy;
     }
 

@@ -42,3 +42,6 @@ __pycache__/
 
 # Native loader logs
 /logs/
+
+/port-*.log
+recipe-patch-*.log

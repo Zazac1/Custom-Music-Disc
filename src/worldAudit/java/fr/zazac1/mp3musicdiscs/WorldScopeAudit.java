@@ -10,8 +10,8 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.util.RegistryKey;
+import net.minecraft.loot.LootTable;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -65,9 +65,9 @@ public final class WorldScopeAudit implements ModInitializer {
                 if (discs.size() != 1 || !discs.get(0).id.equals(expected + "-only"))
                     throw new AssertionError(
                             "Runtime library leaked another target: "
-                                    + discs.stream().map(d -> d.id).toList());
+                                    + discs.stream().map(d -> d.id).collect(java.util.stream.Collectors.toList()));
                 var tableKey =
-                        ResourceKey.create(
+                        RegistryKey.create(
                                 Registries.LOOT_TABLE,
                                 Identifier.parse("minecraft:chests/simple_dungeon"));
                 var table = server.reloadableRegistries().getLootTable(tableKey);
@@ -91,7 +91,7 @@ public final class WorldScopeAudit implements ModInitializer {
                 failure.printStackTrace();
             }
             try {
-                Files.writeString(
+                fr.zazac1.mp3musicdiscs.Java8.writeString(
                         directory.resolve(expected + "-result.json"),
                         new GsonBuilder().setPrettyPrinting().create().toJson(result));
             } catch (Exception failure) {

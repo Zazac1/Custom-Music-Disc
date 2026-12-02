@@ -58,7 +58,7 @@ class DiscLibraryConfigTest {
     @Test
     void legacyRecoveryKeepsExistingStackIdsAndRunsOnlyOnce() {
         String legacy = new Gson().toJson(library().global_library);
-        var config = DiscLibraryConfig.read(JsonParser.parseString(legacy));
+        var config = DiscLibraryConfig.read(new JsonParser().parse(legacy));
         assertTrue(config.legacy_recovery_pending);
         config.recoverLegacy("world-a", "A");
         assertEquals(
@@ -116,7 +116,7 @@ class DiscLibraryConfigTest {
         assertTrue(local.loot.get(0).enabled);
         config.default_editor_target_id = "world-a";
         config.default_editor_target_name = "A";
-        var restored = DiscLibraryConfig.read(JsonParser.parseString(new Gson().toJson(config)));
+        var restored = DiscLibraryConfig.read(new JsonParser().parse(new Gson().toJson(config)));
         assertEquals("world-a", restored.default_editor_target_id);
         assertEquals("A's music", restored.library("world-a", "A").get(0).name);
         assertEquals(2, restored.global_library.size());
@@ -127,10 +127,10 @@ class DiscLibraryConfigTest {
     void malformedOrFutureConfigurationIsRejected() {
         assertThrows(
                 IllegalArgumentException.class,
-                () -> DiscLibraryConfig.read(JsonParser.parseString("null")));
+                () -> DiscLibraryConfig.read(new JsonParser().parse("null")));
         assertThrows(
                 IllegalArgumentException.class,
-                () -> DiscLibraryConfig.read(JsonParser.parseString("{\"schema_version\":2}")));
+                () -> DiscLibraryConfig.read(new JsonParser().parse("{\"schema_version\":2}")));
     }
 
     @Test

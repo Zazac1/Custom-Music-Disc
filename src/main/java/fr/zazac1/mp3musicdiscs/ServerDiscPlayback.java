@@ -1,15 +1,16 @@
 package fr.zazac1.mp3musicdiscs;
 
-import net.minecraft.core.BlockPos;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.block.entity.JukeboxBlockEntity;
+import net.minecraft.world.server.ServerWorld;
+import net.minecraft.tileentity.JukeboxTileEntity;
 
 import java.util.*;
 
 /** Mirrors actual jukebox state, including hoppers, destruction, duration and late listeners. */
 public final class ServerDiscPlayback {
-    private record Key(ServerLevel level, BlockPos pos) {}
+    @com.github.bsideup.jabel.Desugar
+    private record Key(ServerWorld level, BlockPos pos) {}
 
     private static final class Playing {
         final String disc, hash;
@@ -29,15 +30,15 @@ public final class ServerDiscPlayback {
 
     private static final Map<Key, Playing> PLAYING = new HashMap<>();
 
-    public static void changed(ServerLevel level, BlockPos pos, JukeboxBlockEntity box) {
+    public static void changed(ServerWorld level, BlockPos pos, JukeboxTileEntity box) {
         stop(new Key(level, pos.immutable()));
         observe(level, pos, box);
     }
 
-    public static void observe(ServerLevel level, BlockPos pos, JukeboxBlockEntity box) {
+    public static void observe(ServerWorld level, BlockPos pos, JukeboxTileEntity box) {
         Key key = new Key(level, pos.immutable());
-        String id = DiscStacks.id(box.getFirstItem());
-        if (id.isBlank() || !box.isRecordPlaying()) {
+        String id = DiscStacks.id(box.getRecord());
+        if (fr.zazac1.mp3musicdiscs.Java8.isBlank(id) || !((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$isPlaying()) {
             stop(key);
             return;
         }
@@ -59,8 +60,8 @@ public final class ServerDiscPlayback {
         else existing.nativeTicks = elapsed;
     }
 
-    private static long elapsed(JukeboxBlockEntity box) {
-        var access=(fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box;
+    private static long elapsed(JukeboxTileEntity box) {
+        var access=(fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box;
         return Math.max(0,access.custommusicdisc$ticks()-access.custommusicdisc$start());
     }
     public static void tick(MinecraftServer server) {
@@ -68,22 +69,23 @@ public final class ServerDiscPlayback {
             Key key = entry.getKey();
             Playing playing = entry.getValue();
             if (!key.level.hasChunkAt(key.pos)
-                    || !(key.level.getBlockEntity(key.pos) instanceof JukeboxBlockEntity box)
-                    || !DiscStacks.id(box.getFirstItem()).equals(playing.disc)
-                    || !box.isRecordPlaying()) {
+                    || !(key.level.getBlockEntity(key.pos) instanceof JukeboxTileEntity box)
+                    || !DiscStacks.id(box.getRecord()).equals(playing.disc)
+                    || !((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$isPlaying()) {
                 stop(key);
                 continue;
             }
             long elapsed = key.level.getGameTime() - playing.start;
             if (elapsed >= Math.ceil(playing.duration * 20) + 2) {
-                ((fr.zazac1.mp3musicdiscs.mixin.JukeboxPlaybackAccess)box).custommusicdisc$stop();
+                ((fr.zazac1.mp3musicdiscs.JukeboxPlaybackAccess)box).custommusicdisc$setPlaying(false);
+                key.level.levelEvent(1010,key.pos,0);
                 stop(key);
                 continue;
             }
             if (key.level.getGameTime() % 10 != 0) continue;
             for (var player : server.getPlayerList().getPlayers()) {
                 boolean near =
-                        player.level() == key.level
+                        player.level == key.level
                                 && player.distanceToSqr(
                                                 key.pos.getX() + 0.5,
                                                 key.pos.getY() + 0.5,
@@ -125,7 +127,7 @@ public final class ServerDiscPlayback {
                                     key.pos.getZ()));
             }
             playing.listeners.retainAll(
-                    server.getPlayerList().getPlayers().stream().map(p -> p.getUUID()).toList());
+                    server.getPlayerList().getPlayers().stream().map(p -> p.getUUID()).collect(java.util.stream.Collectors.toList()));
         }
     }
 

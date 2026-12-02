@@ -4,22 +4,25 @@ import com.google.gson.*;
 
 import fr.zazac1.mp3musicdiscs.*;
 
-import net.minecraft.client.*;
-import net.minecraft.client.gui.screens.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ScreenShotHelper;
+import net.minecraft.client.gui.screen.ConnectingScreen;
+import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
-import net.minecraft.core.*;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.Direction;
 
-import net.minecraft.world.*;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.*;
+import net.minecraft.util.Hand;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.util.math.vector.Vector3d;
 
 import java.nio.file.*;
 import java.util.*;
 
 public final class DeepClientAudit  {
     private final String role = System.getProperty("cmd.qa.role");
-    private int ticks, stable, delay;
+    private int ticks, stable, delay, soundWait;
     private boolean connecting, bootPreview;
     private String last = "";
     private JsonObject pending;
@@ -47,9 +50,8 @@ public final class DeepClientAudit  {
                     return;
                 // Keep both render surfaces visible: fully occluded GLFW windows may stall driver swaps.
                 org.lwjgl.glfw.GLFW.glfwSetWindowPos(client.getWindow().getWindow(),role.equals("op")?8:980,32);
-                client.options.renderDistance().set(2);
-                client.options.simulationDistance().set(5);
-                client.options.framerateLimit().set(30);
+                client.options.renderDistance=2;
+                client.options.framerateLimit=30;
                 if (Boolean.getBoolean("cmd.qa.paint-before-connect") && !bootPreview) {
                     client.setScreen(
                             new DiscPaintScreen(null, new DiscDefinition.Appearance()));
@@ -59,23 +61,29 @@ public final class DeepClientAudit  {
                                     .isEmpty(),
                             "Cold title preview initializes before joining the server",
                             true);
-                    client.setScreen(new TitleScreen());
+                    client.setScreen(new MainMenuScreen());
                     bootPreview = true;
                     return;
                 }
                 String address = System.getProperty("cmd.qa.address");
-                ConnectScreen.startConnecting(
-                        new TitleScreen(),
-                        client,
-                        ServerAddress.parseString(address),
-                        new ServerData("Owned local QA", address, false),
-                        false);
+                client.setScreen(new ConnectingScreen(
+                        new MainMenuScreen(),client,new ServerData("Owned local QA", address, false)));
                 connecting = true;
                 return;
             }
             if (pending != null) {
                 if (--delay > 0) return;
+                // The real UI blocks the next action until its result and catalogue arrive.
+                // Legacy resource reloads can exceed the old fixed frame delay.
+                if (ClientMusicNetwork.pending != null
+                        && (!ClientMusicNetwork.pending.answered || ClientMusicNetwork.pending.success)) return;
+                String pendingAction=pending.get("action").getAsString();
+                int expectedSounds=pendingAction.equals("jukebox-second")?2:pendingAction.equals("jukebox")?1:0;
+                if(expectedSounds>0 && DiscAudioPlayer.debugActiveCount()<expectedSounds && ++soundWait<=200)return;
                 var result = snapshot(client);
+                result.addProperty("audio_start_extra_wait_ticks",soundWait);
+                result.addProperty("remote_operation_pending",ClientMusicNetwork.pending!=null);
+                result.addProperty("remote_operation_code",ClientMusicNetwork.pending==null?"":ClientMusicNetwork.pending.code);
                 result.addProperty("id", pending.get("id").getAsString());
                 result.addProperty("error", error);
                 if (pending.get("action").getAsString().equals("command")
@@ -83,7 +91,7 @@ public final class DeepClientAudit  {
                     capture(client, pending.get("id").getAsString());
                 Path response = QaEvidence.ROOT.resolve(role + "-response-" + last + ".json");
                 Path temp = response.resolveSibling(response.getFileName() + ".tmp");
-                Files.writeString(
+                fr.zazac1.mp3musicdiscs.Java8.writeString(
                         temp, new GsonBuilder().setPrettyPrinting().create().toJson(result));
                 Files.move(
                         temp,
@@ -93,7 +101,7 @@ public final class DeepClientAudit  {
                 boolean finish = pending.get("action").getAsString().equals("finish");
                 pending = null;
                 if (finish) {
-                    client.clearLevel(new TitleScreen());
+                    client.clearLevel(new MainMenuScreen());
                     client.stop();
                 }
                 return;
@@ -116,12 +124,13 @@ public final class DeepClientAudit  {
                                 .orElse(null);
             }
             if (file == null) return;
-            JsonObject action = JsonParser.parseString(Files.readString(file)).getAsJsonObject();
+            JsonObject action = new JsonParser().parse(fr.zazac1.mp3musicdiscs.Java8.readString(file)).getAsJsonObject();
             String id = action.get("id").getAsString();
             if (id.equals(last)) return;
             last = id;
             pending = action;
             error = "";
+            soundWait = 0;
             delay = Math.max(35, action.get("times").getAsInt());
             try {
                 act(client, action);
@@ -138,12 +147,12 @@ public final class DeepClientAudit  {
 
     private void act(Minecraft client, JsonObject action) throws Exception {
         String type = action.get("action").getAsString();
-        if (client.screen != null && !(client.screen instanceof TitleScreen))
+        if (client.screen != null && !(client.screen instanceof MainMenuScreen))
             client.screen.onClose();
-        InteractionHand hand =
+        Hand hand =
                 action.has("offhand") && action.get("offhand").getAsBoolean()
-                        ? InteractionHand.OFF_HAND
-                        : InteractionHand.MAIN_HAND;
+                        ? Hand.OFF_HAND
+                        : Hand.MAIN_HAND;
         switch (type) {
             case "edit-save", "delete-upload" -> {
                 var home = ClientMusicNetwork.editor(client.screen);
@@ -152,7 +161,7 @@ public final class DeepClientAudit  {
                     home.target.discs().stream()
                                     .filter(d -> d.id.equals("server-track"))
                                     .findFirst()
-                                    .orElseThrow()
+                                    .orElseThrow(java.util.NoSuchElementException::new)
                                     .name =
                             "Edited on server";
                 else
@@ -168,7 +177,7 @@ public final class DeepClientAudit  {
                                         MusicProtocol.JSON.fromJson(
                                                 MusicProtocol.JSON.toJson(MusicCatalog.Entry.of(d)),
                                                 MusicCatalog.Entry.class))
-                                .toList();
+                                .collect(java.util.stream.Collectors.toList());
                 var data = new JsonObject();
                 data.addProperty("world", action.get("world").getAsString());
                 data.addProperty(
@@ -187,7 +196,7 @@ public final class DeepClientAudit  {
                                             part.kind(),
                                             part.transfer(),
                                             part.resource(),
-                                            "0".repeat(64),
+                                            fr.zazac1.mp3musicdiscs.Java8.repeat("0",64),
                                             part.total(),
                                             part.offset(),
                                             part.bytes());
@@ -199,13 +208,13 @@ public final class DeepClientAudit  {
                 var home = ClientMusicNetwork.editor(client.screen);
                 client.setScreen(home);
                 Path file = QaEvidence.ROOT.resolve("invalid.mp3");
-                Files.writeString(file, "not an MP3");
+                fr.zazac1.mp3musicdiscs.Java8.writeString(file, "not an MP3");
                 ClientMusicNetwork.importFile(file, home);
             }
             case "upload-audio" -> {
                 var home = ClientMusicNetwork.editor(client.screen);
                 client.setScreen(home);
-                ClientMusicNetwork.importFile(Path.of(System.getProperty("cmd.qa.tone")), home);
+                ClientMusicNetwork.importFile(java.nio.file.Paths.get(System.getProperty("cmd.qa.tone")), home);
             }
             case "share-export" -> {
                 var home = ClientMusicNetwork.editor(client.screen);
@@ -232,7 +241,7 @@ public final class DeepClientAudit  {
                 imported.global_library.stream()
                                 .filter(d -> d.id.equals("server-track"))
                                 .findFirst()
-                                .orElseThrow()
+                                .orElseThrow(java.util.NoSuchElementException::new)
                                 .name =
                         "Imported share track";
                 Path file = QaEvidence.ROOT.resolve("operator-edited.zip");
@@ -252,19 +261,15 @@ public final class DeepClientAudit  {
                                             DiscLibrary.get().get(0).appearance,
                                             DiscDefinition.Appearance.class)));
             case "command" ->
-                    client.getConnection()
-                            .sendCommand(
-                                    action.has("command")
-                                            ? action.get("command").getAsString()
-                                            : "custommusicdisc");
-            case "selector" -> client.gameMode.useItem(client.player, hand);
+                    client.player.chat("/"+(action.has("command") ? action.get("command").getAsString() : "custommusicdisc"));
+            case "selector" -> client.gameMode.useItem(client.player, client.level, hand);
             case "select" -> {
                 int times = action.has("times") ? action.get("times").getAsInt() : 1;
                 for (int i = 0; i < times; i++)
                     ForgeNetworking.send(
                             new DiscSelectionPayload(
                                     action.get("disc").getAsString(),
-                                    hand == InteractionHand.OFF_HAND));
+                                    hand == Hand.OFF_HAND));
             }
             case "load-audio" -> {
                 try {
@@ -284,9 +289,10 @@ public final class DeepClientAudit  {
                 int x = type.equals("jukebox-second") ? 1 : 0;
                 client.gameMode.useItemOn(
                         client.player,
+                        client.level,
                         hand,
-                        new BlockHitResult(
-                                new Vec3(x + 0.5, 65.5, 0.5),
+                        new BlockRayTraceResult(
+                                new Vector3d(x + 0.5, 65.5, 0.5),
                                 Direction.UP,
                                 new BlockPos(x, 65, 0),
                                 false));
@@ -300,12 +306,16 @@ public final class DeepClientAudit  {
         var result = new JsonObject();
         var screen = client.screen;
         result.addProperty("screen", screen == null ? "world" : screen.getClass().getSimpleName());
+        Object engine=QaEvidence.field(client.getSoundManager(),"soundEngine");
+        Map<?,?> channels=(Map<?,?>)QaEvidence.field(engine,"instanceToChannel");
+        result.addProperty("native_audio_channels",channels.keySet().stream()
+                .filter(sound->sound.getClass().getName().equals("fr.zazac1.mp3musicdiscs.client.DiscAudioPlayer$RuntimeSound")).count());
         result.addProperty("active_world", WorldDiscAssignments.activeWorldId());
         if (screen instanceof DiscPaintScreen) {
             var preview = (ItemStack) QaEvidence.field(screen, "preview");
             result.addProperty(
                     "preview_has_jukebox_defaults",
-                    !preview.isEmpty() && preview.getItem() instanceof net.minecraft.world.item.RecordItem);
+                    !preview.isEmpty() && preview.getItem() instanceof net.minecraft.item.MusicDiscItem);
             result.addProperty(
                     "preview_has_painted_model",
                     preview.getTag() != null && DiscStacks.pixels(preview).length == 256);
@@ -352,7 +362,7 @@ public final class DeepClientAudit  {
                         .findFirst()
                         .orElse(null);
         result.addProperty("runtime_name", serverTrack == null ? "" : serverTrack.name);
-        try (var decoded = new Mp3AudioStream(Path.of(System.getProperty("cmd.qa.tone")), 0)) {
+        try (var decoded = new Mp3AudioStream(java.nio.file.Paths.get(System.getProperty("cmd.qa.tone")), 0)) {
             result.addProperty("decoded_channels", decoded.getFormat().getChannels());
             var pcm = decoded.read(4096);
             result.addProperty("decoded_pcm_bytes", pcm.remaining());
@@ -360,7 +370,7 @@ public final class DeepClientAudit  {
         }
         result.addProperty(
                 "local_audio_file_exists",
-                Files.isRegularFile(Path.of(System.getProperty("cmd.qa.tone"))));
+                Files.isRegularFile(java.nio.file.Paths.get(System.getProperty("cmd.qa.tone"))));
         return result;
     }
 
@@ -369,10 +379,10 @@ public final class DeepClientAudit  {
         Path source = client.gameDirectory.toPath().resolve("screenshots").resolve(name);
         Files.createDirectories(source.getParent());
         Files.deleteIfExists(source);
-        Screenshot.grab(
+        ScreenShotHelper.grab(
                 client.gameDirectory,
                 name,
-                client.getMainRenderTarget(),
+                client.getWindow().getWidth(),client.getWindow().getHeight(),client.getMainRenderTarget(),
                 message -> {
                     try {
                         Files.copy(

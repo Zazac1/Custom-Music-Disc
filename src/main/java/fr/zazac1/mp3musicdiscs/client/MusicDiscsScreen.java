@@ -3,12 +3,12 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.item.Item;
+import net.minecraft.item.Items;
 
 /** Target selector and home entries follow Custom Recipe's ConfigScreen. */
 public final class MusicDiscsScreen extends MusicScreen {
@@ -52,7 +52,7 @@ public final class MusicDiscsScreen extends MusicScreen {
     }
 
     public static MusicDiscsScreen fromServerCommand(Screen parent) {
-        if (!WorldDiscAssignments.activeWorldId().isBlank()) return fromPauseMenu(parent);
+        if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(WorldDiscAssignments.activeWorldId())) return fromPauseMenu(parent);
         return ClientMusicNetwork.editor(parent);
     }
 
@@ -61,7 +61,7 @@ public final class MusicDiscsScreen extends MusicScreen {
     }
 
     private static DiscTarget currentTarget() {
-        return WorldDiscAssignments.activeWorldId().isBlank()
+        return fr.zazac1.mp3musicdiscs.Java8.isBlank(WorldDiscAssignments.activeWorldId())
                 ? DiscTarget.GLOBAL
                 : new DiscTarget(
                         WorldDiscAssignments.activeWorldId(),
@@ -86,9 +86,9 @@ public final class MusicDiscsScreen extends MusicScreen {
     protected void init() {
         int w = Math.min(260, width - 32), x = (width - w) / 2;
         int top = Math.max(36, (height - 168) / 2);
-        addRenderableOnly((g, mx, my, d) -> {
+        addLegacyRenderable((g, mx, my, d) -> {
             g.drawCenteredString(font, title, width / 2, top - 27, MusicScreenStyle.INK);
-            if (!error.isBlank())
+            if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(error))
                 g.drawCenteredString(
                         font,
                         fit(error, width - 24),
@@ -140,11 +140,11 @@ public final class MusicDiscsScreen extends MusicScreen {
             int x, int y, int w, String label, String subtitle, Item icon, Runnable action) {
         Button result =
                 addRenderableWidget(
-                        Button.builder(Component.empty(), b -> action.run())
+                        Button.builder(fr.zazac1.mp3musicdiscs.Texts.empty(), b -> action.run())
                                 .createNarration(s -> text(label))
                                 .bounds(x, y, w, 28)
                                 .build());
-        addRenderableOnly((g, mx, my, d) -> {
+        addLegacyRenderable((g, mx, my, d) -> {
             g.pose().translate(0, 0, 1);
             if (icon == null) MusicSprites.draw(g, MusicSprites.DISC, x + 12, y + 6, 16, 16);
             else g.renderItem(MusicDisplayStacks.stack(icon), x + 12, y + 6);

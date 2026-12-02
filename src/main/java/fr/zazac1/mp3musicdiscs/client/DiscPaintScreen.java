@@ -1,17 +1,17 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.util.InputMappings;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscPixels;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.client.gui.screens.Screen;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
+import net.minecraft.client.gui.screen.Screen;
 import fr.zazac1.mp3musicdiscs.client.input.KeyEvent;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.item.ItemStack;
 
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -74,7 +74,7 @@ final class DiscPaintScreen extends MusicScreen {
         canvas.end();
         drawing = false;
         toolButtons.clear();
-        addRenderableOnly(this::drawWorkspace);
+        addLegacyRenderable(this::drawWorkspace);
         int w = Math.min(88, (width - 42) / 4), start = (width - (4 * w + 18)) / 2;
         int i = 0;
         for (DiscPaintCanvas.Tool value : DiscPaintCanvas.Tool.values()) {
@@ -145,21 +145,21 @@ final class DiscPaintScreen extends MusicScreen {
             Button swatch =
                     addRenderableWidget(
                             Button.builder(
-                                            net.minecraft.network.chat.Component.empty(),
+                                            fr.zazac1.mp3musicdiscs.Texts.empty(),
                                             b -> {
                                                 colour = value;
                                                 updateActions();
                                             })
                                     .createNarration(s ->
-                                            net.minecraft.network.chat.Component.literal(
+                                            fr.zazac1.mp3musicdiscs.Texts.literal(
                                                     String.format("#%06X", value & 0xFFFFFF)))
                                     .bounds(bx, by, tile - 2, 16)
                                     .build());
             swatch.setTooltip(
                     Tooltip.create(
-                            net.minecraft.network.chat.Component.literal(
+                            fr.zazac1.mp3musicdiscs.Texts.literal(
                                     String.format("#%06X", value & 0xFFFFFF))));
-            addRenderableOnly((g, mx, my, d) -> {
+            addLegacyRenderable((g, mx, my, d) -> {
                 g.pose().translate(0, 0, 1);
                 g.fill(bx + 3, by + 3, bx + tile - 5, by + 13, value);
                 if (colour == value) g.renderOutline(bx, by, tile - 2, 16, MusicScreenStyle.ACCENT);
@@ -197,7 +197,7 @@ final class DiscPaintScreen extends MusicScreen {
                 this::onClose);
         iconButton("apply", MusicSprites.ACCEPT, width / 2 + 4, height - 28, 100, 20, this::apply);
         changed();
-        addRenderableOnly((g, mx, my, d) -> {
+        addLegacyRenderable((g, mx, my, d) -> {
             g.pose().translate(0, 0, 1);
             g.fill(sideX() + 10, 115, sideX() + 24, 125, colour);
         });
@@ -218,14 +218,14 @@ final class DiscPaintScreen extends MusicScreen {
         sizeButton.active =
                 tool == DiscPaintCanvas.Tool.PENCIL || tool == DiscPaintCanvas.Tool.ERASER;
         sizeButton.setMessage(text("paint.size_value", brushSize));
-        gridButton.setMessage(text("paint.grid").withStyle(style -> style.withColor(grid ? 0x55FF55 : 0xAAAAAA)));
+        gridButton.setMessage(text("paint.grid").withStyle(style -> style.withColor(net.minecraft.util.text.Color.fromRgb(grid ? 0x55FF55 : 0xAAAAAA))));
         colourButton.setMessage(
-                net.minecraft.network.chat.Component.literal(
+                fr.zazac1.mp3musicdiscs.Texts.literal(
                         String.format("#%06X", colour & 0xFFFFFF)));
         toolButtons.forEach((value, button) ->
                 button.setMessage(
                         text("paint.tool." + value.name().toLowerCase(java.util.Locale.ROOT))
-                                .withStyle(style -> style.withColor(value == tool ? 0xFFFF55 : 0xFFFFFF))));
+                                .withStyle(style -> style.withColor(net.minecraft.util.text.Color.fromRgb(value == tool ? 0xFFFF55 : 0xFFFFFF)))));
     }
 
     private void toggleGrid() {
@@ -294,7 +294,7 @@ final class DiscPaintScreen extends MusicScreen {
         if (super.mouseClicked(e, twice)) return true;
         if (!onCanvas(e.x(), e.y())) return false;
         int x = (int) (e.x() - boardX()) / cell(), y = (int) (e.y() - boardY()) / cell();
-        if (e.button() == InputConstants.MOUSE_BUTTON_RIGHT
+        if (e.button() == org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_RIGHT
                 || tool == DiscPaintCanvas.Tool.PICKER) {
             int picked = canvas.colour(x, y);
             if (picked >>> 24 != 0) colour = picked;
@@ -302,7 +302,7 @@ final class DiscPaintScreen extends MusicScreen {
             updateActions();
             return true;
         }
-        if (e.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
+        if (e.button() != org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
         if (tool == DiscPaintCanvas.Tool.FILL) {
             canvas.fill(x, y, colour);
             changed();
@@ -311,7 +311,7 @@ final class DiscPaintScreen extends MusicScreen {
             drawing = true;
             paint(e.x(), e.y());
         }
-        setFocused((net.minecraft.client.gui.components.events.GuiEventListener) null);
+        setFocused((net.minecraft.client.gui.IGuiEventListener) null);
         return true;
     }
 
@@ -337,23 +337,23 @@ final class DiscPaintScreen extends MusicScreen {
 
     @Override
     public boolean keyPressed(KeyEvent e) {
-        if (e.hasControlDown() && e.key() == InputConstants.KEY_Z) {
+        if (e.hasControlDown() && e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_Z) {
             if (e.hasShiftDown()) canvas.redo();
             else canvas.undo();
             changed();
             return true;
         }
-        if (e.hasControlDown() && e.key() == InputConstants.KEY_Y) {
+        if (e.hasControlDown() && e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_Y) {
             canvas.redo();
             changed();
             return true;
         }
         DiscPaintCanvas.Tool next =
                 switch (e.key()) {
-                    case InputConstants.KEY_B -> DiscPaintCanvas.Tool.PENCIL;
-                    case InputConstants.KEY_E -> DiscPaintCanvas.Tool.ERASER;
-                    case InputConstants.KEY_F -> DiscPaintCanvas.Tool.FILL;
-                    case InputConstants.KEY_I -> DiscPaintCanvas.Tool.PICKER;
+                    case org.lwjgl.glfw.GLFW.GLFW_KEY_B -> DiscPaintCanvas.Tool.PENCIL;
+                    case org.lwjgl.glfw.GLFW.GLFW_KEY_E -> DiscPaintCanvas.Tool.ERASER;
+                    case org.lwjgl.glfw.GLFW.GLFW_KEY_F -> DiscPaintCanvas.Tool.FILL;
+                    case org.lwjgl.glfw.GLFW.GLFW_KEY_I -> DiscPaintCanvas.Tool.PICKER;
                     default -> null;
                 };
         if (next != null) {
@@ -361,7 +361,7 @@ final class DiscPaintScreen extends MusicScreen {
             updateActions();
             return true;
         }
-        if (e.key() == InputConstants.KEY_G) {
+        if (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_G) {
             toggleGrid();
             return true;
         }

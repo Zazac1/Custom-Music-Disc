@@ -1,6 +1,6 @@
 package fr.zazac1.mp3musicdiscs;
 import com.google.gson.*;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 /** Extends the decoded JSON before Forge and CLT apply their final overlays, including datapacks. */
 public final class LootInjection {
  public static void initialize() {}
@@ -18,8 +18,8 @@ public final class LootInjection {
    }
    entry.add("functions",functions);entries.add(entry);
   }
-  if(entries.isEmpty()) return original;
-  JsonObject copy=original.getAsJsonObject().deepCopy();JsonArray pools=copy.has("pools")?copy.getAsJsonArray("pools"):new JsonArray();
+  if(entries.size()==0) return original;
+  JsonObject copy=fr.zazac1.mp3musicdiscs.Java8.jsonCopy(original.getAsJsonObject());JsonArray pools=copy.has("pools")?copy.getAsJsonArray("pools"):new JsonArray();
   JsonObject pool=new JsonObject();pool.addProperty("name","mp3musicdiscs:custom_discs");pool.addProperty("rolls",1);pool.add("entries",entries);pools.add(pool);copy.add("pools",pools);return copy;
  }
  private LootInjection() {}

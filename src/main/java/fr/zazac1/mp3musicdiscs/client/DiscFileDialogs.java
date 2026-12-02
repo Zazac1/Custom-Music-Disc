@@ -3,7 +3,7 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.language.I18n;
+import net.minecraft.client.resources.I18n;
 
 import org.lwjgl.PointerBuffer;
 import org.lwjgl.glfw.GLFW;
@@ -28,7 +28,7 @@ final class DiscFileDialogs {
     static void saveJson(String filename, Consumer<Path> selected, Consumer<String> failed) {
         run(
                 I18n.get("mp3musicdiscs.file_dialog.save_title"),
-                Path.of(initialDirectory(), filename).toString(),
+                java.nio.file.Paths.get(initialDirectory(), filename).toString(),
                 true,
                 "*.zip",
                 I18n.get("mp3musicdiscs.file_dialog.filter"),
@@ -39,7 +39,7 @@ final class DiscFileDialogs {
     static void saveZip(String filename, Consumer<Path> selected, Consumer<String> failed) {
         run(
                 I18n.get("mp3musicdiscs.file_dialog.datapack_title"),
-                Path.of(initialDirectory(), filename).toString(),
+                java.nio.file.Paths.get(initialDirectory(), filename).toString(),
                 true,
                 "*.zip",
                 I18n.get("mp3musicdiscs.file_dialog.zip_filter"),
@@ -92,8 +92,8 @@ final class DiscFileDialogs {
                                 Minecraft.getInstance()
                                         .execute(() -> {
                                             focusGame();
-                                            if (result != null && !result.isBlank())
-                                                selected.accept(Path.of(result));
+                                            if (result != null && !fr.zazac1.mp3musicdiscs.Java8.isBlank(result))
+                                                selected.accept(java.nio.file.Paths.get(result));
                                         });
                             } catch (Throwable error) {
                                 Mp3MusicDiscsMod.LOGGER.error("Native file chooser failed", error);
@@ -112,7 +112,7 @@ final class DiscFileDialogs {
     }
 
     private static String initialDirectory() {
-        Path home = Path.of(System.getProperty("user.home"));
+        Path home = java.nio.file.Paths.get(System.getProperty("user.home"));
         Path documents = home.resolve("Documents");
         return Files.isDirectory(documents) ? documents.toString() : home.toString();
     }

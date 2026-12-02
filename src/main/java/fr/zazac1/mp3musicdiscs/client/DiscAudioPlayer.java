@@ -5,12 +5,15 @@ import com.google.gson.JsonObject;
 import fr.zazac1.mp3musicdiscs.*;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.*;
-import net.minecraft.client.sounds.*;
-import net.minecraft.core.BlockPos;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.valueproviders.ConstantFloat;
+import net.minecraft.client.audio.LocatableSound;
+import net.minecraft.client.audio.Sound;
+import net.minecraft.client.audio.ISound;
+import net.minecraft.client.audio.IAudioStream;
+import net.minecraft.client.audio.SoundHandler;
+import net.minecraft.client.audio.SoundEventAccessor;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundCategory;
 
 import java.nio.file.*;
 import java.util.*;
@@ -20,6 +23,7 @@ import java.util.concurrent.*;
  * One native, positional Records-channel sound per jukebox; supports seeking and concurrent boxes.
  */
 public final class DiscAudioPlayer {
+    @com.github.bsideup.jabel.Desugar
     private record Key(String dimension, BlockPos pos) {}
 
     private static final class Playing {
@@ -89,7 +93,7 @@ public final class DiscAudioPlayer {
         }
     }
 
-    public static CompletableFuture<AudioStream> stream(ResourceLocation id) {
+    public static CompletableFuture<IAudioStream> stream(ResourceLocation id) {
         String prefix = "sounds/runtime/";
         if (!id.getNamespace().equals(Mp3MusicDiscsMod.MOD_ID)
                 || !id.getPath().startsWith(prefix)
@@ -102,7 +106,7 @@ public final class DiscAudioPlayer {
             if (ticks < 0 || ticks > 86400L * 20) return null;
             Path path = ClientMusicNetwork.verified(parts[0]);
             if (path == null)
-                return CompletableFuture.failedFuture(
+                return fr.zazac1.mp3musicdiscs.Java8.failedFuture(
                         new java.io.IOException("Audio is not cached"));
             return CompletableFuture.supplyAsync(() -> {
                 try {
@@ -138,39 +142,38 @@ public final class DiscAudioPlayer {
     }
 
     public static List<String> debugPositions() {
-        return PLAYING.keySet().stream().map(k -> k.pos.toString()).toList();
+        return PLAYING.keySet().stream().map(k -> k.pos.toString()).collect(java.util.stream.Collectors.toList());
     }
 
-    private static final class RuntimeSound extends AbstractSoundInstance {
-        private final WeighedSoundEvents soundEvent;
+    private static final class RuntimeSound extends LocatableSound {
+        private final SoundEventAccessor soundEvent;
         RuntimeSound(BlockPos pos, String hash, long ticks) {
             super(
                     new ResourceLocation(
                             Mp3MusicDiscsMod.MOD_ID, "runtime/" + hash + "/" + ticks),
-                    SoundSource.RECORDS,
-                    SoundInstance.createUnseededRandom());
+                    SoundCategory.RECORDS);
             x = pos.getX() + 0.5;
             y = pos.getY() + 0.5;
             z = pos.getZ() + 0.5;
             volume = 4;
             pitch = 1;
-            attenuation = SoundInstance.Attenuation.LINEAR;
+            attenuation = ISound.AttenuationType.LINEAR;
             sound =
                     new Sound(
                             location.toString(),
-                            ConstantFloat.of(1),
-                            ConstantFloat.of(1),
+                            1.0F,
+                            1.0F,
                             1,
                             Sound.Type.FILE,
                             true,
                             false,
                             16);
-            soundEvent = new WeighedSoundEvents(location, null);
+            soundEvent = new SoundEventAccessor(location, null);
             soundEvent.addSound(sound);
         }
 
         @Override
-        public WeighedSoundEvents resolve(SoundManager manager) {
+        public SoundEventAccessor resolve(SoundHandler manager) {
             return soundEvent;
         }
 

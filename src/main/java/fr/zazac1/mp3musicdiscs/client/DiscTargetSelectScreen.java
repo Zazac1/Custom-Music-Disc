@@ -1,22 +1,22 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.renderer.texture.NativeImage;
 
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
+import net.minecraft.client.gui.screen.Screen;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.NbtAccounter;
-import net.minecraft.nbt.NbtIo;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Items;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.nbt.NBTSizeTracker;
+import net.minecraft.nbt.CompressedStreamTools;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.item.Items;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -52,7 +52,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
     }
 
     DiscTargetSelectScreen(Screen parent, Function<DiscTarget, Screen> selectedScreen) {
-        super(Component.translatable("mp3musicdiscs.select_target"));
+        super(fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.select_target"));
         this.parent = parent;
         this.selectedScreen = selectedScreen;
     }
@@ -66,7 +66,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
         scanWorlds();
         addRenderableWidget(
                 Button.builder(
-                                Component.translatable("mp3musicdiscs.global_library"),
+                                fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.global_library"),
                                 b -> selectTarget(DiscTarget.GLOBAL))
                         .bounds(width / 2 - 110, 26, 220, 20)
                         .build());
@@ -77,8 +77,8 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
                         52,
                         200,
                         18,
-                        Component.translatable("mp3musicdiscs.search_worlds"));
-        search.setHint(Component.translatable("mp3musicdiscs.search"));
+                        fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.search_worlds"));
+        search.setHint(fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.search"));
         search.setValue(query);
         search.setResponder(value -> {
             query = value;
@@ -87,7 +87,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
         addRenderableWidget(search);
         addRenderableWidget(
                 Button.builder(
-                                Component.translatable("mp3musicdiscs.back"),
+                                fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.back"),
                                 b -> minecraft.setScreen(parent))
                         .bounds(width / 2 - 55, height - 28, 110, 20)
                         .build());
@@ -120,7 +120,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
         WorldDetails details = readWorldDetails(directory, folderName);
         String name =
                 id.equals(WorldDiscAssignments.activeWorldId())
-                                && !WorldDiscAssignments.activeWorldName().isBlank()
+                                && !fr.zazac1.mp3musicdiscs.Java8.isBlank(WorldDiscAssignments.activeWorldName())
                         ? WorldDiscAssignments.activeWorldName()
                         : details.name;
         return new LocalWorld(
@@ -135,8 +135,8 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
     /** Reads only the save metadata, never opens or locks a world. */
     private WorldDetails readWorldDetails(Path directory, String fallbackName) {
         try {
-            CompoundTag data =
-                    NbtIo.readCompressed(
+            CompoundNBT data =
+                    CompressedStreamTools.readCompressed(
                                     directory.resolve("level.dat").toFile())
                             .getCompound("Data");
             String name = (data.contains("LevelName") ? data.getString("LevelName") : fallbackName);
@@ -145,20 +145,20 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
             String mode =
                     switch (gameType) {
                         case 1 ->
-                                Component.translatable("mp3musicdiscs.world.creative").getString();
+                                fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.world.creative").getString();
                         case 2 ->
-                                Component.translatable("mp3musicdiscs.world.adventure").getString();
+                                fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.world.adventure").getString();
                         case 3 ->
-                                Component.translatable("mp3musicdiscs.world.spectator").getString();
+                                fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.world.spectator").getString();
                         default ->
-                                Component.translatable("mp3musicdiscs.world.survival").getString();
+                                fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.world.survival").getString();
                     };
             String commands =
                     data.getBoolean("allowCommands")
-                            ? Component.translatable("mp3musicdiscs.world.commands").getString()
+                            ? fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.world.commands").getString()
                             : "";
             String version = data.getCompound("Version").getString("Name");
-            if (version.isBlank()) version = Component.translatable("mp3musicdiscs.world.unknown_version").getString();
+            if (fr.zazac1.mp3musicdiscs.Java8.isBlank(version)) version = fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.world.unknown_version").getString();
             String played =
                     lastPlayed > 0
                             ? name
@@ -172,14 +172,14 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
                     lastPlayed,
                     mode
                             + commands
-                            + Component.translatable("mp3musicdiscs.world.version", version)
+                            + fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.world.version", version)
                                     .getString());
         } catch (IOException | RuntimeException ignored) {
             return new WorldDetails(
                     fallbackName,
                     fallbackName,
                     0L,
-                    Component.translatable("mp3musicdiscs.world.local").getString());
+                    fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.world.local").getString());
         }
     }
 
@@ -210,7 +210,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
                 ? worlds
                 : worlds.stream()
                         .filter(world -> world.name.toLowerCase(Locale.ROOT).contains(query))
-                        .toList();
+                        .collect(java.util.stream.Collectors.toList());
     }
 
     private int rowsAreaTop() {
@@ -274,7 +274,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
     @Override
     public boolean mouseClicked(MouseButtonEvent click, boolean focused) {
         if (super.mouseClicked(click, focused)) return true;
-        if (click.button() != com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT)
+        if (click.button() != org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT)
             return false;
         if (hasScrollBar()
                 && click.x() >= scrollBarX() - 2
@@ -373,7 +373,7 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
         if (shown.isEmpty())
             context.drawCenteredString(
                     font,
-                    Component.translatable("mp3musicdiscs.no_worlds"),
+                    fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs.no_worlds"),
                     width / 2,
                     rowsTop() + 12,
                     0xAAAAAA);
@@ -411,10 +411,16 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
         minecraft.setScreen(parent);
     }
 
+    @com.github.bsideup.jabel.Desugar
+
     private record WorldIcon(ResourceLocation id, int width, int height) {}
+
+    @com.github.bsideup.jabel.Desugar
 
     private record WorldDetails(
             String name, String lastPlayed, long lastPlayedAt, String description) {}
+
+    @com.github.bsideup.jabel.Desugar
 
     private record LocalWorld(
             String id,

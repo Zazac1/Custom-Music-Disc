@@ -1,15 +1,15 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.util.InputMappings;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
+import net.minecraft.client.gui.screen.Screen;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.util.List;
 import java.util.Locale;
@@ -19,7 +19,7 @@ import java.util.TreeSet;
 final class LootConfigurationScreen extends MusicScreen {
     private static final int TOP = 78, ROW = 22;
     private static final List<String> VANILLA_SOURCES =
-            List.of(
+            fr.zazac1.mp3musicdiscs.Java8.list(
                     "minecraft:chests/abandoned_mineshaft",
                     "minecraft:chests/ancient_city",
                     "minecraft:chests/ancient_city_ice_box",
@@ -93,7 +93,7 @@ final class LootConfigurationScreen extends MusicScreen {
     private final Screen parent;
     private final DiscDefinition target, draft;
     private final String initial;
-    private List<String> catalog = List.of();
+    private List<String> catalog = fr.zazac1.mp3musicdiscs.Java8.list();
     private String query = "", selectedId;
     private int sourceScroll, selectedScroll, drag = -1;
     private Button edit, remove;
@@ -132,11 +132,11 @@ final class LootConfigurationScreen extends MusicScreen {
     }
 
     private List<String> sources() {
-        return catalog.stream().filter(this::matches).toList();
+        return catalog.stream().filter(this::matches).collect(java.util.stream.Collectors.toList());
     }
 
     private List<DiscDefinition.LootPlacement> placements() {
-        return draft.loot.stream().filter(p -> matches(p.table)).toList();
+        return draft.loot.stream().filter(p -> matches(p.table)).collect(java.util.stream.Collectors.toList());
     }
 
     private int maxScroll(boolean right) {
@@ -159,8 +159,8 @@ final class LootConfigurationScreen extends MusicScreen {
                                 ? ClientMusicNetwork.lootTables()
                                 : VANILLA_SOURCES);
         draft.loot.forEach(p -> ids.add(p.table));
-        catalog = List.copyOf(ids);
-        addRenderableOnly(this::drawTables);
+        catalog = fr.zazac1.mp3musicdiscs.Java8.listCopy(ids);
+        addLegacyRenderable(this::drawTables);
         EditBox search = new EditBox(font, 8, 30, width - 120, 22, text("search"));
         search.setHint(text("search"));
         search.setMaxLength(256);
@@ -190,13 +190,13 @@ final class LootConfigurationScreen extends MusicScreen {
 
     private void addTypedTable() {
         ResourceLocation id = ResourceLocation.tryParse(query.trim());
-        if (id == null || query.isBlank()) {
+        if (id == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(query)) {
             error = text("invalid_table").getString();
             return;
         }
         addTable(id.toString());
         query = "";
-        rebuildWidgets();
+        clearWidgets(); init();
     }
 
     private void addTable(String id) {
@@ -209,7 +209,7 @@ final class LootConfigurationScreen extends MusicScreen {
         error = "";
         TreeSet<String> ids = new TreeSet<>(catalog);
         ids.add(id);
-        catalog = List.copyOf(ids);
+        catalog = fr.zazac1.mp3musicdiscs.Java8.listCopy(ids);
         int index = 0;
         List<DiscDefinition.LootPlacement> entries = placements();
         for (int i = 0; i < entries.size(); i++) if (entries.get(i).table.equals(id)) index = i;
@@ -339,7 +339,7 @@ final class LootConfigurationScreen extends MusicScreen {
     @Override
     public boolean mouseClicked(MouseButtonEvent e, boolean twice) {
         if (super.mouseClicked(e, twice)) return true;
-        if (e.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
+        if (e.button() != org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
         for (int side = 0; side < 2; side++) {
             boolean right = side == 1;
             int x = right ? rightX() : 8, w = panelWidth();

@@ -1,30 +1,24 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.matrix.MatrixStack;
+import com.mojang.blaze3d.vertex.IVertexBuilder;
 import fr.zazac1.mp3musicdiscs.DiscPixels;
 import fr.zazac1.mp3musicdiscs.DiscStacks;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.tileentity.ItemStackTileEntityRenderer;
+import net.minecraft.client.renderer.IRenderTypeBuffer;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.renderer.model.ItemCameraTransforms;
+import net.minecraft.item.ItemStack;
 
 /** The same 256 painted voxels as the modern model, including genuinely empty pixels. */
-public final class PaintedDiscRenderer extends BlockEntityWithoutLevelRenderer {
+public final class PaintedDiscRenderer extends ItemStackTileEntityRenderer {
     private static final ResourceLocation PIXEL = new ResourceLocation("mp3musicdiscs", "textures/item/paint_pixel.png");
-    public PaintedDiscRenderer() { super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels()); }
-    public static void install(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
-        consumer.accept(new net.minecraftforge.client.extensions.common.IClientItemExtensions() {
-            private PaintedDiscRenderer renderer;
-            @Override public BlockEntityWithoutLevelRenderer getCustomRenderer() {if(renderer==null) renderer=new PaintedDiscRenderer();return renderer;}
-        });
-    }
-    @Override public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack poses, MultiBufferSource buffers, int light, int overlay) {
+    public PaintedDiscRenderer() { super(); }
+    @Override public void renderByItem(ItemStack stack, ItemCameraTransforms.TransformType context, MatrixStack poses, IRenderTypeBuffer buffers, int light, int overlay) {
         int[] pixels = DiscStacks.pixels(stack);
-        VertexConsumer out = buffers.getBuffer(RenderType.entityTranslucent(PIXEL));
+        IVertexBuilder out = buffers.getBuffer(RenderType.entityTranslucent(PIXEL));
         var pose = poses.last();
         for (int row=0;row<16;row++) for (int col=0;col<16;col++) {
             int color = pixels[row*16+col];
@@ -38,7 +32,7 @@ public final class PaintedDiscRenderer extends BlockEntityWithoutLevelRenderer {
             if (row==0 || pixels[(row-1)*16+col]>>>24==0) face(out,pose,color,light,overlay,0,1,0,x,y+s,z+s,x+s,y+s,z+s,x+s,y+s,z,x,y+s,z);
         }
     }
-    private static void face(VertexConsumer out, PoseStack.Pose pose, int color, int light, int overlay, float nx,float ny,float nz,float... vertices) {
+    private static void face(IVertexBuilder out, MatrixStack.Entry pose, int color, int light, int overlay, float nx,float ny,float nz,float... vertices) {
         for(int i=0;i<4;i++) out.vertex(pose.pose(),vertices[i*3],vertices[i*3+1],vertices[i*3+2]).color((color>>16)&255,(color>>8)&255,color&255,(color>>>24)&255).uv(i==1||i==2?1/16f:0,i>=2?1/16f:0).overlayCoords(overlay).uv2(light).normal(pose.normal(),nx,ny,nz).endVertex();
     }
 }

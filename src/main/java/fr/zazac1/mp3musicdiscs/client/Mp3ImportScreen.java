@@ -4,8 +4,8 @@ import fr.zazac1.mp3musicdiscs.AudioConversion;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
+import net.minecraft.client.gui.screen.Screen;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -40,7 +40,7 @@ final class Mp3ImportScreen extends MusicFormScreen {
     protected void init() {
         path = new EditBox(font, fieldX(), panelY() + 65, fieldW(), 20, text("file_path"));
         path.setMaxLength(4096);
-        path.setHint(net.minecraft.network.chat.Component.literal("C:/Music/track.mp3"));
+        path.setHint(fr.zazac1.mp3musicdiscs.Texts.literal("C:/Music/track.mp3"));
         path.setValue(value);
         path.setResponder(v -> {
             value = v;
@@ -53,7 +53,7 @@ final class Mp3ImportScreen extends MusicFormScreen {
     }
 
     @Override
-    protected void drawForm(net.minecraft.client.gui.GuiGraphics g, int mx, int my) {
+    protected void drawForm(fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics g, int mx, int my) {
         int x = fieldX(), y = panelY();
         g.drawString(
                 font,
@@ -76,12 +76,12 @@ final class Mp3ImportScreen extends MusicFormScreen {
         String input = value.trim();
         if (input.length() >= 2 && input.startsWith("\"") && input.endsWith("\""))
             input = input.substring(1, input.length() - 1).trim();
-        if (input.isBlank()) {
+        if (fr.zazac1.mp3musicdiscs.Java8.isBlank(input)) {
             error = text("import_no_path").getString();
             return;
         }
         try {
-            Path selected = Path.of(input).toAbsolutePath().normalize();
+            Path selected = java.nio.file.Paths.get(input).toAbsolutePath().normalize();
             if (!Files.isRegularFile(selected)) {
                 error = text("import_not_found").getString();
                 return;
@@ -103,7 +103,7 @@ final class Mp3ImportScreen extends MusicFormScreen {
                 return;
             }
             AudioConversion.importAndConvert(disc, selected);
-            if (disc.source_mp3.isBlank()) {
+            if (fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.source_mp3)) {
                 target.discs().remove(disc);
                 DiscLibrary.save();
                 error = text("import_failed").getString();

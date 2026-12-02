@@ -13,13 +13,15 @@ public final class DiscStorage {
     static final Gson JSON = new GsonBuilder().setPrettyPrinting().create();
     public static final int MAX_BYTES = 32 * 1024 * 1024;
 
+    @com.github.bsideup.jabel.Desugar
+
     public record Loaded(DiscLibraryConfig config, boolean writable) {}
 
     static DiscLibraryConfig parse(String text) {
         if (text.length() > MAX_BYTES)
             throw new IllegalArgumentException("Configuration too large");
         MusicProtocol.checkDepth(text);
-        JsonElement root = JsonParser.parseString(text);
+        JsonElement root = new JsonParser().parse(text);
         if (!root.isJsonArray()) {
             JsonObject object = root.getAsJsonObject();
             if (!object.has("schema_version")
@@ -42,7 +44,7 @@ public final class DiscStorage {
     static DiscLibraryConfig read(Path file) {
         try {
             return Files.isRegularFile(file) && Files.size(file) <= MAX_BYTES
-                    ? parse(Files.readString(file))
+                    ? parse(fr.zazac1.mp3musicdiscs.Java8.readString(file))
                     : null;
         } catch (Exception invalid) {
             return null;
@@ -52,7 +54,7 @@ public final class DiscStorage {
     static boolean future(Path file) {
         try {
             return Files.size(file) <= MAX_BYTES
-                    && JsonParser.parseString(Files.readString(file))
+                    && new JsonParser().parse(fr.zazac1.mp3musicdiscs.Java8.readString(file))
                                     .getAsJsonObject()
                                     .get("schema_version")
                                     .getAsBigDecimal()
@@ -74,7 +76,7 @@ public final class DiscStorage {
     static List<Path> candidates(Path file) {
         List<Path> values = new ArrayList<>();
         for (String suffix :
-                List.of(".last-known-good", ".previous", ".bak", ".tmp", ".pre-worlds.json"))
+                fr.zazac1.mp3musicdiscs.Java8.list(".last-known-good", ".previous", ".bak", ".tmp", ".pre-worlds.json"))
             values.add(sibling(file, suffix));
         // The original migration backup used this filename.
         values.add(file.resolveSibling("mp3musicdiscs.pre-worlds.json"));
@@ -129,14 +131,28 @@ public final class DiscStorage {
     }
 
     public static void move(Path source, Path destination) throws IOException {
-        try {
-            Files.move(
-                    source,
-                    destination,
-                    StandardCopyOption.REPLACE_EXISTING,
-                    StandardCopyOption.ATOMIC_MOVE);
-        } catch (AtomicMoveNotSupportedException ignored) {
-            Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING);
+        // Windows scanners can briefly deny rename even after our own stream is closed.
+        // Retry only access denial, keeping the previous destination intact on failure.
+        for (int attempt = 0; ; attempt++) {
+            try {
+                try {
+                    Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING,
+                            StandardCopyOption.ATOMIC_MOVE);
+                } catch (AtomicMoveNotSupportedException unsupported) {
+                    Files.move(source, destination, StandardCopyOption.REPLACE_EXISTING);
+                }
+                return;
+            } catch (AccessDeniedException denied) {
+                if (attempt == 4) throw denied;
+                try {
+                    Thread.sleep(10L << attempt);
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    var failure = new IOException("Interrupted while retrying configuration rename", denied);
+                    failure.addSuppressed(interrupted);
+                    throw failure;
+                }
+            }
         }
     }
 
@@ -144,7 +160,7 @@ public final class DiscStorage {
         Path temporary = sibling(file, ".tmp");
         Files.createDirectories(file.toAbsolutePath().getParent());
         try {
-            Files.writeString(temporary, text, StandardCharsets.UTF_8);
+            fr.zazac1.mp3musicdiscs.Java8.writeString(temporary, text, StandardCharsets.UTF_8);
             try (var channel = FileChannel.open(temporary, StandardOpenOption.WRITE)) {
                 channel.force(true);
             }
@@ -186,7 +202,7 @@ public final class DiscStorage {
                                             return 0;
                                         }
                                     }))
-                            .toList();
+                            .collect(java.util.stream.Collectors.toList());
             for (int i = 20; i < backups.size(); i++) Files.deleteIfExists(backups.get(i));
         } catch (IOException error) {
             Mp3MusicDiscsMod.LOGGER.warn("Recovery mirror maintenance failed", error);

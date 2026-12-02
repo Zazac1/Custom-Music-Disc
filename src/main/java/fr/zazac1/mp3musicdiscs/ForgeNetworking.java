@@ -1,8 +1,8 @@
 package fr.zazac1.mp3musicdiscs;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.network.*;
-import net.minecraftforge.network.simple.SimpleChannel;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fml.network.*;
+import net.minecraftforge.fml.network.simple.SimpleChannel;
 import java.util.function.Supplier;
 /** Native Forge transport; wire bounds and authority are shared with the modern builds. */
 public final class ForgeNetworking {
@@ -29,9 +29,9 @@ public final class ForgeNetworking {
   if(c.getDirection()!=NetworkDirection.PLAY_TO_SERVER&&c.getDirection()!=NetworkDirection.PLAY_TO_CLIENT) {c.setPacketHandled(true);return;}
   c.enqueueWork(()->{if(c.getDirection()==NetworkDirection.PLAY_TO_SERVER) {if(c.getSender()!=null) MusicServerNetwork.chunk(c.getSender(),p);} else fr.zazac1.mp3musicdiscs.client.ForgeClientPackets.chunk(p);});c.setPacketHandled(true);
  }
- public static boolean serverCanSend(ServerPlayer player,PacketPayload.Type<?> type) {return player!=null&&CHANNEL.isRemotePresent(player.connection.connection);}
- public static void send(ServerPlayer player,PacketPayload payload) {CHANNEL.send(PacketDistributor.PLAYER.with(()->player),payload);}
+ public static boolean serverCanSend(ServerPlayerEntity player,PacketPayload.Type<?> type) {return player!=null&&CHANNEL.isRemotePresent(player.connection.connection);}
+ public static void send(ServerPlayerEntity player,PacketPayload payload) {CHANNEL.send(PacketDistributor.PLAYER.with(()->player),payload);}
  public static boolean clientCanSend(PacketPayload.Type<?> type) {return fr.zazac1.mp3musicdiscs.client.ForgeClientPackets.canSend(type);}
- public static boolean channelPresent(net.minecraft.network.Connection connection) {return CHANNEL.isRemotePresent(connection);}
+ public static boolean channelPresent(net.minecraft.network.NetworkManager connection) {return CHANNEL.isRemotePresent(connection);}
  public static void send(PacketPayload payload) {CHANNEL.sendToServer(payload);}
 }

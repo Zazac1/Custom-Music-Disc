@@ -1,9 +1,9 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.ResourceLocation;
 
 abstract class MusicScreen extends StyledScreen {
     protected String error = "";
@@ -12,8 +12,8 @@ abstract class MusicScreen extends StyledScreen {
         super(text(key));
     }
 
-    static net.minecraft.network.chat.MutableComponent text(String key, Object... args) {
-        return Component.translatable("mp3musicdiscs." + key, args);
+    static net.minecraft.util.text.IFormattableTextComponent text(String key, Object... args) {
+        return fr.zazac1.mp3musicdiscs.Texts.translatable("mp3musicdiscs." + key, args);
     }
 
     protected Button button(String key, int x, int y, int w, Runnable action) {
@@ -28,7 +28,7 @@ abstract class MusicScreen extends StyledScreen {
 
     protected void heading(GuiGraphics g) {
         g.drawCenteredString(font, title, width / 2, 10, MusicScreenStyle.INK);
-        if (!error.isBlank())
+        if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(error))
             g.drawCenteredString(
                     font, fit(error, width - 24), width / 2, errorY(), MusicScreenStyle.DANGER);
     }
@@ -39,7 +39,7 @@ abstract class MusicScreen extends StyledScreen {
 
     protected String fit(String value, int pixels) {
         if (pixels <= 0) return "";
-        String ellipsis = Character.toString(0x2026);
+        String ellipsis = Character.toString((char)0x2026);
         return font.width(value) <= pixels
                 ? value
                 : font.plainSubstrByWidth(value, Math.max(0, pixels - font.width(ellipsis)))
@@ -51,7 +51,7 @@ abstract class MusicScreen extends StyledScreen {
     }
 
     protected void tooltip(GuiGraphics g, String value, int mx, int my) {
-        drawWrappedTooltip(g, java.util.List.of(Component.literal(value)), mx, my);
+        drawWrappedTooltip(g, fr.zazac1.mp3musicdiscs.Java8.list(fr.zazac1.mp3musicdiscs.Texts.literal(value)), mx, my);
     }
 
     protected boolean inside(double mx, double my, int x, int y, int w, int h) {

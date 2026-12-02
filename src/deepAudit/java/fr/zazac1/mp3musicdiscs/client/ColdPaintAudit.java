@@ -3,12 +3,11 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.*;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.util.ScreenShotHelper;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import net.minecraft.client.gui.screen.MainMenuScreen;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.item.ItemStack;
 
 import java.nio.file.*;
 
@@ -28,10 +27,10 @@ public final class ColdPaintAudit  {
         try {
             if (++ticks > 3000) throw new AssertionError("Cold painter watchdog");
             if (stage == 0) {
-                if (!(client.screen instanceof TitleScreen)
+                if (!(client.screen instanceof MainMenuScreen)
                         || client.getOverlay() != null
                         || ++stable < 40) return;
-                client.options.guiScale().set(2);
+                client.options.guiScale=2;
                 client.resizeDisplay();
                 QaEvidence.record(
                         "fresh-title-without-world",
@@ -41,10 +40,20 @@ public final class ColdPaintAudit  {
                 var defaults = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
                 QaEvidence.record(
                         "custom-item-defaults-before-painter",
-                        defaults.getItem() instanceof net.minecraft.world.item.RecordItem,
-                        "1.20.1 record defaults are available from bootstrap",
-                        ((net.minecraft.world.item.RecordItem)defaults.getItem()).getSound());
+                        defaults.getItem() instanceof net.minecraft.item.MusicDiscItem,
+                        "1.19.2 record defaults are available from bootstrap",
+                        ((net.minecraft.item.MusicDiscItem)defaults.getItem()).getSound());
                 var home = MusicDiscsScreen.fromModMenu(client.screen);
+                client.setScreen(home);
+                var fixture=new DiscDefinition();fixture.id="qa-double-click";fixture.name="Double-click fixture";
+                DiscLibrary.config().global_library.add(fixture);
+                var library=new DiscLibraryScreen(home);
+                client.setScreen(library);
+                ((net.minecraft.client.gui.screen.Screen)library).mouseClicked(100,79,0);
+                ((net.minecraft.client.gui.screen.Screen)library).mouseClicked(100,79,0);
+                QaEvidence.record("legacy-native-double-click-opens-editor",client.screen instanceof DiscEditorScreen,
+                        "Two native 1.19.2 clicks open the selected library disc",client.screen.getClass().getSimpleName());
+                DiscLibrary.config().global_library.remove(fixture);
                 client.setScreen(home);
                 var disc = new DiscDefinition();
                 target = disc.appearance;
@@ -88,8 +97,8 @@ public final class ColdPaintAudit  {
                         model != null && model[0] == 0xFFFF00FF,
                         "Painting updates the displayed model data",
                         model);
-                painter.keyPressed(com.mojang.blaze3d.platform.InputConstants.KEY_Z,0,2);
-                painter.keyPressed(com.mojang.blaze3d.platform.InputConstants.KEY_Y,0,2);
+                painter.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_Z,0,2);
+                painter.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_Y,0,2);
                 QaEvidence.record(
                         "cold-paint-undo-redo",
                         canvas.colour(0, 0) == 0xFFFF00FF,
@@ -122,10 +131,10 @@ public final class ColdPaintAudit  {
             if (stage == 2 && ++stable > 20) {
                 Path directory = client.gameDirectory.toPath().resolve("screenshots");
                 Files.createDirectories(directory);
-                Screenshot.grab(
+                ScreenShotHelper.grab(
                         client.gameDirectory,
                         "cold-painter.png",
-                        client.getMainRenderTarget(),
+                        client.getWindow().getWidth(),client.getWindow().getHeight(),client.getMainRenderTarget(),
                         message -> {
                             try {
                                 Files.copy(
@@ -171,13 +180,13 @@ public final class ColdPaintAudit  {
                     "Painter initializes and renders at cold boot",
                     failure.toString());
             failure.printStackTrace();
-            client.setScreen(new TitleScreen());
+            client.setScreen(new MainMenuScreen());
             client.stop();
             stage = 4;
         }
     }
 
-    private static void press(net.minecraft.client.gui.screens.Screen screen, String key) {
+    private static void press(net.minecraft.client.gui.screen.Screen screen, String key) {
         var button =
                 screen.children().stream()
                         .filter(Button.class::isInstance)
@@ -187,7 +196,7 @@ public final class ColdPaintAudit  {
                                         .getString()
                                         .equals(MusicScreen.text(key).getString()))
                         .findFirst()
-                        .orElseThrow();
+                        .orElseThrow(java.util.NoSuchElementException::new);
         button.onPress();
     }
 }

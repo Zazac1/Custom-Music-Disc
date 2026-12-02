@@ -82,7 +82,7 @@ class DiscShareTest {
     void rejectsMissingManifestAndUnknownFiles() throws Exception {
         assertThrows(
                 java.io.IOException.class,
-                () -> DiscShare.read(archive("audio/" + "a".repeat(64) + ".mp3", "invalid")));
+                () -> DiscShare.read(archive("audio/" + fr.zazac1.mp3musicdiscs.Java8.repeat("a",64) + ".mp3", "invalid")));
         assertThrows(
                 java.io.IOException.class, () -> DiscShare.read(archive("unrelated.txt", "data")));
     }
@@ -125,10 +125,10 @@ class DiscShareTest {
     @Test
     void exportFailurePreservesExistingDestination() throws Exception {
         Path file = folder.resolve("existing.zip");
-        Files.writeString(file, "old bytes");
+        fr.zazac1.mp3musicdiscs.Java8.writeString(file, "old bytes");
         var source = config();
         source.global_library.get(0).source_mp3 = folder.resolve("missing.mp3").toString();
         assertThrows(java.io.IOException.class, () -> DiscShare.exportTo(source, file));
-        assertEquals("old bytes", Files.readString(file));
+        assertEquals("old bytes", fr.zazac1.mp3musicdiscs.Java8.readString(file));
     }
 }

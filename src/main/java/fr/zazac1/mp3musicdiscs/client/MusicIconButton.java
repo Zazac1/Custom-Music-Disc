@@ -1,11 +1,11 @@
 package fr.zazac1.mp3musicdiscs.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
-import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.util.ResourceLocation;
 
 /** Native button chrome and input, with one shared, pixel-aligned content layout. */
 final class MusicIconButton extends Button {
@@ -17,16 +17,18 @@ final class MusicIconButton extends Button {
             int y,
             int w,
             int h,
-            Component label,
+            ITextComponent label,
             ResourceLocation icon,
             boolean iconOnly,
             Runnable action) {
-        super(x, y, w, h, label, b -> action.run(), DEFAULT_NARRATION);
+        super(x, y, w, h, label, b -> action.run());
         this.icon = icon;
         this.iconOnly = iconOnly;
         setTooltip(Tooltip.create(label));
-        setTooltipDelay(350);
+
     }
+
+    @com.github.bsideup.jabel.Desugar
 
     record Content(int iconX, int iconY, int iconSize, int textX, int textY, String label) {}
 
@@ -44,7 +46,7 @@ final class MusicIconButton extends Button {
         int available = Math.max(0, getWidth() - size - 4 - 8);
         String label = getMessage().getString();
         if (font.width(label) > available) {
-            String ellipsis = Character.toString(0x2026);
+            String ellipsis = Character.toString((char)0x2026);
             label =
                     font.plainSubstrByWidth(label, Math.max(0, available - font.width(ellipsis)))
                             + ellipsis;
@@ -60,10 +62,11 @@ final class MusicIconButton extends Button {
     }
 
     @Override
-    protected void renderWidget(GuiGraphics g, int mx, int my, float delta) {
-        Component label = getMessage();
-        setMessage(Component.empty());
-        super.renderWidget(g, mx, my, delta);
+    public void renderButton(com.mojang.blaze3d.matrix.MatrixStack pose, int mx, int my, float delta) {
+        GuiGraphics g = new GuiGraphics(pose);
+        ITextComponent label = getMessage();
+        setMessage(fr.zazac1.mp3musicdiscs.Texts.empty());
+        super.renderButton(pose, mx, my, delta);
         setMessage(label);
         g.pose().translate(0, 0, 1);
         Content c = content();

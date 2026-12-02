@@ -1,0 +1,12 @@
+{
+  "verified_at_utc": "2026-12-02T21:58:29.483017+00:00",
+  "project_id": "nGLLzNcJ",
+  "modrinth_id": "wC5NJgOb",
+  "modrinth_url": "https://modrinth.com/mod/custom-recipes-mod/version/wC5NJgOb",
+  "version": "1.5.5-1.16.5-(Forge)",
+  "filename": "customrecipe-1.5.5+1.16.5.jar",
+  "sha256": "610c672894a262f317e9fc0a5703e08f82dd917a8cb7a407ec3f54bb8653d139",
+  "sha512": "d6a12d20cc271ca43d3b6b602e524445f8525f203e455785140a47c0095e99ea5844fc59827b29c500afdce6fa327d3857876f6f8b46684e4d6ee682aea1c4ef",
+  "download_verified": true,
+  "status": "official release verified"
+}

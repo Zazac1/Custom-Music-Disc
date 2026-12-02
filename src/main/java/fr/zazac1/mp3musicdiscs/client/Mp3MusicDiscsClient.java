@@ -5,7 +5,7 @@ import fr.zazac1.mp3musicdiscs.DiscStacks;
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.util.ActionResultType;
 
 public final class Mp3MusicDiscsClient  {
     static void refreshInventoryAppearance(DiscDefinition disc) {
@@ -17,7 +17,7 @@ public final class Mp3MusicDiscsClient  {
                 var current = fr.zazac1.mp3musicdiscs.DiscLibrary.find(disc.id);
                 if (current == null) return;
                 for (var player : server.getPlayerList().getPlayers()) {
-                    for (var stack : player.getInventory().items)
+                    for (var stack : player.inventory.items)
                         if (DiscStacks.id(stack).equals(disc.id))
                             DiscStacks.applyAppearance(stack, current);
                     if (DiscStacks.id(player.getOffhandItem()).equals(disc.id))
@@ -27,15 +27,15 @@ public final class Mp3MusicDiscsClient  {
         if (client.player == null) return;
         if (DiscStacks.id(client.player.getOffhandItem()).equals(disc.id))
             DiscStacks.applyAppearance(client.player.getOffhandItem(), disc);
-        for (net.minecraft.world.item.ItemStack stack :
-                client.player.getInventory().items) {
+        for (net.minecraft.item.ItemStack stack :
+                client.player.inventory.items) {
             if (DiscStacks.id(stack).equals(disc.id)) DiscStacks.applyAppearance(stack, disc);
         }
     }
 
     public static void initialize(net.minecraftforge.eventbus.api.IEventBus bus) {
         ClientMusicNetwork.initialize();
-        net.minecraftforge.common.MinecraftForge.registerConfigScreen((client,parent)->MusicDiscsScreen.fromModMenu(parent));
+        net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.ExtensionPoint.CONFIGGUIFACTORY, () -> (client,parent) -> MusicDiscsScreen.fromModMenu(parent));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event)-> {
             var client=Minecraft.getInstance();
             if(!texturesReady && client.screen!=null && client.getOverlay()==null) {
@@ -43,9 +43,9 @@ public final class Mp3MusicDiscsClient  {
             }
         });
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickItem event)-> {
-            if(event.getLevel().isClientSide() && event.getEntity().getItemInHand(event.getHand()).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) {
-                Minecraft.getInstance().setScreen(new DiscSelectionScreen(null,event.getEntity(),event.getHand()));
-                event.setCanceled(true); event.setCancellationResult(InteractionResult.SUCCESS);
+            if(event.getWorld().isClientSide() && event.getPlayer().getItemInHand(event.getHand()).getItem()==Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get()) {
+                Minecraft.getInstance().setScreen(new DiscSelectionScreen(null,event.getPlayer(),event.getHand()));
+                event.setCanceled(true); event.setCancellationResult(ActionResultType.SUCCESS);
             }
         });
     }

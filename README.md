@@ -6,9 +6,9 @@
 
 Custom Music Disc brings your music collection into Minecraft with an in-game disc library, a pixel-art texture editor and configurable loot placements. Keep a reusable Global Library and independent collections for each of your worlds.
 
-[Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.20.1)
+[Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.16.5)
 
-> Port of the 1.1.2 main release to Forge 1.20.1. See [the port validation report](validation/PORTING.md) for this branch. Older release reports refer to their original 26.3 builds.
+> Port of the 1.1.2 main release to Forge 1.16.5. See [the port validation report](validation/PORTING.md) for this branch. Older release reports refer to their original 26.3 builds.
 
 ## ✨ Features
 
@@ -64,7 +64,7 @@ Choose from the loot tables loaded by Minecraft and active datapacks, search for
 
 ## 🎮 Getting started
 
-1. Install the matching **Forge 1.20.1** build with **Forge 47.4.10 or later**.
+1. Install the matching **Forge 1.16.5** build with **Forge 36.2.42 or later**.
 2. Open the **CMD** button on the title screen or the single-player pause menu, or open the configuration from the Forge Mods screen.
 3. Choose the Global Library or the world you want to edit.
 4. Import an MP3 using its full local file path.
@@ -75,7 +75,7 @@ You can also open the editor with `/custommusicdisc`. Dedicated-server access re
 
 ## 📦 Compatibility
 
-This development line targets **Forge / Minecraft 1.20.1** and requires **Java 17**. Choose a download matching your Minecraft version.
+This development line targets **Forge / Minecraft 1.16.5** and requires **Java 8**. Choose a download matching your Minecraft version.
 
 Install **Custom Music Disc 1.1.1 or later on both the server and every client** for multiplayer. Operators open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
@@ -92,16 +92,16 @@ MP3 files are limited to **64 MiB each**; portable archives to **256 MiB**. Exis
 ## 🔗 Links
 
 - [Downloads and versions](https://modrinth.com/project/Lpon90Qx/versions)
-- [Source code — Forge 1.20.1](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.20.1)
+- [Source code — Forge 1.16.5](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.16.5)
 - [Issue tracker](https://github.com/Zazac1/Custom-Music-Disc/issues)
-- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/forge/1.20.1/docs/GUIDE.md)
+- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/forge/1.16.5/docs/GUIDE.md)
 
 **By Zazac1** · [MIT License](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/LICENSE)
 
 ## Development
 
 ```powershell
-git clone --branch forge/1.20.1 https://github.com/Zazac1/Custom-Music-Disc.git
+git clone --branch forge/1.16.5 https://github.com/Zazac1/Custom-Music-Disc.git
 cd Custom-Music-Disc
 ./gradlew.bat build
 ```

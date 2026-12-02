@@ -1,20 +1,20 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.network.chat.Component;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.util.text.ITextComponent;
 
 /** Inert-parent modal adapted from Custom Loot Tables' SaveChangesScreen. */
 final class MusicConfirmationScreen extends ModalConfirmationScreen {
-    private final Component message;
+    private final ITextComponent message;
     private final Runnable accept, discard;
     private final boolean unsaved;
 
     MusicConfirmationScreen(
             Screen parent,
-            Component title,
-            Component message,
+            ITextComponent title,
+            ITextComponent message,
             Runnable accept,
             Runnable discard,
             boolean unsaved) {
@@ -97,6 +97,6 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
-        returnScreen.renderBackground(g);
+        returnScreen.renderBackground(g.pose());
     }
 }

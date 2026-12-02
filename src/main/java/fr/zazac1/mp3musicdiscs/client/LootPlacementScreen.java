@@ -2,9 +2,9 @@ package fr.zazac1.mp3musicdiscs.client;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
+import net.minecraft.client.gui.screen.Screen;
 
 /** Numeric fields and draft application adapted from LootEntryEditorScreen. */
 final class LootPlacementScreen extends MusicFormScreen {
@@ -49,7 +49,7 @@ final class LootPlacementScreen extends MusicFormScreen {
     }
 
     @Override
-    protected void drawForm(net.minecraft.client.gui.GuiGraphics g, int mx, int my) {
+    protected void drawForm(fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics g, int mx, int my) {
         int x = fieldX(), y = panelY() + 26, w = fieldW(), nw = (w - 16) / 3;
         g.drawString(font, fit(original.table, w), x, y + 5, MusicScreenStyle.ACCENT, false);
         g.drawString(font, text("weight"), x, y + 56, MusicScreenStyle.MUTED, true);

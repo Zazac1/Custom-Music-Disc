@@ -3,8 +3,8 @@ package fr.zazac1.mp3musicdiscs.client;
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
+import net.minecraft.client.gui.screen.Screen;
 
 final class DiscEditorScreen extends MusicScreen {
     private final Screen parent;
@@ -38,7 +38,7 @@ final class DiscEditorScreen extends MusicScreen {
         int leftW = Math.max(112, Math.min(280, (width - 36) * 2 / 5));
         int right = x + leftW + 12, rightW = width - right - 12;
         int lootY = bottom - 28, paintY = allowLoot ? lootY - 26 : lootY;
-        addRenderableOnly((g, mx, my, d) -> {
+        addLegacyRenderable((g, mx, my, d) -> {
             heading(g);
             MusicScreenStyle.panel(g, x, top, x + leftW, bottom);
             MusicScreenStyle.panel(g, right, top, right + rightW, bottom);
@@ -63,7 +63,7 @@ final class DiscEditorScreen extends MusicScreen {
             if (inside(mx, my, x + 6, top + 150, leftW - 12, 10)
                     && font.width(text("loot_sources_count", draft.loot.size())) > leftW - 12)
                 tooltip(g, text("loot_sources_count", draft.loot.size()).getString(), mx, my);
-            if (inside(mx, my, x + 4, top + 112, leftW - 8, 36) && !original.audio_error.isBlank())
+            if (inside(mx, my, x + 4, top + 112, leftW - 8, 36) && !fr.zazac1.mp3musicdiscs.Java8.isBlank(original.audio_error))
                 tooltip(g, original.audio_error, mx, my);
             g.drawString(font, text("preview"), right + 6, top + 8, MusicScreenStyle.ACCENT, false);
             int previewTop = top + 26, previewBottom = paintY - 10;

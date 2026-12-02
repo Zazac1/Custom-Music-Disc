@@ -16,6 +16,8 @@ import java.util.zip.*;
 public final class DiscShare {
     public static final int MAX_BUNDLE = 256 * 1024 * 1024;
 
+    @com.github.bsideup.jabel.Desugar
+
     public record Prepared(DiscLibraryConfig config, Map<String, byte[]> audio) {
         public int count() {
             return discs(config).size();
@@ -97,8 +99,8 @@ public final class DiscShare {
         Map<Path, AudioConversion.AudioInfo> inspected = new HashMap<>();
         long bytes = 0;
         for (var disc : discs(copy)) {
-            if (!disc.source_mp3.isBlank()) {
-                Path file = Path.of(disc.source_mp3);
+            if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.source_mp3)) {
+                Path file = java.nio.file.Paths.get(disc.source_mp3);
                 if (!Files.isRegularFile(file))
                     throw new IOException("Missing audio: " + disc.name);
                 var info = inspected.get(file);
@@ -164,7 +166,7 @@ public final class DiscShare {
                         name.equals("config.json")
                                 ? DiscStorage.MAX_BYTES
                                 : MusicProtocol.MAX_AUDIO;
-                byte[] bytes = zip.readNBytes(limit + 1);
+                byte[] bytes = fr.zazac1.mp3musicdiscs.Java8.readNBytes(zip,limit + 1);
                 total += bytes.length;
                 if (bytes.length > limit || total > MAX_BUNDLE)
                     throw new IOException("Expanded archive too large");
@@ -217,7 +219,7 @@ public final class DiscShare {
                 audio.put(hash, entry.getValue());
             }
             for (var disc : discs(config))
-                if (!disc.source_mp3.isBlank()
+                if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.source_mp3)
                         && (!disc.source_mp3.equals("audio/" + disc.audio_hash + ".mp3")
                                 || !audio.containsKey(disc.audio_hash)))
                     throw new IOException("Missing bundled audio");
@@ -228,7 +230,7 @@ public final class DiscShare {
                     disc.duration_seconds = info.seconds();
                 }
             }
-            return new Prepared(config, Map.copyOf(audio));
+            return new Prepared(config, fr.zazac1.mp3musicdiscs.Java8.mapCopy(audio));
         } catch (RuntimeException invalid) {
             throw new IOException("Invalid share configuration", invalid);
         }
@@ -244,7 +246,7 @@ public final class DiscShare {
             for (var disc : library) {
                 if (!MusicProtocol.id(disc.id)
                         || !ids.add(disc.id)
-                        || disc.name.isBlank()
+                        || fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.name)
                         || disc.name.length() > 128
                         || disc.description.length() > 4096
                         || disc.loot.size() > 128) throw new IOException("Invalid disc metadata");
@@ -253,7 +255,7 @@ public final class DiscShare {
                 for (var loot : disc.loot)
                     if (loot == null
                             || loot.table == null
-                            || net.minecraft.resources.ResourceLocation.tryParse(loot.table) == null
+                            || net.minecraft.util.ResourceLocation.tryParse(loot.table) == null
                             || loot.weight < 1
                             || loot.weight > 10000
                             || loot.min_count < 1

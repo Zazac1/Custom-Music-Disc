@@ -45,6 +45,8 @@ dependencies {
     implementation files('libs/jlayer-1.0.1.jar')
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    compileOnly 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
+    annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
     testImplementation platform('org.junit:junit-bom:5.10.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
 }
@@ -60,7 +62,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 17; options.compilerArgs += ['-Xmaxerrs','400']
+    sourceCompatibility = '17'; options.release = 8; options.compilerArgs += ['-Xplugin:jabel','-Xmaxerrs','400']
     options.encoding = 'UTF-8'
 }
 
@@ -111,3 +113,11 @@ jar.finalizedBy('reobfJar')
 
 
 sourceSets { deepAudit { compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath } }
+
+configurations { deepAuditAnnotationProcessor.extendsFrom annotationProcessor; testAnnotationProcessor.extendsFrom annotationProcessor }
+
+// Compilation uses JDK 17/Jabel; the shipped bytecode and Minecraft run on Java 8.
+tasks.named('test') { javaLauncher=javaToolchains.launcherFor { languageVersion=JavaLanguageVersion.of(8) } }
+tasks.withType(JavaExec).configureEach {
+ if(name in ['runClient','runServer'])javaLauncher=javaToolchains.launcherFor { languageVersion=JavaLanguageVersion.of(8) }
+}

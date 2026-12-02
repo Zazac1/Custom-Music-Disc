@@ -1,15 +1,15 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import com.mojang.blaze3d.platform.NativeImage;
+import net.minecraft.client.renderer.texture.NativeImage;
 
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
 import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Items;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.item.Items;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -109,6 +109,8 @@ final class DiscTargetBadge {
         MISSING_WORLD_ICONS.add(targetId);
         return null;
     }
+
+    @com.github.bsideup.jabel.Desugar
 
     private record WorldIcon(ResourceLocation id, int width, int height) {}
 

@@ -35,7 +35,7 @@ def bundle(document):
 
 def props():return dict(line.split('=',1) for line in (ROOT/'gradle.properties').read_text().splitlines() if '=' in line and not line.startswith('#'))
 
-def prepare(companions=False,build=True):
+def prepare(companions=False,build=True,recipe_jar=None):
  os.environ['JAVA_HOME']=JAVA_HOME
  if build:subprocess.run([str(ROOT/'gradlew.bat'),'build','compileDeepAuditJava','--no-daemon','--console=plain'],cwd=ROOT,check=True)
  project=ROOT/'build'/('deep-server-companions-project' if companions else 'deep-server-project');project.mkdir(parents=True,exist_ok=True)
@@ -43,12 +43,17 @@ def prepare(companions=False,build=True):
  java=project/'src/main/java/fr/zazac1/qa/Bootstrap.java';java.parent.mkdir(parents=True,exist_ok=True)
  java.write_text('package fr.zazac1.qa; @net.minecraftforge.fml.common.Mod("cmd_qa_bootstrap") public final class Bootstrap {}',encoding='utf-8')
  meta=project/'src/main/resources/META-INF/mods.toml';meta.parent.mkdir(parents=True,exist_ok=True)
- meta.write_text('modLoader="javafml"\nloaderVersion="[47,)"\nlicense="MIT"\n[[mods]]\nmodId="cmd_qa_bootstrap"\nversion="1.0.0"\ndisplayName="Isolated audit launcher"\n',encoding='utf-8')
- (project/'src/main/resources/pack.mcmeta').write_text(json.dumps({'pack':{'pack_format':15,'description':'Isolated audit launcher resources'}}),encoding='utf-8')
+ meta.write_text('modLoader="javafml"\nloaderVersion="[36,)"\nlicense="MIT"\n[[mods]]\nmodId="cmd_qa_bootstrap"\nversion="1.0.0"\ndisplayName="Isolated audit launcher"\n',encoding='utf-8')
+ (project/'src/main/resources/pack.mcmeta').write_text(json.dumps({'pack':{'pack_format':6,'description':'Isolated audit launcher resources'}}),encoding='utf-8')
  release=ROOT/'build/libs'/('custommusicdisc-'+props()['mod_version']+'.jar')
+ import tomllib
+ with zipfile.ZipFile(release) as archive:
+  meta=tomllib.loads(archive.read('META-INF/mods.toml').decode())
+  assert next(d for d in meta['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='['+props()['minecraft_version']+']'
+
  args=[str(ROOT/'gradlew.bat'),'-p',str(project),'exportQaLaunch','-PqaLaunchFile=qa-launch-'+('companions' if companions else 'candidate')+'.json','-PqaDigest='+stage('custommusicdisc',release),'--no-daemon','--console=plain']
  if companions:
-  args+=['-PqaCompanions','-PqaLootDigest='+stage('customloottables',ROOT.parent.parent/'CustomLootTables/Forge_1.20.1/build/libs/customloottables-1.2.6+1.20.1.jar'),'-PqaRecipeDigest='+stage('customrecipe',ROOT.parent.parent/'CustomRecipies/Forge_1.20.1/build/libs/customrecipe-1.5.3+1.20.1.jar')]
+  args+=['-PqaCompanions','-PqaLootDigest='+stage('customloottables',ROOT.parent.parent/'CustomLootTables/Forge_1.16.5/build/libs/customloottables-1.2.6+1.16.5.jar'),'-PqaRecipeDigest='+stage('customrecipe',Path(recipe_jar).resolve() if recipe_jar else ROOT.parent.parent/'CustomRecipies/Forge_1.16.5/build/libs/customrecipe-1.5.4+1.16.5.jar')]
  subprocess.run(args,cwd=ROOT,check=True)
  launch=project/('qa-launch-'+('companions' if companions else 'candidate')+'.json')
  document=bundle(json.loads(launch.read_text(encoding='utf-8')))
@@ -56,4 +61,4 @@ def prepare(companions=False,build=True):
  shutil.copy2(launch,project/('qa-launch-paint-'+('companions' if companions else 'patched')+'.json'))
  print(json.dumps({'ready':str(launch),'release':document['artifact'],'runtime':document['runtime_artifact']}),flush=True)
 if __name__=='__main__':
- parser=argparse.ArgumentParser();parser.add_argument('--companions',action='store_true');parser.add_argument('--skip-build',action='store_true');args=parser.parse_args();prepare(args.companions,not args.skip_build)
+ parser=argparse.ArgumentParser();parser.add_argument('--companions',action='store_true');parser.add_argument('--skip-build',action='store_true');parser.add_argument('--recipe-jar',help='Explicit isolated companion candidate; never treated as an official release');args=parser.parse_args();prepare(args.companions,not args.skip_build,args.recipe_jar)

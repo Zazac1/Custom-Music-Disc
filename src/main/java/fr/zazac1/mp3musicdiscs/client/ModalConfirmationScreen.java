@@ -1,16 +1,16 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.util.InputMappings;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.gui.screens.Screen;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import net.minecraft.client.gui.widget.Widget;
+import net.minecraft.client.gui.IGuiEventListener;
+import net.minecraft.client.gui.screen.Screen;
 import fr.zazac1.mp3musicdiscs.client.input.CharacterEvent;
 import fr.zazac1.mp3musicdiscs.client.input.KeyEvent;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
-import net.minecraft.network.chat.Component;
+import net.minecraft.util.text.ITextComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -23,7 +23,7 @@ abstract class ModalConfirmationScreen extends LegacyInputScreen {
     private static final int INERT_MOUSE = -10_000;
     protected final Screen returnScreen;
 
-    protected ModalConfirmationScreen(Component title, Screen returnScreen) {
+    protected ModalConfirmationScreen(ITextComponent title, Screen returnScreen) {
         super(title);
         this.returnScreen = returnScreen;
     }
@@ -35,18 +35,18 @@ abstract class ModalConfirmationScreen extends LegacyInputScreen {
         renderInert(
                 returnScreen.children(),
                 (mouseX, mouseY) ->
-                        returnScreen.render(context, mouseX, mouseY, delta));
+                        returnScreen.render(context.pose(), mouseX, mouseY, delta));
     }
 
-    static void renderInert(Iterable<? extends GuiEventListener> elements, InertRenderer renderer) {
+    static void renderInert(Iterable<? extends IGuiEventListener> elements, InertRenderer renderer) {
         withWidgetsDisabled(elements, () -> renderer.render(INERT_MOUSE, INERT_MOUSE));
     }
 
     static void withWidgetsDisabled(
-            Iterable<? extends GuiEventListener> elements, Runnable action) {
+            Iterable<? extends IGuiEventListener> elements, Runnable action) {
         List<WidgetState> states = new ArrayList<>();
-        for (GuiEventListener element : elements) {
-            if (element instanceof AbstractWidget widget) {
+        for (IGuiEventListener element : elements) {
+            if (element instanceof Widget widget) {
                 states.add(new WidgetState(widget, widget.active));
                 widget.active = false;
             }
@@ -63,7 +63,7 @@ abstract class ModalConfirmationScreen extends LegacyInputScreen {
     }
 
     static boolean isCancelKey(int keyCode) {
-        return keyCode == InputConstants.KEY_ESCAPE;
+        return keyCode == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE;
     }
 
     @Override
@@ -125,7 +125,9 @@ abstract class ModalConfirmationScreen extends LegacyInputScreen {
         return true;
     }
 
-    private record WidgetState(AbstractWidget widget, boolean active) {}
+    @com.github.bsideup.jabel.Desugar
+
+    private record WidgetState(Widget widget, boolean active) {}
 
     @FunctionalInterface
     interface InertRenderer {

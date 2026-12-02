@@ -1,0 +1,81 @@
+{
+  "verified_at_utc": "2026-12-02T22:16:57.803356+00:00",
+  "status": "PASS",
+  "checks": 48,
+  "pre_join_painter_checks": 2,
+  "native_graphical_clients": 2,
+  "release_sha256": "8e8482d174d4dc8a741dda1b3e7a39cff493ccb295bdf1474753f69d2643b7a7",
+  "custom_recipe": {
+    "verified_at_utc": "2026-12-02T21:58:29.483017+00:00",
+    "project_id": "nGLLzNcJ",
+    "modrinth_id": "wC5NJgOb",
+    "modrinth_url": "https://modrinth.com/mod/custom-recipes-mod/version/wC5NJgOb",
+    "version": "1.5.5-1.16.5-(Forge)",
+    "filename": "customrecipe-1.5.5+1.16.5.jar",
+    "sha256": "610c672894a262f317e9fc0a5703e08f82dd917a8cb7a407ec3f54bb8653d139",
+    "sha512": "d6a12d20cc271ca43d3b6b602e524445f8525f203e455785140a47c0095e99ea5844fc59827b29c500afdce6fa327d3857876f6f8b46684e4d6ee682aea1c4ef",
+    "download_verified": true,
+    "status": "official release verified"
+  },
+  "custom_loot_tables": {
+    "version": "1.2.6+1.16.5",
+    "modrinth_id": "oQbt0mNt",
+    "sha256": "da79336fdfcd70aae32d3697ddff4b5c0cd70eef876ea78edf32ecbae4ca09fa"
+  },
+  "provenance": [
+    {
+      "role": "network-server",
+      "release_sha256": "8e8482d174d4dc8a741dda1b3e7a39cff493ccb295bdf1474753f69d2643b7a7",
+      "runtime_sha256": "20b3ab8cf35a08b46b479c2487414fd18de202919d4a576a03d8e5f6d6cd5d35",
+      "companions": [
+        {
+          "name": "customloottables-da79336fdfcd70aae32d3697ddff4b5c0cd70eef876ea78edf32ecbae4ca09fa_mapped_official_1.16.5.jar",
+          "sha256": "e6ab1cc29f682004998c77dea79317eed64c26cdc4ce70e9805998f94f2f4916"
+        },
+        {
+          "name": "customrecipe-610c672894a262f317e9fc0a5703e08f82dd917a8cb7a407ec3f54bb8653d139_mapped_official_1.16.5.jar",
+          "sha256": "7854f5cc772f615dba9e8d814053eead08484f1b47802be1df9d91054ca74aa6"
+        }
+      ]
+    },
+    {
+      "role": "op",
+      "release_sha256": "8e8482d174d4dc8a741dda1b3e7a39cff493ccb295bdf1474753f69d2643b7a7",
+      "runtime_sha256": "20b3ab8cf35a08b46b479c2487414fd18de202919d4a576a03d8e5f6d6cd5d35",
+      "companions": [
+        {
+          "name": "customloottables-da79336fdfcd70aae32d3697ddff4b5c0cd70eef876ea78edf32ecbae4ca09fa_mapped_official_1.16.5.jar",
+          "sha256": "e6ab1cc29f682004998c77dea79317eed64c26cdc4ce70e9805998f94f2f4916"
+        },
+        {
+          "name": "customrecipe-610c672894a262f317e9fc0a5703e08f82dd917a8cb7a407ec3f54bb8653d139_mapped_official_1.16.5.jar",
+          "sha256": "7854f5cc772f615dba9e8d814053eead08484f1b47802be1df9d91054ca74aa6"
+        },
+        {
+          "name": "cloth-config-forge-4.17.132_mapped_official_1.16.5.jar",
+          "sha256": "275dcedd67adf40335cc79937c7f7dba71191774dd3d19879a6ff3e8a846c309"
+        }
+      ]
+    },
+    {
+      "role": "guest",
+      "release_sha256": "8e8482d174d4dc8a741dda1b3e7a39cff493ccb295bdf1474753f69d2643b7a7",
+      "runtime_sha256": "20b3ab8cf35a08b46b479c2487414fd18de202919d4a576a03d8e5f6d6cd5d35",
+      "companions": [
+        {
+          "name": "customloottables-da79336fdfcd70aae32d3697ddff4b5c0cd70eef876ea78edf32ecbae4ca09fa_mapped_official_1.16.5.jar",
+          "sha256": "e6ab1cc29f682004998c77dea79317eed64c26cdc4ce70e9805998f94f2f4916"
+        },
+        {
+          "name": "customrecipe-610c672894a262f317e9fc0a5703e08f82dd917a8cb7a407ec3f54bb8653d139_mapped_official_1.16.5.jar",
+          "sha256": "7854f5cc772f615dba9e8d814053eead08484f1b47802be1df9d91054ca74aa6"
+        },
+        {
+          "name": "cloth-config-forge-4.17.132_mapped_official_1.16.5.jar",
+          "sha256": "275dcedd67adf40335cc79937c7f7dba71191774dd3d19879a6ff3e8a846c309"
+        }
+      ]
+    }
+  ],
+  "scope": "Additional network run with CMD and both exact official companions on the server and two graphical Minecraft clients; separate from the standard standalone network run."
+}

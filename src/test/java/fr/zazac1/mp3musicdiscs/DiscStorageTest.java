@@ -26,7 +26,7 @@ class DiscStorageTest {
 
     @Test
     void explicitValidatedImportRepairsAnUnreadablePrimaryAndPreservesItsBytes() throws Exception {
-        Files.writeString(file(), "damaged original");
+        fr.zazac1.mp3musicdiscs.Java8.writeString(file(), "damaged original");
         assertFalse(DiscStorage.load(file()).writable());
         DiscStorage.importValidated(file(), config(3));
         assertTrue(DiscStorage.load(file()).writable());
@@ -36,7 +36,7 @@ class DiscStorageTest {
                     files.anyMatch(p -> {
                         try {
                             return p.getFileName().toString().contains(".unreadable-")
-                                    && Files.readString(p).equals("damaged original");
+                                    && fr.zazac1.mp3musicdiscs.Java8.readString(p).equals("damaged original");
                         } catch (Exception error) {
                             return false;
                         }
@@ -47,25 +47,25 @@ class DiscStorageTest {
     @Test
     void explicitImportStillPreservesNewerSchemas() throws Exception {
         String original = "{\"schema_version\":99}";
-        Files.writeString(file(), original);
+        fr.zazac1.mp3musicdiscs.Java8.writeString(file(), original);
         assertThrows(
                 java.io.IOException.class, () -> DiscStorage.importValidated(file(), config(1)));
-        assertEquals(original, Files.readString(file()));
+        assertEquals(original, fr.zazac1.mp3musicdiscs.Java8.readString(file()));
     }
 
     @Test
     void failedExplicitImportDoesNotDestroyTheUnreadableOriginal() throws Exception {
-        Files.writeString(file(), "keep original");
+        fr.zazac1.mp3musicdiscs.Java8.writeString(file(), "keep original");
         Files.createDirectory(DiscStorage.sibling(file(), ".tmp"));
         assertThrows(
                 java.io.IOException.class, () -> DiscStorage.importValidated(file(), config(1)));
-        assertEquals("keep original", Files.readString(file()));
+        assertEquals("keep original", fr.zazac1.mp3musicdiscs.Java8.readString(file()));
     }
 
     @Test
     void corruptPrimaryRecoversWithoutLosingTheOriginal() throws Exception {
         DiscStorage.save(file(), config(3));
-        Files.writeString(file(), "broken bytes");
+        fr.zazac1.mp3musicdiscs.Java8.writeString(file(), "broken bytes");
         var loaded = DiscStorage.load(file());
         assertTrue(loaded.writable());
         assertEquals(3, loaded.config().global_library.size());
@@ -74,7 +74,7 @@ class DiscStorageTest {
                     files.anyMatch(p -> {
                         try {
                             return p.getFileName().toString().contains(".unreadable-")
-                                    && Files.readString(p).equals("broken bytes");
+                                    && fr.zazac1.mp3musicdiscs.Java8.readString(p).equals("broken bytes");
                         } catch (Exception e) {
                             return false;
                         }
@@ -94,34 +94,34 @@ class DiscStorageTest {
     void futureSchemaIsNeverReplacedEvenWithValidRecovery() throws Exception {
         DiscStorage.save(file(), config(2));
         String future = "{\"schema_version\":99,\"payload\":\"keep\"}";
-        Files.writeString(file(), future);
+        fr.zazac1.mp3musicdiscs.Java8.writeString(file(), future);
         assertFalse(DiscStorage.load(file()).writable());
         assertThrows(java.io.IOException.class, () -> DiscStorage.save(file(), config(1)));
-        assertEquals(future, Files.readString(file()));
+        assertEquals(future, fr.zazac1.mp3musicdiscs.Java8.readString(file()));
     }
 
     @Test
     void corruptWithoutRecoveryBlocksWrites() throws Exception {
-        Files.writeString(file(), "not JSON");
+        fr.zazac1.mp3musicdiscs.Java8.writeString(file(), "not JSON");
         assertFalse(DiscStorage.load(file()).writable());
         assertThrows(java.io.IOException.class, () -> DiscStorage.save(file(), config(0)));
-        assertEquals("not JSON", Files.readString(file()));
+        assertEquals("not JSON", fr.zazac1.mp3musicdiscs.Java8.readString(file()));
     }
 
     @Test
     void failedTemporaryWritePreservesCommittedBytes() throws Exception {
         DiscStorage.save(file(), config(2));
-        String original = Files.readString(file());
+        String original = fr.zazac1.mp3musicdiscs.Java8.readString(file());
         Files.createDirectory(DiscStorage.sibling(file(), ".tmp"));
         assertThrows(java.io.IOException.class, () -> DiscStorage.save(file(), config(0)));
-        assertEquals(original, Files.readString(file()));
+        assertEquals(original, fr.zazac1.mp3musicdiscs.Java8.readString(file()));
     }
 
     @Test
     void boundedHistoryNeverDeletesUnrelatedFiles() throws Exception {
         Files.createDirectories(DiscStorage.history(file()));
         Path unrelated = DiscStorage.history(file()).resolve("personal-notes.json");
-        Files.writeString(unrelated, "keep");
+        fr.zazac1.mp3musicdiscs.Java8.writeString(unrelated, "keep");
         for (int i = 0; i < 27; i++) {
             var c = config(1);
             c.revision = i;
@@ -130,7 +130,7 @@ class DiscStorageTest {
         try (var files = Files.list(DiscStorage.history(file()))) {
             assertEquals(21, files.count());
         }
-        assertEquals("keep", Files.readString(unrelated));
+        assertEquals("keep", fr.zazac1.mp3musicdiscs.Java8.readString(unrelated));
     }
 
     @Test

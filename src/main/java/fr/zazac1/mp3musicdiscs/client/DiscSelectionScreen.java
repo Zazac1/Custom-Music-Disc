@@ -4,17 +4,17 @@ import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscSelectionPayload;
 
 
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.util.Hand;
+import net.minecraft.entity.player.PlayerEntity;
 
 final class DiscSelectionScreen extends DiscListScreen {
     private final Screen parent;
-    private final InteractionHand hand;
+    private final Hand hand;
     private Button select;
 
-    DiscSelectionScreen(Screen parent, Player player, InteractionHand hand) {
+    DiscSelectionScreen(Screen parent, PlayerEntity player, Hand hand) {
         super("choose_track", true);
         this.parent = parent;
         this.hand = hand;
@@ -47,7 +47,7 @@ final class DiscSelectionScreen extends DiscListScreen {
         if (!disc.isPlayable() || !fr.zazac1.mp3musicdiscs.ForgeNetworking.clientCanSend(DiscSelectionPayload.TYPE)) return;
         // The server validates and replaces the held blank disc; never invent a client-only stack.
         fr.zazac1.mp3musicdiscs.ForgeNetworking.send(
-                new DiscSelectionPayload(disc.id, hand == InteractionHand.OFF_HAND));
+                new DiscSelectionPayload(disc.id, hand == Hand.OFF_HAND));
         minecraft.setScreen(parent);
     }
 

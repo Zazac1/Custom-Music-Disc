@@ -7,10 +7,10 @@ import fr.zazac1.mp3musicdiscs.*;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.util.ScreenShotHelper;
+import net.minecraft.client.gui.widget.Widget;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.util.Hand;
 
 import java.lang.reflect.*;
 import java.nio.file.*;
@@ -40,6 +40,8 @@ public final class MenuVisualAudit implements ClientModInitializer {
             System.getProperty("mp3.audit.output", "before").endsWith("polish-after") || painting;
     private final boolean after =
             !System.getProperty("mp3.audit.output", "before").equals("before");
+
+    @com.github.bsideup.jabel.Desugar
 
     private record Scenario(String name, Supplier<Screen> screen) {}
 
@@ -72,7 +74,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 client.resizeGui();
                 // Disable each reference mod's automatic scale adjustment for a strictly matched
                 // viewport.
-                for (String base : List.of("customrecipe", "customloottables")) {
+                for (String base : fr.zazac1.mp3musicdiscs.Java8.list("customrecipe", "customloottables")) {
                     Object config =
                             Class.forName("fr.zazac1." + base + ".ConfigLoader")
                                     .getMethod("get")
@@ -150,7 +152,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 Path file = client.gameDirectory.toPath().resolve("screenshots").resolve(name);
                 Files.createDirectories(file.getParent());
                 Files.deleteIfExists(file);
-                Screenshot.grab(
+                ScreenShotHelper.grab(
                         client.gameDirectory,
                         name,
                         client.gameRenderer.mainRenderTarget(),
@@ -168,10 +170,10 @@ public final class MenuVisualAudit implements ClientModInitializer {
                         });
                 return;
             }
-            if (!captureError.isBlank()) throw new IllegalStateException(captureError);
+            if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(captureError)) throw new IllegalStateException(captureError);
             if (!captured) {
                 if (System.nanoTime() - requestAt > 30_000_000_000L)
-                    throw new IllegalStateException("Screenshot timeout");
+                    throw new IllegalStateException("ScreenShotHelper timeout");
                 return;
             }
             JsonObject record = new JsonObject();
@@ -182,7 +184,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             record.addProperty("height", current.height);
             JsonArray widgets = new JsonArray();
             for (var child : current.children())
-                if (child instanceof AbstractWidget w && w.visible) {
+                if (child instanceof Widget w && w.visible) {
                     JsonObject j = new JsonObject();
                     j.addProperty("label", w.getMessage().getString());
                     j.addProperty("x", w.getX());
@@ -232,12 +234,12 @@ public final class MenuVisualAudit implements ClientModInitializer {
     }
 
     private void writeManifest() throws Exception {
-        Files.writeString(output.resolve("manifest.json"), JSON.toJson(records));
+        fr.zazac1.mp3musicdiscs.Java8.writeString(output.resolve("manifest.json"), JSON.toJson(records));
     }
 
     private void finish(Minecraft client) throws Exception {
         writeManifest();
-        Files.writeString(
+        fr.zazac1.mp3musicdiscs.Java8.writeString(
                 output.resolve("interaction-checks.json"), JSON.toJson(interactionChecks));
         System.out.println("[MENU AUDIT] COMPLETE " + records.size() + " -> " + output);
         client.stop();
@@ -247,7 +249,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         interactionChecks.add(name);
     }
 
-    private static void press(net.minecraft.client.gui.components.Button button) {
+    private static void press(fr.zazac1.mp3musicdiscs.client.compat.Button button) {
         button.onPress(
                 new net.minecraft.client.input.InputWithModifiers() {
                     public int input() {
@@ -260,18 +262,18 @@ public final class MenuVisualAudit implements ClientModInitializer {
                 });
     }
 
-    private static List<net.minecraft.client.gui.components.Button> buttons(Screen screen) {
+    private static List<fr.zazac1.mp3musicdiscs.client.compat.Button> buttons(Screen screen) {
         return screen.children().stream()
-                .filter(net.minecraft.client.gui.components.Button.class::isInstance)
-                .map(net.minecraft.client.gui.components.Button.class::cast)
+                .filter(fr.zazac1.mp3musicdiscs.client.compat.Button.class::isInstance)
+                .map(fr.zazac1.mp3musicdiscs.client.compat.Button.class::cast)
                 .filter(w -> w.visible)
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
-    private static net.minecraft.client.gui.components.EditBox firstField(Screen screen) {
+    private static fr.zazac1.mp3musicdiscs.client.compat.EditBox firstField(Screen screen) {
         return screen.children().stream()
-                .filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
-                .map(net.minecraft.client.gui.components.EditBox.class::cast)
+                .filter(fr.zazac1.mp3musicdiscs.client.compat.EditBox.class::isInstance)
+                .map(fr.zazac1.mp3musicdiscs.client.compat.EditBox.class::cast)
                 .findFirst()
                 .orElseThrow();
     }
@@ -280,12 +282,12 @@ public final class MenuVisualAudit implements ClientModInitializer {
         int width = current.width, height = current.height;
         if (current instanceof MusicScreen music
                 && !music.fit("A very long music disc name for truncation", 30)
-                        .endsWith(Character.toString(0x2026)))
+                        .endsWith(Character.toString((char)0x2026)))
             throw new AssertionError("Long names must end with a real ellipsis");
         for (int[] viewport : new int[][] {{320, 240}, {480, 270}, {640, 360}}) {
             current.resize(viewport[0], viewport[1]);
             for (var child : current.children())
-                if (child instanceof AbstractWidget w && w.visible) {
+                if (child instanceof Widget w && w.visible) {
                     if (w.getX() < 0
                             || w.getY() < 0
                             || w.getX() + w.getWidth() > current.width
@@ -312,7 +314,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                                     b.getMessage()
                                             .getString()
                                             .equals(MusicScreen.text("loot_short").getString()))
-                            .toList();
+                            .collect(java.util.stream.Collectors.toList());
             if (actions.size() != 1)
                 throw new AssertionError("Search must leave exactly one visible row action");
             press(actions.get(0));
@@ -431,7 +433,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             firstField(current).setValue("0");
             press(buttons(current).getLast());
             if (original.weight != Integer.parseInt(before)
-                    || ((MusicFormScreen) current).error.isBlank())
+                    || ((MusicFormScreen) current).fr.zazac1.mp3musicdiscs.Java8.isBlank(error))
                 throw new AssertionError(
                         "Invalid weight must stay in the form without changing the placement");
             firstField(current).setValue(before);
@@ -611,7 +613,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         }
     }
 
-    private static void click(Screen screen, net.minecraft.client.gui.components.Button button) {
+    private static void click(Screen screen, fr.zazac1.mp3musicdiscs.client.compat.Button button) {
         var e =
                 new net.minecraft.client.input.MouseButtonEvent(
                         button.getX() + button.getWidth() / 2,
@@ -627,10 +629,10 @@ public final class MenuVisualAudit implements ClientModInitializer {
             current.resize(viewport[0], viewport[1]);
             var widgets =
                     current.children().stream()
-                            .filter(AbstractWidget.class::isInstance)
-                            .map(AbstractWidget.class::cast)
+                            .filter(Widget.class::isInstance)
+                            .map(Widget.class::cast)
                             .filter(w -> w.visible)
-                            .toList();
+                            .collect(java.util.stream.Collectors.toList());
             for (int i = 0; i < widgets.size(); i++) {
                 var a = widgets.get(i);
                 for (int j = i + 1; j < widgets.size(); j++) {
@@ -660,7 +662,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                         throw new AssertionError("Icon/text exceeds native button");
                 }
                 if (current instanceof MusicConfirmationScreen
-                        && a instanceof net.minecraft.client.gui.components.Button
+                        && a instanceof fr.zazac1.mp3musicdiscs.client.compat.Button
                         && Minecraft.getInstance().font.width(a.getMessage()) > a.getWidth() - 8)
                     throw new AssertionError(
                             "Confirmation label clipped: " + a.getMessage().getString());
@@ -677,9 +679,9 @@ public final class MenuVisualAudit implements ClientModInitializer {
         if (name.equals("mp3-06-disc-editor") || name.equals("mp3-20-compact-editor")) {
             var fields =
                     current.children().stream()
-                            .filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
-                            .map(net.minecraft.client.gui.components.EditBox.class::cast)
-                            .toList();
+                            .filter(fr.zazac1.mp3musicdiscs.client.compat.EditBox.class::isInstance)
+                            .map(fr.zazac1.mp3musicdiscs.client.compat.EditBox.class::cast)
+                            .collect(java.util.stream.Collectors.toList());
             if (!fields.get(1).getHighlighted().isEmpty() || fields.get(1).getCursorPosition() != 0)
                 throw new AssertionError(
                         "Unfocused description must show its beginning without selecting text");
@@ -710,7 +712,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             current.setFocused(button);
             if (!current.keyPressed(
                             new net.minecraft.client.input.KeyEvent(
-                                    com.mojang.blaze3d.platform.InputConstants.KEY_RETURN, 0, 0))
+                                    org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER, 0, 0))
                     || !(Minecraft.getInstance().gui.screen() instanceof MusicConfirmationScreen))
                 throw new AssertionError("Keyboard Enter did not activate the focused cross");
             Minecraft.getInstance()
@@ -718,7 +720,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                     .screen()
                     .keyPressed(
                             new net.minecraft.client.input.KeyEvent(
-                                    com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE, 0, 0));
+                                    org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE, 0, 0));
             if (Minecraft.getInstance().gui.screen() != current)
                 throw new AssertionError("Escape must return to the library");
             passed("Keyboard focus and Enter activate the delete cross; Escape cancels safely");
@@ -735,7 +737,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                             .orElseThrow();
             click(current, delete);
             if (!(Minecraft.getInstance().gui.screen() instanceof MusicConfirmationScreen modal)
-                    || !((net.minecraft.network.chat.Component) member(modal, "message"))
+                    || !((net.minecraft.util.text.ITextComponent) member(modal, "message"))
                             .getString()
                             .contains("Home again"))
                 throw new AssertionError("Filtered delete cross targets the wrong disc");
@@ -931,7 +933,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                         c + "ConfigScreen",
                         null,
                         config,
-                        List.of("minecraft:chests/simple_dungeon", "minecraft:chests/ancient_city"),
+                        fr.zazac1.mp3musicdiscs.Java8.list("minecraft:chests/simple_dungeon", "minecraft:chests/ancient_city"),
                         false,
                         "",
                         "");
@@ -979,13 +981,13 @@ public final class MenuVisualAudit implements ClientModInitializer {
         for (int i = 0; i < 2; i++) {
             Path folder = saves.resolve(i == 0 ? "audit-survival" : "audit-creative");
             Files.createDirectories(folder);
-            var root = new net.minecraft.nbt.CompoundTag();
-            var data = new net.minecraft.nbt.CompoundTag();
+            var root = new net.minecraft.nbt.CompoundNBT();
+            var data = new net.minecraft.nbt.CompoundNBT();
             data.putString("LevelName", i == 0 ? "Moonlight Survival" : "Creative Workshop");
             data.putLong("LastPlayed", 1795942800000L - i * 100000L);
             data.putInt("GameType", i);
             root.put("Data", data);
-            net.minecraft.nbt.NbtIo.writeCompressed(root, folder.resolve("level.dat"));
+            net.minecraft.nbt.CompressedStreamTools.writeCompressed(root, folder.resolve("level.dat"));
         }
         String worldId = WorldDiscAssignments.worldId(saves.resolve("audit-survival"));
         Field activeId = WorldDiscAssignments.class.getDeclaredField("activeWorldId");
@@ -1045,7 +1047,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         add("mp3-04-import", new Mp3ImportScreen(home, true));
         add(
                 "mp3-05-track-selection",
-                new DiscSelectionScreen(home, null, InteractionHand.MAIN_HAND));
+                new DiscSelectionScreen(home, null, Hand.MAIN_HAND));
         add("mp3-06-disc-editor", editor);
         add(
                 "mp3-07-colour-picker",

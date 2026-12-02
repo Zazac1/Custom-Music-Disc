@@ -1,8 +1,8 @@
 package fr.zazac1.mp3musicdiscs;
 
 
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.nbt.CompoundNBT;
+import net.minecraft.item.ItemStack;
 
 
 import java.util.List;
@@ -31,8 +31,8 @@ public final class DiscStacks {
         stack.getOrCreateTag().merge(definitionData(disc));
     }
 
-    static CompoundTag definitionData(DiscDefinition disc) {
-        CompoundTag data = new CompoundTag();
+    static CompoundNBT definitionData(DiscDefinition disc) {
+        CompoundNBT data = new CompoundNBT();
         data.putString(DISC_ID, disc.id);
         data.putString(DISC_NAME, disc.name);
         data.putString(DISC_DESCRIPTION, disc.description);
@@ -56,7 +56,7 @@ public final class DiscStacks {
 
     private static String displayValue(ItemStack stack, String key, String fallback) {
         if (fallback != null && getRuntimeMatch(stack)) return fallback;
-        CompoundTag data = stack.getTag();
+        CompoundNBT data = stack.getTag();
         return data == null || !data.contains(key) ? fallback : data.getString(key);
     }
 
@@ -68,15 +68,15 @@ public final class DiscStacks {
     public static int[] pixels(ItemStack stack) {
         var local = find(stack);
         if (local != null) return DiscPixels.copy(local.appearance);
-        CompoundTag data = stack.getTag();
+        CompoundNBT data = stack.getTag();
         int[] pixels = data == null ? null : data.getIntArray("mp3musicdiscs:pixels");
         return DiscPixels.valid(pixels) ? pixels : DiscPixels.copy(new DiscDefinition.Appearance());
     }
 
     public static String id(ItemStack stack) {
-        CompoundTag data = stack.getTag();
+        CompoundNBT data = stack.getTag();
         if (data == null) return "";
-        CompoundTag tag = data;
+        CompoundNBT tag = data;
         return tag.getString(DISC_ID);
     }
 

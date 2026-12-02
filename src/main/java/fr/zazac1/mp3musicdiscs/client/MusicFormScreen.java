@@ -1,8 +1,8 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.resources.ResourceLocation;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.util.ResourceLocation;
 
 /** Compact inert-parent form, using Custom Recipe's RenameCustomItemScreen geometry. */
 abstract class MusicFormScreen extends ModalConfirmationScreen {
@@ -34,7 +34,7 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
         return panelW() - 32;
     }
 
-    protected net.minecraft.network.chat.MutableComponent text(String key, Object... args) {
+    protected net.minecraft.util.text.IFormattableTextComponent text(String key, Object... args) {
         return MusicScreen.text(key, args);
     }
 
@@ -45,7 +45,7 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
 
     protected String fit(String value, int pixels) {
         if (font.width(value) <= pixels) return value;
-        String ellipsis = Character.toString(0x2026);
+        String ellipsis = Character.toString((char)0x2026);
         return font.plainSubstrByWidth(value, Math.max(0, pixels - font.width(ellipsis)))
                 + ellipsis;
     }
@@ -62,7 +62,7 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
         g.renderOutline(x, y, w, panelHeight, 0xFF6E7678);
         g.drawCenteredString(font, title, width / 2, y + 11, MusicScreenStyle.INK);
         drawForm(g, mx, my);
-        if (!error.isBlank())
+        if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(error))
             g.drawCenteredString(
                     font,
                     fit(error, w - 24),
@@ -74,6 +74,6 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
 
     @Override
     public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
-        returnScreen.renderBackground(g);
+        returnScreen.renderBackground(g.pose());
     }
 }

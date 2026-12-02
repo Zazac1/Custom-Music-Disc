@@ -10,15 +10,15 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.Screenshot;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.PauseScreen;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.util.ScreenShotHelper;
+import net.minecraft.client.gui.widget.Widget;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import net.minecraft.client.gui.screen.IngameMenuScreen;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.client.gui.screen.MainMenuScreen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
-import net.minecraft.network.chat.Component;
+import net.minecraft.util.text.ITextComponent;
 
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -33,7 +33,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
     private final boolean withModMenu = Boolean.getBoolean("mp3.shortcuts.modmenu");
     private final boolean logoCapture = Boolean.getBoolean("mp3.shortcuts.logo");
     private final Path output =
-            Path.of(System.getProperty("mp3.shortcuts.output")).toAbsolutePath();
+            java.nio.file.Paths.get(System.getProperty("mp3.shortcuts.output")).toAbsolutePath();
     private final JsonArray records = new JsonArray();
     private final JsonArray checks = new JsonArray();
     private Screen screen;
@@ -61,7 +61,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                 assertInstalled();
                 client.options.guiScale().set(3);
                 client.resizeGui();
-                for (String mod : List.of("customrecipe", "customloottables"))
+                for (String mod : fr.zazac1.mp3musicdiscs.Java8.list("customrecipe", "customloottables"))
                     if (FabricLoader.getInstance().isModLoaded(mod)) {
                         Object config =
                                 Class.forName("fr.zazac1." + mod + ".ConfigLoader")
@@ -78,14 +78,14 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                 Path world =
                         client.gameDirectory.toPath().resolve("saves/shortcut-world/level.dat");
                 var tag =
-                        net.minecraft.nbt.NbtIo.readCompressed(
-                                world, net.minecraft.nbt.NbtAccounter.unlimitedHeap());
+                        net.minecraft.nbt.CompressedStreamTools.readCompressed(
+                                world, net.minecraft.nbt.NBTSizeTracker.unlimitedHeap());
                 var data = tag.getCompoundOrEmpty("Data");
                 data.putString("LevelName", "Compatibilit\u00e9 des mods");
                 data.putInt("GameType", 1);
                 tag.put("Data", data);
-                net.minecraft.nbt.NbtIo.writeCompressed(tag, world);
-                screen = new TitleScreen();
+                net.minecraft.nbt.CompressedStreamTools.writeCompressed(tag, world);
+                screen = new MainMenuScreen();
                 client.gui.setScreen(screen);
                 verify(client, false);
                 settle = 35;
@@ -103,7 +103,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                 if (!error.isEmpty()) throw new AssertionError(error);
                 if (!captured) {
                     if (System.nanoTime() - requested > 30_000_000_000L)
-                        throw new AssertionError("Screenshot timeout");
+                        throw new AssertionError("ScreenShotHelper timeout");
                     return;
                 }
                 requested = 0;
@@ -137,7 +137,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                     return;
                 }
                 if (++stable < 70) return;
-                screen = new PauseScreen(true);
+                screen = new IngameMenuScreen(true);
                 client.gui.setScreen(screen);
                 verify(client, true);
                 settle = 25;
@@ -151,9 +151,9 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                             (Screen)
                                     modsClass
                                             .getConstructor(Screen.class)
-                                            .newInstance(new TitleScreen());
+                                            .newInstance(new MainMenuScreen());
                     client.gui.setScreen(screen);
-                    ((net.minecraft.client.gui.components.EditBox) get(screen, "searchBox"))
+                    ((fr.zazac1.mp3musicdiscs.client.compat.EditBox) get(screen, "searchBox"))
                             .setValue("Custom Music Disc");
                     Object list = get(screen, "modList");
                     Object entry = list.getClass().getMethod("getEntry", int.class).invoke(list, 0);
@@ -215,7 +215,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                                 && b.getHeight() == 20
                                 && b.getX() == screen.width - 28)
                 .sorted(Comparator.comparingInt(Button::getY))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     private void verify(Minecraft client, boolean pause) throws Exception {
@@ -240,7 +240,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
                     throw new AssertionError("Expected four-pixel gaps");
             for (Button button : buttons)
                 for (var child : screen.children())
-                    if (child instanceof AbstractWidget other && other != button && other.visible) {
+                    if (child instanceof Widget other && other != button && other.visible) {
                         if (button.getX() < other.getX() + other.getWidth()
                                 && other.getX() < button.getX() + 20
                                 && button.getY() < other.getY() + other.getHeight()
@@ -274,7 +274,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
     private static String tooltip(Button button) throws Exception {
         var holder =
                 (net.minecraft.client.gui.components.WidgetTooltipHolder) get(button, "tooltip");
-        return holder.get() == null ? "" : ((Component) get(holder.get(), "message")).getString();
+        return holder.get() == null ? "" : ((ITextComponent) get(holder.get(), "message")).getString();
     }
 
     private void capture(Minecraft client, String name) throws Exception {
@@ -300,7 +300,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
         Path source = client.gameDirectory.toPath().resolve("screenshots").resolve(fileName);
         Files.createDirectories(source.getParent());
         Files.deleteIfExists(source);
-        Screenshot.grab(
+        ScreenShotHelper.grab(
                 client.gameDirectory,
                 fileName,
                 client.gameRenderer.mainRenderTarget(),
@@ -324,7 +324,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
         result.addProperty("modmenu", withModMenu);
         var mods = new JsonObject();
         for (String id :
-                List.of(
+                fr.zazac1.mp3musicdiscs.Java8.list(
                         "mp3musicdiscs",
                         "customrecipe",
                         "customloottables",
@@ -338,7 +338,7 @@ public final class ShortcutCompatibilityAudit implements ClientModInitializer {
         result.add("loaded_mods", mods);
         result.add("screens", records);
         result.add("checks", checks);
-        Files.writeString(
+        fr.zazac1.mp3musicdiscs.Java8.writeString(
                 output.resolve(combo + (withModMenu ? "-modmenu" : "") + ".json"),
                 new GsonBuilder().setPrettyPrinting().create().toJson(result));
     }

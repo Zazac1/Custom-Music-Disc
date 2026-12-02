@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "build/deep-server-project"
 RUNTIME = ROOT / "validation/runtime/deep-server"
 EVIDENCE = RUNTIME / "evidence"
-JAVA = Path("C:/Program Files/Java/jdk-17/bin/java.exe")
+JAVA = Path("C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/CustomRecipies/validation/toolchains/jdk8u504-b01/bin/java.exe")
 LAUNCH = PROJECT / 'qa-launch.json'
 
 def launch(side, role, mode, directory, extra=None, properties=None, process_env=None):
@@ -21,10 +21,13 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
     if document.get("loader") in ("neoforge","forge"):
         flags=[flag for flag in flags if not flag.startswith(('-Xmx','-Xms'))]
         flags+=['-Xmx1G' if side=='client' else '-Xmx768M','-XX:StackShadowPages=32','-Dfile.encoding=UTF-8']
+    # ForgeGradle exports quoted legacy Windows JVM properties; subprocess quotes each argument itself.
+    flags = [flag[1:-1] if len(flag) >= 2 and flag.startswith('"') and flag.endswith('"') else flag for flag in flags]
     flags += [f"-Dcmd.qa.root={EVIDENCE}", f"-Dcmd.qa.role={role}", f"-Dcmd.qa.mode={mode}"]
     flags += [f"-D{k}={v}" for k,v in (properties or {}).items()]
     args = extra or []
     native=document.get("loader") in ("neoforge","forge")
+    companion_evidence=[]
     if native:
         artifact=Path(document["bundle"]["path"]);data=artifact.read_bytes();digest=hashlib.sha256(data).hexdigest()
         assert digest==document["bundle"]["sha256"],"Audit bundle changed; prepare again"
@@ -33,9 +36,21 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
         with zipfile.ZipFile(runtime_source["path"]) as original,zipfile.ZipFile(artifact) as bundle:
             assert all(original.read(n)==bundle.read(n) for n in original.namelist() if n.endswith('.class'))
         mods=directory/'mods';mods.mkdir(exist_ok=True)
+        assert mods.resolve().is_relative_to((ROOT/'validation/runtime').resolve())
+        companions=document.get('companions',[])+(document.get('client_companions',[]) if side=='client' else [])
+        expected_names={artifact.name}|{Path(companion).name for companion in companions}
+        # Private QA profiles may retain older remapped versions after a rebuild.
+        for previous in mods.glob('*.jar'):
+            if previous.name in expected_names:continue
+            assert previous.name.startswith(('custommusicdisc-','customrecipe-','customloottables-','cloth-config-')),previous
+            assert previous.resolve().parent==mods.resolve()
+            previous.unlink()
+
         snapshot=mods/artifact.name
         if not snapshot.exists() or snapshot.read_bytes()!=data:snapshot.write_bytes(data)
-        for companion in document.get('companions',[])+(document.get('client_companions',[]) if side=='client' else []):shutil.copy2(companion,mods/Path(companion).name)
+        for companion in companions:shutil.copy2(companion,mods/Path(companion).name)
+        assert {file.name for file in mods.glob('*.jar')}==expected_names
+        companion_evidence=[{'name':Path(companion).name,'sha256':hashlib.sha256((mods/Path(companion).name).read_bytes()).hexdigest()} for companion in companions]
         classpath=spec['classpath']
         overrides={arg for arg in args if arg.startswith('--')}
         base=[];index=0
@@ -57,7 +72,7 @@ def launch(side, role, mode, directory, extra=None, properties=None, process_env
         assert hashlib.sha256(snapshot.read_bytes()).hexdigest()==digest
         classpath=spec["classpath"].replace(str(artifact),str(snapshot))
     command=[str(JAVA),*flags,"-cp",classpath,spec["main"],*args]
-    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"runtime_source":document.get("runtime_artifact",source),"started_at":time.time()},indent=2),encoding="utf-8")
+    (EVIDENCE/(role+"-artifact.json")).write_text(json.dumps({"path":str(artifact),"runtime_path":str(snapshot),"bytes":len(data),"sha256":digest,"release_sha256":source["sha256"] if source else digest,"runtime_source":document.get("runtime_artifact",source),"companions":companion_evidence,"started_at":time.time()},indent=2),encoding="utf-8")
     process = subprocess.Popen(command, cwd=directory, env=process_env, stdout=log, stderr=subprocess.STDOUT,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     log.close()
@@ -68,7 +83,7 @@ def properties(folder, port=0):
     (folder / "eula.txt").write_text("eula=true\n", encoding="utf-8")
     (folder / "server.properties").write_text(
         f"level-name=qa-world\nonline-mode=false\nserver-ip=127.0.0.1\nserver-port={port}\n"
-        "view-distance=2\nsimulation-distance=2\nmax-players=4\nlevel-type=minecraft:flat\n"
+        "view-distance=2\nsimulation-distance=2\nmax-players=4\nlevel-type=flat\n"
         "spawn-protection=0\nallow-flight=true\nwhite-list=false\nenforce-whitelist=false\ndifficulty=peaceful\nspawn-monsters=false\nspawn-animals=false\n", encoding="utf-8")
 
 def run_case(mode):
@@ -97,7 +112,7 @@ def run_case(mode):
     rows = json.loads(report.read_text(encoding="utf-8"))
     print(mode, {state:sum(r["status"]==state for r in rows) for state in ["PASS","FAIL"]}, flush=True)
     if any(row["status"]=="FAIL" for row in rows): raise RuntimeError(f"{mode}: assertions failed; inspect evidence")
-    expected={"core":46,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
+    expected={"core":48,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
     count=7 if mode.startswith("audio-") else 5 if mode.startswith("clt-") else expected[mode]
     if len(rows)!=count: raise RuntimeError(f"{mode}: incomplete run ({len(rows)}/{count} checks); inspect server log")
 
@@ -133,7 +148,7 @@ def network():
             player_file.unlink(missing_ok=True)
     processes=[launch("server","network-server","network",serverdir,["nogui"],{"cmd.qa.tone":tone})]
     try:
-        deadline=time.monotonic()+100
+        deadline=time.monotonic()+180
         while not (EVIDENCE/"network-ready.json").exists():
             if processes[0].poll() is not None:raise RuntimeError("Network server exited; inspect network-server.log")
             if time.monotonic()>deadline:raise RuntimeError("Network server did not become ready")

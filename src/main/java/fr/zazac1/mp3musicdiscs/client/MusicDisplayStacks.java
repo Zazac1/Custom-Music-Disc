@@ -4,8 +4,8 @@ import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscStacks;
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 /** Title-screen item icons, using the reference mods' display-safe component fallback. */
 final class MusicDisplayStacks {

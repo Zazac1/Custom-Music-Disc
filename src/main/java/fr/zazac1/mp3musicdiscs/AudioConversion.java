@@ -11,6 +11,7 @@ import java.util.List;
  * pipeline.
  */
 public final class AudioConversion {
+    @com.github.bsideup.jabel.Desugar
     public record AudioInfo(String hash, long size, double seconds) {}
 
     public static AudioInfo inspect(Path file) throws IOException {
@@ -66,7 +67,7 @@ public final class AudioConversion {
             // Validate with the bundled decoder before considering a local-playback fallback.
             // An invalid file must not become a selectable but permanently silent disc.
             try {
-                var info = inspect(Path.of(disc.source_mp3));
+                var info = inspect(java.nio.file.Paths.get(disc.source_mp3));
                 disc.audio_hash = info.hash();
                 disc.audio_size = info.size();
                 disc.duration_seconds = info.seconds();
@@ -78,7 +79,7 @@ public final class AudioConversion {
             }
             Process process =
                     new ProcessBuilder(
-                                    List.of(
+                                    fr.zazac1.mp3musicdiscs.Java8.list(
                                             "ffmpeg",
                                             "-y",
                                             "-v",
@@ -95,16 +96,16 @@ public final class AudioConversion {
                                             disc.audio_ogg))
                             .redirectErrorStream(true)
                             .start();
-            String output = new String(process.getInputStream().readAllBytes());
-            if (process.waitFor() == 0 && Files.isRegularFile(Path.of(disc.audio_ogg))) {
+            String output = new String(fr.zazac1.mp3musicdiscs.Java8.readAllBytes(process.getInputStream()));
+            if (process.waitFor() == 0 && Files.isRegularFile(java.nio.file.Paths.get(disc.audio_ogg))) {
                 disc.audio_status = "ready";
                 disc.audio_error = "";
             } else {
                 disc.audio_status = "mp3_fallback";
                 disc.audio_error =
-                        output.isBlank()
+                        fr.zazac1.mp3musicdiscs.Java8.isBlank(output)
                                 ? "Ogg encoder unavailable; using local MP3 playback."
-                                : output.strip();
+                                : fr.zazac1.mp3musicdiscs.Java8.strip(output);
             }
         } catch (Exception error) {
             // The embedded Java decoder still lets an imported MP3 play while the release encoder

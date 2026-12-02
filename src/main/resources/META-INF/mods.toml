@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[47,)"
+loaderVersion="[36,)"
 license="MIT"
 issueTrackerURL="https://github.com/Zazac1/Custom-Music-Disc/issues"
 
@@ -15,14 +15,14 @@ logoFile="icon.png"
 [[dependencies.mp3musicdiscs]]
 modId="forge"
 mandatory=true
-versionRange="[47.4.10,)"
+versionRange="[36.2.42,)"
 ordering="NONE"
 side="BOTH"
 
 [[dependencies.mp3musicdiscs]]
 modId="minecraft"
 mandatory=true
-versionRange="[1.20.1,1.20.2)"
+versionRange="[1.16.5]"
 ordering="NONE"
 side="BOTH"
 

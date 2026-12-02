@@ -1,11 +1,11 @@
 package fr.zazac1.mp3musicdiscs;
 
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.util.text.TextFormatting;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.item.Item;
+import net.minecraft.world.World;
+import net.minecraft.item.ItemStack;
+import net.minecraft.client.util.ITooltipFlag;
 
 import java.util.function.Consumer;
 
@@ -18,11 +18,11 @@ public final class BlankMusicDiscItem extends Item {
     @Override
     public void appendHoverText(
             ItemStack stack,
-            Level context,
-            java.util.List<Component> lines,
-            TooltipFlag flag) {
+            World context,
+            java.util.List<ITextComponent> lines,
+            ITooltipFlag flag) {
         lines.add(
-                Component.literal("Right-click in the air to choose a track.")
-                        .withStyle(ChatFormatting.GRAY));
+                fr.zazac1.mp3musicdiscs.Texts.literal("Right-click in the air to choose a track.")
+                        .withStyle(TextFormatting.GRAY));
     }
 }

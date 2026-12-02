@@ -3,6 +3,8 @@ package fr.zazac1.mp3musicdiscs;
 import java.nio.file.Path;
 import java.util.List;
 
+@com.github.bsideup.jabel.Desugar
+
 public record MusicCatalog(
         String worldId,
         String worldName,
@@ -17,6 +19,8 @@ public record MusicCatalog(
                         .length
                 <= MusicProtocol.MAX_DOCUMENT;
     }
+
+    @com.github.bsideup.jabel.Desugar
 
     public record Entry(
             String id,

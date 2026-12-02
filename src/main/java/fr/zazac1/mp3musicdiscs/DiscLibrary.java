@@ -61,8 +61,8 @@ public final class DiscLibrary {
     /** Runtime access always uses the running world, never the editor's selected target. */
     public static List<DiscDefinition> get() {
         String id = WorldDiscAssignments.activeWorldId();
-        return id.isBlank()
-                ? remote != null && remote.connected() ? remote.discs() : List.of()
+        return fr.zazac1.mp3musicdiscs.Java8.isBlank(id)
+                ? remote != null && remote.connected() ? remote.discs() : fr.zazac1.mp3musicdiscs.Java8.list()
                 : config().library(id, WorldDiscAssignments.activeWorldName());
     }
 
@@ -134,7 +134,7 @@ public final class DiscLibrary {
         try {
             if (Files.isRegularFile(Storage.FILE)
                     && Files.size(Storage.FILE) <= DiscStorage.MAX_BYTES
-                    && com.google.gson.JsonParser.parseString(Files.readString(Storage.FILE))
+                    && new com.google.gson.JsonParser().parse(fr.zazac1.mp3musicdiscs.Java8.readString(Storage.FILE))
                             .isJsonArray()) {
                 Path backup = Storage.FILE.resolveSibling("mp3musicdiscs.pre-worlds.json");
                 if (!Files.exists(backup)) Files.copy(Storage.FILE, backup);
@@ -170,7 +170,7 @@ public final class DiscLibrary {
     }
 
     public static DiscDefinition normalize(DiscDefinition disc) {
-        if (disc.id == null || disc.id.isBlank()) disc.id = java.util.UUID.randomUUID().toString();
+        if (disc.id == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.id)) disc.id = java.util.UUID.randomUUID().toString();
         if (disc.library_source_id == null) disc.library_source_id = "";
         if (disc.name == null) disc.name = "Untitled Disc";
         if (disc.description == null) disc.description = "";

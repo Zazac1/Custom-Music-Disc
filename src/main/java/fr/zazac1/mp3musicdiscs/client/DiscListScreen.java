@@ -1,17 +1,17 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.client.util.InputMappings;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 import fr.zazac1.mp3musicdiscs.DiscLibrary;
 
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.Tooltip;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.Button;
+import fr.zazac1.mp3musicdiscs.client.compat.EditBox;
+import fr.zazac1.mp3musicdiscs.client.compat.Tooltip;
 import fr.zazac1.mp3musicdiscs.client.input.KeyEvent;
 import fr.zazac1.mp3musicdiscs.client.input.MouseButtonEvent;
-import net.minecraft.network.chat.Component;
+import net.minecraft.util.text.ITextComponent;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -31,6 +31,8 @@ abstract class DiscListScreen extends MusicScreen {
     private boolean dragging;
     private boolean focusSearchRequested;
     private final List<RowControls> controls = new ArrayList<>();
+
+    @com.github.bsideup.jabel.Desugar
 
     private record RowControls(int row, Button action, Button delete) {}
 
@@ -95,7 +97,7 @@ abstract class DiscListScreen extends MusicScreen {
         String q = query.toLowerCase(Locale.ROOT);
         return library().stream()
                 .filter(d -> (d.name + " " + d.description).toLowerCase(Locale.ROOT).contains(q))
-                .toList();
+                .collect(java.util.stream.Collectors.toList());
     }
 
     protected DiscDefinition selected() {
@@ -110,11 +112,11 @@ abstract class DiscListScreen extends MusicScreen {
         return null;
     }
 
-    protected Component rowAction(DiscDefinition disc) {
+    protected ITextComponent rowAction(DiscDefinition disc) {
         return text(picker ? "select" : allowsLoot() ? "loot_short" : "edit");
     }
 
-    protected Component rowTooltip(DiscDefinition disc) {
+    protected ITextComponent rowTooltip(DiscDefinition disc) {
         return rowAction(disc);
     }
 
@@ -141,7 +143,7 @@ abstract class DiscListScreen extends MusicScreen {
     protected void init() {
         controls.clear();
         dragging = false;
-        addRenderableOnly(this::drawList);
+        addLegacyRenderable(this::drawList);
         search = new EditBox(font, 8, 30, width - 36, 18, text("disc_search"));
         search.setHint(text("disc_search"));
         search.setValue(query);
@@ -223,7 +225,7 @@ abstract class DiscListScreen extends MusicScreen {
                 row.action.setMessage(rowAction(disc));
                 row.action.setTooltip(Tooltip.create(rowTooltip(disc)));
             }
-            row.action.active = disc != null && (!picker || !disc.source_mp3.isBlank());
+            row.action.active = disc != null && (!picker || !fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.source_mp3));
             if (row.delete != null) row.delete.visible = disc != null;
         }
     }
@@ -305,7 +307,7 @@ abstract class DiscListScreen extends MusicScreen {
             if (selected) g.renderOutline(9, y, width - 18, ROW, 0xFFFFFFFF);
             DiscPreview.draw(g, 8 + (iconRight() - 8 - 16) / 2, y + 3, 16, disc.appearance);
             boolean ready =
-                    !disc.source_mp3.isBlank() && !disc.audio_status.equals("import_failed");
+                    !fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.source_mp3) && !disc.audio_status.equals("import_failed");
             MusicSprites.draw(
                     g,
                     ready ? MusicSprites.ACCEPT : MusicSprites.REJECT,
@@ -335,9 +337,9 @@ abstract class DiscListScreen extends MusicScreen {
             if (hover)
                 drawProgressiveItemTooltip(
                         g,
-                        List.of(
-                                Component.literal(disc.name),
-                                Component.literal(disc.description),
+                        fr.zazac1.mp3musicdiscs.Java8.list(
+                                fr.zazac1.mp3musicdiscs.Texts.literal(disc.name),
+                                fr.zazac1.mp3musicdiscs.Texts.literal(disc.description),
                                 text("audio." + disc.audio_status)),
                         mx,
                         my);
@@ -372,10 +374,10 @@ abstract class DiscListScreen extends MusicScreen {
                     y + 59,
                     0xFF88CCFF,
                     false);
-            if (inside(mx, my, 8, y, width - 16, 86) && !disc.audio_error.isBlank())
+            if (inside(mx, my, 8, y, width - 16, 86) && !fr.zazac1.mp3musicdiscs.Java8.isBlank(disc.audio_error))
                 tooltip(g, disc.audio_error, mx, my);
         }
-        if (!error.isBlank())
+        if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(error))
             g.drawCenteredString(
                     font, fit(error, width - 32), width / 2, errorY(), MusicScreenStyle.DANGER);
     }
@@ -392,7 +394,7 @@ abstract class DiscListScreen extends MusicScreen {
         boolean handled = super.mouseClicked(e, twice);
         focusSearchIfRequested();
         if (handled) return true;
-        if (e.button() != InputConstants.MOUSE_BUTTON_LEFT) return false;
+        if (e.button() != org.lwjgl.glfw.GLFW.GLFW_MOUSE_BUTTON_LEFT) return false;
         if (RecipeStyleScrollBar.hit(
                 e.x(), e.y(), scrollbarX(), TOP + 1, rowsBottom() - TOP - 2, maxScroll())) {
             dragging = true;
@@ -405,7 +407,7 @@ abstract class DiscListScreen extends MusicScreen {
                 DiscDefinition disc = rows().get(i);
                 boolean same = disc.id.equals(selectedId);
                 selectedId = disc.id;
-                setFocused((net.minecraft.client.gui.components.events.GuiEventListener) null);
+                setFocused((net.minecraft.client.gui.IGuiEventListener) null);
                 updateRows();
                 if (twice && same) activate(disc);
                 return true;
@@ -451,7 +453,7 @@ abstract class DiscListScreen extends MusicScreen {
     public boolean keyPressed(KeyEvent e) {
         if (search.isFocused()) return super.keyPressed(e);
         List<DiscDefinition> entries = rows();
-        if ((e.key() == InputConstants.KEY_DOWN || e.key() == InputConstants.KEY_UP)
+        if ((e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN || e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_UP)
                 && !entries.isEmpty()) {
             int i = -1;
             for (int k = 0; k < entries.size(); k++)
@@ -461,7 +463,7 @@ abstract class DiscListScreen extends MusicScreen {
                             0,
                             Math.min(
                                     entries.size() - 1,
-                                    i + (e.key() == InputConstants.KEY_DOWN ? 1 : -1)));
+                                    i + (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN ? 1 : -1)));
             selectedId = entries.get(i).id;
             scroll =
                     Math.max(
@@ -476,7 +478,7 @@ abstract class DiscListScreen extends MusicScreen {
             updateRows();
             return true;
         }
-        if (e.key() == InputConstants.KEY_RETURN && getFocused() == null && selected() != null) {
+        if (e.key() == org.lwjgl.glfw.GLFW.GLFW_KEY_ENTER && getFocused() == null && selected() != null) {
             activate(selected());
             return true;
         }

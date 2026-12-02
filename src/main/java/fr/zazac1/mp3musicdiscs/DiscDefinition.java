@@ -30,7 +30,7 @@ public final class DiscDefinition {
 
     public boolean isPlayable() {
         return source_mp3 != null
-                && !source_mp3.isBlank()
+                && !fr.zazac1.mp3musicdiscs.Java8.isBlank(source_mp3)
                 && ("ready".equals(audio_status) || "mp3_fallback".equals(audio_status));
     }
 

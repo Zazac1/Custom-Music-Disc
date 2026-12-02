@@ -4,10 +4,10 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.PacketBuffer;
 import fr.zazac1.mp3musicdiscs.PacketCodec;
 import fr.zazac1.mp3musicdiscs.PacketPayload;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ResourceLocation;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -20,19 +20,23 @@ public final class MusicProtocol {
     public static final int CHUNK_BYTES = 24 * 1024,
             MAX_DOCUMENT = 4 * 1024 * 1024,
             MAX_AUDIO = 64 * 1024 * 1024;
-    public static final Gson JSON = new Gson();
+    public static final Gson JSON = LegacyCatalogJson.create();
+
+    @com.github.bsideup.jabel.Desugar
 
     public record Message(String json) implements PacketPayload {
         public static final Type<Message> TYPE =
                 new Type<>(new ResourceLocation(Mp3MusicDiscsMod.MOD_ID, "music_rpc"));
-        public static final PacketCodec<FriendlyByteBuf, Message> CODEC =
+        public static final PacketCodec<PacketBuffer, Message> CODEC =
                 PacketCodec.of(
-                        (b, p) -> b.writeUtf(p.json, 8192), b -> new Message(b.readUtf(8192)));
+                        (b, p) -> LegacyPacketStrings.write(b,p.json,8192), b -> new Message(b.readUtf(8192)));
 
         public Type<? extends PacketPayload> type() {
             return TYPE;
         }
     }
+
+    @com.github.bsideup.jabel.Desugar
 
     public record Chunk(
             String kind,
@@ -45,15 +49,15 @@ public final class MusicProtocol {
             implements PacketPayload {
         public static final Type<Chunk> TYPE =
                 new Type<>(new ResourceLocation(Mp3MusicDiscsMod.MOD_ID, "music_chunk"));
-        public static final PacketCodec<FriendlyByteBuf, Chunk> CODEC =
+        public static final PacketCodec<PacketBuffer, Chunk> CODEC =
                 PacketCodec.of(
                         (b, p) -> {
                             if (p.bytes.length > CHUNK_BYTES)
                                 throw new IllegalArgumentException("Chunk exceeds protocol limit");
-                            b.writeUtf(p.kind, 16);
-                            b.writeUtf(p.transfer, 36);
-                            b.writeUtf(p.resource, 64);
-                            b.writeUtf(p.digest, 64);
+                            LegacyPacketStrings.write(b,p.kind,16);
+                            LegacyPacketStrings.write(b,p.transfer,36);
+                            LegacyPacketStrings.write(b,p.resource,64);
+                            LegacyPacketStrings.write(b,p.digest,64);
                             b.writeVarInt(p.total);
                             b.writeVarInt(p.offset);
                             b.writeByteArray(p.bytes);
@@ -91,7 +95,7 @@ public final class MusicProtocol {
 
     public static JsonObject object(String json) {
         checkDepth(json);
-        return JsonParser.parseString(json).getAsJsonObject();
+        return new JsonParser().parse(json).getAsJsonObject();
     }
 
     public static Message message(String op, Object... values) {
@@ -123,7 +127,7 @@ public final class MusicProtocol {
                 byte[] buffer = new byte[65536];
                 for (int n; (n = input.read(buffer)) != -1; ) hash.update(buffer, 0, n);
             }
-            return HexFormat.of().formatHex(hash.digest());
+            return fr.zazac1.mp3musicdiscs.Java8.hex(hash.digest());
         } catch (java.security.NoSuchAlgorithmException impossible) {
             throw new AssertionError(impossible);
         }
@@ -131,7 +135,7 @@ public final class MusicProtocol {
 
     private static String digest(byte[] bytes) {
         try {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
+            return fr.zazac1.mp3musicdiscs.Java8.hex(MessageDigest.getInstance("SHA-256").digest(bytes));
         } catch (Exception e) {
             throw new AssertionError(e);
         }
@@ -183,7 +187,7 @@ public final class MusicProtocol {
 
         public Chunk next() throws IOException {
             if (offset == total) return null;
-            byte[] bytes = input.readNBytes(Math.min(CHUNK_BYTES, total - offset));
+            byte[] bytes = fr.zazac1.mp3musicdiscs.Java8.readNBytes(input,Math.min(CHUNK_BYTES, total - offset));
             if (bytes.length == 0) throw new EOFException("File changed during transfer");
             Chunk result = new Chunk(kind, transfer, resource, digest, total, offset, bytes);
             offset += bytes.length;

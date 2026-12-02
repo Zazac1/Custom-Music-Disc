@@ -1,16 +1,21 @@
 package fr.zazac1.mp3musicdiscs.mixin;
+
 import com.google.gson.JsonElement;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceManager;
-import net.minecraft.world.level.storage.loot.LootDataType;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.loot.LootTableManager;
+import net.minecraft.util.ResourceLocation;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.*;
-/** Prepare real resource tables before Forge/CLT overlays, without touching CLT's synthetic pool decoding. */
-@Mixin(value=LootDataType.class,remap=false)
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+
+/** Prepare only resource JSON; CLT's later synthetic decoding must not inject our pool again. */
+@Mixin(LootTableManager.class)
 public abstract class ForgeLootTableInputMixin {
- // Forge adds this three-argument, non-SRG method to the vanilla class.
- @ModifyVariable(method="deserialize",at=@At("HEAD"),argsOnly=true,remap=false)
- private JsonElement custommusicdisc$prepare(JsonElement value,ResourceLocation id,JsonElement original,ResourceManager resources) {
-  return (Object)this==LootDataType.TABLE ? fr.zazac1.mp3musicdiscs.LootInjection.prepare(id,value) : value;
- }
+    @ModifyVariable(method="apply(Ljava/util/Map;Lnet/minecraft/resources/IResourceManager;Lnet/minecraft/profiler/IProfiler;)V",at=@At("HEAD"),argsOnly=true)
+    private Map<ResourceLocation,JsonElement> custommusicdisc$prepare(Map<ResourceLocation,JsonElement> resources) {
+        Map<ResourceLocation,JsonElement> prepared=new LinkedHashMap<>();
+        resources.forEach((id,json)->prepared.put(id,fr.zazac1.mp3musicdiscs.LootInjection.prepare(id,json)));
+        return prepared;
+    }
 }

@@ -10,7 +10,7 @@ dependencies {
  if(project.hasProperty('qaCompanions')) {
   qaCompanion fg.deobf("cmdqa:customloottables:${qaLootDigest}")
   qaCompanion fg.deobf("cmdqa:customrecipe:${qaRecipeDigest}")
-  qaClientCompanion fg.deobf("me.shedaniel.cloth:cloth-config-forge:11.1.136")
+  qaClientCompanion fg.deobf("me.shedaniel.cloth:cloth-config-forge:4.17.132")
  }
 }
 minecraft {
@@ -49,7 +49,7 @@ tasks.register('exportQaLaunch') {
    def jvm=run.allJvmArgs + config.jvmArgs.collect { config.replace(tokens,it) }
    if(side=='client') jvm+=run.additionalClientArgs.get().collect { config.replace(tokens,it) }
    config.properties.each { key,value -> jvm.add('-D'+key+'='+config.replace(tokens,value)) }
-   def environment=config.environment.findAll { key,value -> key in ['MOD_CLASSES','MCP_MAPPINGS'] }.collectEntries {key,value -> [key,config.replace(tokens,value)]}
+   def environment=config.environment.collectEntries {key,value -> [key,config.replace(tokens,value)]}
    output[side]=[classpath:project.files(config.allSources.collect {it.runtimeClasspath}).asPath,main:run.mainClass.get(),args:arguments,jvm:jvm,environment:environment]
   }
   def original=file('../../build/libs/custommusicdisc-'+project.mod_version+'.jar')
@@ -60,4 +60,9 @@ tasks.register('exportQaLaunch') {
   output.client_companions=configurations.qaClientCompanion.files.collect { it.absolutePath }
   file(project.findProperty('qaLaunchFile') ?: 'qa-launch.json').text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(output))
  }
+}
+
+tasks.withType(JavaCompile).configureEach { options.release=8; options.encoding='UTF-8' }
+tasks.withType(JavaExec).configureEach {
+ if(name in ['runClient','runServer'])javaLauncher=javaToolchains.launcherFor { languageVersion=JavaLanguageVersion.of(8) }
 }

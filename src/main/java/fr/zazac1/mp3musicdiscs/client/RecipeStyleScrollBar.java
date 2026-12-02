@@ -1,6 +1,6 @@
 package fr.zazac1.mp3musicdiscs.client;
 
-import net.minecraft.client.gui.GuiGraphics;
+import fr.zazac1.mp3musicdiscs.client.compat.GuiGraphics;
 
 /** Scrollbar geometry copied from Custom Recipes' list screens. */
 final class RecipeStyleScrollBar {
