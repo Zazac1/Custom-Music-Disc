@@ -544,6 +544,34 @@ public final class DeepServerAudit {
                 disk.global_library.size() == before + 120,
                 "120 concurrent additions persist without JSON corruption or lost entries",
                 disk.global_library.size() - before);
+        Path folder = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get();
+        Path lockSource = folder.resolve("qa-rename-source.txt");
+        Path lockTarget = folder.resolve("qa-rename-target.txt");
+        Files.writeString(lockSource, "new"); Files.writeString(lockTarget, "old");
+        var transientLock = java.nio.channels.FileChannel.open(lockTarget,
+                StandardOpenOption.READ, com.sun.nio.file.ExtendedOpenOption.NOSHARE_DELETE);
+        var releaseLock = new Thread(() -> {
+            try { Thread.sleep(35); transientLock.close(); }
+            catch (Exception failure) { throw new RuntimeException(failure); }
+        });
+        releaseLock.start();
+        try { DiscStorage.move(lockSource, lockTarget); }
+        finally { releaseLock.join(); transientLock.close(); }
+        QaEvidence.record("storage-transient-sharing-lock",
+                Files.readString(lockTarget).equals("new") && !Files.exists(lockSource),
+                "A briefly denied Windows rename commits after bounded retries", Files.readString(lockTarget));
+        Files.writeString(lockSource, "replacement");
+        boolean denied = false;
+        try (var permanentLock = java.nio.channels.FileChannel.open(lockTarget,
+                StandardOpenOption.READ, com.sun.nio.file.ExtendedOpenOption.NOSHARE_DELETE)) {
+            try { DiscStorage.move(lockSource, lockTarget); }
+            catch (AccessDeniedException expected) { denied = true; }
+        }
+        QaEvidence.record("storage-permanent-sharing-lock-preserves",
+                denied && Files.readString(lockTarget).equals("new")
+                        && Files.readString(lockSource).equals("replacement"),
+                "A persistent lock fails without replacing the prior destination or losing the source", denied);
+        Files.delete(lockSource); Files.delete(lockTarget);
     }
 
     private void storage(MinecraftServer server) throws Exception {

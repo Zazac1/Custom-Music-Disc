@@ -29,12 +29,12 @@ configurations {
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
     implementation files('libs/jlayer-1.0.1.jar')
-    // Minecraft 26.3 uses SDL; retain our cross-platform native archive chooser.
-    implementation 'org.lwjgl:lwjgl-tinyfd:3.4.3'
-    bundledTinyfd 'org.lwjgl:lwjgl-tinyfd:3.4.3'
+    // Minecraft 26.2 uses LWJGL 3.4.1; package its cross-platform native archive chooser.
+    implementation 'org.lwjgl:lwjgl-tinyfd:3.4.1'
+    bundledTinyfd 'org.lwjgl:lwjgl-tinyfd:3.4.1'
     ['natives-windows', 'natives-windows-arm64', 'natives-linux', 'natives-linux-arm64', 'natives-macos', 'natives-macos-arm64'].each { classifier ->
-        runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
-        bundledTinyfd "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
+        runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.4.1:${classifier}"
+        bundledTinyfd "org.lwjgl:lwjgl-tinyfd:3.4.1:${classifier}"
     }
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'

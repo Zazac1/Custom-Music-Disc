@@ -46,7 +46,7 @@ public final class DeepClientAudit {
                 if (client.gui.screen() == null || client.gui.overlay() != null || ++stable < 40)
                     return;
                 // Keep both owned render surfaces visible during the native network test.
-                org.lwjgl.sdl.SDLVideo.SDL_SetWindowPosition(client.getWindow().handle(), role.equals("op") ? 8 : 980, 32);
+                org.lwjgl.glfw.GLFW.glfwSetWindowPos(client.getWindow().handle(), role.equals("op") ? 8 : 980, 32);
                 client.options.renderDistance().set(2);
                 client.options.simulationDistance().set(5);
                 client.options.framerateLimit().set(30);

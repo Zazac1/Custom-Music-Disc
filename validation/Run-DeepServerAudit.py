@@ -95,7 +95,7 @@ def run_case(mode):
     rows = json.loads(report.read_text(encoding="utf-8"))
     print(mode, {state:sum(r["status"]==state for r in rows) for state in ["PASS","FAIL"]}, flush=True)
     if any(row["status"]=="FAIL" for row in rows): raise RuntimeError(f"{mode}: assertions failed; inspect evidence")
-    expected={"core":43,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
+    expected={"core":45,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
     count=7 if mode.startswith("audio-") else 5 if mode.startswith("clt-") else expected[mode]
     if len(rows)!=count: raise RuntimeError(f"{mode}: incomplete run ({len(rows)}/{count} checks); inspect server log")
 

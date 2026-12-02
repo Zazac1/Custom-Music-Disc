@@ -1,14 +1,14 @@
 {
-  "validated_at_utc": "2026-12-02T18:04:45.565348+00:00",
+  "validated_at_utc": "2026-12-02T20:29:24.339117+00:00",
   "base": "1.1.2+26.3 / d3262da",
-  "version": "1.1.2+26.3-neoforge",
+  "version": "1.1.2+26.2-neoforge",
   "loader": "NeoForge",
-  "minecraft": "26.3",
-  "jar": "custommusicdisc-1.1.2+26.3-neoforge.jar",
-  "bytes": 923247,
-  "sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
+  "minecraft": "26.2",
+  "jar": "custommusicdisc-1.1.2+26.2-neoforge.jar",
+  "bytes": 923433,
+  "sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
   "unit_tests": 51,
-  "server_and_network_checks": 155,
+  "server_and_network_checks": 157,
   "cold_painter_checks": 24,
   "pre_join_painter_checks": 2,
   "checks": [
@@ -17,7 +17,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/core/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/core/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "core-server",
@@ -156,8 +156,8 @@
       "expected": "Heavy placement produces 3–5 discs per roll",
       "observed": {
         "max": 5,
-        "samples": 1000,
-        "min": 3
+        "min": 3,
+        "samples": 1000
       }
     },
     {
@@ -167,8 +167,8 @@
       "expected": "Weight 999 is substantially more likely than weight 1",
       "observed": {
         "weight999_rolls": 999,
-        "samples": 1000,
-        "weight1_rolls": 1
+        "weight1_rolls": 1,
+        "samples": 1000
       }
     },
     {
@@ -178,8 +178,8 @@
       "expected": "Native total quantity 1..1",
       "observed": {
         "max": 1,
-        "samples": 300,
-        "min": 1
+        "min": 1,
+        "samples": 300
       }
     },
     {
@@ -189,8 +189,8 @@
       "expected": "Native total quantity 64..64",
       "observed": {
         "max": 64,
-        "samples": 300,
-        "min": 64
+        "min": 64,
+        "samples": 300
       }
     },
     {
@@ -200,8 +200,8 @@
       "expected": "Native total quantity 1..64",
       "observed": {
         "max": 64,
-        "samples": 300,
-        "min": 1
+        "min": 1,
+        "samples": 300
       }
     },
     {
@@ -211,8 +211,8 @@
       "expected": "Native total quantity 5..5",
       "observed": {
         "max": 5,
-        "samples": 300,
-        "min": 5
+        "min": 5,
+        "samples": 300
       }
     },
     {
@@ -222,8 +222,8 @@
       "expected": "Native total quantity 64..64",
       "observed": {
         "max": 64,
-        "samples": 300,
-        "min": 64
+        "min": 64,
+        "samples": 300
       }
     },
     {
@@ -233,8 +233,8 @@
       "expected": "Native total quantity 0..0",
       "observed": {
         "max": 0,
-        "samples": 300,
-        "min": 0
+        "min": 0,
+        "samples": 300
       }
     },
     {
@@ -243,8 +243,8 @@
       "status": "PASS",
       "expected": "One weighted draw per roll; weight 1 receives approximately 25%",
       "observed": {
-        "rolls": 10000,
         "weight1": 2521,
+        "rolls": 10000,
         "weight3": 7479
       }
     },
@@ -352,8 +352,8 @@
       "status": "PASS",
       "expected": "Failed multi-world write restores in-memory state",
       "observed": {
-        "global_size": 1,
-        "save": false
+        "save": false,
+        "global_size": 1
       }
     },
     {
@@ -362,6 +362,20 @@
       "status": "PASS",
       "expected": "120 concurrent additions persist without JSON corruption or lost entries",
       "observed": 120
+    },
+    {
+      "run": "core-server",
+      "case": "storage-transient-sharing-lock",
+      "status": "PASS",
+      "expected": "A briefly denied Windows rename commits after bounded retries",
+      "observed": "new"
+    },
+    {
+      "run": "core-server",
+      "case": "storage-permanent-sharing-lock-preserves",
+      "status": "PASS",
+      "expected": "A persistent lock fails without replacing the prior destination or losing the source",
+      "observed": true
     },
     {
       "run": "core-server",
@@ -375,7 +389,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/core/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/core/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "restart-server",
@@ -403,7 +417,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/corrupt/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/corrupt/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "corrupt-server",
@@ -411,8 +425,8 @@
       "status": "PASS",
       "expected": "Unreadable/future config never overwritten",
       "observed": {
-        "save": false,
-        "same_contents": true
+        "same_contents": true,
+        "save": false
       }
     },
     {
@@ -434,7 +448,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/future/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/future/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "future-server",
@@ -442,8 +456,8 @@
       "status": "PASS",
       "expected": "Unreadable/future config never overwritten",
       "observed": {
-        "same_contents": true,
-        "save": false
+        "save": false,
+        "same_contents": true
       }
     },
     {
@@ -465,7 +479,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/legacy/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/legacy/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "legacy-server",
@@ -495,7 +509,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/codec/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/codec/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "codec-server",
@@ -565,7 +579,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/storage-bounds/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/storage-bounds/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "storage-bounds-server",
@@ -586,7 +600,7 @@
       "case": "oversized-save-preserves-revision",
       "status": "PASS",
       "expected": "Failed save restores its revision",
-      "observed": 8
+      "observed": 2
     },
     {
       "run": "storage-bounds-server",
@@ -607,7 +621,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/external-recovery-7e89616a-3515-4ea8-8280-2e18d5130271/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/external-recovery-4a788a5e-4316-443d-9201-9ec02054420c/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "external-recovery-server",
@@ -656,7 +670,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/null-placement/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/null-placement/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "null-placement-server",
@@ -691,7 +705,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/null-table/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/null-table/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "null-table-server",
@@ -726,7 +740,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-candidate/network/server/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-candidate/network/server/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "network-server",
@@ -762,7 +776,7 @@
         "active_world": "",
         "main": "",
         "off": "",
-        "main_name": "Blank Music Disc",
+        "main_name": "Air",
         "audio_player_active": false,
         "audio_position": "[]",
         "audio_playback_threads": 0,
@@ -786,7 +800,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -814,7 +828,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -842,7 +856,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1500,7 +1514,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1684,7 +1698,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1738,7 +1752,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1766,7 +1780,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1794,7 +1808,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1822,7 +1836,7 @@
       "observed": {
         "screen": "MusicDiscsScreen",
         "active_world": "",
-        "target": "world-39d7e5f7-5220-3ab0-a33a-8a73ac9ad4da",
+        "target": "world-33d6af93-343a-3d73-8b3f-e799f89e8c33",
         "loot_allowed": true,
         "main": "",
         "off": "",
@@ -1894,7 +1908,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-companions/clt-append/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-companions/clt-append/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "clt-append-server",
@@ -1909,8 +1923,8 @@
       "status": "PASS",
       "expected": "CLT overlay preserves append or owns replace/empty semantics",
       "observed": {
-        "discs": 1,
-        "diamonds": 2
+        "diamonds": 2,
+        "discs": 1
       }
     },
     {
@@ -1932,7 +1946,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-companions/clt-replace/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-companions/clt-replace/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "clt-replace-server",
@@ -1947,8 +1961,8 @@
       "status": "PASS",
       "expected": "CLT overlay preserves append or owns replace/empty semantics",
       "observed": {
-        "discs": 0,
-        "diamonds": 2
+        "diamonds": 2,
+        "discs": 0
       }
     },
     {
@@ -1970,7 +1984,7 @@
       "case": "artifact-origin",
       "status": "PASS",
       "expected": "Test bundle with byte-identical production classes",
-      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.3/validation/runtime/deep-server-companions/clt-empty/mods/custommusicdisc-1.1.2+26.3-neoforge-audit.jar"
+      "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/NeoForge_26.2/validation/runtime/deep-server-companions/clt-empty/mods/custommusicdisc-1.1.2+26.2-neoforge-audit.jar"
     },
     {
       "run": "clt-empty-server",
@@ -1985,8 +1999,8 @@
       "status": "PASS",
       "expected": "CLT overlay preserves append or owns replace/empty semantics",
       "observed": {
-        "diamonds": 0,
-        "discs": 0
+        "discs": 0,
+        "diamonds": 0
       }
     },
     {
@@ -3217,115 +3231,115 @@
   "provenance": [
     {
       "run": "core-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "restart-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "corrupt-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "future-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "legacy-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "codec-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "storage-bounds-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "external-recovery-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "null-placement-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "null-table-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "network-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "op",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "guest",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "clt-append-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "clt-replace-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "clt-empty-server",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "paint-patched",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     },
     {
       "run": "paint-companions",
-      "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
-      "runtime_sha256": "0b7ba46249fbe35a72e452a02677a524a074c6fbe9969c465c270a7c3a383d7a"
+      "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
+      "runtime_sha256": "0a5c452f7015d18cf9abf8807945b2870eb391e1e78e3666ca846cba316c4fed"
     }
   ],
   "screenshots": [
     {
       "phase": "patched",
-      "sha256": "a28fe32ce45899283c2109a2456e186c8557dd6277cc039ef0a799ec91daf21a",
+      "sha256": "e7fbf929146912927012ddc4224e78a1160dba2d0f8e4188f5d1d053c712b031",
       "label_and_close_icon_checks": "PASS"
     },
     {
       "phase": "companions",
-      "sha256": "a27104e451a520d690b5ded527ecbceb353b239d4c9042f07658429902d33615",
+      "sha256": "b4b7c778ca82e7e9c35e421bb2772e3e8b1e99199425c04586ebb4d242b65ecf",
       "label_and_close_icon_checks": "PASS"
     }
   ],
   "scope": "Windows localhost dedicated server and two native clients. A test-only combined JAR adds regression helpers and metadata; every production class is byte-identical to the clean release JAR. NeoForge loads this bundle from isolated mods folders. Not a claim of every menu, platform, modpack or MP3 format being tested.",
   "production_smoke": {
-    "loader": "NeoForge 26.3.0.98",
-    "minecraft": "26.3",
+    "loader": "NeoForge 26.2.0.93",
+    "minecraft": "26.2",
     "java": "25",
-    "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
+    "release_sha256": "387643a9b37f4f33585df6cecefa2c64f2738eebe7ff792eccfe13af445abf8a",
     "normal_installed_server_boot_and_stop": "PASS",
-    "log_sha256": "ac8a0da5d3db46b036370c46bc8b6ecb2d486bab2d6364647013479cabff9143",
+    "log_sha256": "d697ae196c07061728e509188a89c3163a10aa62a58241e33aa06c896b2bf643",
     "scope": "Clean distributed JAR in mods folder; normal installer/server runtime, not userdev instrumentation."
   },
   "published": false

@@ -32,6 +32,8 @@ def evidence(folder, role, expected):
     with zipfile.ZipFile(jar) as original,zipfile.ZipFile(artifact['runtime_path']) as runtime:
         assert all(original.read(n)==runtime.read(n) for n in original.namelist() if n.endswith('.class'))
     assert hashlib.sha256(Path(artifact['runtime_path']).read_bytes()).hexdigest()==artifact['sha256']
+    log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
+    assert "Invalid sounds.json" not in log and "Invalid volume" not in log, role
     provenance.append({"run": role, "release_sha256": digest,
                        "runtime_sha256": artifact["sha256"]})
     return artifact
@@ -41,7 +43,7 @@ smoke = read(ROOT / "validation/PORTING-PRODUCTION-SMOKE.json")
 assert smoke["release_sha256"] == digest and smoke["normal_installed_server_boot_and_stop"] == "PASS"
 
 candidate = ROOT / "validation/runtime/deep-server-candidate/evidence"
-counts = {"core": 43, "restart": 4, "corrupt": 4, "future": 4, "legacy": 4,
+counts = {"core": 45, "restart": 4, "corrupt": 4, "future": 4, "legacy": 4,
           "codec": 10, "storage-bounds": 6, "external-recovery": 7,
           "null-placement": 5, "null-table": 5, "network": 48}
 for mode, count in counts.items():
@@ -96,7 +98,7 @@ with zipfile.ZipFile(jar) as archive:
     import tomllib
     manifest = tomllib.loads(archive.read("META-INF/neoforge.mods.toml").decode())
     assert manifest["mods"][0]["version"] == version
-    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[26.3]'
+    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[26.2]'
     assert not any("Audit" in name or "QaEvidence" in name for name in archive.namelist())
     assert 'org/lwjgl/system/MemoryUtil.class' not in archive.namelist(), "Do not bundle Minecraft's LWJGL core"
     assert 'org/lwjgl/util/tinyfd/TinyFileDialogs.class' in archive.namelist()

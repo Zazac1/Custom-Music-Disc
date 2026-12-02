@@ -37,7 +37,7 @@ def prepare_project(companions=False):
  candidate=ROOT/'build/deep-server-project/qa-launch-candidate.json'
  if companions and candidate.exists():
   document=json.loads(candidate.read_text(encoding='utf-8'))
-  document['companions']=[str(ROOT.parent.parent/'CustomLootTables/NeoForge_26.3/build/libs/customloottables-1.2.6+26.3.jar'),str(ROOT.parent.parent/'CustomRecipies/NeoForge_26.3/build/libs/customrecipe-1.5.4+26.3.jar')]
+  document['companions']=[str(ROOT.parent.parent/'CustomLootTables/NeoForge_26.2/build/libs/customloottables-1.2.6+26.2.jar'),str(ROOT.parent.parent/'CustomRecipies/NeoForge_26.2/build/libs/customrecipe-1.5.4+26.2.jar')]
   output.write_text(json.dumps(document,indent=2),encoding='utf-8')
  else:
   args=[str(ROOT/'gradlew.bat'),'exportQaLaunch','-PqaLaunchFile='+str(output),'--no-daemon','--console=plain']

@@ -40,3 +40,5 @@ __pycache__/
 /port-*.log
 
 /logs/
+
+/port-*.log

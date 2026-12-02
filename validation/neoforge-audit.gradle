@@ -16,8 +16,8 @@ tasks.register('exportQaLaunch') {
   output.artifact=[path:original.absolutePath,sha256:hash(original)]
   output.bundle=[path:bundle.absolutePath,sha256:hash(bundle)]
   output.companions=project.hasProperty('qaCompanions') ? [
-   file('../../CustomLootTables/NeoForge_26.3/build/libs/customloottables-1.2.6+26.3.jar').absolutePath,
-   file('../../CustomRecipies/NeoForge_26.3/build/libs/customrecipe-1.5.4+26.3.jar').absolutePath] : []
+   file('../../CustomLootTables/NeoForge_26.2/build/libs/customloottables-1.2.6+26.2.jar').absolutePath,
+   file('../../CustomRecipies/NeoForge_26.2/build/libs/customrecipe-1.5.4+26.2.jar').absolutePath] : []
   file(project.findProperty('qaLaunchFile') ?: 'qa-launch.json').text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(output))
  }
 }

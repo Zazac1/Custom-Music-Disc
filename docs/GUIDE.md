@@ -1,16 +1,12 @@
-# Guide NeoForge 26.3
+# Guide NeoForge 26.2
 
-This branch uses Java 25, NeoForge 26.3.0.98, NeoGradle 7.1.39 and Gradle 9.2.1. Build with `./gradlew.bat build`; launch the local client/server with `./run-local-test.ps1 -Mode Client` or `-Mode Server`. Configuration is accessible from the native Mods screen. Fabric API and Mod Menu are not required.
+This branch uses Java 25, NeoForge 26.2.0.93, NeoGradle 7.1.39 and Gradle 9.2.1. Build with `./gradlew.bat build`; launch the local client/server with `./run-local-test.ps1 -Mode Client` or `-Mode Server`. Configuration is accessible from the native Mods screen. Fabric API and Mod Menu are not required.
 
-Current target-specific checks and launch commands are documented in [validation/PORTING.md](../validation/PORTING.md). The inherited Fabric audit instructions below remain historical; do not use their results as NeoForge evidence.
-
-## Historical Fabric guide
-
-# Custom Music Disc — Fabric 26.3 guide
+Current target-specific checks and launch commands are documented in [validation/PORTING.md](../validation/PORTING.md). Older 26.3 reports remain historical.
 
 ## Editing discs
 
-Use the title-screen or pause-menu CMD shortcut, Mod Menu, or `/custommusicdisc`. The pause shortcut edits the current save. The title-screen entry remembers your selected library.
+Use the title-screen or pause-menu CMD shortcut, the native Mods configuration screen, or `/custommusicdisc`. The pause shortcut edits the current save. The title-screen entry remembers your selected library.
 
 Import a local MP3 with its full path. Conversion runs in the background and the library shows the result. Open a disc to edit its name, description, texture and loot placements. Save the disc editor to persist changes.
 
@@ -22,7 +18,7 @@ Global discs are reusable templates. Import them into a world, export world disc
 
 ## Multiplayer
 
-Install the same 1.1.1+ build and Fabric API on the server and clients. Operators use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
+Install this Minecraft 26.2 NeoForge build on the server and every client. Operators use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
 
 Players select server tracks using a Blank Music Disc. Nearby clients download verified audio automatically and hear native positional playback on the Records channel. Two jukeboxes can play together; moving away, changing dimension, removing a disc or ending a track stops its sound. Returning listeners seek to the current playback time. FFmpeg is optional: the bundled decoder plays MP3 directly through Minecraft’s sound engine.
 
@@ -36,7 +32,7 @@ Audio cache files are retained when discs are deleted; portable imports install 
 
 ## Compatibility during the rename
 
-The visible product is **Custom Music Disc**. The internal Fabric identifier, registry namespace, Java package, existing configuration/cache paths and the legacy `/mp3musicdiscs` command remain compatible with earlier saves. `/custommusicdisc` is the documented command. Existing configurations migrate without changing the item namespace.
+The visible product is **Custom Music Disc**. The internal mod identifier, registry namespace, Java package, existing configuration/cache paths and the legacy `/mp3musicdiscs` command remain compatible with earlier saves. `/custommusicdisc` is the documented command. Existing configurations migrate without changing the item namespace.
 
 ## Development setup
 
@@ -44,18 +40,23 @@ Install JDK 25 and run `./gradlew.bat build`. The bundled `libs/jlayer-1.0.1.jar
 
 ## Validation
 
-The JUnit suite covers disc drafts, pixel editing, configuration migration, world-library isolation and companion shortcut geometry. Use the dedicated audit tasks for actual Minecraft rendering and runtime checks:
+The current NeoForge 26.2 checks and exact scope are recorded in [PORTING.md](../validation/PORTING.md). Use Java 25 for this branch:
 
-- `validation/Capture-Menus.ps1 -Phase worlds-fr -CaptureSet worlds-1-1-1-paint`: complete menu and painting capture flow.
-- `validation/Capture-ShortcutCompatibility.ps1`: installed companion-mod combinations.
-- `validation/Test-WorldScope.ps1`: two independent dedicated-server world scopes.
-- `python validation/Prepare-Logo.py`: regenerate packaged logo sizes from the tracked master under `art/logo/`.
+```powershell
+./gradlew.bat build compileDeepAuditJava --console=plain
+python validation/Prepare-NeoAudit.py
+python validation/Prepare-NeoAudit.py --companions
+python validation/Run-DeepServerAudit.py core restart corrupt future legacy codec storage-bounds external-recovery null-placement null-table network
+python validation/Run-DeepServerAudit.py --variant companions clt-append clt-replace clt-empty
+python validation/Run-PaintRegression.py --phase patched
+python validation/Run-PaintRegression.py --phase companions
+python validation/Run-NeoProductionSmoke.py
+python validation/Verify-Port.py
+```
 
-- `validation/Run-PaintRegression.py --phase patched`: isolated title-screen painter regression after exporting its launch profile; see `validation/RELEASE-1.1.2.md`.
-- `validation/Prepare-DeepAudit.ps1`, then `python validation/Run-DeepServerAudit.py --variant candidate core restart corrupt future legacy null-placement null-table codec audio-encoder audio-no-encoder storage-bounds external-recovery network`: dedicated servers and two separate native clients against the actual candidate JAR.
-- `validation/Prepare-DeepAudit.ps1 -Companions`, then `python validation/Run-DeepServerAudit.py --variant companions core clt-append clt-replace clt-empty`: actual Custom Recipe/Custom Loot Tables compatibility.
+Prepare the launch profiles before opening clients. The test-only bundle preserves every production class byte and adds isolated instrumentation; the published JAR contains no helpers. Tests use disposable localhost profiles. TinyFD 3.4.1 and its platform libraries are packaged in the mod, matching Minecraft's LWJGL 3.4.1 core. The native cold test calls the binding without opening a dialog. The normal installed-server test loads the clean distributed JAR. Local scripts point at this workstation's JDK/FFmpeg and companion directories; adjust paths elsewhere.
 
-The audit source sets are excluded from the normal mod JAR. They use disposable localhost profiles. Menu captures verify rendering and interaction; the deep audit separately verifies network editing, audio transfer/native playback, upload, sharing, recovery, permissions and invalid packets. Windows scripts currently point at the local JDK 25/FFmpeg installation and the adjacent companion projects; adjust those paths on another workstation. `--no-watch-fs` is required for isolated builds that use a source junction.
+Older Capture-Menus, shortcut/world screenshot scripts and AUDIT/RELEASE 1.1.x reports describe their original Fabric 26.3 environment. They were not rerun as this port's gate. Current coverage is targeted Windows testing, not every operating system, menu, modpack or MP3.
 
 ## Publication access
 
