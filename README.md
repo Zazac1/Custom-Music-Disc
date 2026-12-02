@@ -77,9 +77,9 @@ Published builds (choose the matching Minecraft version and loader):
 
 | Minecraft | Loader | Java | Download |
 | --- | --- | --- | --- |
-| 26.3 | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/l550ruZ3) |
+| 26.3 | Fabric | 25 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/VSoZhb2f) |
 | 26.3 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/GgxvfIR2) |
-| 26.2 | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/pxh5VXbN) |
+| 26.2 | Fabric | 25 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/8eXBWHPw) |
 | 26.2 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/RuNV7Wnf) |
 | 26.1.x | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/oHf9czpm) |
 | 26.1.2 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/DHBTy7Dd) |
@@ -87,13 +87,13 @@ Published builds (choose the matching Minecraft version and loader):
 | 1.21.11 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/UkDBTcef) |
 | 1.21.8 | Fabric | 21 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/XYKAXnmj) |
 | 1.21.10 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/vib0j1lM) |
-| 1.21.1 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/ov6T5PHq) |
-| 1.21.1 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/o892IHxn) |
-| 1.20.1 | Forge | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/mnn30feT) |
+| 1.21.1 | Fabric | 21 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/Cyb8WE4E) |
+| 1.21.1 | NeoForge | 21 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/WvM4wPUA) |
+| 1.20.1 | Forge | 17 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/jryWHSAd) |
 | 1.19.2 | Forge | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/XimyZmEw) |
 | 1.18.2 | Forge | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/IzvOl8cq) |
 | 1.16.5 | Forge | 8 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/5e1W11H4) |
-| 1.20.1 | Fabric | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/2ho1C90j) |
+| 1.20.1 | Fabric | 17 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/jJtNzmhd) |
 
 For multiplayer, install the matching Minecraft/loader build on **both the server and every client**. Operators open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
