@@ -39,3 +39,4 @@ __pycache__/
 
 # Local port build logs
 /*-port.log
+patch-*.log
