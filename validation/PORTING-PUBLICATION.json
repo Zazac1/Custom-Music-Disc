@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02",
+  "version": "1.1.2+1.19.2-forge",
+  "project_id": "Lpon90Qx",
+  "game_versions": [
+    "1.19.2"
+  ],
+  "loaders": [
+    "forge"
+  ],
+  "modrinth_id": "XimyZmEw",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/XimyZmEw",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.2%2B1.19.2-forge",
+  "source_commit": "7326e24f78705a2e6b58ef454ba32b8ee4079e29",
+  "tag": "v1.1.2+1.19.2-forge",
+  "jar": "custommusicdisc-1.1.2+1.19.2-forge.jar",
+  "bytes": 546281,
+  "sha256": "fab81ffd3df63e5dc89a977dd58ef6b408d4723bb3e43b315273f031974d3083",
+  "sha512": "985c5e2421997d9e20bfda7e28775ac22434b51be14b7c1422ddb376001dd19c62ba97ea452c6518c1eaceaacca7f7ecf8d460bd37b17045d538e60c4e4346f1",
+  "download_verified_from_both_platforms": true,
+  "status": "listed"
+}
