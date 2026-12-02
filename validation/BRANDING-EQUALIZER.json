@@ -1,0 +1,22 @@
+{
+  "verified_at_utc": "2026-12-02T22:40:57.385269+00:00",
+  "logo": "Custom Music Disc equalizer; violet C and turquoise M/D",
+  "source_png_sha256": "008dfab2c7016cd7894145aed1a2040e8d34fd9bba1e576e407b4e8a1be6dca0",
+  "source_size": [
+    512,
+    512
+  ],
+  "transparency": "RGBA verified",
+  "master_4k_preserved_sha256": "d1375f9fc651790a89e3228074a70c4f48889df9df52bc9a52355591599fcfa7",
+  "metadata": "META-INF/mods.toml",
+  "metadata_icon": "icon.png",
+  "button_texture": "assets/mp3musicdiscs/textures/gui/mod_logo.png",
+  "compiled_buttons": [
+    "TitleScreenMixin",
+    "PauseScreenMixin"
+  ],
+  "verified_jar": "custommusicdisc-1.1.2+1.16.5-forge.jar",
+  "verified_jar_sha256": "c5936a178bdfe171e14b89d35e11191dd9511dba3951047ac5893a9c2cb7f7ef",
+  "jar_kind": "unpublished release candidate; publication requires separate regression validation",
+  "production_classes_unchanged": 203
+}
