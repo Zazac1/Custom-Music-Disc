@@ -36,3 +36,4 @@ GITHUB_TOKEN
 # Python validation caches
 __pycache__/
 *.pyc
+patch-*.log
