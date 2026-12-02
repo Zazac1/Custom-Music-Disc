@@ -25,6 +25,7 @@ Custom Music Disc provides a visual disc editor, a 16×16 texture painter, a Glo
 | Fabric | 1.21.1 | 21 | [fabric/1.21.1](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.1) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/ov6T5PHq) |
 | NeoForge | 1.21.1 | 21 | [neoforge/1.21.1](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/1.21.1) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/o892IHxn) |
 | Forge | 1.20.1 | 17 | [forge/1.20.1](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.20.1) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/mnn30feT) |
+| Forge | 1.19.2 | 17 | [forge/1.19.2](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.19.2) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/XimyZmEw) |
 | Fabric | 1.20.1 | 17 | [fabric/1.20.1](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.20.1) | [Modrinth](https://modrinth.com/mod/custom-music-disc-cmd/version/2ho1C90j) |
 
 Fabric builds require Fabric API; Mod Menu is optional. Forge 1.20.1 requires Forge 47.4.10 or later. NeoForge 26.3 requires NeoForge 26.3.0.98 or later. NeoForge 1.21.11 requires NeoForge 21.11.45 or later. NeoForge 1.21.1 requires NeoForge 21.1.235 or later. Multiplayer includes synchronized catalogues/audio, operator editing, positional jukebox playback and portable configuration backups. Install the matching Minecraft/loader build on both server and clients.
