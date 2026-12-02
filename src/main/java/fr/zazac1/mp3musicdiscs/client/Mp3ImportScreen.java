@@ -53,17 +53,17 @@ final class Mp3ImportScreen extends MusicFormScreen {
     }
 
     @Override
-    protected void drawForm(net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my) {
+    protected void drawForm(net.minecraft.client.gui.GuiGraphics g, int mx, int my) {
         int x = fieldX(), y = panelY();
-        g.text(
+        g.drawString(
                 font,
                 fit(target.displayName(), fieldW()),
                 x,
                 y + 31,
                 MusicScreenStyle.ACCENT,
                 false);
-        g.text(font, text("file_path"), x, y + 54, MusicScreenStyle.MUTED, true);
-        g.text(
+        g.drawString(font, text("file_path"), x, y + 54, MusicScreenStyle.MUTED, true);
+        g.drawString(
                 font,
                 fit(text("import_hint").getString(), fieldW()),
                 x,
@@ -109,7 +109,7 @@ final class Mp3ImportScreen extends MusicFormScreen {
                 error = text("import_failed").getString();
                 return;
             }
-            minecraft.gui.setScreen(new DiscEditorScreen(parent, disc, allowLoot));
+            minecraft.setScreen(new DiscEditorScreen(parent, disc, allowLoot));
         } catch (java.nio.file.InvalidPathException ex) {
             error = text("import_invalid").getString();
         } catch (Exception ex) {

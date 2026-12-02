@@ -1,9 +1,9 @@
 {
-  "loader": "NeoForge 26.3.0.98",
-  "minecraft": "26.3",
-  "java": "25",
-  "release_sha256": "7d5e649a2d9bcd22d9a002f23a4af72203d4b1bb118b58f0e809bae0937c836f",
+  "loader": "NeoForge 21.11.45",
+  "minecraft": "1.21.11",
+  "java": "21",
+  "release_sha256": "b4a807035b0ae2143937535aa37b6e708fe5bc11e1f016f717c0389c98961e37",
   "normal_installed_server_boot_and_stop": "PASS",
-  "log_sha256": "ac8a0da5d3db46b036370c46bc8b6ecb2d486bab2d6364647013479cabff9143",
+  "log_sha256": "bd2e5173ced35bbcd96fa90f8d8134a911fd1e141864f452b601fb84aa21ee5e",
   "scope": "Clean distributed JAR in mods folder; normal installer/server runtime, not userdev instrumentation."
 }

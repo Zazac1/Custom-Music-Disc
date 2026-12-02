@@ -1,6 +1,6 @@
-# Guide NeoForge 26.3
+# Guide NeoForge 1.21.11
 
-This branch uses Java 25, NeoForge 26.3.0.98, NeoGradle 7.1.39 and Gradle 9.2.1. Build with `./gradlew.bat build`; launch the local client/server with `./run-local-test.ps1 -Mode Client` or `-Mode Server`. Configuration is accessible from the native Mods screen. Fabric API and Mod Menu are not required.
+This branch uses Java 21, NeoForge 21.11.45, NeoGradle 7.1.38 and Gradle 8.14.3. Build with `./gradlew.bat build`; launch the local client/server with `./run-local-test.ps1 -Mode Client` or `-Mode Server`. Configuration is accessible from the native Mods screen. Fabric API and Mod Menu are not required.
 
 Current target-specific checks and launch commands are documented in [validation/PORTING.md](../validation/PORTING.md). The inherited Fabric audit instructions below remain historical; do not use their results as NeoForge evidence.
 
@@ -40,7 +40,7 @@ The visible product is **Custom Music Disc**. The internal Fabric identifier, re
 
 ## Development setup
 
-Install JDK 25 and run `./gradlew.bat build`. The bundled `libs/jlayer-1.0.1.jar` must remain available. Generated runtime profiles, caches, captured evidence and build outputs are ignored by Git.
+Install JDK 21 and run `./gradlew.bat build`. The bundled `libs/jlayer-1.0.1.jar` must remain available. Generated runtime profiles, caches, captured evidence and build outputs are ignored by Git.
 
 ## Validation
 
@@ -55,7 +55,7 @@ The JUnit suite covers disc drafts, pixel editing, configuration migration, worl
 - `validation/Prepare-DeepAudit.ps1`, then `python validation/Run-DeepServerAudit.py --variant candidate core restart corrupt future legacy null-placement null-table codec audio-encoder audio-no-encoder storage-bounds external-recovery network`: dedicated servers and two separate native clients against the actual candidate JAR.
 - `validation/Prepare-DeepAudit.ps1 -Companions`, then `python validation/Run-DeepServerAudit.py --variant companions core clt-append clt-replace clt-empty`: actual Custom Recipe/Custom Loot Tables compatibility.
 
-The audit source sets are excluded from the normal mod JAR. They use disposable localhost profiles. Menu captures verify rendering and interaction; the deep audit separately verifies network editing, audio transfer/native playback, upload, sharing, recovery, permissions and invalid packets. Windows scripts currently point at the local JDK 25/FFmpeg installation and the adjacent companion projects; adjust those paths on another workstation. `--no-watch-fs` is required for isolated builds that use a source junction.
+The audit source sets are excluded from the normal mod JAR. They use disposable localhost profiles. Menu captures verify rendering and interaction; the deep audit separately verifies network editing, audio transfer/native playback, upload, sharing, recovery, permissions and invalid packets. Windows scripts currently point at the local JDK 21/FFmpeg installation and the adjacent companion projects; adjust those paths on another workstation. `--no-watch-fs` is required for isolated builds that use a source junction.
 
 ## Publication access
 

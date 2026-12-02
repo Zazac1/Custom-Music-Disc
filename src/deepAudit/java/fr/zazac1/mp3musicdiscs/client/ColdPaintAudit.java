@@ -21,50 +21,45 @@ public final class ColdPaintAudit {
 
     public void onInitializeClient() {
         if (!System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> tick(Minecraft.getInstance()));
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event)->tick(Minecraft.getInstance()));
     }
 
     private void tick(Minecraft client) {
         try {
             if (++ticks > 3000) throw new AssertionError("Cold painter watchdog");
             if (stage == 0) {
-                if (!(client.gui.screen() instanceof TitleScreen)
-                        || client.gui.overlay() != null
+                if (!(client.screen instanceof TitleScreen)
+                        || client.getOverlay() != null
                         || ++stable < 40) return;
                 client.options.guiScale().set(2);
-                client.resizeGui();
+                client.resizeDisplay();
                 QaEvidence.record(
                         "fresh-title-without-world",
                         client.getConnection() == null && client.getSingleplayerServer() == null,
                         "No previous world or connection",
-                        client.gui.screen().getClass().getSimpleName());
-                var holder =
-                        BuiltInRegistries.ITEM
-                                .get(
-                                        BuiltInRegistries.ITEM.getKey(
-                                                Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get()))
-                                .orElseThrow();
-                boolean companions =
-                        net.neoforged.fml.ModList.get().isLoaded("customrecipe")
-                                || net.neoforged.fml.ModList.get().isLoaded("customloottables");
+                        client.screen.getClass().getSimpleName());
+                var defaults = new ItemStack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
                 QaEvidence.record(
-                        "unbound-custom-item-before-painter",
-                        companions || !holder.areComponentsBound(),
-                        "Standalone cold boot exposes unbound components",
-                        holder.areComponentsBound());
+                        "custom-item-defaults-before-painter",
+                        defaults.has(DataComponents.JUKEBOX_PLAYABLE),
+                        "1.21.11 item defaults are available from bootstrap",
+                        defaults.get(DataComponents.JUKEBOX_PLAYABLE));
                 String chooserVersion = org.lwjgl.util.tinyfd.TinyFileDialogs.tinyfd_getGlobalChar("tinyfd_version");
-                boolean chooserFromRelease = org.lwjgl.util.tinyfd.TinyFileDialogs.class.getProtectionDomain().getCodeSource().getLocation()
-                        .equals(Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation());
-                QaEvidence.record("native-archive-chooser-binding", chooserFromRelease && chooserVersion != null && !chooserVersion.isBlank(),
-                        "Bundled TinyFD Java and native libraries load without opening a dialog", chooserVersion);
-                var home = MusicDiscsScreen.fromModMenu(client.gui.screen());
-                client.gui.setScreen(home);
+                var chooserSource=org.lwjgl.util.tinyfd.TinyFileDialogs.class.getProtectionDomain().getCodeSource().getLocation();
+                boolean chooserFromMinecraft=chooserSource.toString().contains("lwjgl-tinyfd")
+                        && !chooserSource.equals(Mp3MusicDiscsMod.class.getProtectionDomain().getCodeSource().getLocation());
+                QaEvidence.record("native-archive-chooser-binding",chooserFromMinecraft && chooserVersion!=null && !chooserVersion.isBlank()
+                                && org.lwjgl.Version.getVersion().startsWith("3.3.3"),
+                        "Minecraft's matching TinyFD Java/native binding loads without a dialog",
+                        java.util.Map.of("native_version",String.valueOf(chooserVersion),"source",chooserSource.toString()));
+                var home = MusicDiscsScreen.fromModMenu(client.screen);
+                client.setScreen(home);
                 var disc = new DiscDefinition();
                 target = disc.appearance;
                 var editor = new DiscEditorScreen(home, disc, true);
-                client.gui.setScreen(editor);
+                client.setScreen(editor);
                 press(editor, "paint.open");
-                painter = (DiscPaintScreen) client.gui.screen();
+                painter = (DiscPaintScreen) client.screen;
                 target = (DiscDefinition.Appearance) QaEvidence.field(painter, "target");
                 QaEvidence.record(
                         "cold-painter-opens",
@@ -109,26 +104,20 @@ public final class ColdPaintAudit {
                         "Painting does not save the parent draft",
                         target.pixels == null);
                 Object components =
-                        BuiltInRegistries.ITEM
-                                .get(BuiltInRegistries.ITEM.getKey(stack.getItem()))
-                                .orElseThrow()
-                                .components();
+                        stack.getItem().components();
                 MusicDisplayStacks.stack(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC.get());
                 QaEvidence.record(
                         "bound-components-preserved",
                         components
-                                == BuiltInRegistries.ITEM
-                                        .get(BuiltInRegistries.ITEM.getKey(stack.getItem()))
-                                        .orElseThrow()
-                                        .components(),
+                                == stack.getItem().components(),
                         "Display helpers do not replace an already bound component map",
                         true);
                 painter.resize(320, 240);
                 painter.resize(640, 360);
-                client.resizeGui();
+                client.resizeDisplay();
                 QaEvidence.record(
                         "cold-paint-resize",
-                        client.gui.screen() == painter,
+                        client.screen == painter,
                         "Resizing recreates the preview safely",
                         true);
                 stage = 2;
@@ -141,7 +130,7 @@ public final class ColdPaintAudit {
                 Screenshot.grab(
                         client.gameDirectory,
                         "cold-painter.png",
-                        client.gameRenderer.mainRenderTarget(),
+                        client.getMainRenderTarget(),
                         1,
                         message -> {
                             try {
@@ -168,7 +157,7 @@ public final class ColdPaintAudit {
             if (stage == 4 && ++stable > 20) {
                 QaEvidence.record(
                         "empty-preview-fallback-renders",
-                        client.gui.screen() == painter,
+                        client.screen == painter,
                         "An unavailable native item falls back to the pixel preview without"
                             + " crashing",
                         true);
@@ -188,7 +177,7 @@ public final class ColdPaintAudit {
                     "Painter initializes and renders at cold boot",
                     failure.toString());
             failure.printStackTrace();
-            client.gui.setScreen(new TitleScreen());
+            client.setScreen(new TitleScreen());
             client.stop();
             stage = 4;
         }

@@ -3,7 +3,7 @@ package fr.zazac1.mp3musicdiscs.client;
 import com.mojang.blaze3d.platform.InputConstants;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
@@ -34,11 +34,11 @@ abstract class ModalConfirmationScreen extends Screen {
     /**
      * Draws the parent without hover, tooltips or active controls, restoring all state afterwards.
      */
-    protected final void renderInertParent(GuiGraphicsExtractor context, float delta) {
+    protected final void renderInertParent(GuiGraphics context, float delta) {
         renderInert(
                 returnScreen.children(),
                 (mouseX, mouseY) ->
-                        returnScreen.extractRenderState(context, mouseX, mouseY, delta));
+                        returnScreen.render(context, mouseX, mouseY, delta));
     }
 
     static void renderInert(Iterable<? extends GuiEventListener> elements, InertRenderer renderer) {
@@ -62,7 +62,7 @@ abstract class ModalConfirmationScreen extends Screen {
     }
 
     protected void cancelModal() {
-        minecraft.gui.setScreen(returnScreen);
+        minecraft.setScreen(returnScreen);
     }
 
     static boolean isCancelKey(int keyCode) {

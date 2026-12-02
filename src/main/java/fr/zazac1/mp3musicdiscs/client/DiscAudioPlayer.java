@@ -142,6 +142,7 @@ public final class DiscAudioPlayer {
     }
 
     private static final class RuntimeSound extends AbstractSoundInstance {
+        private final WeighedSoundEvents soundEvent;
         RuntimeSound(BlockPos pos, String hash, long ticks) {
             super(
                     Identifier.fromNamespaceAndPath(
@@ -168,7 +169,8 @@ public final class DiscAudioPlayer {
             soundEvent.addSound(sound);
         }
 
-        public WeighedSoundEvents getOrResolve(SoundManager manager) {
+        @Override
+        public WeighedSoundEvents resolve(SoundManager manager) {
             return soundEvent;
         }
 

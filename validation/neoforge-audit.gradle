@@ -7,7 +7,7 @@ tasks.register('exportQaLaunch') {
   ['client','server'].each { side ->
    def run=tasks.named(side=='client'?'runClient':'runServer').get()
    def classes=sourceSets.main.output.files.collect { it.canonicalFile }
-   output[side]=[classpath:run.classpath.files.findAll { !classes.contains(it.canonicalFile) && !it.name.startsWith('lwjgl-tinyfd-') }.collect { it.absolutePath }.join(File.pathSeparator),main:run.mainClass.get(),args:run.args + run.argumentProviders.collectMany { it.asArguments().toList() },jvm:run.allJvmArgs + run.jvmArguments.get() + run.jvmArgumentProviders.collectMany { it.asArguments().toList() },
+   output[side]=[classpath:run.classpath.files.findAll { !classes.contains(it.canonicalFile) }.collect { it.absolutePath }.join(File.pathSeparator),main:run.mainClass.get(),args:run.args + run.argumentProviders.collectMany { it.asArguments().toList() },jvm:run.allJvmArgs + run.jvmArguments.get() + run.jvmArgumentProviders.collectMany { it.asArguments().toList() },
     environment:run.environment.findAll { k,v -> k in ['MCP_MAPPINGS'] }]
   }
   def original=file('build/libs/custommusicdisc-'+project.mod_version+'.jar')
@@ -16,8 +16,8 @@ tasks.register('exportQaLaunch') {
   output.artifact=[path:original.absolutePath,sha256:hash(original)]
   output.bundle=[path:bundle.absolutePath,sha256:hash(bundle)]
   output.companions=project.hasProperty('qaCompanions') ? [
-   file('../../CustomLootTables/NeoForge_26.3/build/libs/customloottables-1.2.6+26.3.jar').absolutePath,
-   file('../../CustomRecipies/NeoForge_26.3/build/libs/customrecipe-1.5.4+26.3.jar').absolutePath] : []
+   file('../../CustomLootTables/NeoForge_1.21.11/build/libs/customloottables-1.2.6+1.21.11.jar').absolutePath,
+   file('../../CustomRecipies/NeoForge_1.21.11/build/libs/customrecipe-1.5.4+1.21.11.jar').absolutePath] : []
   file(project.findProperty('qaLaunchFile') ?: 'qa-launch.json').text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(output))
  }
 }

@@ -5,7 +5,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod;
 import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -59,7 +59,7 @@ final class DiscTargetSelectScreen extends Screen {
     }
 
     private void selectTarget(DiscTarget target) {
-        minecraft.gui.setScreen(selectedScreen.apply(target));
+        minecraft.setScreen(selectedScreen.apply(target));
     }
 
     @Override
@@ -89,7 +89,7 @@ final class DiscTargetSelectScreen extends Screen {
         addRenderableWidget(
                 Button.builder(
                                 Component.translatable("mp3musicdiscs.back"),
-                                b -> minecraft.gui.setScreen(parent))
+                                b -> minecraft.setScreen(parent))
                         .bounds(width / 2 - 55, height - 28, 110, 20)
                         .build());
     }
@@ -334,12 +334,12 @@ final class DiscTargetSelectScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-            GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void render(
+            GuiGraphics context, int mouseX, int mouseY, float delta) {
         // Draw the normal screen background before the target list.
         context.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
-        context.centeredText(font, title, width / 2, 8, 0xFFFFFF);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        context.drawCenteredString(font, title, width / 2, 8, 0xFFFFFF);
+        super.render(context, mouseX, mouseY, delta);
         scroll = Math.min(scroll, maxScroll());
         List<LocalWorld> shown = visibleWorlds();
         for (int row = 0; row < shownRows(); row++) {
@@ -368,15 +368,15 @@ final class DiscTargetSelectScreen extends Screen {
                         world.icon.width,
                         world.icon.height);
             } else {
-                context.item(MusicDisplayStacks.stack(Items.GRASS_BLOCK), listX() + 12, y + 13);
+                context.renderItem(MusicDisplayStacks.stack(Items.GRASS_BLOCK), listX() + 12, y + 13);
             }
-            context.text(font, fit(world.name), listX() + 42, y + 4, 0xFFFFFFFF, true);
-            context.text(font, fit(world.lastPlayed), listX() + 42, y + 16, 0xFFAAAAAA, false);
-            context.text(font, fit(world.description), listX() + 42, y + 28, 0xFFAAAAAA, false);
+            context.drawString(font, fit(world.name), listX() + 42, y + 4, 0xFFFFFFFF, true);
+            context.drawString(font, fit(world.lastPlayed), listX() + 42, y + 16, 0xFFAAAAAA, false);
+            context.drawString(font, fit(world.description), listX() + 42, y + 28, 0xFFAAAAAA, false);
         }
         if (hasScrollBar()) drawScrollBar(context);
         if (shown.isEmpty())
-            context.centeredText(
+            context.drawCenteredString(
                     font,
                     Component.translatable("mp3musicdiscs.no_worlds"),
                     width / 2,
@@ -388,7 +388,7 @@ final class DiscTargetSelectScreen extends Screen {
         return font.plainSubstrByWidth(text, listW() - 48);
     }
 
-    private void drawScrollBar(GuiGraphicsExtractor context) {
+    private void drawScrollBar(GuiGraphics context) {
         int trackTop = rowsTop();
         int trackHeight = rowsBottom() - trackTop;
         int thumbHeight = Math.max(12, trackHeight * visibleRows() / visibleWorlds().size());
@@ -399,11 +399,11 @@ final class DiscTargetSelectScreen extends Screen {
         drawBox(context, scrollBarX(), thumbY, 6, thumbHeight, 0xFFEEEEEE);
     }
 
-    private void drawBox(GuiGraphicsExtractor context, int x, int y, int w, int h, int color) {
-        context.horizontalLine(x, x + w - 1, y, color);
-        context.horizontalLine(x, x + w - 1, y + h - 1, color);
-        context.verticalLine(x, y, y + h - 1, color);
-        context.verticalLine(x + w - 1, y, y + h - 1, color);
+    private void drawBox(GuiGraphics context, int x, int y, int w, int h, int color) {
+        context.hLine(x, x + w - 1, y, color);
+        context.hLine(x, x + w - 1, y + h - 1, color);
+        context.vLine(x, y, y + h - 1, color);
+        context.vLine(x + w - 1, y, y + h - 1, color);
     }
 
     @Override
@@ -413,7 +413,7 @@ final class DiscTargetSelectScreen extends Screen {
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 
     private record WorldIcon(Identifier id, int width, int height) {}

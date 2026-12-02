@@ -40,13 +40,13 @@ public final class Mp3MusicDiscsClient {
             (net.neoforged.neoforge.client.gui.IConfigScreenFactory)(mod,parent)->MusicDiscsScreen.fromModMenu(parent));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event)-> {
             var client=Minecraft.getInstance();
-            if(!texturesReady && client.gui.screen()!=null && client.gui.overlay()==null) {
+            if(!texturesReady && client.screen!=null && client.getOverlay()==null) {
                 texturesReady=true; MusicSprites.registerTextures(client.getTextureManager());
             }
         });
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.RightClickItem event)-> {
             if(event.getLevel().isClientSide() && event.getEntity().getItemInHand(event.getHand()).is(Mp3MusicDiscsMod.EMPTY_MUSIC_DISC.get())) {
-                Minecraft.getInstance().gui.setScreen(new DiscSelectionScreen(null,event.getEntity(),event.getHand()));
+                Minecraft.getInstance().setScreen(new DiscSelectionScreen(null,event.getEntity(),event.getHand()));
                 event.setCanceled(true); event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
             }
         });

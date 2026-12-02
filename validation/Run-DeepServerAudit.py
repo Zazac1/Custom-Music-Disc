@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "build/deep-server-project"
 RUNTIME = ROOT / "validation/runtime/deep-server"
 EVIDENCE = RUNTIME / "evidence"
-JAVA = Path("C:/Program Files/Eclipse Adoptium/jdk-25.0.4.101-hotspot/bin/java.exe")
+JAVA = Path("C:/Program Files/Eclipse Adoptium/jdk-21.0.12.101-hotspot/bin/java.exe")
 LAUNCH = PROJECT / 'qa-launch.json'
 
 def launch(side, role, mode, directory, extra=None, properties=None, process_env=None):

@@ -37,7 +37,7 @@ def prepare_project(companions=False):
  candidate=ROOT/'build/deep-server-project/qa-launch-candidate.json'
  if companions and candidate.exists():
   document=json.loads(candidate.read_text(encoding='utf-8'))
-  document['companions']=[str(ROOT.parent.parent/'CustomLootTables/NeoForge_26.3/build/libs/customloottables-1.2.6+26.3.jar'),str(ROOT.parent.parent/'CustomRecipies/NeoForge_26.3/build/libs/customrecipe-1.5.4+26.3.jar')]
+  document['companions']=[str(ROOT.parent.parent/'CustomLootTables/NeoForge_1.21.11/build/libs/customloottables-1.2.6+1.21.11.jar'),str(ROOT.parent.parent/'CustomRecipies/NeoForge_1.21.11/build/libs/customrecipe-1.5.4+1.21.11.jar')]
   output.write_text(json.dumps(document,indent=2),encoding='utf-8')
  else:
   args=[str(ROOT/'gradlew.bat'),'exportQaLaunch','-PqaLaunchFile='+str(output),'--no-daemon','--console=plain']
@@ -51,7 +51,7 @@ def prepare_project(companions=False):
  shutil.copy2(output,project/('qa-launch-paint-'+('companions' if companions else 'patched')+'.json'))
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--companions',action='store_true');parser.add_argument('--bundle-only',action='store_true');args=parser.parse_args()
- os.environ['JAVA_HOME']='C:/Program Files/Eclipse Adoptium/jdk-25.0.4.101-hotspot'
+ os.environ['JAVA_HOME']='C:/Program Files/Eclipse Adoptium/jdk-21.0.12.101-hotspot'
  if not args.bundle_only:subprocess.run([str(ROOT/'gradlew.bat'),'build','compileDeepAuditJava','--no-daemon','--console=plain'],cwd=ROOT,check=True)
  print(json.dumps(prepare_bundle()),flush=True)
  if not args.bundle_only:prepare_project(args.companions)

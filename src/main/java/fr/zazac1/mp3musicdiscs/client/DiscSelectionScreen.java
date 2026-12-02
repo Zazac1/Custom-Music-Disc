@@ -47,11 +47,11 @@ final class DiscSelectionScreen extends DiscListScreen {
         // The server validates and replaces the held blank disc; never invent a client-only stack.
         fr.zazac1.mp3musicdiscs.NeoNetworking.send(
                 new DiscSelectionPayload(disc.id, hand == InteractionHand.OFF_HAND));
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 
     @Override
     public void onClose() {
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 }

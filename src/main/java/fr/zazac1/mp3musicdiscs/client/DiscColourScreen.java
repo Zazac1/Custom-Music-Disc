@@ -85,19 +85,19 @@ final class DiscColourScreen extends MusicFormScreen {
                         return;
                     }
                     apply.accept(0xFF000000 | Integer.parseInt(value, 16));
-                    minecraft.gui.setScreen(parent);
+                    minecraft.setScreen(parent);
                 });
     }
 
     @Override
-    protected void drawForm(net.minecraft.client.gui.GuiGraphicsExtractor g, int mx, int my) {
+    protected void drawForm(net.minecraft.client.gui.GuiGraphics g, int mx, int my) {
         int x = fieldX(), y = panelY() + 34;
-        g.text(font, text("hex_colour"), x, y + 71, MusicScreenStyle.MUTED, true);
+        g.drawString(font, text("hex_colour"), x, y + 71, MusicScreenStyle.MUTED, true);
         String value = hex.startsWith("#") ? hex.substring(1) : hex;
         if (value.matches("[a-fA-F0-9]{6}")) {
             int colour = 0xFF000000 | Integer.parseInt(value, 16);
             g.fill(x + fieldW() - 32, y + 82, x + fieldW(), y + 102, colour);
-            g.outline(x + fieldW() - 32, y + 82, 32, 20, MusicScreenStyle.BORDER);
+            g.renderOutline(x + fieldW() - 32, y + 82, 32, 20, MusicScreenStyle.BORDER);
         }
     }
 }

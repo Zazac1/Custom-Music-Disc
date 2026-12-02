@@ -8,7 +8,7 @@ public final class NeoClientPackets {
  public static void chunk(MusicProtocol.Chunk payload) {ClientMusicNetwork.chunk(payload);}
  public static void open() {
   var client=Minecraft.getInstance();
-  client.gui.setScreen(MusicDiscsScreen.fromServerCommand(client.gui.screen()));
+  client.setScreen(MusicDiscsScreen.fromServerCommand(client.screen));
  }
  public static void send(CustomPacketPayload payload) {net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(payload);}
  public static boolean canSend(CustomPacketPayload.Type<?> type) {

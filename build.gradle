@@ -1,6 +1,6 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.gradle.userdev' version '7.1.39'
+    id 'net.neoforged.gradle.userdev' version '7.1.38'
     id 'maven-publish'
 }
 
@@ -22,20 +22,14 @@ runs {
 }
 
 configurations {
-    bundledTinyfd { transitive = false }
     runtimeClasspath.extendsFrom localRuntime
 }
 
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
     implementation files('libs/jlayer-1.0.1.jar')
-    // Minecraft 26.3 uses SDL; retain our cross-platform native archive chooser.
-    implementation 'org.lwjgl:lwjgl-tinyfd:3.4.3'
-    bundledTinyfd 'org.lwjgl:lwjgl-tinyfd:3.4.3'
-    ['natives-windows', 'natives-windows-arm64', 'natives-linux', 'natives-linux-arm64', 'natives-macos', 'natives-macos-arm64'].each { classifier ->
-        runtimeOnly "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
-        bundledTinyfd "org.lwjgl:lwjgl-tinyfd:3.4.3:${classifier}"
-    }
+    // Minecraft 1.21.11 supplies the Java binding and platform natives itself.
+    compileOnly 'org.lwjgl:lwjgl-tinyfd:3.3.3'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -57,7 +51,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-    options.release = 25; options.compilerArgs += ['-Xmaxerrs', '300']
+    options.release = 21; options.compilerArgs += ['-Xmaxerrs', '300']
     options.encoding = 'UTF-8'
 }
 
@@ -70,13 +64,10 @@ tasks.withType(JavaExec).configureEach {
     }
 }
 
-java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 
 jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-    from({ configurations.bundledTinyfd.collect { zipTree(it) } }) {
-        exclude 'META-INF/MANIFEST.MF', 'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', '**/module-info.class'
-    }
     manifest { attributes(['MixinConfigs': 'mp3musicdiscs.mixins.json']) }
     from({ zipTree('libs/jlayer-1.0.1.jar') }) { exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA' }
     from('LICENSE') { rename { "${it}_${project.mod_id}" } }

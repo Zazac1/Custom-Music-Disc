@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -49,12 +49,12 @@ abstract class StyledScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(
-            GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void renderBackground(
+            GuiGraphics context, int mouseX, int mouseY, float delta) {
         updateWidgetTooltipDelay(mouseX, mouseY);
         if (!customTooltipRequestedLastFrame) resetCustomTooltipDelay();
         customTooltipRequestedLastFrame = false;
-        super.extractBackground(context, mouseX, mouseY, delta);
+        super.renderBackground(context, mouseX, mouseY, delta);
     }
 
     private void updateWidgetTooltipDelay(int mouseX, int mouseY) {
@@ -91,18 +91,18 @@ abstract class StyledScreen extends Screen {
      * the screen.
      */
     protected final void drawWrappedTooltip(
-            GuiGraphicsExtractor context, List<Component> lines, int mouseX, int mouseY) {
+            GuiGraphics context, List<Component> lines, int mouseX, int mouseY) {
         drawDelayedTooltip(context, lines, mouseX, mouseY, false);
     }
 
     /** Item names are immediate; their technical details use the regular hover delay. */
     protected final void drawProgressiveItemTooltip(
-            GuiGraphicsExtractor context, List<Component> lines, int mouseX, int mouseY) {
+            GuiGraphics context, List<Component> lines, int mouseX, int mouseY) {
         drawDelayedTooltip(context, lines, mouseX, mouseY, true);
     }
 
     private void drawDelayedTooltip(
-            GuiGraphicsExtractor context,
+            GuiGraphics context,
             List<Component> lines,
             int mouseX,
             int mouseY,

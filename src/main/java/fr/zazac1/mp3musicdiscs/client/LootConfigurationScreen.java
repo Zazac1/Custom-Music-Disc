@@ -4,7 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 
 import fr.zazac1.mp3musicdiscs.DiscDefinition;
 
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
@@ -216,15 +216,15 @@ final class LootConfigurationScreen extends MusicScreen {
         selectedScroll = Math.max(0, Math.min(maxScroll(true), index - visible() + 1));
     }
 
-    private void drawTables(GuiGraphicsExtractor g, int mx, int my, float d) {
+    private void drawTables(GuiGraphics g, int mx, int my, float d) {
         heading(g);
         g.fill(8, 30, width - 112, 52, 0xFF000000);
-        g.outline(8, 30, width - 120, 22, MusicScreenStyle.BORDER);
+        g.renderOutline(8, 30, width - 120, 22, MusicScreenStyle.BORDER);
         sourceScroll = Math.max(0, Math.min(sourceScroll, maxScroll(false)));
         selectedScroll = Math.max(0, Math.min(selectedScroll, maxScroll(true)));
         drawPanel(g, mx, my, false);
         drawPanel(g, mx, my, true);
-        g.centeredText(
+        g.drawCenteredString(
                 font,
                 fit(text("catalog_hint").getString(), width - 16),
                 width / 2,
@@ -232,13 +232,13 @@ final class LootConfigurationScreen extends MusicScreen {
                 MusicScreenStyle.MUTED);
     }
 
-    private void drawPanel(GuiGraphicsExtractor g, int mx, int my, boolean right) {
+    private void drawPanel(GuiGraphics g, int mx, int my, boolean right) {
         int x = right ? rightX() : 8,
                 w = panelWidth(),
                 scroll = right ? selectedScroll : sourceScroll;
         MusicScreenStyle.panel(g, x, 58, x + w, bottom());
         g.fill(x + 1, 59, x + w - 1, TOP, 0xAA202A32);
-        g.text(
+        g.drawString(
                 font,
                 right
                         ? text("selected_tables_count", placements().size())
@@ -260,14 +260,14 @@ final class LootConfigurationScreen extends MusicScreen {
                     x + contentW + 1,
                     y + ROW - 1,
                     right && id.equals(selectedId) ? 0x99506A82 : hover ? 0x6640506A : 0x33202A32);
-            if (right && id.equals(selectedId)) g.outline(x + 1, y, contentW, ROW - 1, 0xFFFFFFFF);
+            if (right && id.equals(selectedId)) g.renderOutline(x + 1, y, contentW, ROW - 1, 0xFFFFFFFF);
             MusicSprites.draw(
                     g, active ? MusicSprites.ACCEPT : MusicSprites.ADD, x + 4, y + 3, 16, 16);
             int colour =
                     right && !placements().get(i).enabled
                             ? MusicScreenStyle.DIM
                             : MusicScreenStyle.INK;
-            g.text(font, fit(id, contentW - 25), x + 24, y + 7, colour, false);
+            g.drawString(font, fit(id, contentW - 25), x + 24, y + 7, colour, false);
             if (hover) tooltip(g, id, mx, my);
         }
         RecipeStyleScrollBar.draw(
@@ -279,7 +279,7 @@ final class LootConfigurationScreen extends MusicScreen {
                 maxScroll(right),
                 drag == (right ? 1 : 0));
         if (count == 0)
-            g.text(
+            g.drawString(
                     font,
                     fit(text(right ? "no_placements" : "no_loot").getString(), w - 12),
                     x + 6,
@@ -289,13 +289,13 @@ final class LootConfigurationScreen extends MusicScreen {
     }
 
     private void editSelected() {
-        if (selected() != null) minecraft.gui.setScreen(new LootPlacementScreen(this, selected()));
+        if (selected() != null) minecraft.setScreen(new LootPlacementScreen(this, selected()));
     }
 
     private void removeSelected() {
         var p = selected();
         if (p == null) return;
-        minecraft.gui.setScreen(
+        minecraft.setScreen(
                 new MusicConfirmationScreen(
                         this,
                         text("remove.title"),
@@ -303,7 +303,7 @@ final class LootConfigurationScreen extends MusicScreen {
                         () -> {
                             draft.loot.remove(p);
                             selectedId = null;
-                            minecraft.gui.setScreen(this);
+                            minecraft.setScreen(this);
                         },
                         () -> {},
                         false));
@@ -324,16 +324,16 @@ final class LootConfigurationScreen extends MusicScreen {
 
     private void applyAndClose() {
         target.loot = DiscDraft.copy(draft).loot;
-        minecraft.gui.setScreen(parent);
+        minecraft.setScreen(parent);
     }
 
     @Override
     public void onClose() {
-        if (initial.equals(DiscDraft.state(draft))) minecraft.gui.setScreen(parent);
+        if (initial.equals(DiscDraft.state(draft))) minecraft.setScreen(parent);
         else
-            minecraft.gui.setScreen(
+            minecraft.setScreen(
                     MusicConfirmationScreen.unsaved(
-                            this, this::applyAndClose, () -> minecraft.gui.setScreen(parent)));
+                            this, this::applyAndClose, () -> minecraft.setScreen(parent)));
     }
 
     @Override

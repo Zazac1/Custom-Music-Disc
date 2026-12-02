@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
@@ -60,13 +60,13 @@ final class MusicIconButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        extractDefaultSprite(g);
+    protected void renderContents(GuiGraphics g, int mx, int my, float delta) {
+        renderDefaultSprite(g);
         g.nextStratum();
         Content c = content();
         MusicSprites.draw(g, icon, c.iconX(), c.iconY(), c.iconSize(), c.iconSize());
         if (!iconOnly)
-            g.text(
+            g.drawString(
                     Minecraft.getInstance().font,
                     c.label(),
                     c.textX(),

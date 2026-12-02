@@ -96,13 +96,11 @@ with zipfile.ZipFile(jar) as archive:
     import tomllib
     manifest = tomllib.loads(archive.read("META-INF/neoforge.mods.toml").decode())
     assert manifest["mods"][0]["version"] == version
-    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[26.3]'
+    assert manifest["mods"][0]["logoFile"] == 'icon.png' and 'icon.png' in archive.namelist()
+    assert next(d for d in manifest['dependencies']['mp3musicdiscs'] if d['modId']=='minecraft')['versionRange']=='[1.21.11]'
     assert not any("Audit" in name or "QaEvidence" in name for name in archive.namelist())
     assert 'org/lwjgl/system/MemoryUtil.class' not in archive.namelist(), "Do not bundle Minecraft's LWJGL core"
-    assert 'org/lwjgl/util/tinyfd/TinyFileDialogs.class' in archive.namelist()
-    assert 'META-INF/licenses/LWJGL-LICENSE.md' in archive.namelist()
-    assert 'META-INF/licenses/TinyFileDialogs-Zlib.txt' in archive.namelist()
-    assert 'windows/x64/org/lwjgl/tinyfd/lwjgl_tinyfd.dll' in archive.namelist()
+    assert not any(n.startswith('org/lwjgl/') for n in archive.namelist()), "Use Minecraft 1.21.11's matching LWJGL bindings"
 result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
           "base": "1.1.2+26.3 / d3262da", "version": version,
           "loader": "NeoForge", "minecraft": props["minecraft_version"],

@@ -10,7 +10,7 @@ displayName="Custom Music Disc"
 displayURL="https://modrinth.com/project/Lpon90Qx"
 authors="zazac1"
 description='''Create, paint and organize your own Minecraft music discs from local MP3 files.'''
-iconFile="icon.png"
+logoFile="icon.png"
 
 [[mixins]]
 config="mp3musicdiscs.mixins.json"
