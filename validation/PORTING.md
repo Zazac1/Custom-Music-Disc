@@ -28,7 +28,7 @@ The native archive chooser packages TinyFD 3.4.1 and its platform libraries, mat
 | Cold painter and native archive-chooser binding, alone and with companions | 24 |
 | Cold preview followed by successful native client join | 2 |
 
-Actual companion JARs: Custom Recipe 1.5.4+26.1.2 and Custom Loot Tables 1.2.6+26.1.2. Screenshot checks confirm button labels and close-icon bounds. An initial visual interpretation of the preview was checked against the original PNG pixels: labels and icons are present; no rendering change was made on that basis.
+Actual companion JARs: Custom Recipe 1.5.4+26.1.2 and Custom Loot Tables 1.2.6+26.1.2. Screenshot checks confirm button labels and close-icon bounds.
 
 The test-only bundle SHA-256 is `ef93e36d4e4bcdd08bcf729c9180032c12b26e493adab49835acd8f6b2c95af3`; all 164 production classes are byte-identical to the clean release. Instrumentation is excluded from the distributed artifact. The independent installed-server test loads the unmodified JAR in `mods` using the official NeoForge installer; its log SHA-256 is `90a41aec537b8a68a2b10f33fa3e5f0023b8a1fea3cb570ac1c844c4450c4f63`.
 
