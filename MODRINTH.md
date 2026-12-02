@@ -80,6 +80,7 @@ Published **1.1.2** builds (choose the matching Minecraft version and loader):
 | 26.3 | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/l550ruZ3) |
 | 26.3 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/GgxvfIR2) |
 | 26.2 | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/pxh5VXbN) |
+| 26.1.x | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/oHf9czpm) |
 | 1.21.11 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/vn5sXu4y) |
 | 1.21.1 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/ov6T5PHq) |
 | 1.21.1 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/o892IHxn) |
