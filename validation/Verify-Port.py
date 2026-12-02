@@ -28,6 +28,10 @@ def evidence(folder, role, expected):
     checks.extend({"run": role, **row} for row in rows)
     artifact = read(folder / f"{role}-artifact.json")
     assert artifact.get("release_sha256", artifact["sha256"]) == digest, role
+    assert (folder / f"{role}-results.json").stat().st_mtime >= artifact["started_at"], f"{role}: stale results"
+    log = (folder.parent / (role + ".log")).read_text(encoding="utf-8", errors="replace")
+    assert "Invalid sounds.json" not in log and "Invalid volume" not in log, role
+    assert not any(token in log for token in ["Mixin apply failed", "InvalidInjectionException", "Failed to execute reload"]), role
     provenance.append({"run": role, "release_sha256": digest,
                        "runtime_sha256": artifact["sha256"]})
     return artifact
@@ -86,6 +90,9 @@ result = {"validated_at_utc": datetime.datetime.now(datetime.timezone.utc).isofo
           "checks": checks, "provenance": provenance, "screenshots": screenshots,
           "scope": "Windows localhost dedicated server and two native clients, development launches using the built mod JAR (Loom remaps it to Mojang names on 1.21.11). Not a claim of every menu, platform, modpack or MP3 format being tested.",
           "published": False}
+smoke=read(ROOT/'validation/PORTING-PRODUCTION-SMOKE.json')
+assert smoke['release_sha256']==digest and smoke['normal_installed_server_boot_and_stop']=='PASS'
+result['production_server_smoke']=smoke
 output = ROOT / "validation/PORTING-AUDIT.json"
 output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(json.dumps({key: value for key, value in result.items()
