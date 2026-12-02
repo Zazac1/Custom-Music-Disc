@@ -84,6 +84,7 @@ Published **1.1.2** builds (choose the matching Minecraft version and loader):
 | 1.21.1 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/ov6T5PHq) |
 | 1.21.1 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/o892IHxn) |
 | 1.20.1 | Forge | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/mnn30feT) |
+| 1.20.1 | Fabric | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/2ho1C90j) |
 
 For multiplayer, install the matching Minecraft/loader build on **both the server and every client**. Operators open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
