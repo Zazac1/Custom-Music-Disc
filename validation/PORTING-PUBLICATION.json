@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-02",
+  "version": "1.1.2+1.20.1",
+  "project_id": "Lpon90Qx",
+  "modrinth_id": "2ho1C90j",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/2ho1C90j",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.2%2B1.20.1",
+  "source_commit": "fb95ecf9158257bb2c653c15f8fa5ea9b7da484f",
+  "tag": "v1.1.2+1.20.1",
+  "jar": "custommusicdisc-1.1.2+1.20.1.jar",
+  "bytes": 526916,
+  "sha256": "15707161241ff18b24ba94b14fdd319e33a28086c6f435f2ac1390935c729435",
+  "sha512": "e88192c3fb00b9112539b13adc75ef0eb55df1ea939558fdd1483658e33fb7bec073f8dd1ac39f84af7e19338b953260f40ec41286c3feedf307e04d68b43e0d",
+  "download_verified_from_both_platforms": true,
+  "status": "listed"
+}
