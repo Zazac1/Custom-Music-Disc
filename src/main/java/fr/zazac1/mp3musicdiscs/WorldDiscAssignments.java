@@ -18,6 +18,7 @@ public final class WorldDiscAssignments {
 
     public static void initialize() {
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            DiscEditorPermissions.start(server, server.getWorldPath(LevelResource.ROOT));
             activeWorldId = worldId(server.getWorldPath(LevelResource.ROOT));
             activeWorldName = server.getWorldData().getLevelName();
             if (activeWorldName == null || activeWorldName.isBlank())
@@ -33,6 +34,7 @@ public final class WorldDiscAssignments {
         // Data packs load before SERVER_STARTING knows the save path.
         ServerLifecycleEvents.SERVER_STARTED.register(server -> reload());
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            DiscEditorPermissions.stop();
             activeServer = null;
             activeWorldId = "";
             activeWorldName = "";

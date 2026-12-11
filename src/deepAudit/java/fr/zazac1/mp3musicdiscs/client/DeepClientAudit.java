@@ -145,6 +145,7 @@ public final class DeepClientAudit implements ClientModInitializer {
 
     private void act(Minecraft client, JsonObject action) throws Exception {
         String type = action.get("action").getAsString();
+        if (PermissionClientAudit.act(client, action)) return;
         if (client.screen != null && !(client.screen instanceof TitleScreen))
             client.screen.onClose();
         InteractionHand hand =
@@ -305,6 +306,8 @@ public final class DeepClientAudit implements ClientModInitializer {
 
     private JsonObject snapshot(Minecraft client) throws Exception {
         var result = new JsonObject();
+        result.addProperty("editor_access", ClientMusicNetwork.canOpenEditor());
+        result.addProperty("editor_editing", DiscLibrary.remoteEditing());
         var screen = client.screen;
         result.addProperty("screen", screen == null ? "world" : screen.getClass().getSimpleName());
         result.addProperty("active_world", WorldDiscAssignments.activeWorldId());
