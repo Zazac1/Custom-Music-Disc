@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "version": "1.1.4+1.21.1-neoforge",
+  "minecraft": "1.21.1",
+  "loader": "NeoForge",
+  "jar": "custommusicdisc-1.1.4+1.21.1-neoforge.jar",
+  "sha256": "e9fc3e32f19b64c91e29434e9b57cc2577bdd9c0ea5a7448f4378d9da461e0e3",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environments": [
+    {
+      "minecraft": "1.21.1",
+      "sha256": "e9fc3e32f19b64c91e29434e9b57cc2577bdd9c0ea5a7448f4378d9da461e0e3",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "NeoForge 21.1.235",
+        "minecraft": "1.21.1",
+        "java": "21",
+        "release_sha256": "e9fc3e32f19b64c91e29434e9b57cc2577bdd9c0ea5a7448f4378d9da461e0e3",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "ea115f2fc63894efde4d8aa0eed6d76373dfcef8efe9aad7d401d8f785328f34",
+        "scope": "Clean distributed JAR in mods folder; normal installer/server runtime, not userdev instrumentation."
+      },
+      "evidence": "permissions-1.1.4/1.21.1",
+      "log_sha256": {
+        "network-server": "8e12fcaddbc4ec8a29cfcc81c5fb8634ec1b06a00ff15bbd46a9fd949b33db10",
+        "permissions-restart-server": "7343996e342cadb1080aef89970e71ab4d5b5ace22f54e14c3433da9dffe1b84",
+        "op": "392759642cd54f1676cd2f92b1a7dfd151d09b83f4a15eeba06177931320d71a",
+        "guest": "6c004bf76486eac21d5ed353e32673c5cc11c3f01bf8df68ae9ea53646e406ec"
+      }
+    }
+  ],
+  "artifact_checks": {
+    "directory": "NeoForge_1.21.1",
+    "sha256": "e9fc3e32f19b64c91e29434e9b57cc2577bdd9c0ea5a7448f4378d9da461e0e3",
+    "permission_classes": 3,
+    "no_qa_classes": true,
+    "equalizer_icon": true,
+    "class_major": 65
+  },
+  "new_commands": [
+    "/custommusicdisc permissions grant <player>",
+    "/custommusicdisc permissions revoke <player-or-UUID>",
+    "/custommusicdisc permissions list"
+  ],
+  "scope": "Windows, isolated localhost server and two graphical native clients; actual restart and clean installed-server boot. Historical porting reports are not counted as current tests."
+}
