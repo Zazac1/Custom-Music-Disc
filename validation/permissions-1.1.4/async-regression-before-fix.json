@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-11",
+  "status": "reproduced before fix",
+  "release_sha256": "801d3b33538b699aa934beaec8a991d446735f89ab861354d22ec0af4c1bd7fa",
+  "checks": 29,
+  "passed": 28,
+  "failed": [
+    {
+      "case": "permissions-revoked-async-callback",
+      "status": "FAIL",
+      "expected": "World library grant/revoke works without vanilla operator escalation",
+      "observed": {
+        "editor_access": false,
+        "editor_editing": false,
+        "screen": "MusicConfirmationScreen",
+        "active_world": "",
+        "main": "",
+        "off": "",
+        "main_name": "Air",
+        "audio_player_active": false,
+        "audio_position": "[]",
+        "audio_playback_threads": 0,
+        "runtime_name": "Edited on server",
+        "decoded_channels": 1,
+        "decoded_pcm_bytes": 4096,
+        "local_audio_file_exists": true,
+        "id": "21",
+        "error": "",
+        "guest_can_edit": false,
+        "guest_vanilla_operator": false,
+        "server_disc_count": 2
+      }
+    }
+  ],
+  "evidence": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\26.3\\validation\\runtime\\permissions-1.1.4-candidate-async-repro-before-fix\\evidence"
+}

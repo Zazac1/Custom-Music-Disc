@@ -61,7 +61,7 @@ try:
         assert not any(p.poll() not in (0,None) for p in processes),'LAN actor failed'
         time.sleep(.3)
     rows=json.loads((deep.EVIDENCE/'op-results.json').read_text(encoding='utf-8'))
-    assert len(rows)==26 and all(row['status']=='PASS' for row in rows),rows
+    assert len(rows)==30 and all(row['status']=='PASS' for row in rows),rows
     artifacts=[json.loads(p.read_text(encoding='utf-8')) for p in deep.EVIDENCE.glob('*-artifact.json')]
     assert len(artifacts)==2 and len({a['sha256'] for a in artifacts})==1
     if args.e4mc:assert re.search(r'\be4mc\b',(deep.RUNTIME/'op.log').read_text(encoding='utf-8',errors='replace')),'e4mc host mod was not loaded'

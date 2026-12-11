@@ -81,7 +81,7 @@ Operators and the single-player world owner can grant access to the **entire cur
 /custommusicdisc permissions list
 ```
 
-The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import MP3s, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads.
+The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import MP3s, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads. Late file-chooser results and background sharing previews cannot reopen a revoked editor or switch into a local import.
 
 Grants follow the player's UUID, survive restarts, and belong only to that save. They are stored separately in `data/custommusicdisc-permissions.json` inside the world folder. Disc collection exports and library recovery do not transfer or restore access rights. An unreadable permission file disables delegated access until it is repaired and the world reopened; operators and the world owner keep normal access.
 
@@ -89,27 +89,29 @@ The same commands apply to dedicated servers and worlds opened to LAN, including
 
 ## 📦 Compatibility
 
+Current release: [Custom Music Disc 1.1.4 — Fabric / 26.3](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.3).
+
 Published builds (choose the matching Minecraft version and loader):
 
 | Minecraft | Loader | Java | Download |
 | --- | --- | --- | --- |
-| 26.3 | Fabric | 25 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/VSoZhb2f) |
-| 26.3 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/GgxvfIR2) |
-| 26.2 | Fabric | 25 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/8eXBWHPw) |
-| 26.2 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/RuNV7Wnf) |
-| 26.1.x | Fabric | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/oHf9czpm) |
-| 26.1.2 | NeoForge | 25 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/DHBTy7Dd) |
-| 1.21.11 | Fabric | 21 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/Y5JZjwyZ) |
-| 1.21.11 | NeoForge | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/UkDBTcef) |
-| 1.21.8 | Fabric | 21 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/XYKAXnmj) |
-| 1.21.10 | Fabric | 21 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/vib0j1lM) |
-| 1.21.1 | Fabric | 21 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/Cyb8WE4E) |
-| 1.21.1 | NeoForge | 21 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/WvM4wPUA) |
-| 1.20.1 | Forge | 17 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/jryWHSAd) |
-| 1.19.2 | Forge | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/XimyZmEw) |
-| 1.18.2 | Forge | 17 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/IzvOl8cq) |
-| 1.16.5 | Forge | 8 | [1.1.2](https://modrinth.com/mod/custom-music-disc-cmd/version/5e1W11H4) |
-| 1.20.1 | Fabric | 17 | [1.1.3](https://modrinth.com/mod/custom-music-disc-cmd/version/jJtNzmhd) |
+| 26.3 | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.3) |
+| 26.3 | NeoForge | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.3-neoforge) |
+| 26.2 | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.2) |
+| 26.2 | NeoForge | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.2-neoforge) |
+| 26.1.x | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.1.x) |
+| 26.1.2 | NeoForge | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.1.2-neoforge) |
+| 1.21.11 | Fabric | 21 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.21.11) |
+| 1.21.11 | NeoForge | 21 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.21.11-neoforge) |
+| 1.21.8 | Fabric | 21 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.21.8) |
+| 1.21.10 | Fabric | 21 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.21.10) |
+| 1.21.1 | Fabric | 21 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.21.1) |
+| 1.21.1 | NeoForge | 21 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.21.1-neoforge) |
+| 1.20.1 | Forge | 17 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.20.1-forge) |
+| 1.19.2 | Forge | 17 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.19.2-forge) |
+| 1.18.2 | Forge | 17 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.18.2-forge) |
+| 1.16.5 | Forge | 8 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.16.5-forge) |
+| 1.20.1 | Fabric | 17 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.20.1) |
 
 For multiplayer, install the matching Minecraft/loader build on **both the server and every client**. Operators and authorized players open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 

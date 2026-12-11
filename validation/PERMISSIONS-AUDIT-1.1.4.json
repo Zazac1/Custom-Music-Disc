@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "version": "1.1.4+26.3",
+  "minecraft": "26.3",
+  "loader": "Fabric",
+  "jar": "custommusicdisc-1.1.4+26.3.jar",
+  "sha256": "f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environments": [
+    {
+      "minecraft": "26.3",
+      "sha256": "f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "Fabric 0.19.5",
+        "minecraft": "26.3",
+        "java": "25",
+        "release_sha256": "f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "5b6f0c7cd4b38d1cac73fb9754f37185ff083a0ba38e49c7233547d3794eef2f",
+        "fabric_api_sha256": "86f16178a3cecc887a85a4cfe9a79d92fa7341d8f39b5951a4d6ad800ab657a6",
+        "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/26.3/0.19.5/1.1.2/server/jar",
+        "launcher_sha256": "0b56ad54d762172e8b8748e467f584f071e4dedecd93dc336cf2c68837e790be",
+        "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
+      },
+      "evidence": "permissions-1.1.4/26.3",
+      "log_sha256": {
+        "network-server": "e4a654652810f53edf206185c916a44bf0e21d1736be761d0d737ae4e339b5dc",
+        "permissions-restart-server": "94709101a88fd5c901a03b8fdc48ad3b77c02681f50c10c0728a90249d03eb0b",
+        "op": "f8ff57504002138d221a79664509350b21290e7835acffd8e62aa5f36f505546",
+        "guest": "00b4793f718be8a514f4b2e1d77cae3691ed7a3f706c52a27472674459d53fa6"
+      }
+    }
+  ],
+  "artifact_checks": {
+    "directory": "26.3",
+    "sha256": "f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43",
+    "permission_classes": 3,
+    "no_qa_classes": true,
+    "equalizer_icon": true,
+    "class_major": 69
+  },
+  "new_commands": [
+    "/custommusicdisc permissions grant <player>",
+    "/custommusicdisc permissions revoke <player-or-UUID>",
+    "/custommusicdisc permissions list"
+  ],
+  "scope": "Windows, isolated localhost server and two graphical native clients; actual restart and clean installed-server boot. Historical porting reports are not counted as current tests.",
+  "reproduced_before_fix": {
+    "date": "2026-12-11",
+    "status": "reproduced before fix",
+    "release_sha256": "801d3b33538b699aa934beaec8a991d446735f89ab861354d22ec0af4c1bd7fa",
+    "checks": 29,
+    "passed": 28,
+    "failed": [
+      {
+        "case": "permissions-revoked-async-callback",
+        "status": "FAIL",
+        "expected": "World library grant/revoke works without vanilla operator escalation",
+        "observed": {
+          "editor_access": false,
+          "editor_editing": false,
+          "screen": "MusicConfirmationScreen",
+          "active_world": "",
+          "main": "",
+          "off": "",
+          "main_name": "Air",
+          "audio_player_active": false,
+          "audio_position": "[]",
+          "audio_playback_threads": 0,
+          "runtime_name": "Edited on server",
+          "decoded_channels": 1,
+          "decoded_pcm_bytes": 4096,
+          "local_audio_file_exists": true,
+          "id": "21",
+          "error": "",
+          "guest_can_edit": false,
+          "guest_vanilla_operator": false,
+          "server_disc_count": 2
+        }
+      }
+    ],
+    "evidence": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\26.3\\validation\\runtime\\permissions-1.1.4-candidate-async-repro-before-fix\\evidence"
+  },
+  "integrated": {
+    "lan": {
+      "mode": "native LAN",
+      "checks": 30,
+      "artifact": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\26.3\\build\\libs\\custommusicdisc-1.1.4+26.3.jar",
+        "runtime_path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\26.3\\build\\qa-artifacts\\f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43\\custommusicdisc-1.1.4+26.3.jar",
+        "bytes": 1044612,
+        "sha256": "f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43",
+        "started_at": 1796972564.142251
+      },
+      "tunnel": {
+        "attempted": false,
+        "public_domain_connection": false
+      },
+      "completed_at": 1796972654.3990672
+    },
+    "e4mc": {
+      "mode": "e4mc public domain",
+      "checks": 30,
+      "artifact": {
+        "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\26.3\\build\\libs\\custommusicdisc-1.1.4+26.3.jar",
+        "runtime_path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\26.3\\build\\qa-artifacts\\f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43\\custommusicdisc-1.1.4+26.3.jar",
+        "bytes": 1044612,
+        "sha256": "f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43",
+        "started_at": 1796972683.8746428
+      },
+      "tunnel": {
+        "attempted": true,
+        "public_domain_connection": true,
+        "domain": "cache-joylessly.uk.e4mc.link"
+      },
+      "completed_at": 1796972773.5853202
+    }
+  }
+}
