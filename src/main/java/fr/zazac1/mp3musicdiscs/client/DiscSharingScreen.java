@@ -163,6 +163,8 @@ final class DiscSharingScreen extends MusicScreen {
                                 T value = action.call();
                                 minecraft.execute(() -> {
                                     busy = false;
+                                    // Revocation or disconnect must not reopen an obsolete editor.
+                                    if (minecraft.gui.screen() != this) return;
                                     complete.accept(value);
                                 });
                             } catch (Exception error) {
