@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "version": "1.1.4+1.21.11-neoforge",
+  "minecraft": "1.21.11",
+  "loader": "NeoForge",
+  "jar": "custommusicdisc-1.1.4+1.21.11-neoforge.jar",
+  "sha256": "5802deb18f06ec928e16b2a24be9500bce8e7c37f53c077bb238880853867df9",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environments": [
+    {
+      "minecraft": "1.21.11",
+      "sha256": "5802deb18f06ec928e16b2a24be9500bce8e7c37f53c077bb238880853867df9",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "NeoForge 21.11.45",
+        "minecraft": "1.21.11",
+        "java": "21",
+        "release_sha256": "5802deb18f06ec928e16b2a24be9500bce8e7c37f53c077bb238880853867df9",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "5bf8dabb3ffd61bf4f96b33f6b03dcbf628346c4177079354aa3799b20029979",
+        "scope": "Clean distributed JAR in mods folder; normal installer/server runtime, not userdev instrumentation."
+      },
+      "evidence": "permissions-1.1.4/1.21.11",
+      "log_sha256": {
+        "network-server": "c3430def1629fc4fcfab817909dd8e26c2041ae4133881ed81f9206c79f3d607",
+        "permissions-restart-server": "5f7325b51d70dcc4d2054c78563f80efca64a15a0895a3cde0d58c3050f103a2",
+        "op": "da6f32af63369bcc55417bb9f1be28755e90c10a8b2a0ab34dd8affd7d7d5871",
+        "guest": "3805995e79e8b5e68b1681c1c9cf62bcdbe72d10f8ecaaee7d22627998a6b4a2"
+      }
+    }
+  ],
+  "artifact_checks": {
+    "directory": "NeoForge_1.21.11",
+    "sha256": "5802deb18f06ec928e16b2a24be9500bce8e7c37f53c077bb238880853867df9",
+    "permission_classes": 3,
+    "no_qa_classes": true,
+    "equalizer_icon": true,
+    "class_major": 65
+  },
+  "new_commands": [
+    "/custommusicdisc permissions grant <player>",
+    "/custommusicdisc permissions revoke <player-or-UUID>",
+    "/custommusicdisc permissions list"
+  ],
+  "scope": "Windows, isolated localhost server and two graphical native clients; actual restart and clean installed-server boot. Historical porting reports are not counted as current tests.",
+  "logging_observation": {
+    "directory": "NeoForge_1.21.11",
+    "release_sha256": "5802deb18f06ec928e16b2a24be9500bce8e7c37f53c077bb238880853867df9",
+    "network_cases": 29,
+    "restart_cases": 5,
+    "assertions": "PASS before logging change",
+    "observed": "Log4j DebugFile AppenderLoggingException while extended-stack rendering initialized optional kqueue/epoll Native classes on Windows",
+    "test_change": "Explicit standard INFO Console with plain %ex stack traces; WARN/ERROR/FATAL remain visible. No production changes.",
+    "archived_logs": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\NeoForge_1.21.11\\validation\\runtime\\permissions-1.1.4-candidate-debug-renderer",
+    "network_log_sha256": "8cb71d363304d4367d0ef655c85e00713bc4a2eeccfc8f200ee26049c25aa9d3",
+    "rerun": "PASS with the same clean release JAR",
+    "rerun_log_sha256": {
+      "network-server": "c3430def1629fc4fcfab817909dd8e26c2041ae4133881ed81f9206c79f3d607",
+      "permissions-restart-server": "5f7325b51d70dcc4d2054c78563f80efca64a15a0895a3cde0d58c3050f103a2",
+      "op": "da6f32af63369bcc55417bb9f1be28755e90c10a8b2a0ab34dd8affd7d7d5871",
+      "guest": "3805995e79e8b5e68b1681c1c9cf62bcdbe72d10f8ecaaee7d22627998a6b4a2"
+    }
+  }
+}
