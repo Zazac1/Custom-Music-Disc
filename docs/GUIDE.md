@@ -16,7 +16,7 @@ Global discs are reusable templates. Import them into a world, export world disc
 
 ## Multiplayer
 
-Install the same 1.1.1+ Forge build on the server and clients. Operators use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
+Install the same 1.1.1+ Forge build on the server and clients. Operators and explicitly authorized players use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
 
 Players select server tracks using a Blank Music Disc. Nearby clients download verified audio automatically and hear native positional playback on the Records channel. Two jukeboxes can play together; moving away, changing dimension, removing a disc or ending a track stops its sound. Returning listeners seek to the current playback time. FFmpeg is optional: the bundled decoder plays MP3 directly through Minecraft’s sound engine.
 
@@ -53,3 +53,13 @@ Older menu/shortcut/world-capture scripts and `AUDIT-1.1.x` / `RELEASE-1.1.x` re
 ## Publication access
 
 The Modrinth project is [Lpon90Qx](https://modrinth.com/project/Lpon90Qx). The API token is stored in the Windows **user** environment variable `MODRINTH_TOKEN`; read it directly with `[Environment]::GetEnvironmentVariable('MODRINTH_TOKEN', 'User')` when publishing. Never store its value in this repository or a log.
+
+## World-local editor permissions (1.1.4)
+
+Operators, and the owner of an integrated single-player world even with cheats disabled, can use `/custommusicdisc permissions grant <player>`, `revoke <player-or-UUID>` and `list`. Granting requires an online client with Custom Music Disc installed. A grant covers the whole current world's library, including existing discs, loot, backup recovery and sharing. It does not grant Minecraft operator status or permission to delegate to other players.
+
+The world save stores UUID-based grants in `data/custommusicdisc-permissions.json`. Atomic writes keep a manual `.previous` copy, but automatic recovery and exported disc collections never restore grants. Invalid or future-version permission data disables delegated access without overwriting the file. Revocation cancels the peer's transfers, invalidates asynchronous commits and closes editor forms and confirmations.
+
+The dedicated-server protocol is also used by LAN guests and worlds shared through e4mc. Install e4mc on the host only where that third-party mod supports the Minecraft version; its official version list does not include 1.16.5.
+
+The finite permission audit is `validation/Run-CreationPermissions.py`, after preparing the branch's existing deep-audit launcher. It connects two real clients and then restarts the server to check durable grants and offline revocation. Its evidence is kept separately from the historical porting reports under `validation/runtime/permissions-1.1.4-*`. Test instrumentation is never included in the distributed JAR.

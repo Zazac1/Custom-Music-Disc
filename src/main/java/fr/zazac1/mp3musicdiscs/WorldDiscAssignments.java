@@ -20,6 +20,7 @@ public final class WorldDiscAssignments {
     public static void initialize() {
         MinecraftForge.EVENT_BUS.addListener((ServerStartingEvent event) -> {
             var server=event.getServer();
+            DiscEditorPermissions.start(server, server.getWorldPath(LevelResource.ROOT));
             activeWorldId = worldId(server.getWorldPath(LevelResource.ROOT));
             activeWorldName = server.getWorldData().getLevelName();
             if (activeWorldName == null || activeWorldName.isBlank())
@@ -35,6 +36,7 @@ public final class WorldDiscAssignments {
         // Data packs load before SERVER_STARTING knows the save path.
         MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) -> reload());
         MinecraftForge.EVENT_BUS.addListener((ServerStoppedEvent event) -> {
+            DiscEditorPermissions.stop();
             activeServer = null;
             activeWorldId = "";
             activeWorldName = "";

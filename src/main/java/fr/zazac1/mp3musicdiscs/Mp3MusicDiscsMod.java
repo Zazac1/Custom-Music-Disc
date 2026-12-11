@@ -51,7 +51,8 @@ public final class Mp3MusicDiscsMod {
         WorldDiscAssignments.initialize(); LootInjection.initialize(); MusicServerNetwork.initialize();
         MinecraftForge.EVENT_BUS.addListener((RegisterCommandsEvent event)-> {
             var command=event.getDispatcher().register(Commands.literal("custommusicdisc")
-                .requires(source->event.getCommandSelection()!=Commands.CommandSelection.DEDICATED || source.hasPermission(2))
+                .requires(DiscEditorPermissions::editorSource)
+                                    .then(DiscPermissionCommands.node())
                 .executes(context->openMusicScreen(context.getSource())));
             event.getDispatcher().register(Commands.literal("mp3musicdiscs").requires(command.getRequirement()).executes(command.getCommand()).redirect(command));
         });
