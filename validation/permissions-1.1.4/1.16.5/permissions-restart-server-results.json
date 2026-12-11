@@ -1,0 +1,38 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Forge\u0027s virtual modjar resolves to the isolated release bundle; loaded main class equals its JAR entry",
+    "observed": {
+      "origin": "modjar://mp3musicdiscs",
+      "physical_jar": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Forge_1.16.5\\validation\\runtime\\permissions-1.1.4-candidate\\network\\server\\mods\\custommusicdisc-1.1.4+1.16.5-forge-audit.jar",
+      "class_bytes_match": true
+    }
+  },
+  {
+    "case": "grant-survives-server-restart",
+    "status": "PASS",
+    "expected": "UUID grant reloads from the actual world save",
+    "observed": {
+      "f0b1ca86-ae15-38a5-bb40-4430fc5d9ff1": "CMD_QA_GUEST"
+    }
+  },
+  {
+    "case": "offline-revoke",
+    "status": "PASS",
+    "expected": "Offline guest can be revoked by saved name",
+    "observed": 1
+  },
+  {
+    "case": "offline-revoke-durable",
+    "status": "PASS",
+    "expected": "Reloading the file does not restore the revoked UUID",
+    "observed": ".\\qa-world\\.\\data\\custommusicdisc-permissions.json"
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

@@ -34,6 +34,10 @@ public final class PermissionServerAudit {
         {"modal-revoke", "op", "permission-command", "custommusicdisc permissions revoke CMD_QA_GUEST"},
         {"revoked-modal-closed", "guest", "permission-state", ""},
         {"final-regrant", "op", "permission-command", "custommusicdisc permissions grant CMD_QA_GUEST"},
+        {"async-preview", "guest", "permission-async-preview", ""},
+        {"async-revoke", "op", "permission-command", "custommusicdisc permissions revoke CMD_QA_GUEST"},
+        {"revoked-async-callback", "guest", "permission-async-release", ""},
+        {"async-regrant", "op", "permission-command", "custommusicdisc permissions grant CMD_QA_GUEST"},
         {"list", "op", "permission-command", "custommusicdisc permissions list"},
         {"finish-guest", "guest", "finish", ""},
         {"finish-op", "op", "finish", ""}
@@ -107,7 +111,7 @@ public final class PermissionServerAudit {
         switch (step[0]) {
             case "initial-deny": ok &= !canEdit && !observed.get("editor_access").getAsBoolean() && !observed.get("screen").getAsString().equals("MusicDiscsScreen"); break;
             case "initial-forged-save": ok &= name.equals("QA server track"); break;
-            case "grant": case "regrant": case "final-regrant": ok &= canEdit && !nativeOperator && DiscEditorPermissions.current(server).contains(guest.getUUID()); break;
+            case "grant": case "regrant": case "final-regrant": case "async-regrant": ok &= canEdit && !nativeOperator && DiscEditorPermissions.current(server).contains(guest.getUUID()); break;
             case "delegated-editor": case "editor-before-revoke": case "regranted-editor":
                 ok &= canEdit && !nativeOperator && observed.get("screen").getAsString().equals("MusicDiscsScreen") && observed.get("loot_allowed").getAsBoolean() && observed.get("target").getAsString().equals(WorldDiscAssignments.activeWorldId()); break;
             case "delegated-edit-existing": ok &= name.equals("Edited on server") && !nativeOperator; break;
@@ -117,9 +121,10 @@ public final class PermissionServerAudit {
                 uploadedCount = DiscLibrary.get().size(); break;
             case "delegate-cannot-grant": ok &= !DiscEditorPermissions.current(server).contains(op.getUUID()) && !nativeOperator; break;
             case "partial-upload": ok &= incoming(guest) != null && DiscLibrary.get().size() == uploadedCount; break;
-            case "revoke": case "modal-revoke": ok &= !canEdit && !DiscEditorPermissions.current(server).contains(guest.getUUID()) && incoming(guest) == null; break;
+            case "revoke": case "modal-revoke": case "async-revoke": ok &= !canEdit && !DiscEditorPermissions.current(server).contains(guest.getUUID()) && incoming(guest) == null; break;
+            case "async-preview": ok &= observed.get("screen").getAsString().equals("DiscSharingScreen"); break;
             case "modal-before-revoke": ok &= observed.get("screen").getAsString().equals("MusicConfirmationScreen"); break;
-            case "revoked-editor-closed": case "revoked-modal-closed": ok &= !observed.get("editor_access").getAsBoolean() && !observed.get("editor_editing").getAsBoolean() && observed.get("screen").getAsString().equals("world"); break;
+            case "revoked-editor-closed": case "revoked-modal-closed": case "revoked-async-callback": ok &= !observed.get("editor_access").getAsBoolean() && !observed.get("editor_editing").getAsBoolean() && observed.get("screen").getAsString().equals("world"); break;
             case "revoked-upload-rejected": ok &= DiscLibrary.get().size() == uploadedCount && incoming(guest) == null; break;
             case "revoked-save-rejected": ok &= name.equals("Edited on server") && DiscLibrary.get().size() == uploadedCount; break;
             case "list": ok &= DiscEditorPermissions.creators(server).size() == 1; break;

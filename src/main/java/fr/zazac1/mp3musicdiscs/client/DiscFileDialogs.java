@@ -71,6 +71,8 @@ final class DiscFileDialogs {
             String filterDescription,
             Consumer<Path> selected,
             Consumer<String> failed) {
+        // A chooser result belongs to the screen that requested it, including its access rights.
+        final Object origin = Minecraft.getInstance().screen;
         Thread thread =
                 new Thread(
                         () -> {
@@ -91,6 +93,7 @@ final class DiscFileDialogs {
                                                         false);
                                 Minecraft.getInstance()
                                         .execute(() -> {
+                                            if (origin == null || Minecraft.getInstance().screen != origin) return;
                                             focusGame();
                                             if (result != null && !fr.zazac1.mp3musicdiscs.Java8.isBlank(result))
                                                 selected.accept(java.nio.file.Paths.get(result));
@@ -99,6 +102,7 @@ final class DiscFileDialogs {
                                 Mp3MusicDiscsMod.LOGGER.error("Native file chooser failed", error);
                                 Minecraft.getInstance()
                                         .execute(() -> {
+                                            if (origin == null || Minecraft.getInstance().screen != origin) return;
                                             focusGame();
                                             failed.accept(
                                                     "Could not open the file chooser: "
