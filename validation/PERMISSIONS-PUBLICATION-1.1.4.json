@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "version": "1.1.4+26.3",
+  "project_id": "Lpon90Qx",
+  "game_versions": [
+    "26.3"
+  ],
+  "loaders": [
+    "fabric"
+  ],
+  "modrinth_id": "FPcL5TRN",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/FPcL5TRN",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.4%2B26.3",
+  "source_commit": "132c1d57b63e55d3ce3caa45dab0da09ab7d49dd",
+  "tag": "v1.1.4+26.3",
+  "jar": "custommusicdisc-1.1.4+26.3.jar",
+  "bytes": 1044612,
+  "sha256": "f2ee6be7ca599c332f6ee8bd8eb3fca4522872047440a9cc2876bff2548d4c43",
+  "sha512": "c0bd68ac6de83d6c2d82f7b0db8ea7736b3a1562328d2a1ed4e2d34573fcdc9370a1f9eb4f8fcd5ae07ae30b9b28d798fb2cb4d3224065aef8d306e8604851f2",
+  "download_verified_from_both_platforms": true,
+  "status": "listed"
+}
