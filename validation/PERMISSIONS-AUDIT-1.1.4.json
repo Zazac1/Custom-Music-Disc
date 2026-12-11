@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "version": "1.1.4+26.1.x",
+  "minecraft": "26.1.x",
+  "loader": "Fabric",
+  "jar": "custommusicdisc-1.1.4+26.1.x.jar",
+  "sha256": "749a2f4423e02b091223509c6b711bfb95d2b7f97f6cdde9324a01aa1c429617",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environments": [
+    {
+      "minecraft": "26.1",
+      "sha256": "749a2f4423e02b091223509c6b711bfb95d2b7f97f6cdde9324a01aa1c429617",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "Fabric 0.20.1",
+        "minecraft": "26.1",
+        "java": "25",
+        "release_sha256": "749a2f4423e02b091223509c6b711bfb95d2b7f97f6cdde9324a01aa1c429617",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "5f1f9fbdb9ef9da801049d1244f94d1c344c175fb6c72ddf04df8c7b43afe954",
+        "fabric_api_sha256": "7fe7bea3dbb7b2e9ff998ab583130cd62fab22ab8a5229656ff14b2e648c91dd",
+        "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/26.1/0.20.1/1.1.2/server/jar",
+        "launcher_sha256": "16362327e8ee631d9a00667ac535b41645185ed87d9712f740736f562ac62eca",
+        "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
+      },
+      "evidence": "permissions-1.1.4/26.1",
+      "log_sha256": {
+        "network-server": "d61f366131e08b0c2c8a50b8037a9848223132c9a540252102441ae03225cb0e",
+        "permissions-restart-server": "043943eedb74339bc3336d077a000e57535fdf3e5ac7109a6fb184a03a1192d2",
+        "op": "45f8b2ff247d71c6a525a03b9556c592b133182ad2962e18da79bde622c9d30e",
+        "guest": "024385356f5a9b87fed4218be0f57ba446a0f3f1c50132ba25d80ef00879e591"
+      }
+    },
+    {
+      "minecraft": "26.1.1",
+      "sha256": "749a2f4423e02b091223509c6b711bfb95d2b7f97f6cdde9324a01aa1c429617",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "Fabric 0.20.1",
+        "minecraft": "26.1.1",
+        "java": "25",
+        "release_sha256": "749a2f4423e02b091223509c6b711bfb95d2b7f97f6cdde9324a01aa1c429617",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "bac1be0ea6ac590d127b2330a24bfb52159208d92719c11d949e0dd2d0a46eaa",
+        "fabric_api_sha256": "7fe7bea3dbb7b2e9ff998ab583130cd62fab22ab8a5229656ff14b2e648c91dd",
+        "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/26.1.1/0.20.1/1.1.2/server/jar",
+        "launcher_sha256": "dd816e435f311c026fe9b2116fb81fac0986efbf143c7af8aa1c2ad05841457c",
+        "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
+      },
+      "evidence": "permissions-1.1.4/26.1.1",
+      "log_sha256": {
+        "network-server": "9b055f86e2be73c4ae1ed6b7803757c536a7da1435c6326571f4f5b70d644e2e",
+        "permissions-restart-server": "5ec32358ae84267d7c4c4d6254db482fb7d4bd55a2fe1b1998c01f5991610014",
+        "op": "27149d6b6fc4307b592306465a645bc7f295d09d0e9924fb71e86e9c206fb3ab",
+        "guest": "f243c9013047ccf983a9114852e02c15c097223e93cfc743d7e3e55bb48bc79b"
+      }
+    },
+    {
+      "minecraft": "26.1.2",
+      "sha256": "749a2f4423e02b091223509c6b711bfb95d2b7f97f6cdde9324a01aa1c429617",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "Fabric 0.20.1",
+        "minecraft": "26.1.2",
+        "java": "25",
+        "release_sha256": "749a2f4423e02b091223509c6b711bfb95d2b7f97f6cdde9324a01aa1c429617",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "192a787da4b8beec97f3e97b0b0e8426864ba962d3b510af9110e4d5a5d23385",
+        "fabric_api_sha256": "7fe7bea3dbb7b2e9ff998ab583130cd62fab22ab8a5229656ff14b2e648c91dd",
+        "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/26.1.2/0.20.1/1.1.2/server/jar",
+        "launcher_sha256": "bf21cc61abfeb4bb13897ddc2c8b2e630ed0e8fe01a3b619b6b3e33f114e8736",
+        "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
+      },
+      "evidence": "permissions-1.1.4/26.1.2",
+      "log_sha256": {
+        "network-server": "8fe45871e2f8698b909bc6b4b514cbbfdc4d1b03d9e91e0c171e0e2736b782a9",
+        "permissions-restart-server": "4eb5f885bcfb1a6c6fa936ff175e26ce6eb3e30f27c42a893755ff05f7bd4845",
+        "op": "e9c240534758df2658327d6eac5dd7bacb3f0c5634b72acb26148ac98032b329",
+        "guest": "9c1b4ca9c5feb395c877668de81f7d6fb4db9b9d7d05aacd2e9bea95631a1b29"
+      }
+    }
+  ],
+  "artifact_checks": {
+    "directory": "Fabric_26.1.x",
+    "sha256": "749a2f4423e02b091223509c6b711bfb95d2b7f97f6cdde9324a01aa1c429617",
+    "permission_classes": 3,
+    "no_qa_classes": true,
+    "equalizer_icon": true,
+    "class_major": 69
+  },
+  "new_commands": [
+    "/custommusicdisc permissions grant <player>",
+    "/custommusicdisc permissions revoke <player-or-UUID>",
+    "/custommusicdisc permissions list"
+  ],
+  "scope": "Windows, isolated localhost server and two graphical native clients; actual restart and clean installed-server boot. Historical porting reports are not counted as current tests."
+}
