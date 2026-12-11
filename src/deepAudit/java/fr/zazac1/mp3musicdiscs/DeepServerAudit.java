@@ -177,7 +177,7 @@ public final class DeepServerAudit implements ModInitializer {
                     new Step("finish-guest", "guest", "finish", "", false, 1, "keep"));
 
     public void onInitialize() {
-        if (FabricLoader.getInstance().getEnvironmentType() != EnvType.SERVER) return;
+        if (FabricLoader.getInstance().getEnvironmentType() != EnvType.SERVER && !MODE.equals("permissions-lan-host")) return;
         QaEvidence.record(
                 "artifact-origin",
                 Mp3MusicDiscsMod.class
@@ -337,6 +337,8 @@ public final class DeepServerAudit implements ModInitializer {
         if (done) return;
         if (++ticks < 140) return;
         try {
+            if (MODE.equals("permissions-network") || MODE.equals("permissions-lan-host")) { PermissionServerAudit.tick(server); return; }
+            if (MODE.equals("permissions-restart")) { PermissionServerAudit.restart(server); return; }
             if (MODE.equals("network")) {
                 network(server);
                 return;

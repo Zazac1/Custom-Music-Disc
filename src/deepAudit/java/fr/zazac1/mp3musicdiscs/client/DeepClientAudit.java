@@ -44,8 +44,15 @@ public final class DeepClientAudit implements ClientModInitializer {
 
     private void tick(Minecraft client) {
         try {
+            boolean lanHost = System.getProperty("cmd.qa.mode", "").equals("permissions-lan-host");
+            if (lanHost && PermissionServerAudit.completed) { client.disconnectWithSavingScreen(); client.stop(); return; }
             if (++ticks > 18000) throw new AssertionError("Client QA timed out");
             if (!connecting) {
+                org.lwjgl.sdl.SDLVideo.SDL_SetWindowPosition(client.getWindow().handle(), role.equals("op") ? 8 : 980, 32);
+                if (lanHost) {
+                    if (PermissionLanHostAudit.ready(client)) connecting = true;
+                    return;
+                }
                 if (client.gui.screen() == null || client.gui.overlay() != null || ++stable < 40)
                     return;
                 client.options.renderDistance().set(2);
@@ -97,7 +104,7 @@ public final class DeepClientAudit implements ClientModInitializer {
                         StandardCopyOption.ATOMIC_MOVE);
                 boolean finish = pending.get("action").getAsString().equals("finish");
                 pending = null;
-                if (finish) {
+                if (finish && !lanHost) {
                     client.disconnectWithSavingScreen();
                     client.stop();
                 }
@@ -143,6 +150,7 @@ public final class DeepClientAudit implements ClientModInitializer {
 
     private void act(Minecraft client, JsonObject action) throws Exception {
         String type = action.get("action").getAsString();
+        if (PermissionClientAudit.act(client, action)) return;
         if (client.gui.screen() != null && !(client.gui.screen() instanceof TitleScreen))
             client.gui.screen().onClose();
         InteractionHand hand =
@@ -303,6 +311,8 @@ public final class DeepClientAudit implements ClientModInitializer {
 
     private JsonObject snapshot(Minecraft client) throws Exception {
         var result = new JsonObject();
+        result.addProperty("editor_access", ClientMusicNetwork.canOpenEditor());
+        result.addProperty("editor_editing", DiscLibrary.remoteEditing());
         var screen = client.gui.screen();
         result.addProperty("screen", screen == null ? "world" : screen.getClass().getSimpleName());
         result.addProperty("active_world", WorldDiscAssignments.activeWorldId());

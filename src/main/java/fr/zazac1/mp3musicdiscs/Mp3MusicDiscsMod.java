@@ -73,16 +73,9 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
             var editor =
                     dispatcher.register(
                             Commands.literal("custommusicdisc")
-                                    // Local worlds are owned by their player; dedicated servers
-                                    // require
-                                    // a gamemaster.
-                                    .requires(source ->
-                                            environment != Commands.CommandSelection.DEDICATED
-                                                    || source.permissions()
-                                                            .hasPermission(
-                                                                    new Permission.HasCommandLevel(
-                                                                            PermissionLevel
-                                                                                    .GAMEMASTERS)))
+                                    // The host keeps access without cheats; LAN guests need a grant.
+                                    .requires(DiscEditorPermissions::editorSource)
+                                    .then(DiscPermissionCommands.node())
                                     .executes(context -> openMusicScreen(context.getSource())));
             dispatcher.register(
                     Commands.literal("mp3musicdiscs")
