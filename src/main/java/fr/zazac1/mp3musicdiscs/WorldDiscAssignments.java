@@ -20,6 +20,7 @@ public final class WorldDiscAssignments {
     public static void initialize() {
         MinecraftForge.EVENT_BUS.addListener((FMLServerStartingEvent event) -> {
             var server=event.getServer();
+            DiscEditorPermissions.start(server, server.getWorldPath(FolderName.ROOT));
             activeWorldId = worldId(server.getWorldPath(FolderName.ROOT));
             activeWorldName = server.getWorldData().getLevelName();
             if (activeWorldName == null || fr.zazac1.mp3musicdiscs.Java8.isBlank(activeWorldName))
@@ -35,6 +36,7 @@ public final class WorldDiscAssignments {
         // Data packs load before SERVER_STARTING knows the save path.
         MinecraftForge.EVENT_BUS.addListener((FMLServerStartedEvent event) -> reload());
         MinecraftForge.EVENT_BUS.addListener((FMLServerStoppedEvent event) -> {
+            DiscEditorPermissions.stop();
             activeServer = null;
             activeWorldId = "";
             activeWorldName = "";

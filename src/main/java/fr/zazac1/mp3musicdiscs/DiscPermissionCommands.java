@@ -1,0 +1,132 @@
+package fr.zazac1.mp3musicdiscs;
+
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.minecraft.command.CommandSource;
+import net.minecraft.command.Commands;
+import net.minecraft.command.ISuggestionProvider;
+import net.minecraft.command.arguments.EntityArgument;
+import net.minecraft.util.text.ITextComponent;
+import net.minecraft.entity.player.ServerPlayerEntity;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/** Operator/world-owner commands; grants require an online client with the music protocol. */
+public final class DiscPermissionCommands {
+    public static LiteralArgumentBuilder<CommandSource> node() {
+        return Commands.literal("permissions")
+                .requires(DiscEditorPermissions::administratorSource)
+                .executes(context -> list(context.getSource()))
+                .then(Commands.literal("list").executes(context -> list(context.getSource())))
+                .then(Commands.literal("grant")
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(context -> grant(context.getSource(), EntityArgument.getPlayer(context, "player")))))
+                .then(Commands.literal("revoke")
+                        .then(Commands.argument("player", StringArgumentType.word())
+                                .suggests((context, builder) -> {
+                                    List<String> names = new ArrayList<String>();
+                                    try {
+                                        for (Map.Entry<UUID, String> value : DiscEditorPermissions.creators(context.getSource().getServer()).entrySet()) {
+                                            names.add(value.getValue());
+                                            names.add(value.getKey().toString());
+                                        }
+                                    } catch (IOException ignored) {
+                                    }
+                                    return ISuggestionProvider.suggest(names, builder);
+                                })
+                                .executes(context -> revoke(context.getSource(), StringArgumentType.getString(context, "player")))));
+    }
+
+    private static int grant(CommandSource source, ServerPlayerEntity player) {
+        if (!MusicServerNetwork.supported(player)) {
+            source.sendFailure(Texts.literal("The player must also have Custom Music Disc installed."));
+            return 0;
+        }
+        try {
+            boolean changed = DiscEditorPermissions.current(source.getServer()).grant(player.getUUID(), player.getScoreboardName());
+            if (changed) refresh(player);
+            source.sendSuccess(Texts.literal("Music disc library access " + (changed ? "granted to " : "already granted to ") + player.getScoreboardName() + "."), true);
+            return 1;
+        } catch (IOException failure) {
+            return failed(source, failure);
+        }
+    }
+
+    private static int revoke(CommandSource source, String value) {
+        try {
+            Map<UUID, String> entries = DiscEditorPermissions.creators(source.getServer());
+            UUID selected = null;
+            try {
+                UUID id = UUID.fromString(value);
+                if (entries.containsKey(id)) selected = id;
+            } catch (IllegalArgumentException ignored) {
+            }
+            if (selected == null) {
+                for (ServerPlayerEntity online : source.getServer().getPlayerList().getPlayers()) {
+                    if (online.getScoreboardName().equalsIgnoreCase(value)
+                            && entries.containsKey(online.getUUID())) {
+                        selected = online.getUUID();
+                        break;
+                    }
+                }
+            }
+            if (selected == null) {
+                for (Map.Entry<UUID, String> entry : entries.entrySet()) {
+                    if (!entry.getValue().equalsIgnoreCase(value)) continue;
+                    if (selected != null) {
+                        source.sendFailure(Texts.literal("Several saved players have that name; use the UUID instead."));
+                        return 0;
+                    }
+                    selected = entry.getKey();
+                }
+            }
+            if (selected == null) {
+                source.sendFailure(Texts.literal("No music disc library grant was found for " + value + "."));
+                return 0;
+            }
+            String name = entries.get(selected);
+            DiscEditorPermissions.current(source.getServer()).revoke(selected);
+            ServerPlayerEntity player = source.getServer().getPlayerList().getPlayer(selected);
+            if (player != null) refresh(player);
+            source.sendSuccess(Texts.literal("Music disc library access revoked for " + name + ". Operators and the world owner keep their normal access."), true);
+            return 1;
+        } catch (IOException failure) {
+            return failed(source, failure);
+        }
+    }
+
+    private static void refresh(ServerPlayerEntity player) {
+        player.level.getServer().getCommands().sendCommands(player);
+        MusicServerNetwork.permissionsChanged(player);
+    }
+
+    private static int list(CommandSource source) {
+        try {
+            Map<UUID, String> entries = DiscEditorPermissions.creators(source.getServer());
+            List<String> names = new ArrayList<String>();
+            for (Map.Entry<UUID, String> entry : entries.entrySet()) {
+                if (names.size() == 50) break;
+                names.add(entry.getValue() + " (" + entry.getKey() + ")");
+            }
+            String text = "Music disc library grants in this world (" + entries.size() + "): "
+                    + (names.isEmpty() ? "none" : String.join(", ", names))
+                    + (entries.size() > names.size() ? "; further entries omitted" : "");
+            source.sendSuccess(Texts.literal(text), false);
+            return entries.size();
+        } catch (IOException failure) {
+            return failed(source, failure);
+        }
+    }
+
+    private static int failed(CommandSource source, IOException failure) {
+        Mp3MusicDiscsMod.LOGGER.error("Could not update music disc permissions", failure);
+        source.sendFailure(Texts.literal("Music disc permissions could not be saved or loaded; existing permissions were preserved."));
+        return 0;
+    }
+
+    private DiscPermissionCommands() {}
+}

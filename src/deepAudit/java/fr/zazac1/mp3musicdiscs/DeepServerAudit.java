@@ -326,6 +326,8 @@ public final class DeepServerAudit  {
         if (done) return;
         if (++ticks < 140) return;
         try {
+            if (MODE.equals("permissions-network")) { PermissionServerAudit.tick(server); return; }
+            if (MODE.equals("permissions-restart")) { PermissionServerAudit.restart(server); return; }
             if (MODE.equals("network")) {
                 network(server);
                 return;

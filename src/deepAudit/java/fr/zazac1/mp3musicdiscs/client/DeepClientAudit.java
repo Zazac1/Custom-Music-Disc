@@ -147,6 +147,7 @@ public final class DeepClientAudit  {
 
     private void act(Minecraft client, JsonObject action) throws Exception {
         String type = action.get("action").getAsString();
+        if (PermissionClientAudit.act(client, action)) return;
         if (client.screen != null && !(client.screen instanceof MainMenuScreen))
             client.screen.onClose();
         Hand hand =
@@ -304,6 +305,8 @@ public final class DeepClientAudit  {
 
     private JsonObject snapshot(Minecraft client) throws Exception {
         var result = new JsonObject();
+        result.addProperty("editor_access", ClientMusicNetwork.canOpenEditor());
+        result.addProperty("editor_editing", DiscLibrary.remoteEditing());
         var screen = client.screen;
         result.addProperty("screen", screen == null ? "world" : screen.getClass().getSimpleName());
         Object engine=QaEvidence.field(client.getSoundManager(),"soundEngine");

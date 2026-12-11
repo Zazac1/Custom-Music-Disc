@@ -8,6 +8,7 @@ RUNTIME = ROOT / "validation/runtime/deep-server"
 EVIDENCE = RUNTIME / "evidence"
 JAVA = Path("C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/CustomRecipies/validation/toolchains/jdk8u504-b01/bin/java.exe")
 LAUNCH = PROJECT / 'qa-launch.json'
+EXPECTED_NETWORK_CASES = 48
 
 def launch(side, role, mode, directory, extra=None, properties=None, process_env=None):
     document = json.loads(LAUNCH.read_text(encoding="utf-8"))
@@ -172,7 +173,7 @@ def network():
         rows=json.loads((EVIDENCE/"network-server-results.json").read_text(encoding="utf-8"))
         print("network", {state:sum(r["status"]==state for r in rows) for state in ["PASS","FAIL"]},flush=True)
         if any(row["status"]=="FAIL" for row in rows): raise RuntimeError("Network assertions failed; inspect evidence")
-        if len(rows)!=48: raise RuntimeError(f"Incomplete network run: {len(rows)}/48 checks")
+        if len(rows)!=EXPECTED_NETWORK_CASES: raise RuntimeError(f"Incomplete network run: {len(rows)}/{EXPECTED_NETWORK_CASES} checks")
     finally:
         for p in processes:
             if p.poll() is None:p.terminate()
