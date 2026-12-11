@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-11",
+  "minecraft": "1.20.1",
+  "loader": "Fabric",
+  "release_sha256": "818b801bcb0bc56df8436886fca113eb2eb5ebbded4fe16194772f4d999a4f35",
+  "unchanged_server_code_from_previous_pass": true,
+  "changed_runtime_classes": [
+    "fr/zazac1/mp3musicdiscs/client/DiscFileDialogs.class",
+    "fr/zazac1/mp3musicdiscs/client/DiscSharingScreen.class"
+  ],
+  "observed": "Vanilla LegacyRandomSource threading detector during simultaneous login constructors on Netty Server IO threads; second client did not join. No Custom Music Disc frame in the captured stack.",
+  "hypothesis": "Concurrency/timing or disposable-profile state; the successful fresh-profile sequential run does not establish a universal root cause.",
+  "test_change": "Wait for operator login before starting the guest; peaceful difficulty only in disposable QA network profiles. No production change.",
+  "evidence": "validation/runtime/permissions-1.1.4-candidate-login-race/network-server.log",
+  "retry": "PASS",
+  "network_cases": 29,
+  "restart_cases": 5,
+  "retry_release_sha256": "818b801bcb0bc56df8436886fca113eb2eb5ebbded4fe16194772f4d999a4f35",
+  "retry_profile": "Fresh isolated login-diagnostic profile, normalized to the standard runtime path after every actor exited",
+  "second_failed_attempt": "validation/runtime/permissions-1.1.4-candidate-single-login-timeout/",
+  "failed_log_sha256": {
+    "permissions-1.1.4-candidate-login-race": "cf6dff941f703919c8e384800f39eb65521c2e97eda866fa6e66c7f89f39cbf1",
+    "permissions-1.1.4-candidate-single-login-timeout": "924d60f0040b6425a850a837e192ea6b438da93b98a108815b73c7cc80301c91"
+  }
+}

@@ -101,6 +101,9 @@ public final class DeepClientAudit implements net.fabricmc.api.ClientModInitiali
                 }
                 return;
             }
+            if (client.player == null && client.screen != null
+                    && client.screen.getClass().getSimpleName().equals("DisconnectedScreen"))
+                throw new AssertionError("Native login rejected: " + QaEvidence.field(client.screen, "reason"));
             if (client.player == null || client.level == null) return;
             Path file;
             try (var files = Files.list(QaEvidence.ROOT)) {

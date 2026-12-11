@@ -140,6 +140,16 @@ def network():
             if time.monotonic()>deadline:raise RuntimeError("Network server did not become ready")
             time.sleep(0.2)
         for role,name in [("op","CMD_QA_OP"),("guest","CMD_QA_GUEST")]:
+            if role == "guest":
+                # Separate vanilla login handshakes; the scenario still has two concurrent clients.
+                login_deadline=time.monotonic()+180
+                while True:
+                    server_log=(RUNTIME/"network-server.log").read_text(encoding="utf-8",errors="replace")
+                    if any("CMD_QA_OP[" in line and "logged in" in line for line in server_log.splitlines()):break
+                    if processes[0].poll() is not None:raise RuntimeError("Server exited while waiting for the first login")
+                    if len(processes)>1 and processes[1].poll() is not None:raise RuntimeError("First native client exited; inspect op.log")
+                    if time.monotonic()>login_deadline:raise RuntimeError("First native client did not finish login")
+                    time.sleep(.2)
             profile=folder/role;profile.mkdir(parents=True,exist_ok=True)
             (profile/"options.txt").write_text("lang:en_us\nonboardAccessibility:false\nguiScale:2\nrenderDistance:2\nsimulationDistance:5\nmaxFps:30\npauseOnLostFocus:false\n",encoding="utf-8")
             user_id=str(uuid.UUID(bytes=hashlib.md5(("OfflinePlayer:"+name).encode()).digest(),version=3))

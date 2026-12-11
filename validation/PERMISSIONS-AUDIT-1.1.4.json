@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "version": "1.1.4+1.20.1",
+  "minecraft": "1.20.1",
+  "loader": "Fabric",
+  "jar": "custommusicdisc-1.1.4+1.20.1.jar",
+  "sha256": "818b801bcb0bc56df8436886fca113eb2eb5ebbded4fe16194772f4d999a4f35",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environments": [
+    {
+      "minecraft": "1.20.1",
+      "sha256": "818b801bcb0bc56df8436886fca113eb2eb5ebbded4fe16194772f4d999a4f35",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "Fabric 0.20.1",
+        "minecraft": "1.20.1",
+        "java": "17",
+        "release_sha256": "818b801bcb0bc56df8436886fca113eb2eb5ebbded4fe16194772f4d999a4f35",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "bf963bac498d432af2baf6e7937bf5319f1ca70878d06500c60e11e29e7f76dd",
+        "fabric_api_sha256": "4056979ccaa1012354dfff14f39fdb085aefb3f1e0224ff45c3af41e4ffed5fd",
+        "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/1.20.1/0.20.1/1.1.2/server/jar",
+        "launcher_sha256": "91bc2142c1fc9ddfac4819612dc74c5759a4c8ef4bb4897f70d289b70ba8787d",
+        "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
+      },
+      "evidence": "permissions-1.1.4/1.20.1",
+      "log_sha256": {
+        "network-server": "209b9b27f1dbea7def7442a4393664d61459eb516298fd136d94bdc27628a062",
+        "permissions-restart-server": "5369f2c29504cd6f88a139869224950c817da214b9d2a534fc9568ee4f2279be",
+        "op": "0972ca825be57491b7dc636b866ed1752e6666dc91755983aa701df11fc5a263",
+        "guest": "7b63ade4ccab53369a51be413713acd8f0d76a6d6b72b8c07809f2249ac53560"
+      }
+    }
+  ],
+  "artifact_checks": {
+    "directory": "Fabric_1.20.1",
+    "sha256": "818b801bcb0bc56df8436886fca113eb2eb5ebbded4fe16194772f4d999a4f35",
+    "permission_classes": 3,
+    "no_qa_classes": true,
+    "equalizer_icon": true,
+    "class_major": 61
+  },
+  "new_commands": [
+    "/custommusicdisc permissions grant <player>",
+    "/custommusicdisc permissions revoke <player-or-UUID>",
+    "/custommusicdisc permissions list"
+  ],
+  "scope": "Windows, isolated localhost server and two graphical native clients; actual restart and clean installed-server boot. Historical porting reports are not counted as current tests.",
+  "login_observation": {
+    "date": "2026-12-11",
+    "minecraft": "1.20.1",
+    "loader": "Fabric",
+    "release_sha256": "818b801bcb0bc56df8436886fca113eb2eb5ebbded4fe16194772f4d999a4f35",
+    "unchanged_server_code_from_previous_pass": true,
+    "changed_runtime_classes": [
+      "fr/zazac1/mp3musicdiscs/client/DiscFileDialogs.class",
+      "fr/zazac1/mp3musicdiscs/client/DiscSharingScreen.class"
+    ],
+    "observed": "Vanilla LegacyRandomSource threading detector during simultaneous login constructors on Netty Server IO threads; second client did not join. No Custom Music Disc frame in the captured stack.",
+    "hypothesis": "Concurrency/timing or disposable-profile state; the successful fresh-profile sequential run does not establish a universal root cause.",
+    "test_change": "Wait for operator login before starting the guest; peaceful difficulty only in disposable QA network profiles. No production change.",
+    "evidence": "validation/runtime/permissions-1.1.4-candidate-login-race/network-server.log",
+    "retry": "PASS",
+    "network_cases": 29,
+    "restart_cases": 5,
+    "retry_release_sha256": "818b801bcb0bc56df8436886fca113eb2eb5ebbded4fe16194772f4d999a4f35",
+    "retry_profile": "Fresh isolated login-diagnostic profile, normalized to the standard runtime path after every actor exited",
+    "second_failed_attempt": "validation/runtime/permissions-1.1.4-candidate-single-login-timeout/",
+    "failed_log_sha256": {
+      "permissions-1.1.4-candidate-login-race": "cf6dff941f703919c8e384800f39eb65521c2e97eda866fa6e66c7f89f39cbf1",
+      "permissions-1.1.4-candidate-single-login-timeout": "924d60f0040b6425a850a837e192ea6b438da93b98a108815b73c7cc80301c91"
+    }
+  }
+}
