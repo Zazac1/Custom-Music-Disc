@@ -81,13 +81,15 @@ Operators and the single-player world owner can grant access to the **entire cur
 /custommusicdisc permissions list
 ```
 
-The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import MP3s, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads.
+The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import MP3s, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads. Late file-chooser results and background sharing previews cannot reopen a revoked editor or switch into a local import.
 
 Grants follow the player's UUID, survive restarts, and belong only to that save. They are stored separately in `data/custommusicdisc-permissions.json` inside the world folder. Disc collection exports and library recovery do not transfer or restore access rights. An unreadable permission file disables delegated access until it is repaired and the world reopened; operators and the world owner keep normal access.
 
 The same commands apply to dedicated servers and worlds opened to LAN, including those shared through [e4mc](https://modrinth.com/mod/e4mc) on its supported Minecraft versions. The single-player owner can manage these grants with cheats disabled. Both host/server and editor clients need Custom Music Disc; e4mc itself is only needed on the host. e4mc has no official Minecraft 1.16.5 build, so that target supports ordinary LAN and dedicated-server access.
 
 ## 📦 Compatibility
+
+Current release: [Custom Music Disc 1.1.4 — NeoForge / 26.2](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.2-neoforge).
 
 This branch targets **NeoForge / Minecraft 26.2**, with **Java 25** and **NeoForge 26.2.0.93 or later**. Use the same loader/version build on the server and every client for multiplayer. FFmpeg is optional.
 

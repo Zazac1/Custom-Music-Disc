@@ -1,0 +1,16 @@
+{
+  "version": "1.1.4",
+  "variant": "candidate",
+  "minecraft": null,
+  "network_cases": 29,
+  "restart_cases": 5,
+  "artifact": {
+    "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\NeoForge_26.2\\build\\qa-bundle\\custommusicdisc-1.1.4+26.2-neoforge-audit.jar",
+    "runtime_path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\NeoForge_26.2\\validation\\runtime\\permissions-1.1.4-candidate\\network\\guest\\mods\\custommusicdisc-1.1.4+26.2-neoforge-audit.jar",
+    "bytes": 1052556,
+    "sha256": "aa79693801cacf7c48b43577beea44ee134a8225098dec1378897019c65537aa",
+    "release_sha256": "1dae1d95773b5040f05b9dc2bf462a27da92d7d6b3b07bf9f8b2800e1849ae6f",
+    "started_at": 1796976951.0657282
+  },
+  "completed_at": 1796977054.7735362
+}
