@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "version": "1.1.4+1.19.2-forge",
+  "minecraft": "1.19.2",
+  "loader": "Forge",
+  "jar": "custommusicdisc-1.1.4+1.19.2-forge.jar",
+  "sha256": "ad408e5a44d9c21952ebf38783e3453407fdd79d1dff694c67f37310294963b9",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environments": [
+    {
+      "minecraft": "1.19.2",
+      "sha256": "ad408e5a44d9c21952ebf38783e3453407fdd79d1dff694c67f37310294963b9",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "Forge 43.5.2",
+        "minecraft": "1.19.2",
+        "java": "17",
+        "release_sha256": "ad408e5a44d9c21952ebf38783e3453407fdd79d1dff694c67f37310294963b9",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "4fe885b6dd3b548e25bd54f3d97463fa362e98b1a37bb2b58febc4c2041dcd13",
+        "scope": "Clean distributed SRG JAR in mods folder; normal installer/server runtime, not userdev instrumentation."
+      },
+      "evidence": "permissions-1.1.4/1.19.2",
+      "log_sha256": {
+        "network-server": "59cc76057bfd980c9f6a26330f196b0d16e78ada0f235935025e1ac8044530c4",
+        "permissions-restart-server": "3c451b149392fe5462f57b20d6149b3d7fe382874ce9876600696d9d0c7fba30",
+        "op": "197d81b6d8303d4fa21e06f82414aa04651270f1c5d04d8de24097841f16ad87",
+        "guest": "7a051c5c7a492271deb394a01d0562ed4ee9e0760ad0ebfd8c075441b05b5ee2"
+      }
+    }
+  ],
+  "artifact_checks": {
+    "directory": "Forge_1.19.2",
+    "sha256": "ad408e5a44d9c21952ebf38783e3453407fdd79d1dff694c67f37310294963b9",
+    "permission_classes": 3,
+    "no_qa_classes": true,
+    "equalizer_icon": true,
+    "class_major": 61
+  },
+  "new_commands": [
+    "/custommusicdisc permissions grant <player>",
+    "/custommusicdisc permissions revoke <player-or-UUID>",
+    "/custommusicdisc permissions list"
+  ],
+  "scope": "Windows, isolated localhost server and two graphical native clients; actual restart and clean installed-server boot. Historical porting reports are not counted as current tests."
+}
