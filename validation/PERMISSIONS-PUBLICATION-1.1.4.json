@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "version": "1.1.4+1.21.11-neoforge",
+  "project_id": "Lpon90Qx",
+  "game_versions": [
+    "1.21.11"
+  ],
+  "loaders": [
+    "neoforge"
+  ],
+  "modrinth_id": "odKcQvUW",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/odKcQvUW",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.4%2B1.21.11-neoforge",
+  "source_commit": "deac07d5fa1d7c99fade4ce38821872078192361",
+  "tag": "v1.1.4+1.21.11-neoforge",
+  "jar": "custommusicdisc-1.1.4+1.21.11-neoforge.jar",
+  "bytes": 575885,
+  "sha256": "5802deb18f06ec928e16b2a24be9500bce8e7c37f53c077bb238880853867df9",
+  "sha512": "ab2147ec2d0b57baf59ed3291a537163792a70351aa856705c4a09fde25b70ac436ebd239768180c9b2fbf90a5559ec8e666df822c3a35a78ddb79ddaaf78a17",
+  "download_verified_from_both_platforms": true,
+  "status": "listed"
+}
