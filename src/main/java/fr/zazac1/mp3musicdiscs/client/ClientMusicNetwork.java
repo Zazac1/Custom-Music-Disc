@@ -394,6 +394,17 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 || value.lootTables() == null
                 || value.lootTables().size() > 20000) return;
         if (catalog != null && value.revision() < catalog.revision()) return;
+        if (catalog != null && catalog.canManage() && !value.canManage()) {
+            boolean closeEditor = editing || pending != null;
+            generation++;
+            pending = null;
+            editing = false;
+            for (MusicProtocol.Outbound transfer : OUTGOING)
+                try { transfer.close(); } catch (Exception ignored) {}
+            OUTGOING.clear();
+            Minecraft client = Minecraft.getInstance();
+            if (closeEditor && (client.gui.screen() instanceof MusicScreen || client.gui.screen() instanceof ModalConfirmationScreen)) client.gui.setScreen(null);
+        }
         catalog = value;
         authoritative = MusicProtocol.JSON.toJson(value);
         runtime = value.discs().stream().map(d -> d.view(CACHE)).toList();
