@@ -83,7 +83,7 @@ Operators and the single-player world owner can grant access to the **entire cur
 /custommusicdisc permissions list
 ```
 
-The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import MP3s, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads.
+The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import MP3s, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads. Late file-chooser results and background sharing previews cannot reopen a revoked editor or switch into a local import.
 
 Grants follow the player's UUID, survive restarts, and belong only to that save. They are stored separately in `data/custommusicdisc-permissions.json` inside the world folder. Disc collection exports and library recovery do not transfer or restore access rights. An unreadable permission file disables delegated access until it is repaired and the world reopened; operators and the world owner keep normal access.
 
@@ -91,9 +91,11 @@ The same commands apply to dedicated servers and worlds opened to LAN, including
 
 ## 📦 Compatibility
 
+Current release: [Custom Music Disc 1.1.4 — Fabric / 1.21.11](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.21.11).
+
 This development line targets **Fabric / Minecraft 1.21.11** and requires **Java 21**. Choose a download matching your Minecraft version.
 
-Install **Custom Music Disc 1.1.1 or later on both the server and every client** for multiplayer. Operators and authorized players open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
+Install **Custom Music Disc 1.1.4 on both the server and every client** for multiplayer. Operators and authorized players open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
 ## 💾 Backups and sharing
 
@@ -108,16 +110,16 @@ MP3 files are limited to **64 MiB each**; portable archives to **256 MiB**. Exis
 ## 🔗 Links
 
 - [Downloads and versions](https://modrinth.com/project/Lpon90Qx/versions)
-- [Source code — Fabric 26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3)
+- [Source code — Fabric 1.21.11](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.11)
 - [Issue tracker](https://github.com/Zazac1/Custom-Music-Disc/issues)
-- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/docs/GUIDE.md)
+- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/1.21.11/docs/GUIDE.md)
 
 **By Zazac1** · [MIT License](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/LICENSE)
 
 ## Development
 
 ```powershell
-git clone --branch fabric/26.3 https://github.com/Zazac1/Custom-Music-Disc.git
+git clone --branch fabric/1.21.11 https://github.com/Zazac1/Custom-Music-Disc.git
 cd Custom-Music-Disc
 ./gradlew.bat build
 ```

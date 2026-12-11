@@ -3,14 +3,14 @@ from pathlib import Path
 import importlib.util,json,hashlib,time,argparse
 spec=importlib.util.spec_from_file_location('deep',Path(__file__).with_name('Run-DeepServerAudit.py'))
 deep=importlib.util.module_from_spec(spec);spec.loader.exec_module(deep)
-parser=argparse.ArgumentParser();parser.add_argument('--variant',default='candidate',choices=['candidate','companions']);parser.add_argument('--minecraft');args=parser.parse_args()
+parser=argparse.ArgumentParser();parser.add_argument('--variant',default='candidate',choices=['candidate','companions']);parser.add_argument('--minecraft');parser.add_argument('--runtime-label',default='');args=parser.parse_args()
 suffix='-'+args.minecraft if args.minecraft and args.minecraft!='26.1.2' else ''
-deep.RUNTIME=deep.ROOT/('validation/runtime/permissions-1.1.4-'+args.variant+suffix)
+deep.RUNTIME=deep.ROOT/('validation/runtime/permissions-1.1.4-'+args.variant+suffix+('-'+args.runtime_label if args.runtime_label else ''))
 deep.EVIDENCE=deep.RUNTIME/'evidence';deep.EVIDENCE.mkdir(parents=True,exist_ok=True)
 project='deep-server-companions-project' if args.variant=='companions' else 'deep-server-project'
 if suffix:project=project.replace('-project',suffix+'-project')
 deep.LAUNCH=deep.ROOT/'build'/project/('qa-launch-'+args.variant+'.json')
-deep.EXPECTED_NETWORK_CASES=25 # artifact + two clients + 22 steps + shutdown context
+deep.EXPECTED_NETWORK_CASES=29 # artifact + two clients + 26 steps + shutdown context
 original=deep.launch
 def launch(side,role,mode,directory,extra=None,properties=None,process_env=None):
     if side=='server' and mode=='network':mode='permissions-network'

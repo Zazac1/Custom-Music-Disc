@@ -1,0 +1,16 @@
+{
+  "version": "1.1.4",
+  "variant": "candidate",
+  "minecraft": null,
+  "network_cases": 29,
+  "restart_cases": 5,
+  "artifact": {
+    "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.11\\build\\deep-server-project\\.gradle\\loom-cache\\remapped_mods\\remapped\\unspecified\\custommusicdisc-1.1.4+1.21.11-9c5c8015\\a82b6b2d0e\\custommusicdisc-1.1.4+1.21.11-9c5c8015-a82b6b2d0e.jar",
+    "runtime_path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_1.21.11\\build\\qa-artifacts\\6265a9c298ee2bb375dcb1512970fb5d0909c783a14d67ff19d9afbf63b43fe7\\custommusicdisc-1.1.4+1.21.11-9c5c8015-a82b6b2d0e.jar",
+    "bytes": 977975,
+    "sha256": "6265a9c298ee2bb375dcb1512970fb5d0909c783a14d67ff19d9afbf63b43fe7",
+    "release_sha256": "a82b6b2d0e8a6383021686fb42cffb742e912dff5798f309049a66a0b8e433cc",
+    "started_at": 1796973733.836356
+  },
+  "completed_at": 1796973843.3042278
+}
