@@ -1,0 +1,21 @@
+{
+  "version": "1.1.4",
+  "variant": "candidate",
+  "minecraft": null,
+  "network_cases": 29,
+  "restart_cases": 5,
+  "artifact": {
+    "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Forge_1.20.1\\build\\qa-bundle\\custommusicdisc-1.1.4+1.20.1-forge-audit.jar",
+    "runtime_path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Forge_1.20.1\\validation\\runtime\\permissions-1.1.4-candidate-login-diagnostic\\network\\guest\\mods\\custommusicdisc-1.1.4+1.20.1-forge-audit.jar",
+    "bytes": 654768,
+    "sha256": "33e9ee5a3d78579f0e65305289d1bf147cfadb932df2fcf4a1a4bf352bf9d2c9",
+    "release_sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+    "runtime_source": {
+      "path": "C:\\Users\\isaac\\.gradle\\caches\\forge_gradle\\deobf_dependencies\\cmdqa\\custommusicdisc\\f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e_mapped_official_1.20.1\\custommusicdisc-f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e_mapped_official_1.20.1.jar",
+      "sha256": "19326be851ced9e48834ff73820bc69aab65523525cf34922ab812f1335d1ee1"
+    },
+    "companions": [],
+    "started_at": 1796975636.5255852
+  },
+  "completed_at": 1796975756.7403512
+}

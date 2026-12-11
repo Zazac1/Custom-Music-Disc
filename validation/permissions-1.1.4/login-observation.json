@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-11",
+  "minecraft": "1.20.1",
+  "loader": "Forge",
+  "release_sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+  "retry_release_sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+  "retry": "PASS",
+  "network_cases": 29,
+  "restart_cases": 5,
+  "production_classes_unchanged_between_failed_and_successful_attempts": 178,
+  "observed": "First disposable-profile login did not enter Play; client disconnected before the operator login completed. No permission scenario assertion ran.",
+  "test_change": "Fresh isolated diagnostic profile, sequential logins and explicit client-screen diagnostics. No production workaround.",
+  "hypothesis": "Connection timing or disposable-profile state; no universal cause established.",
+  "evidence": "validation/runtime/permissions-1.1.4-candidate-login-timeout/network-server.log",
+  "retry_profile": "Fresh login-diagnostic profile, normalized after every actor exited",
+  "failed_log_sha256": "92b9d592cd15f18852914379c0efdc7e6a803157a4276b62d12301899916e274"
+}

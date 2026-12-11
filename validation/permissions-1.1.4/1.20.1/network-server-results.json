@@ -1,0 +1,176 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "ForgeGradle-transformed release classes, unchanged inside the test bundle",
+    "observed": "union:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Forge_1.20.1/validation/runtime/permissions-1.1.4-candidate-login-diagnostic/network/server/mods/custommusicdisc-1.1.4+1.20.1-forge-audit.jar%23191!/"
+  },
+  {
+    "case": "two-modded-clients",
+    "status": "PASS",
+    "expected": "Two actual clients advertise both music channels",
+    "observed": 2
+  },
+  {
+    "case": "permissions-initial-deny",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":false,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"QA server track\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"0\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":1}"
+  },
+  {
+    "case": "permissions-initial-forged-save",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":false,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"QA server track\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"1\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":1}"
+  },
+  {
+    "case": "permissions-grant",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":false,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"QA server track\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"2\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":1}"
+  },
+  {
+    "case": "permissions-delegated-editor",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"MusicDiscsScreen\",\"active_world\":\"\",\"target\":\"world-7a790ac7-f64d-37db-b4ab-f823368f5d4b\",\"loot_allowed\":true,\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"QA server track\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"3\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":1}"
+  },
+  {
+    "case": "permissions-delegated-edit-existing",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"MusicDiscsScreen\",\"active_world\":\"\",\"target\":\"world-7a790ac7-f64d-37db-b4ab-f823368f5d4b\",\"loot_allowed\":true,\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"4\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":1}"
+  },
+  {
+    "case": "permissions-delegated-upload",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"DiscEditorScreen\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"5\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-delegate-cannot-grant",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"DiscEditorScreen\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"6\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-partial-upload",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"DiscEditorScreen\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"7\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-editor-before-revoke",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"MusicDiscsScreen\",\"active_world\":\"\",\"target\":\"world-7a790ac7-f64d-37db-b4ab-f823368f5d4b\",\"loot_allowed\":true,\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"8\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-revoke",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"9\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-revoked-editor-closed",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":false,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"10\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-revoked-upload-rejected",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":false,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"11\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-revoked-save-rejected",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":false,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"12\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-regrant",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"13\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-regranted-editor",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"MusicDiscsScreen\",\"active_world\":\"\",\"target\":\"world-7a790ac7-f64d-37db-b4ab-f823368f5d4b\",\"loot_allowed\":true,\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"14\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-modal-before-revoke",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"MusicConfirmationScreen\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"15\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-modal-revoke",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"16\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-revoked-modal-closed",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":false,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"17\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-final-regrant",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"18\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-async-preview",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":true,\"screen\":\"DiscSharingScreen\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"19\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-async-revoke",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"20\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-revoked-async-callback",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":false,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"21\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-async-regrant",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"22\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-list",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"23\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-finish-guest",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"24\",\"error\":\"\",\"guest_can_edit\":true,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "permissions-finish-op",
+    "status": "PASS",
+    "expected": "World library grant/revoke works without vanilla operator escalation",
+    "observed": "{\"editor_access\":true,\"editor_editing\":false,\"screen\":\"world\",\"active_world\":\"\",\"main\":\"\",\"off\":\"\",\"main_name\":\"Air\",\"audio_player_active\":false,\"audio_position\":\"[]\",\"audio_playback_threads\":0,\"runtime_name\":\"Edited on server\",\"decoded_channels\":1,\"decoded_pcm_bytes\":4096,\"local_audio_file_exists\":true,\"id\":\"25\",\"error\":\"\",\"guest_can_edit\":false,\"guest_vanilla_operator\":false,\"server_disc_count\":2}"
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

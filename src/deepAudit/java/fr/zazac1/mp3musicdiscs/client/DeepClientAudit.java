@@ -107,6 +107,12 @@ public final class DeepClientAudit  {
                 }
                 return;
             }
+            if (client.player == null && client.screen != null && ticks % 100 == 0)
+                System.out.println("[CMD QA] login screen: " + client.screen.getClass().getSimpleName()
+                        + " / " + client.screen.getTitle().getString());
+            if (client.player == null && client.screen != null
+                    && client.screen.getClass().getSimpleName().equals("DisconnectedScreen"))
+                throw new AssertionError("Native login rejected: " + QaEvidence.field(client.screen, "reason"));
             if (client.player == null || client.level == null) return;
             Path file;
             try (var files = Files.list(QaEvidence.ROOT)) {

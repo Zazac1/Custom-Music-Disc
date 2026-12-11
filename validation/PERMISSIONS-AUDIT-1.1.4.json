@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "version": "1.1.4+1.20.1-forge",
+  "minecraft": "1.20.1",
+  "loader": "Forge",
+  "jar": "custommusicdisc-1.1.4+1.20.1-forge.jar",
+  "sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environments": [
+    {
+      "minecraft": "1.20.1",
+      "sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "Forge 47.4.10",
+        "minecraft": "1.20.1",
+        "java": "17",
+        "release_sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "ae3a86da8f74923827f969ffd4dc8c34b35e9c71c677776659fb9c871f460a97",
+        "scope": "Clean distributed SRG JAR in mods folder; normal installer/server runtime, not userdev instrumentation."
+      },
+      "evidence": "permissions-1.1.4/1.20.1",
+      "log_sha256": {
+        "network-server": "17f3a4dc6db1a06b2322d0273bf188da403249c90bd531969a977322288bb39a",
+        "permissions-restart-server": "ce3657b579fa3dbcab52bd49f8dab5cf45829899ecb8d49d8175f1952f7018e7",
+        "op": "c72bf280487315e8185dd5ec6b2a27469ddf584447e6cd2af691c57e503bcca2",
+        "guest": "269f135d7a06b60c4ee97bc6f99f421d7750a51b3f0dd8dd807f5436e83246b9"
+      }
+    }
+  ],
+  "artifact_checks": {
+    "directory": "Forge_1.20.1",
+    "sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+    "permission_classes": 3,
+    "no_qa_classes": true,
+    "equalizer_icon": true,
+    "class_major": 61
+  },
+  "new_commands": [
+    "/custommusicdisc permissions grant <player>",
+    "/custommusicdisc permissions revoke <player-or-UUID>",
+    "/custommusicdisc permissions list"
+  ],
+  "scope": "Windows, isolated localhost server and two graphical native clients; actual restart and clean installed-server boot. Historical porting reports are not counted as current tests.",
+  "login_observation": {
+    "date": "2026-12-11",
+    "minecraft": "1.20.1",
+    "loader": "Forge",
+    "release_sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+    "retry_release_sha256": "f70834df7fe66d798b1fff29ad7fd7b68064668747c957e4ede04d3010f4670e",
+    "retry": "PASS",
+    "network_cases": 29,
+    "restart_cases": 5,
+    "production_classes_unchanged_between_failed_and_successful_attempts": 178,
+    "observed": "First disposable-profile login did not enter Play; client disconnected before the operator login completed. No permission scenario assertion ran.",
+    "test_change": "Fresh isolated diagnostic profile, sequential logins and explicit client-screen diagnostics. No production workaround.",
+    "hypothesis": "Connection timing or disposable-profile state; no universal cause established.",
+    "evidence": "validation/runtime/permissions-1.1.4-candidate-login-timeout/network-server.log",
+    "retry_profile": "Fresh login-diagnostic profile, normalized after every actor exited",
+    "failed_log_sha256": "92b9d592cd15f18852914379c0efdc7e6a803157a4276b62d12301899916e274"
+  }
+}
