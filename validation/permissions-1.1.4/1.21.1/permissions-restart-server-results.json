@@ -1,0 +1,34 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Published release JAR, not project classes",
+    "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_1.21.1/build/qa-artifacts/8ddb4aff4e2d484a0da07affaa00f9168a369f4bd28b4e2f09ceaba163378a9a/custommusicdisc-1.1.4+1.21.1-952be1d3-5c80d1b9ed.jar"
+  },
+  {
+    "case": "grant-survives-server-restart",
+    "status": "PASS",
+    "expected": "UUID grant reloads from the actual world save",
+    "observed": {
+      "f0b1ca86-ae15-38a5-bb40-4430fc5d9ff1": "CMD_QA_GUEST"
+    }
+  },
+  {
+    "case": "offline-revoke",
+    "status": "PASS",
+    "expected": "Offline guest can be revoked by saved name",
+    "observed": 1
+  },
+  {
+    "case": "offline-revoke-durable",
+    "status": "PASS",
+    "expected": "Reloading the file does not restore the revoked UUID",
+    "observed": ".\\qa-world\\.\\data\\custommusicdisc-permissions.json"
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

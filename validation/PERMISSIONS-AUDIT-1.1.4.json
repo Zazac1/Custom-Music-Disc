@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "version": "1.1.4+1.21.1",
+  "minecraft": "1.21.1",
+  "loader": "Fabric",
+  "jar": "custommusicdisc-1.1.4+1.21.1.jar",
+  "sha256": "5c80d1b9edbc6333f494e67a9c2c060e6e38aa1f9c59e2dbb6927fc66ce902dd",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "environments": [
+    {
+      "minecraft": "1.21.1",
+      "sha256": "5c80d1b9edbc6333f494e67a9c2c060e6e38aa1f9c59e2dbb6927fc66ce902dd",
+      "network_cases": 29,
+      "restart_cases": 5,
+      "production": {
+        "loader": "Fabric 0.19.5",
+        "minecraft": "1.21.1",
+        "java": "21",
+        "release_sha256": "5c80d1b9edbc6333f494e67a9c2c060e6e38aa1f9c59e2dbb6927fc66ce902dd",
+        "normal_installed_server_boot_and_stop": "PASS",
+        "log_sha256": "91faed1c763bf0d0ed0a3ecff8b51f3a6349367b66c52055c284fcb5c6d4dc55",
+        "fabric_api_sha256": "79ac44b40780acbd884b34c50be1e39af682847e5f5cb3b1fddeeaa768dce800",
+        "launcher_url": "https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.19.5/1.1.2/server/jar",
+        "launcher_sha256": "809d99b16dd4d4b57384d128724ab0d6560f859aaba989dc6750d8437a447ed0",
+        "scope": "Clean distributed intermediary JAR and Fabric API in mods folder; official installed-server launcher, no QA helpers or development mappings."
+      },
+      "evidence": "permissions-1.1.4/1.21.1",
+      "log_sha256": {
+        "network-server": "5e31c5fb2875b5c5a3b3761f32eecb49ed832686231a0ae0d4592c67b8f47e38",
+        "permissions-restart-server": "122dae3f520871389365e19b94ccd0f35df76f41bbdbe86e7d72c7169c36ad66",
+        "op": "ae5fcd09012e50ea99c2c927bbaac374d9c64c98e8d25e09030b0b8dec26bee3",
+        "guest": "246bbf61f1ad1cb950d0e37daf6b93e2236522c34926c51dd84d96b87b6c2911"
+      }
+    }
+  ],
+  "artifact_checks": {
+    "directory": "Fabric_1.21.1",
+    "sha256": "5c80d1b9edbc6333f494e67a9c2c060e6e38aa1f9c59e2dbb6927fc66ce902dd",
+    "permission_classes": 3,
+    "no_qa_classes": true,
+    "equalizer_icon": true,
+    "class_major": 65
+  },
+  "new_commands": [
+    "/custommusicdisc permissions grant <player>",
+    "/custommusicdisc permissions revoke <player-or-UUID>",
+    "/custommusicdisc permissions list"
+  ],
+  "scope": "Windows, isolated localhost server and two graphical native clients; actual restart and clean installed-server boot. Historical porting reports are not counted as current tests."
+}
