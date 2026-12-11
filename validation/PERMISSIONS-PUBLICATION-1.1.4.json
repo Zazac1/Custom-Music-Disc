@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-11",
+  "version": "1.1.4+1.21.8",
+  "project_id": "Lpon90Qx",
+  "game_versions": [
+    "1.21.8"
+  ],
+  "loaders": [
+    "fabric"
+  ],
+  "modrinth_id": "RZFxTBG5",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/RZFxTBG5",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.4%2B1.21.8",
+  "source_commit": "5a881b5521151c6343956996a812ffb38e2869ab",
+  "tag": "v1.1.4+1.21.8",
+  "jar": "custommusicdisc-1.1.4+1.21.8.jar",
+  "bytes": 583779,
+  "sha256": "041ddb212aa2c6f0fff2fa24cbc9e52bd5ae33fcf705885b0b08556b1feb8440",
+  "sha512": "b5c73c5634eab7dd8d5073c12d88fab8445b2e9977528e324aa014af78b174b2da6d5016cdad7c1462d48eb6273fd108927715390551fe49fe64c5241cc928d8",
+  "download_verified_from_both_platforms": true,
+  "status": "listed"
+}
