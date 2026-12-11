@@ -74,9 +74,8 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
                                     // Local worlds are owned by their player; dedicated servers
                                     // require
                                     // a gamemaster.
-                                    .requires(source ->
-                                            environment != Commands.CommandSelection.DEDICATED
-                                                    || source.hasPermission(2))
+                                    .requires(DiscEditorPermissions::editorSource)
+                                    .then(DiscPermissionCommands.node())
                                     .executes(context -> openMusicScreen(context.getSource())));
             dispatcher.register(
                     Commands.literal("mp3musicdiscs")
