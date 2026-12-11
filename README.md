@@ -22,7 +22,7 @@ Custom Music Disc brings your music collection into Minecraft with an in-game di
 - Configure individual discs to appear in selected loaded loot tables.
 - Open the editor from the title screen, the single-player pause menu or Mod Menu.
 - Keep shortcut buttons aligned above Custom Recipe and Custom Loot Tables when installed together.
-- Edit dedicated-server discs as an operator, with synchronized catalogues, textures and MP3 audio.
+- Edit server-world discs as an operator or authorized player, with synchronized catalogues, textures and MP3 audio.
 - Hear positional jukebox audio together, including multiple jukeboxes and listeners arriving mid-track.
 - Export/import portable configuration backups containing the disc audio.
 - Recover missing discs from automatic backups without replacing existing edits.
@@ -71,13 +71,29 @@ Choose from the loot tables loaded by Minecraft and active datapacks, search for
 5. Rename the disc, paint its texture and save it.
 6. Select a saved track with a Blank Music Disc, then use the resulting disc in a jukebox.
 
-You can also open the editor with `/custommusicdisc`. Dedicated-server access requires operator permission.
+You can also open the editor with `/custommusicdisc`. Server and LAN access requires operator, world-owner or explicitly delegated library access (see below).
+
+## Player access (1.1.4 and later)
+
+Operators and the single-player world owner can grant access to the **entire current world's disc library** without making the recipient a Minecraft operator:
+
+```mcfunction
+/custommusicdisc permissions grant PlayerName
+/custommusicdisc permissions revoke PlayerName
+/custommusicdisc permissions list
+```
+
+The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import MP3s, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads.
+
+Grants follow the player's UUID, survive restarts, and belong only to that save. They are stored separately in `data/custommusicdisc-permissions.json` inside the world folder. Disc collection exports and library recovery do not transfer or restore access rights. An unreadable permission file disables delegated access until it is repaired and the world reopened; operators and the world owner keep normal access.
+
+The same commands apply to dedicated servers and worlds opened to LAN, including those shared through [e4mc](https://modrinth.com/mod/e4mc) on its supported Minecraft versions. The single-player owner can manage these grants with cheats disabled. Both host/server and editor clients need Custom Music Disc; e4mc itself is only needed on the host. e4mc has no official Minecraft 1.16.5 build, so that target supports ordinary LAN and dedicated-server access.
 
 ## 📦 Compatibility
 
 This development line targets **Fabric / Minecraft 1.21.11** and requires **Java 21**. Choose a download matching your Minecraft version.
 
-Install **Custom Music Disc 1.1.1 or later on both the server and every client** for multiplayer. Operators open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
+Install **Custom Music Disc 1.1.1 or later on both the server and every client** for multiplayer. Operators and authorized players open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
 ## 💾 Backups and sharing
 
