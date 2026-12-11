@@ -36,7 +36,8 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
         WorldDiscAssignments.initialize(); LootInjection.initialize(); MusicServerNetwork.initialize();
         CommandRegistrationCallback.EVENT.register((dispatcher,registryAccess,environment)->{
             var command=dispatcher.register(Commands.literal("custommusicdisc")
-                .requires(source->environment!=Commands.CommandSelection.DEDICATED || source.hasPermission(2))
+                .requires(DiscEditorPermissions::editorSource)
+                                    .then(DiscPermissionCommands.node())
                 .executes(context->openMusicScreen(context.getSource())));
             dispatcher.register(Commands.literal("mp3musicdiscs").requires(command.getRequirement()).executes(command.getCommand()).redirect(command));
         });

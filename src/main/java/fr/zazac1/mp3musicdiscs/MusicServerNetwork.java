@@ -86,7 +86,13 @@ public final class MusicServerNetwork {
     }
 
     public static boolean canManage(ServerPlayer player) {
-        return player.hasPermissions(2);
+        return DiscEditorPermissions.canEdit(player);
+    }
+
+    public static void permissionsChanged(ServerPlayer player) {
+        Peer previous = PEERS.remove(player.getUUID());
+        if (previous != null) previous.close();
+        sendCatalog(player, false);
     }
 
     public static void librarySaved() {
