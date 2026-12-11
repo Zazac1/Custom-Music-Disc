@@ -1,0 +1,18 @@
+{
+  "directory": "NeoForge_26.1.2",
+  "release_sha256": "453640ca4a8b276089c1319407db35087250e5cae17d9e95b60d1c4b37992860",
+  "network_cases": 29,
+  "restart_cases": 5,
+  "assertions": "PASS before logging change",
+  "observed": "Log4j DebugFile AppenderLoggingException while extended-stack rendering initialized optional kqueue/epoll Native classes on Windows",
+  "test_change": "Explicit standard INFO Console with plain %ex stack traces; WARN/ERROR/FATAL remain visible. No production changes.",
+  "archived_logs": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\NeoForge_26.1.2\\validation\\runtime\\permissions-1.1.4-candidate-debug-renderer",
+  "network_log_sha256": "244ceee4b855310f3e89882f2a71d5667c0b3c9157718d9feccc34a47c668fff",
+  "rerun": "PASS with the same clean release JAR",
+  "rerun_log_sha256": {
+    "network-server": "fe77e5d9ed25ecb3db05d5c25878d65860fbce41ccb3875446843ef7dd08e243",
+    "permissions-restart-server": "e63442f000b6c82b86a86e30fed3ceeee2d56f2e32c4377f031f84bfa3a08b61",
+    "op": "9f1764d8f74b6d41cf517e0ddefc1555b035bd69a741af158411a7738fbd906e",
+    "guest": "3af330e8d1bc744a4bf739ccef288d34e57e38a17fb3b0d13a0517949ef2f326"
+  }
+}
