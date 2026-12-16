@@ -95,6 +95,7 @@ Published builds (choose the matching Minecraft version and loader):
 
 | Minecraft | Loader | Java | Download |
 | --- | --- | --- | --- |
+| 26.4 | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/AgpevDbf) |
 | 26.3 | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.3) |
 | 26.3 | NeoForge | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.3-neoforge) |
 | 26.2 | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.2) |
@@ -112,6 +113,8 @@ Published builds (choose the matching Minecraft version and loader):
 | 1.18.2 | Forge | 17 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.18.2-forge) |
 | 1.16.5 | Forge | 8 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.16.5-forge) |
 | 1.20.1 | Fabric | 17 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.20.1) |
+
+Minecraft 26.4 uses the new Fabric port. NeoForge 26.4 remains beta. The official e4mc 6.2.3 modern JAR is incompatible with 26.4; its network/login mixins fail even without Custom Music Disc. Dedicated servers and ordinary LAN are validated.
 
 For multiplayer, install the matching Minecraft/loader build on **both the server and every client**. Operators and authorized players open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
