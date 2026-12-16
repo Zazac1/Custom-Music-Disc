@@ -53,7 +53,7 @@ public abstract class TitleScreenMixin extends Screen {
                                 CompanionShortcutLayout.BUTTON_SIZE,
                                 CompanionShortcutLayout.BUTTON_SIZE)
                         .build());
-        addRenderableOnly((g, mx, my, delta) -> {
+        fr.zazac1.mp3musicdiscs.client.ScreenRenderLayers.add(this, (g, mx, my, delta) -> {
             g.nextStratum();
             g.blit(ICON, x + 2, y + 2, x + 18, y + 18, 0.0F, 1.0F, 0.0F, 1.0F);
         });

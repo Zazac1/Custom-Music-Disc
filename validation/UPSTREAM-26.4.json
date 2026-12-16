@@ -1,0 +1,2453 @@
+{
+  "mojang": {
+    "url": "https://piston-meta.mojang.com/mc/game/version_manifest_v2.json",
+    "data": {
+      "manifest": {
+        "id": "26.4",
+        "type": "release",
+        "url": "https://piston-meta.mojang.com/v1/packages/67885e848c37bd8162a7589cbe2891d556483556/26.4.json",
+        "time": "2026-12-16T06:58:52+00:00",
+        "releaseTime": "2026-12-08T09:55:40+00:00",
+        "sha1": "67885e848c37bd8162a7589cbe2891d556483556",
+        "complianceLevel": 1
+      },
+      "version": {
+        "arguments": {
+          "default-user-jvm": [
+            {
+              "value": [
+                "-XX:ErgoHeapSizeLimit=4G",
+                "-XX:MaxRAMPercentage=25",
+                "-XX:+UseCompactObjectHeaders",
+                "-XX:+AlwaysPreTouch",
+                "-XX:+UseStringDeduplication"
+              ]
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "os": {
+                    "name": "osx"
+                  }
+                },
+                {
+                  "action": "allow",
+                  "os": {
+                    "name": "linux"
+                  }
+                },
+                {
+                  "action": "allow",
+                  "os": {
+                    "name": "windows",
+                    "versionRange": {
+                      "min": "10.0.17134"
+                    }
+                  }
+                }
+              ],
+              "value": [
+                "-XX:+UseZGC"
+              ]
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "os": {
+                    "name": "windows",
+                    "versionRange": {
+                      "max": "10.0.17134"
+                    }
+                  }
+                }
+              ],
+              "value": [
+                "-XX:+UnlockExperimentalVMOptions",
+                "-XX:+UseG1GC",
+                "-XX:G1NewSizePercent=20",
+                "-XX:G1ReservePercent=20",
+                "-XX:MaxGCPauseMillis=50",
+                "-XX:G1HeapRegionSize=32M"
+              ]
+            }
+          ],
+          "game": [
+            "--username",
+            "${auth_player_name}",
+            "--version",
+            "${version_name}",
+            "--gameDir",
+            "${game_directory}",
+            "--assetsDir",
+            "${assets_root}",
+            "--assetIndex",
+            "${assets_index_name}",
+            "--uuid",
+            "${auth_uuid}",
+            "--accessToken",
+            "${auth_access_token}",
+            "--clientId",
+            "${clientid}",
+            "--xuid",
+            "${auth_xuid}",
+            "--versionType",
+            "${version_type}",
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "features": {
+                    "is_demo_user": true
+                  }
+                }
+              ],
+              "value": "--demo"
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "features": {
+                    "has_custom_resolution": true
+                  }
+                }
+              ],
+              "value": [
+                "--width",
+                "${resolution_width}",
+                "--height",
+                "${resolution_height}"
+              ]
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "features": {
+                    "has_quick_plays_support": true
+                  }
+                }
+              ],
+              "value": [
+                "--quickPlayPath",
+                "${quickPlayPath}"
+              ]
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "features": {
+                    "is_quick_play_singleplayer": true
+                  }
+                }
+              ],
+              "value": [
+                "--quickPlaySingleplayer",
+                "${quickPlaySingleplayer}"
+              ]
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "features": {
+                    "is_quick_play_multiplayer": true
+                  }
+                }
+              ],
+              "value": [
+                "--quickPlayMultiplayer",
+                "${quickPlayMultiplayer}"
+              ]
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "features": {
+                    "is_quick_play_realms": true
+                  }
+                }
+              ],
+              "value": [
+                "--quickPlayRealms",
+                "${quickPlayRealms}"
+              ]
+            }
+          ],
+          "jvm": [
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "os": {
+                    "name": "osx"
+                  }
+                }
+              ],
+              "value": [
+                "-XstartOnFirstThread"
+              ]
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "os": {
+                    "name": "windows"
+                  }
+                }
+              ],
+              "value": "-XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump"
+            },
+            {
+              "rules": [
+                {
+                  "action": "allow",
+                  "os": {
+                    "arch": "x86"
+                  }
+                }
+              ],
+              "value": [
+                "-Xss1M",
+                "-XX:+UnlockDiagnosticVMOptions",
+                "-XX:-UseBASE64Intrinsics"
+              ]
+            },
+            "-XX:StackShadowPages=32",
+            "--enable-native-access=ALL-UNNAMED",
+            "--add-exports",
+            "java.base/jdk.internal.misc=ALL-UNNAMED",
+            "-Djava.library.path=${natives_directory}/java",
+            "-Djna.tmpdir=${natives_directory}/jna",
+            "-Dorg.lwjgl.system.SharedLibraryExtractPath=${natives_directory}/lwjgl",
+            "-Dio.netty.native.workdir=${natives_directory}/netty",
+            "-Dminecraft.launcher.brand=${launcher_name}",
+            "-Dminecraft.launcher.version=${launcher_version}",
+            "-cp",
+            "${classpath}"
+          ]
+        },
+        "assetIndex": {
+          "id": "36",
+          "sha1": "9d2dac093022146e1b00fcf43366ead3177b0c3d",
+          "size": 626816,
+          "totalSize": 485393294,
+          "url": "https://piston-meta.mojang.com/v1/packages/9d2dac093022146e1b00fcf43366ead3177b0c3d/36.json"
+        },
+        "assets": "36",
+        "complianceLevel": 1,
+        "downloads": {
+          "client": {
+            "sha1": "4c2bf9e253762186ec9d85a4583ace96caa2a82e",
+            "size": 42626456,
+            "url": "https://piston-data.mojang.com/v1/objects/4c2bf9e253762186ec9d85a4583ace96caa2a82e/client.jar"
+          },
+          "server": {
+            "sha1": "61082a6d523bb729ae1e775a0c3c74bdee576c27",
+            "size": 64185881,
+            "url": "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar"
+          }
+        },
+        "id": "26.4",
+        "javaVersion": {
+          "component": "java-runtime-epsilon",
+          "majorVersion": 25
+        },
+        "libraries": [
+          {
+            "downloads": {
+              "artifact": {
+                "path": "at/yawk/lz4/lz4-java/1.12.1-mojang/lz4-java-1.12.1-mojang.jar",
+                "sha1": "a80cfcb2fca46b1ed85b797f2b1ab0bbe89c2ba0",
+                "size": 911015,
+                "url": "https://libraries.minecraft.net/at/yawk/lz4/lz4-java/1.12.1-mojang/lz4-java-1.12.1-mojang.jar"
+              }
+            },
+            "name": "at.yawk.lz4:lz4-java:1.12.1-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "ca/weblite/java-objc-bridge/1.1/java-objc-bridge-1.1.jar",
+                "sha1": "1227f9e0666314f9de41477e3ec277e542ed7f7b",
+                "size": 1330045,
+                "url": "https://libraries.minecraft.net/ca/weblite/java-objc-bridge/1.1/java-objc-bridge-1.1.jar"
+              }
+            },
+            "name": "ca.weblite:java-objc-bridge:1.1",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/azure/azure-json/1.4.0/azure-json-1.4.0.jar",
+                "sha1": "fcc1d354dbc3e0300e5276b1bf124d0247799cd8",
+                "size": 325945,
+                "url": "https://libraries.minecraft.net/com/azure/azure-json/1.4.0/azure-json-1.4.0.jar"
+              }
+            },
+            "name": "com.azure:azure-json:1.4.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/github/oshi/oshi-common/7.7.2/oshi-common-7.7.2.jar",
+                "sha1": "439207661a164275a98644b3cf042aaad39073f7",
+                "size": 1108843,
+                "url": "https://libraries.minecraft.net/com/github/oshi/oshi-common/7.7.2/oshi-common-7.7.2.jar"
+              }
+            },
+            "name": "com.github.oshi:oshi-common:7.7.2"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/github/oshi/oshi-core-ffm/7.7.2/oshi-core-ffm-7.7.2.jar",
+                "sha1": "992dda28a1b1492f39ae2363d49fd8c321a2d5cc",
+                "size": 720861,
+                "url": "https://libraries.minecraft.net/com/github/oshi/oshi-core-ffm/7.7.2/oshi-core-ffm-7.7.2.jar"
+              }
+            },
+            "name": "com.github.oshi:oshi-core-ffm:7.7.2"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/google/code/gson/gson/2.15.0/gson-2.15.0.jar",
+                "sha1": "3c8f3903bd90f774de74f126be756bbc1408abcb",
+                "size": 316396,
+                "url": "https://libraries.minecraft.net/com/google/code/gson/gson/2.15.0/gson-2.15.0.jar"
+              }
+            },
+            "name": "com.google.code.gson:gson:2.15.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar",
+                "sha1": "aeaffd00d57023a2c947393ed251f0354f0985fc",
+                "size": 10763,
+                "url": "https://libraries.minecraft.net/com/google/guava/failureaccess/1.0.3/failureaccess-1.0.3.jar"
+              }
+            },
+            "name": "com.google.guava:failureaccess:1.0.3"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar",
+                "sha1": "bb3b79346325315062192205fa6636dd5873151f",
+                "size": 3070217,
+                "url": "https://libraries.minecraft.net/com/google/guava/guava/33.8.0-jre/guava-33.8.0-jre.jar"
+              }
+            },
+            "name": "com.google.guava:guava:33.8.0-jre"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/ibm/icu/icu4j/78.3/icu4j-78.3.jar",
+                "sha1": "6a851a53bb1f25689fc418dcc8935b0d93580adf",
+                "size": 15156073,
+                "url": "https://libraries.minecraft.net/com/ibm/icu/icu4j/78.3/icu4j-78.3.jar"
+              }
+            },
+            "name": "com.ibm.icu:icu4j:78.3"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/microsoft/azure/msal4j/1.24.1/msal4j-1.24.1.jar",
+                "sha1": "c233f2d047b9755f7041adf21a858c680e4c9242",
+                "size": 396486,
+                "url": "https://libraries.minecraft.net/com/microsoft/azure/msal4j/1.24.1/msal4j-1.24.1.jar"
+              }
+            },
+            "name": "com.microsoft.azure:msal4j:1.24.1"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/authlib/13.0.85/authlib-13.0.85.jar",
+                "sha1": "5ceeb61aaf1ee92d3c019711a6d9755535b9aa22",
+                "size": 187070,
+                "url": "https://libraries.minecraft.net/com/mojang/authlib/13.0.85/authlib-13.0.85.jar"
+              }
+            },
+            "name": "com.mojang:authlib:13.0.85"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar",
+                "sha1": "5c685c5ffa94c4cd39496c7184c1d122e515ecef",
+                "size": 964,
+                "url": "https://libraries.minecraft.net/com/mojang/blocklist/1.0.10/blocklist-1.0.10.jar"
+              }
+            },
+            "name": "com.mojang:blocklist:1.0.10"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/brigadier/1.3.11/brigadier-1.3.11.jar",
+                "sha1": "3373d1e7bf00c8b99bed1ea4efb8c47344e4a887",
+                "size": 80151,
+                "url": "https://libraries.minecraft.net/com/mojang/brigadier/1.3.11/brigadier-1.3.11.jar"
+              }
+            },
+            "name": "com.mojang:brigadier:1.3.11"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/datafixerupper/11.0.22/datafixerupper-11.0.22.jar",
+                "sha1": "3c61a2e1ccacac02467cf86fbba804af62588b6b",
+                "size": 763614,
+                "url": "https://libraries.minecraft.net/com/mojang/datafixerupper/11.0.22/datafixerupper-11.0.22.jar"
+              }
+            },
+            "name": "com.mojang:datafixerupper:11.0.22"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42.jar",
+                "sha1": "cc2ad81342001b4281c305a298d7f50332354058",
+                "size": 14292,
+                "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42.jar"
+              }
+            },
+            "name": "com.mojang:jtracy:1.14.42"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-linux.jar",
+                "sha1": "fe5284b09f81a4e7713f73100a19677014148103",
+                "size": 268148,
+                "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-linux.jar"
+              }
+            },
+            "name": "com.mojang:jtracy:1.14.42:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos.jar",
+                "sha1": "5ef8d24352733e915e35e8c39efb099520bcabcf",
+                "size": 228428,
+                "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos.jar"
+              }
+            },
+            "name": "com.mojang:jtracy:1.14.42:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos-arm64.jar",
+                "sha1": "e5cad241e2c018c39d2b5e767e201ead40f93309",
+                "size": 230827,
+                "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-macos-arm64.jar"
+              }
+            },
+            "name": "com.mojang:jtracy:1.14.42:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-windows.jar",
+                "sha1": "7bba79aefc7225f74f65abbfe449de522e7a8668",
+                "size": 58276,
+                "url": "https://libraries.minecraft.net/com/mojang/jtracy/1.14.42/jtracy-1.14.42-natives-windows.jar"
+              }
+            },
+            "name": "com.mojang:jtracy:1.14.42:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/logging/1.7.12/logging-1.7.12.jar",
+                "sha1": "351cea64a5233361327d8d54c44277041beed97f",
+                "size": 19540,
+                "url": "https://libraries.minecraft.net/com/mojang/logging/1.7.12/logging-1.7.12.jar"
+              }
+            },
+            "name": "com.mojang:logging:1.7.12"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/patchy/2.2.10/patchy-2.2.10.jar",
+                "sha1": "da05971b07cbb379d002cf7eaec6a2048211fefc",
+                "size": 4439,
+                "url": "https://libraries.minecraft.net/com/mojang/patchy/2.2.10/patchy-2.2.10.jar"
+              }
+            },
+            "name": "com.mojang:patchy:2.2.10"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "com/mojang/text2speech/1.19.12/text2speech-1.19.12.jar",
+                "sha1": "2e517a75c79d34d32de2b5d68422150836c2133e",
+                "size": 14009,
+                "url": "https://libraries.minecraft.net/com/mojang/text2speech/1.19.12/text2speech-1.19.12.jar"
+              }
+            },
+            "name": "com.mojang:text2speech:1.19.12"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.jar",
+                "sha1": "11adf2daaeb941e80599a3e8010d63aed995f509",
+                "size": 440773,
+                "url": "https://libraries.minecraft.net/commons-codec/commons-codec/1.23.0/commons-codec-1.23.0.jar"
+              }
+            },
+            "name": "commons-codec:commons-codec:1.23.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "commons-io/commons-io/2.22.0/commons-io-2.22.0.jar",
+                "sha1": "5b1e18bc0ad651ed878029d83f88d9c8189fd51e",
+                "size": 609182,
+                "url": "https://libraries.minecraft.net/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar"
+              }
+            },
+            "name": "commons-io:commons-io:2.22.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-buffer/4.2.19.Final/netty-buffer-4.2.19.Final.jar",
+                "sha1": "c00e1256ce4f9c4ed44947bd8596be01d58141db",
+                "size": 378371,
+                "url": "https://libraries.minecraft.net/io/netty/netty-buffer/4.2.19.Final/netty-buffer-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-buffer:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-codec-base/4.2.19.Final/netty-codec-base-4.2.19.Final.jar",
+                "sha1": "abc65e2d8ff180f8f68bdefadb861f0e07b0a457",
+                "size": 155753,
+                "url": "https://libraries.minecraft.net/io/netty/netty-codec-base/4.2.19.Final/netty-codec-base-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-codec-base:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-codec-compression/4.2.19.Final/netty-codec-compression-4.2.19.Final.jar",
+                "sha1": "34392c72a81269eb2ef1b5f171ff9d93014188de",
+                "size": 237578,
+                "url": "https://libraries.minecraft.net/io/netty/netty-codec-compression/4.2.19.Final/netty-codec-compression-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-codec-compression:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-codec-http/4.2.19.Final/netty-codec-http-4.2.19.Final.jar",
+                "sha1": "14bc8cdb50ced3a4d51d09e2f1f869fb4046ac7f",
+                "size": 683174,
+                "url": "https://libraries.minecraft.net/io/netty/netty-codec-http/4.2.19.Final/netty-codec-http-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-codec-http:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-common/4.2.19.Final/netty-common-4.2.19.Final.jar",
+                "sha1": "aae16e793dd13a63fc9a9935ff11fa19d0de7885",
+                "size": 904505,
+                "url": "https://libraries.minecraft.net/io/netty/netty-common/4.2.19.Final/netty-common-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-common:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-handler/4.2.19.Final/netty-handler-4.2.19.Final.jar",
+                "sha1": "6cfc1334a230b3c4c8325417fada299067648672",
+                "size": 590897,
+                "url": "https://libraries.minecraft.net/io/netty/netty-handler/4.2.19.Final/netty-handler-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-handler:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-resolver/4.2.19.Final/netty-resolver-4.2.19.Final.jar",
+                "sha1": "58689765eb4fc7176aaa7e48b5350c34526d9887",
+                "size": 32977,
+                "url": "https://libraries.minecraft.net/io/netty/netty-resolver/4.2.19.Final/netty-resolver-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-resolver:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-transport-classes-epoll/4.2.19.Final/netty-transport-classes-epoll-4.2.19.Final.jar",
+                "sha1": "4c5ef5232c98a6b4786aaea66cf0c9b3fdd36298",
+                "size": 159425,
+                "url": "https://libraries.minecraft.net/io/netty/netty-transport-classes-epoll/4.2.19.Final/netty-transport-classes-epoll-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-transport-classes-epoll:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-transport-classes-kqueue/4.2.19.Final/netty-transport-classes-kqueue-4.2.19.Final.jar",
+                "sha1": "6dc41ff4da33f6badd2e0e429b81af69617c2233",
+                "size": 117030,
+                "url": "https://libraries.minecraft.net/io/netty/netty-transport-classes-kqueue/4.2.19.Final/netty-transport-classes-kqueue-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-transport-classes-kqueue:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar",
+                "sha1": "31f82127ed85c8ff02cb51e71888197fa1334f2e",
+                "size": 43865,
+                "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-aarch_64.jar"
+              }
+            },
+            "name": "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-aarch_64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar",
+                "sha1": "1208085899aa9718a732750344e823518b3325fe",
+                "size": 42362,
+                "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-epoll/4.2.19.Final/netty-transport-native-epoll-4.2.19.Final-linux-x86_64.jar"
+              }
+            },
+            "name": "io.netty:netty-transport-native-epoll:4.2.19.Final:linux-x86_64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar",
+                "sha1": "69a67d14e14c19d5e74d70d84a65c7aebe12506a",
+                "size": 29394,
+                "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-aarch_64.jar"
+              }
+            },
+            "name": "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-aarch_64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar",
+                "sha1": "0f5498c4c935d3d64ee578c5811db8461feb9ed7",
+                "size": 28624,
+                "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-kqueue/4.2.19.Final/netty-transport-native-kqueue-4.2.19.Final-osx-x86_64.jar"
+              }
+            },
+            "name": "io.netty:netty-transport-native-kqueue:4.2.19.Final:osx-x86_64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-transport-native-unix-common/4.2.19.Final/netty-transport-native-unix-common-4.2.19.Final.jar",
+                "sha1": "8ca98433d3ff179b2aab7f526a16435cb4242b7e",
+                "size": 46874,
+                "url": "https://libraries.minecraft.net/io/netty/netty-transport-native-unix-common/4.2.19.Final/netty-transport-native-unix-common-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-transport-native-unix-common:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "io/netty/netty-transport/4.2.19.Final/netty-transport-4.2.19.Final.jar",
+                "sha1": "52c2306d4b71cfbfc8a6ab9de1d083d2978c3b83",
+                "size": 552273,
+                "url": "https://libraries.minecraft.net/io/netty/netty-transport/4.2.19.Final/netty-transport-4.2.19.Final.jar"
+              }
+            },
+            "name": "io.netty:netty-transport:4.2.19.Final"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar",
+                "sha1": "34847c23d75288da05c8027eb4475dfffdef1600",
+                "size": 23977871,
+                "url": "https://libraries.minecraft.net/it/unimi/dsi/fastutil/8.5.19/fastutil-8.5.19.jar"
+              }
+            },
+            "name": "it.unimi.dsi:fastutil:8.5.19"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "net/java/dev/jna/jna-platform/5.19.1-mojang/jna-platform-5.19.1-mojang.jar",
+                "sha1": "9f6cc0e45e43a50f274215cde9f6392f7a5e33ee",
+                "size": 1416385,
+                "url": "https://libraries.minecraft.net/net/java/dev/jna/jna-platform/5.19.1-mojang/jna-platform-5.19.1-mojang.jar"
+              }
+            },
+            "name": "net.java.dev.jna:jna-platform:5.19.1-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "net/java/dev/jna/jna/5.19.1-mojang/jna-5.19.1-mojang.jar",
+                "sha1": "59e5a15d6668ae720cd25c3623e7a0fd95c18388",
+                "size": 1978723,
+                "url": "https://libraries.minecraft.net/net/java/dev/jna/jna/5.19.1-mojang/jna-5.19.1-mojang.jar"
+              }
+            },
+            "name": "net.java.dev.jna:jna:5.19.1-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar",
+                "sha1": "4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c",
+                "size": 78146,
+                "url": "https://libraries.minecraft.net/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar"
+              }
+            },
+            "name": "net.sf.jopt-simple:jopt-simple:5.0.4"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar",
+                "sha1": "e482f2c7a88dac3c497e96aa420b6a769f59c8d7",
+                "size": 1117221,
+                "url": "https://libraries.minecraft.net/org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar"
+              }
+            },
+            "name": "org.apache.commons:commons-compress:1.28.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar",
+                "sha1": "fda38d1637719132fa12b5b96ea99958fc7150e7",
+                "size": 764703,
+                "url": "https://libraries.minecraft.net/org/apache/commons/commons-lang3/3.22.0/commons-lang3-3.22.0.jar"
+              }
+            },
+            "name": "org.apache.commons:commons-lang3:3.22.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/apache/logging/log4j/log4j-api/2.26.0/log4j-api-2.26.0.jar",
+                "sha1": "ad52af0ecf054a7e3f275a2e180ee06d9c490951",
+                "size": 351126,
+                "url": "https://libraries.minecraft.net/org/apache/logging/log4j/log4j-api/2.26.0/log4j-api-2.26.0.jar"
+              }
+            },
+            "name": "org.apache.logging.log4j:log4j-api:2.26.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/apache/logging/log4j/log4j-core/2.26.0/log4j-core-2.26.0.jar",
+                "sha1": "d267ca60b27ddb075e0b4e75e7875859717bf85f",
+                "size": 2015101,
+                "url": "https://libraries.minecraft.net/org/apache/logging/log4j/log4j-core/2.26.0/log4j-core-2.26.0.jar"
+              }
+            },
+            "name": "org.apache.logging.log4j:log4j-core:2.26.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/apache/logging/log4j/log4j-slf4j2-impl/2.26.0/log4j-slf4j2-impl-2.26.0.jar",
+                "sha1": "668c0f0e813d83f00a7182533aa658ec7e7a0a0d",
+                "size": 30211,
+                "url": "https://libraries.minecraft.net/org/apache/logging/log4j/log4j-slf4j2-impl/2.26.0/log4j-slf4j2-impl-2.26.0.jar"
+              }
+            },
+            "name": "org.apache.logging.log4j:log4j-slf4j2-impl:2.26.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar",
+                "sha1": "8872d22b293e8f5d7d56ff92be966e6dc28ebdc6",
+                "size": 99701,
+                "url": "https://libraries.minecraft.net/org/jcraft/jorbis/0.0.17/jorbis-0.0.17.jar"
+              }
+            },
+            "name": "org.jcraft:jorbis:0.0.17"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/joml/joml/1.10.9/joml-1.10.9.jar",
+                "sha1": "438e036486bad66b189bff385dd07dea4f74a146",
+                "size": 814581,
+                "url": "https://libraries.minecraft.net/org/joml/joml/1.10.9/joml-1.10.9.jar"
+              }
+            },
+            "name": "org.joml:joml:1.10.9"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar",
+                "sha1": "3d60fd98eb8ade73004f4195c37b6317e02cf3d7",
+                "size": 3064,
+                "url": "https://libraries.minecraft.net/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar"
+              }
+            },
+            "name": "org.jspecify:jspecify:1.0.1"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.jar",
+                "sha1": "134bc57b83e78a7f954a0f078093e319739d42ea",
+                "size": 469281,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-linux.jar",
+                "sha1": "f20ae220999240d484896d839694b02c2a655608",
+                "size": 1423204,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos.jar",
+                "sha1": "6a46815640d9ce43533200986a330642a96e9590",
+                "size": 1225020,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos-arm64.jar",
+                "sha1": "95ef1d3420179187f0b5e1ba947329b539e73412",
+                "size": 1125234,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows.jar",
+                "sha1": "f85d0f5acaa594f9e93d657f8feff85d6a427b6a",
+                "size": 1190826,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows-arm64.jar",
+                "sha1": "5f475c76490bb368f235017985d8d9dc6b5b5121",
+                "size": 1043884,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-freetype/3.4.3-mojang-2.15.0/lwjgl-freetype-3.4.3-mojang-2.15.0-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-freetype:3.4.3-mojang-2.15.0:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang.jar",
+                "sha1": "c3acb557577db1a4d751220212008f830cffbb61",
+                "size": 48140,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-linux.jar",
+                "sha1": "0d35ea51bf6633d0d322f82ac3b875c0c7c56ed7",
+                "size": 224539,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos.jar",
+                "sha1": "6e547ee41837475feb05a45fa493c1915e452bf1",
+                "size": 146687,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "2eb222f167c933284ce8d12d2610f1ffc3ea5c52",
+                "size": 136233,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows.jar",
+                "sha1": "86aa0d78c036b8a228599737b2388849e413449b",
+                "size": 194043,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "29e442f084d60646df98ee5d6c22f5488e827d30",
+                "size": 167340,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-jemalloc/3.4.3-mojang/lwjgl-jemalloc-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-jemalloc:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang.jar",
+                "sha1": "d854a5d9fe6fd46dc5a0b5ab983600aace583986",
+                "size": 154762,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-openal:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-linux.jar",
+                "sha1": "e70db4a54ee98b5f7b4435f864edcfe42e730750",
+                "size": 1164333,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos.jar",
+                "sha1": "a55a94194c0a8124f837c01c80c0245a3dcc2044",
+                "size": 690566,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "256f42589f653286fc3fa489e6a58f381b8f16dc",
+                "size": 647114,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows.jar",
+                "sha1": "28cc07fec82a4a9e54d93fb250c3b1eae1746e72",
+                "size": 1005351,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "b3ee917882e8e025c3d1ddd6c17673c35185e2dc",
+                "size": 909691,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-openal/3.4.3-mojang/lwjgl-openal-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-openal:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang.jar",
+                "sha1": "3d9aebed356a9bd8ace2bf0bb2236e65406b844e",
+                "size": 955505,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-opengl:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-linux.jar",
+                "sha1": "e21003df9cfe8c678a6765c65679f97fae642968",
+                "size": 83902,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos.jar",
+                "sha1": "fd222f4d40e335e7db5c8405c7a5e022433e6568",
+                "size": 55363,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "407cfa944586068aa028f549d16c81ac6a60bd0c",
+                "size": 43646,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows.jar",
+                "sha1": "b928a0876d22beddc14983d8d369f977485fa850",
+                "size": 108763,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "a389433e0116b0b1a173ec78a263fa861d48a3d5",
+                "size": 95579,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-opengl/3.4.3-mojang/lwjgl-opengl-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-opengl:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang.jar",
+                "sha1": "aabafe0964d7cc00ee316640c5bed52b3e630760",
+                "size": 990753,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-sdl:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-linux.jar",
+                "sha1": "0029f0394d7b8627fae37ac0d0f078112c12cdfe",
+                "size": 1670981,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos.jar",
+                "sha1": "e17cd2290bcbee1928ef133cf5f65097c63ffa86",
+                "size": 1183407,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "fec2ca1f66e9bbb69f076642942e9b11573a85ac",
+                "size": 985567,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows.jar",
+                "sha1": "b23bafb76a246dc35ecbf6c7d1ccdee22331aec1",
+                "size": 1254609,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "bbf21fb478c1800fcb2d747b1e670d7fde119cb7",
+                "size": 1115410,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-sdl/3.4.3-mojang/lwjgl-sdl-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-sdl:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang.jar",
+                "sha1": "f6ee5cf5ecc748953ab4fbe68701e748e4c6d884",
+                "size": 153616,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-shaderc:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-linux.jar",
+                "sha1": "ac7e8613c9f7e496123585bf821df3248c7ad1db",
+                "size": 3894259,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos.jar",
+                "sha1": "cf1a0729c9367b0c154ecf5479982f064c88a379",
+                "size": 2557823,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "1ab9bbba68de6e16a6c41eec0c7e331e19e59ae5",
+                "size": 2298867,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows.jar",
+                "sha1": "65b5165d6a3d34df888061b4a1633b63ce6df05f",
+                "size": 2558004,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "2186b14368bef7bd5b2adb7f344ace8a1531ed9a",
+                "size": 2377512,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-shaderc/3.4.3-mojang/lwjgl-shaderc-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-shaderc:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang.jar",
+                "sha1": "4b81afdf569715e1e9a089b376960c77de292f4e",
+                "size": 150859,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-spvc:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-linux.jar",
+                "sha1": "8fa350962a9650cde624bf044949612ae413b5b3",
+                "size": 1271140,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos.jar",
+                "sha1": "e4f9a9d207e2d24b66ed68c7fafc67b9071124fc",
+                "size": 1038890,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "5a6be3eb7422e92ea6648bb3125e4dbfc96e6916",
+                "size": 975250,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows.jar",
+                "sha1": "43ad631720410cd991f0e89362e01f0047523e8c",
+                "size": 978379,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "7fff5e88cee1a0575bee7c8344446e26679131e7",
+                "size": 961105,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-spvc/3.4.3-mojang/lwjgl-spvc-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-spvc:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang.jar",
+                "sha1": "c5deb945fbb6bd8a77dbd43efa4d526b12c879db",
+                "size": 143188,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-stb:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-linux.jar",
+                "sha1": "091a1524bf6dbff4e4a6583667efa7da1f2637c8",
+                "size": 287188,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos.jar",
+                "sha1": "425b73c425e1a091a2b9bff26b0f4e70f6ed24c4",
+                "size": 222351,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "517e93dab82b02a0094d36a7bfed0e10f51b59c5",
+                "size": 191469,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows.jar",
+                "sha1": "87c15e6c737eda40fdada81770b13abb8cfb33e6",
+                "size": 303167,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "e4e098a8b3978f494b4bcce2a9833990b06d663f",
+                "size": 250806,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-stb/3.4.3-mojang/lwjgl-stb-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-stb:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang.jar",
+                "sha1": "aaf7b659b09a460ede3029a6ae003f63fd1d37b1",
+                "size": 110406,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vma:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-linux.jar",
+                "sha1": "5580e7e7acf271fdd28b0b82d11ed715eaf2ec44",
+                "size": 64236,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos.jar",
+                "sha1": "017ce1728ada0a3814c6fd034dd9ddada449f2a4",
+                "size": 74680,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "9390a987c90bc30b60d993b79558ee5d69bf8873",
+                "size": 66065,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows.jar",
+                "sha1": "c5d0f5bcafac790fddf371607af1ea4bf0ca03b8",
+                "size": 138905,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "49df3248e178c979f2aae27c348e80ca54808215",
+                "size": 121423,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vma/3.4.3-mojang/lwjgl-vma-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vma:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang.jar",
+                "sha1": "37381cbc0ef0f70bfe9eb8bfe8357177fa540943",
+                "size": 8877623,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vulkan:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos.jar",
+                "sha1": "51b884c2801aa81aaeb57d0a63e758fa12553b5e",
+                "size": 1487651,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "d4c72dad33d30dc2dc62b92fad6315a98c294275",
+                "size": 1385506,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl-vulkan/3.4.3-mojang/lwjgl-vulkan-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl-vulkan:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang.jar",
+                "sha1": "bf4235b75bf1925989f832cd6953d001aff8dd86",
+                "size": 1258859,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl:3.4.3-mojang"
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-linux.jar",
+                "sha1": "28cef22431ab22292e5551b9adb2d06f2303c3cc",
+                "size": 139879,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-linux.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl:3.4.3-mojang:natives-linux",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "linux"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos.jar",
+                "sha1": "1ec8a97f9906904078ea5328002db06f33e86a6c",
+                "size": 85219,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos-arm64.jar",
+                "sha1": "6c8480f04cc916913bee8527a884cd21859d72b2",
+                "size": 54880,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-macos-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl:3.4.3-mojang:natives-macos-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "osx"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows.jar",
+                "sha1": "99d0a208497392d540ad48cc8ec456b056203be0",
+                "size": 189218,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows-arm64.jar",
+                "sha1": "63b86c070e9fc7b00d68fa8cc43e80d03822f70c",
+                "size": 162713,
+                "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.4.3-mojang/lwjgl-3.4.3-mojang-natives-windows-arm64.jar"
+              }
+            },
+            "name": "org.lwjgl:lwjgl:3.4.3-mojang:natives-windows-arm64",
+            "rules": [
+              {
+                "action": "allow",
+                "os": {
+                  "name": "windows"
+                }
+              }
+            ]
+          },
+          {
+            "downloads": {
+              "artifact": {
+                "path": "org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar",
+                "sha1": "7fea9d92ba67e9b3c8f03515fb202b86a1fe44f6",
+                "size": 70255,
+                "url": "https://libraries.minecraft.net/org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar"
+              }
+            },
+            "name": "org.slf4j:slf4j-api:2.0.20"
+          }
+        ],
+        "logging": {
+          "client": {
+            "argument": "-Dlog4j.configurationFile=${path}",
+            "file": {
+              "id": "client-1.21.2.xml",
+              "sha1": "39384bd14c0606d812afec88d8aff595b2587dd9",
+              "size": 1073,
+              "url": "https://piston-data.mojang.com/v1/objects/39384bd14c0606d812afec88d8aff595b2587dd9/client-1.21.2.xml"
+            },
+            "type": "log4j2-xml"
+          }
+        },
+        "mainClass": "net.minecraft.client.main.Main",
+        "minimumLauncherVersion": 21,
+        "releaseTime": "2026-12-08T09:55:40+00:00",
+        "time": "2026-12-08T09:55:40+00:00",
+        "type": "release"
+      }
+    }
+  },
+  "loader": {
+    "url": "https://meta.fabricmc.net/v2/versions/loader/26.4",
+    "data": [
+      {
+        "loader": {
+          "separator": ".",
+          "build": 1,
+          "maven": "net.fabricmc:fabric-loader:0.20.1",
+          "version": "0.20.1",
+          "stable": true
+        },
+        "intermediary": {
+          "maven": "net.fabricmc:intermediary:0.0.0",
+          "version": "0.0.0",
+          "stable": true
+        },
+        "launcherMeta": {
+          "version": 2,
+          "min_java_version": 8,
+          "libraries": {
+            "client": [],
+            "common": [
+              {
+                "name": "org.ow2.asm:asm:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "9cb72080438acf27f2607002e1444a7b",
+                "sha1": "ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236",
+                "sha256": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb",
+                "sha512": "8db6efa37d4d569bf2b95d90931b8064f87ed928d20bbf8d8e7fa6182e9a11d32e6a2cc034a3d173a38ee70ce2ea9f20f52f9d8730d9401d2bc6060674c18928",
+                "size": 126151
+              },
+              {
+                "name": "org.ow2.asm:asm-analysis:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "6dd9011ec87f65e4b2e14e938c4118e4",
+                "sha1": "8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b",
+                "sha256": "dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc",
+                "sha512": "0542a90be38f81e39ef43a9253630a2d59f82c17c24492f005c67619561308afbbd23bf8504d3e83b1d4cebe5746126da76037473ddac3071b028c2ae279296b",
+                "size": 35140
+              },
+              {
+                "name": "org.ow2.asm:asm-commons:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "8eee0b1bdd046baf472eb83dd5e6bb44",
+                "sha1": "4229e4c55fd8e01c23f9fe9884075cc628aacc50",
+                "sha256": "6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895",
+                "sha512": "8540a8f9a63b22bae54fc501f2da405c2c1c45fa13921a1193629cfbfbb716473f8a19984559af7b0b1ea3814d439ec445ea1cfeb159bf922bb7e60a40acf823",
+                "size": 74840
+              },
+              {
+                "name": "org.ow2.asm:asm-tree:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "62541e1dc62331408ef31317555bf4fa",
+                "sha1": "e244332a17564c1d1572449399a842de35881be2",
+                "sha256": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b",
+                "sha512": "2ffe5bbfac53bbacc1e4e474628b4247fb1c5f592017f393a327b3f2d2a72a338263f2f6549a42cea57a42f676b967153a10a22aae46affed83608f74daf3768",
+                "size": 51958
+              },
+              {
+                "name": "org.ow2.asm:asm-util:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "d0892ecb209867805e7d2418e5dc6c42",
+                "sha1": "7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15",
+                "sha256": "1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c",
+                "sha512": "7330ded981ddeb01b302cba12d56b419207b6b02ebfaf814cbbc3d2d2d1055e055294ce108ac9e4de9e1d0f3c4e0064f133e87e8085922241c1a2e5fa1fedd2c",
+                "size": 95628
+              },
+              {
+                "name": "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "5fd69fb11801c52d88a854ffe05eb839",
+                "sha1": "0cef8519a91129d0c21fa03bb9378f0e8ca810e5",
+                "sha256": "03f0065023bfc3045d71bfb99872451d9ad5a0800a5a0dac34ab8c7d5c134f5d",
+                "sha512": "5622080f7594eaaae6ca0eed5096ae341835f7ab357a103c3bbd87843684a8c0b9abaa29227104c0d45245a911c25752f8ab349ca5cd5b641e98d58dabc11a3b",
+                "size": 1551593
+              }
+            ],
+            "server": [],
+            "development": [
+              {
+                "name": "io.github.llamalad7:mixinextras-fabric:0.5.5",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "c67dd516464988323e27c2e631c44562",
+                "sha1": "d1055b99c0ab08a8403fe2da3d79ca28e6340a76",
+                "sha256": "5da883dc4bfb16e4ceca3f16d8c4ad937bdfb1ce337ed5ba15472d4d81dd6242",
+                "sha512": "854e8fdc79699835253cb1d98ff10c6ef88586f11a1a279a198e8c6784ff7477dceb6d8d8562fafb458b2c43648f6dc4853e42a3d606ba495d1c3eafa02d953a",
+                "size": 727864
+              }
+            ]
+          },
+          "mainClass": {
+            "client": "net.fabricmc.loader.impl.launch.knot.KnotClient",
+            "server": "net.fabricmc.loader.impl.launch.knot.KnotServer"
+          }
+        }
+      },
+      {
+        "loader": {
+          "separator": ".",
+          "build": 0,
+          "maven": "net.fabricmc:fabric-loader:0.20.0",
+          "version": "0.20.0",
+          "stable": false
+        },
+        "intermediary": {
+          "maven": "net.fabricmc:intermediary:0.0.0",
+          "version": "0.0.0",
+          "stable": true
+        },
+        "launcherMeta": {
+          "version": 2,
+          "min_java_version": 8,
+          "libraries": {
+            "client": [],
+            "common": [
+              {
+                "name": "org.ow2.asm:asm:9.11",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "67fe79a0c88ca77bf89ad0897cd0ffbc",
+                "sha1": "2a2c870691d2220eb93492c88fdcd3711ab0fadb",
+                "sha256": "5fe3b469b8646e5bc53a897840952d63b712d4923d2a7a26aebc585f1fec7676",
+                "sha512": "2a1efacc8d283a86fabe2a3cf48559736ec9b7a122fd25b84a2f148aa41ce0a537256cd4148072e43f4ce9430767849306fada07ae19dc4a247aeb9385b70856",
+                "size": 131056
+              },
+              {
+                "name": "org.ow2.asm:asm-analysis:9.11",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "1f0307062449c4990dd8f772f6fb452e",
+                "sha1": "f35f7706e93e0de19c256b3e7e7f43e792a8d571",
+                "sha256": "a1421c20978ca0a330f241b17923a751a23fb1c9423fda1aba7591bb086b01d8",
+                "sha512": "dd307d28338e9b70e92746bc24688fde93b3748ef0f276f9f3ea75835fa7a8dd455401d0d2b02921b050f07a979e0974a36fe7084f6dce637f2adbaffaca42a2",
+                "size": 39663
+              },
+              {
+                "name": "org.ow2.asm:asm-commons:9.11",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "2771e9f87a5c9caf6abab10c3e995ea8",
+                "sha1": "07ddfa7d6cee28f627af0bd246ef046e24e1b02a",
+                "sha256": "fcff37e6a0227a9f5ee81a7c07f51249307fa15889b56a359ae6f773c164c22b",
+                "sha512": "dd1c2884d7108cf54d10ff9f7be4809e7ac04437ae00a2012de01de664acfcebaf501675f9fad6d4896013ea90b2599dbecf591c1115cb96e66fedfa1decbddf",
+                "size": 77917
+              },
+              {
+                "name": "org.ow2.asm:asm-tree:9.11",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "20ed5cf0fd4b739262b2c62303ebf32f",
+                "sha1": "2e0298e7c0986f94e161de26d108c78d20547935",
+                "sha256": "da8ad24d0bf7efb0674a906f59a7d441692b641718371f3bce6762b191a169fd",
+                "sha512": "2bffcd51080188ebd99c6f8fb356c83e65b8e1b9226ade949ef9bdbc8ce610eb1ae840e6d268a9dd7e1864b67990ee1f7a0202d9f96d49476423a780aa5a62c9",
+                "size": 51954
+              },
+              {
+                "name": "org.ow2.asm:asm-util:9.11",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "4e6556015e270658fc05bc2823f2da08",
+                "sha1": "1d4e8839681014f2530b85a1969eb5b0d8af3dd7",
+                "sha256": "d5a23a677f31b8a7d2419895906e1fcbd9ac995beffb20944c8610c1bc377609",
+                "sha512": "a5930bd500f202d5c408d26c6b4f75869a1286d7ede03ef4bafd4366e23de09edc0961fa1de9c2ac9855e6631f7ca79c700c1116323801070d93e6571ae9f0d4",
+                "size": 98078
+              },
+              {
+                "name": "net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "5fd69fb11801c52d88a854ffe05eb839",
+                "sha1": "0cef8519a91129d0c21fa03bb9378f0e8ca810e5",
+                "sha256": "03f0065023bfc3045d71bfb99872451d9ad5a0800a5a0dac34ab8c7d5c134f5d",
+                "sha512": "5622080f7594eaaae6ca0eed5096ae341835f7ab357a103c3bbd87843684a8c0b9abaa29227104c0d45245a911c25752f8ab349ca5cd5b641e98d58dabc11a3b",
+                "size": 1551593
+              }
+            ],
+            "server": [],
+            "development": [
+              {
+                "name": "io.github.llamalad7:mixinextras-fabric:0.5.5",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "c67dd516464988323e27c2e631c44562",
+                "sha1": "d1055b99c0ab08a8403fe2da3d79ca28e6340a76",
+                "sha256": "5da883dc4bfb16e4ceca3f16d8c4ad937bdfb1ce337ed5ba15472d4d81dd6242",
+                "sha512": "854e8fdc79699835253cb1d98ff10c6ef88586f11a1a279a198e8c6784ff7477dceb6d8d8562fafb458b2c43648f6dc4853e42a3d606ba495d1c3eafa02d953a",
+                "size": 727864
+              }
+            ]
+          },
+          "mainClass": {
+            "client": "net.fabricmc.loader.impl.launch.knot.KnotClient",
+            "server": "net.fabricmc.loader.impl.launch.knot.KnotServer"
+          }
+        }
+      },
+      {
+        "loader": {
+          "separator": ".",
+          "build": 5,
+          "maven": "net.fabricmc:fabric-loader:0.19.5",
+          "version": "0.19.5",
+          "stable": false
+        },
+        "intermediary": {
+          "maven": "net.fabricmc:intermediary:0.0.0",
+          "version": "0.0.0",
+          "stable": true
+        },
+        "launcherMeta": {
+          "version": 2,
+          "min_java_version": 8,
+          "libraries": {
+            "client": [],
+            "common": [
+              {
+                "name": "org.ow2.asm:asm:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "9cb72080438acf27f2607002e1444a7b",
+                "sha1": "ada2141c0cc52ee8f5c48cd5fa4ce0e794f22236",
+                "sha256": "ed825d10ab1399c8c0cb669e688cf0c8c82629b4c8399b58352b68e92ca10fcb",
+                "sha512": "8db6efa37d4d569bf2b95d90931b8064f87ed928d20bbf8d8e7fa6182e9a11d32e6a2cc034a3d173a38ee70ce2ea9f20f52f9d8730d9401d2bc6060674c18928",
+                "size": 126151
+              },
+              {
+                "name": "org.ow2.asm:asm-analysis:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "6dd9011ec87f65e4b2e14e938c4118e4",
+                "sha1": "8d49f14d51f632cb1d87c88d1ceaf50db0d8af1b",
+                "sha256": "dede75a21306b65974ecd8f87114ff6970f09fb794157a4ca09ab25c888c2bfc",
+                "sha512": "0542a90be38f81e39ef43a9253630a2d59f82c17c24492f005c67619561308afbbd23bf8504d3e83b1d4cebe5746126da76037473ddac3071b028c2ae279296b",
+                "size": 35140
+              },
+              {
+                "name": "org.ow2.asm:asm-commons:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "8eee0b1bdd046baf472eb83dd5e6bb44",
+                "sha1": "4229e4c55fd8e01c23f9fe9884075cc628aacc50",
+                "sha256": "6d0abefb7cbf972ea16edb37ec14835372505063a45f976ab7ea889ed9497895",
+                "sha512": "8540a8f9a63b22bae54fc501f2da405c2c1c45fa13921a1193629cfbfbb716473f8a19984559af7b0b1ea3814d439ec445ea1cfeb159bf922bb7e60a40acf823",
+                "size": 74840
+              },
+              {
+                "name": "org.ow2.asm:asm-tree:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "62541e1dc62331408ef31317555bf4fa",
+                "sha1": "e244332a17564c1d1572449399a842de35881be2",
+                "sha256": "3dfb0d5b6a106cd40b5b250e39935fbf2f927f4477546a5369a3ac609cf0506b",
+                "sha512": "2ffe5bbfac53bbacc1e4e474628b4247fb1c5f592017f393a327b3f2d2a72a338263f2f6549a42cea57a42f676b967153a10a22aae46affed83608f74daf3768",
+                "size": 51958
+              },
+              {
+                "name": "org.ow2.asm:asm-util:9.10.1",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "d0892ecb209867805e7d2418e5dc6c42",
+                "sha1": "7bb9d450e8d4cbf9f9e04096c44bbfe7fba80b15",
+                "sha256": "1bb99d091fba2597dc6d51193e9bbcf0d8447e7ed96bd8f0198b18152f09655c",
+                "sha512": "7330ded981ddeb01b302cba12d56b419207b6b02ebfaf814cbbc3d2d2d1055e055294ce108ac9e4de9e1d0f3c4e0064f133e87e8085922241c1a2e5fa1fedd2c",
+                "size": 95628
+              },
+              {
+                "name": "net.fabricmc:sponge-mixin:0.17.4+mixin.0.8.7",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "9e33b145b2a46fbc70daf532e3705066",
+                "sha1": "5f66cc9f59b8efaa942155a3d5a30599bf6640dd",
+                "sha256": "1f0ae44db7295f8626f33b1dc0ad7f043d8954a8d6847247875fcc5dfcecc934",
+                "sha512": "837b479c7e831463e074b56314259952f2f82c2ec8ddd71930514ca04f97bb488f43fdb2d4608e7f3fad334604a546053256844ea653542bae8d25bbdab66e21",
+                "size": 1539080
+              }
+            ],
+            "server": [],
+            "development": [
+              {
+                "name": "io.github.llamalad7:mixinextras-fabric:0.5.5",
+                "url": "https://maven.fabricmc.net/",
+                "md5": "c67dd516464988323e27c2e631c44562",
+                "sha1": "d1055b99c0ab08a8403fe2da3d79ca28e6340a76",
+                "sha256": "5da883dc4bfb16e4ceca3f16d8c4ad937bdfb1ce337ed5ba15472d4d81dd6242",
+                "sha512": "854e8fdc79699835253cb1d98ff10c6ef88586f11a1a279a198e8c6784ff7477dceb6d8d8562fafb458b2c43648f6dc4853e42a3d606ba495d1c3eafa02d953a",
+                "size": 727864
+              }
+            ]
+          },
+          "mainClass": {
+            "client": "net.fabricmc.loader.impl.launch.knot.KnotClient",
+            "server": "net.fabricmc.loader.impl.launch.knot.KnotServer"
+          }
+        }
+      }
+    ]
+  },
+  "fabric_api": {
+    "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml",
+    "data": {
+      "latest": "0.169.4+26.4.1",
+      "release": "0.169.4+26.4.1",
+      "matching": [
+        "0.161.1+26.4",
+        "0.161.2+26.4",
+        "0.162.0+26.4",
+        "0.162.1+26.4",
+        "0.162.2+26.4",
+        "0.162.3+26.4",
+        "0.163.0+26.4",
+        "0.164.0+26.4",
+        "0.164.1+26.4",
+        "0.165.0+26.4",
+        "0.165.1+26.4",
+        "0.165.2+26.4",
+        "0.165.3+26.4",
+        "0.165.4+26.4",
+        "0.166.0+26.4",
+        "0.166.1+26.4",
+        "0.166.2+26.4",
+        "0.166.3+26.4",
+        "0.166.4+26.4",
+        "0.167.0+26.4",
+        "0.167.1+26.4",
+        "0.168.0+26.4",
+        "0.168.1+26.4",
+        "0.169.0+26.4",
+        "0.169.1+26.4",
+        "0.169.2+26.4",
+        "0.169.3+26.4",
+        "0.169.3+26.4.1",
+        "0.169.4+26.4",
+        "0.169.4+26.4.1"
+      ]
+    }
+  },
+  "loom": {
+    "url": "https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml",
+    "data": {
+      "latest": "1.20-SNAPSHOT",
+      "release": "1.20.2",
+      "matching": [
+        "1.19.5",
+        "1.19.6",
+        "1.19.7",
+        "1.20.0-alpha.33",
+        "1.20.0-alpha.34",
+        "1.20.0-alpha.35",
+        "1.20.0-alpha.36",
+        "1.20.0-alpha.37",
+        "1.20.0-alpha.39",
+        "1.20.1",
+        "1.20-SNAPSHOT",
+        "1.20.2"
+      ]
+    }
+  },
+  "modmenu": {
+    "url": "https://api.modrinth.com/v2/project/mOgUt4GM/version?game_versions=%5B%2226.4%22%5D",
+    "data": [
+      {
+        "id": "hlDwy5VJ",
+        "version_number": "22.0.0-rc.1",
+        "version_type": "beta",
+        "game_versions": [
+          "26.4"
+        ],
+        "files": [
+          {
+            "id": "YWxJpSqt",
+            "hashes": {
+              "sha1": "d78afff988ee8d0a060485214e433d7b6e3fd486",
+              "sha512": "b22f11533868624e29e2d5127e683b8f0bc85f1692b40a18c7830f230bb9e5ae4fbb6f25339eef5ce55f15628fd25f75faf45c4620ead34cb5dc666d57984763"
+            },
+            "url": "https://cdn.modrinth.com/data/mOgUt4GM/versions/hlDwy5VJ/modmenu-22.0.0-rc.1.jar",
+            "filename": "modmenu-22.0.0-rc.1.jar",
+            "primary": true,
+            "size": 897364,
+            "file_type": null
+          }
+        ]
+      }
+    ]
+  },
+  "neoforge": {
+    "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml",
+    "data": {
+      "latest": "26.4.0.34-beta",
+      "release": "26.4.0.34-beta",
+      "matching": [
+        "26.4.0.0-beta",
+        "26.4.0.1-beta",
+        "26.4.0.2-beta",
+        "26.4.0.3-beta",
+        "26.4.0.4-beta",
+        "26.4.0.5-beta",
+        "26.4.0.6-beta",
+        "26.4.0.7-beta",
+        "26.4.0.8-beta",
+        "26.4.0.9-beta",
+        "26.4.0.10-beta",
+        "26.4.0.11-beta",
+        "26.4.0.12-beta",
+        "26.4.0.13-beta",
+        "26.4.0.14-beta",
+        "26.4.0.15-beta",
+        "26.4.0.16-beta",
+        "26.4.0.17-beta",
+        "26.4.0.18-beta",
+        "26.4.0.19-beta",
+        "26.4.0.20-beta",
+        "26.4.0.21-beta",
+        "26.4.0.22-beta",
+        "26.4.0.23-beta",
+        "26.4.0.24-beta",
+        "26.4.0.25-beta",
+        "26.4.0.26-beta",
+        "26.4.0.27-beta",
+        "26.4.0.28-beta",
+        "26.4.0.30-beta",
+        "26.4.0.31-beta",
+        "26.4.0.32-beta",
+        "26.4.0.33-beta",
+        "26.4.0.34-beta"
+      ]
+    },
+    "final_checked_at": "2026-12-16T16:33:57.529592+00:00",
+    "stable_26_4": []
+  },
+  "checked_at": "2026-12-16T15:54:22.601795+00:00"
+}

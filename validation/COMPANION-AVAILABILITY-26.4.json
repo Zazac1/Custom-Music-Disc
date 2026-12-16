@@ -1,0 +1,19 @@
+{
+  "https://services.gradle.org/versions/current": {
+    "version": "9.9.4",
+    "snapshot": false,
+    "downloadUrl": "https://services.gradle.org/distributions/gradle-9.9.4-bin.zip"
+  },
+  "https://api.modrinth.com/v2/project/custom-recipes-mod": {
+    "id": "nGLLzNcJ",
+    "slug": "custom-recipes-mod",
+    "source_url": "https://github.com/Zazac1/CustomRecipe",
+    "versions": []
+  },
+  "https://api.modrinth.com/v2/project/custom-loot-tables": 404,
+  "https://api.modrinth.com/v2/project/qANg5Jrr/version?game_versions=%5B%2226.4%22%5D": [],
+  "https://api.modrinth.com/v2/project/jVEQlVlt/version": {
+    "status": 404,
+    "scope": "Could not access the previously recorded official Custom Loot Tables project; no 26.4 companion test claimed."
+  }
+}

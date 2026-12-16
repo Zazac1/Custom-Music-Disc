@@ -1,4 +1,4 @@
-![Custom Music Disc banner](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.3/docs/images/banner.png)
+![Custom Music Disc banner](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.4/docs/images/banner.png)
 
 # Custom Music Disc
 
@@ -6,7 +6,7 @@
 
 Custom Music Disc brings your music collection into Minecraft with an in-game disc library, a pixel-art texture editor and configurable loot placements. Keep a reusable Global Library and independent collections for each of your worlds.
 
-[Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3)
+[Download](https://modrinth.com/project/Lpon90Qx/versions) · [Report an issue](https://github.com/Zazac1/Custom-Music-Disc/issues) · [Source code](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.4)
 
 ## ✨ Features
 
@@ -42,7 +42,7 @@ Start with a Minecraft disc template, then draw your own design:
 
 Toggle the grid, restore the base texture or clear the canvas. **Apply** returns the drawing to the disc draft; **Save** in the disc editor stores your changes.
 
-![Disc texture painter](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.3/docs/images/texture-painter.png)
+![Disc texture painter](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.4/docs/images/texture-painter.png)
 
 ## 📚 Global and world libraries
 
@@ -54,7 +54,7 @@ Toggle the grid, restore the base texture or clear the canvas. **Apply** returns
 
 Copied discs can be edited independently. Opening the editor from the pause menu automatically selects and locks it to the current world.
 
-![World libraries](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.3/docs/images/world-libraries.png)
+![World libraries](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.4/docs/images/world-libraries.png)
 
 ## 🎁 Custom loot placements
 
@@ -87,14 +87,17 @@ Grants follow the player's UUID, survive restarts, and belong only to that save.
 
 The same commands apply to dedicated servers and worlds opened to LAN, including those shared through [e4mc](https://modrinth.com/mod/e4mc) on its supported Minecraft versions. The single-player owner can manage these grants with cheats disabled. Both host/server and editor clients need Custom Music Disc; e4mc itself is only needed on the host. e4mc has no official Minecraft 1.16.5 build, so that target supports ordinary LAN and dedicated-server access.
 
+For Minecraft 26.4, use Fabric Loader 0.20.1 or later and Fabric API 0.169.4+26.4. Mod Menu 22.0.0-rc.1 is an optional prerelease. At the 16 December 2026 verification, official Custom Recipe and e4mc builds did not declare Fabric 26.4; no forced installation or upstream support claim is made; the unchanged generic e4mc candidate is observed separately below. Dedicated servers and ordinary LAN are supported. NeoForge 26.4 is still beta and is excluded from this release.
+
 ## 📦 Compatibility
 
-Current release: [Custom Music Disc 1.1.4 — Fabric / 26.3](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.3).
+Current release: [Custom Music Disc 1.1.4 — Fabric / 26.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.4).
 
 Published builds (choose the matching Minecraft version and loader):
 
 | Minecraft | Loader | Java | Download |
 | --- | --- | --- | --- |
+| 26.4 | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.4) |
 | 26.3 | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.3) |
 | 26.3 | NeoForge | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.3-neoforge) |
 | 26.2 | Fabric | 25 | [1.1.4](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B26.2) |
@@ -123,16 +126,16 @@ Saves keep the previous configuration, an independent recovery copy and up to **
 
 MP3 files are limited to **64 MiB each**; portable archives to **256 MiB**. Existing configuration and item identifiers remain compatible.
 
-![Configuration backups and sharing](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.3/docs/images/backup-sharing.png)
+![Configuration backups and sharing](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.4/docs/images/backup-sharing.png)
 
 ## 🔗 Links
 
 - [Downloads and versions](https://modrinth.com/project/Lpon90Qx/versions)
-- [Source code — Fabric 26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3)
+- [Source code — Fabric 26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.4)
 - [Issue tracker](https://github.com/Zazac1/Custom-Music-Disc/issues)
-- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/docs/GUIDE.md)
+- [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.4/docs/GUIDE.md)
 
-**By Zazac1** · [MIT License](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.3/LICENSE)
+**By Zazac1** · [MIT License](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.4/LICENSE)
 
 ## Development
 
@@ -145,3 +148,5 @@ cd Custom-Music-Disc
 Requires JDK 25. The first build downloads Minecraft and Gradle dependencies. The normal mod JAR is generated under `build/libs/custommusicdisc-*.jar`.
 
 `./run-local-test.ps1` starts an isolated local client/server setup. See [the development and validation guide](docs/GUIDE.md) for the reusable audit scripts and test scope.
+
+Known Minecraft 26.4 incompatibility: the unchanged official e4mc 6.2.3 modern JAR crashes during its own network/login mixins. The failure is reproduced both with and without Custom Music Disc. Ordinary LAN and dedicated-server tests pass. No e4mc tunnel was established; wait for an e4mc build that supports 26.4. This failed addon test is recorded separately and is excluded from passing assertion counts.

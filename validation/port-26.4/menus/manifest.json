@@ -1,0 +1,4232 @@
+[
+  {
+    "name": "mp3-00-item-render",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MenuVisualAudit$ItemRenderProbe",
+    "title": "Paint the disc",
+    "width": 640,
+    "height": 360,
+    "widgets": []
+  },
+  {
+    "name": "mp3-01-home",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicDiscsScreen",
+    "title": "Custom Music Disc",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "",
+        "x": 190,
+        "y": 96,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 132,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 168,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 204,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 190,
+        "y": 244,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-02-library",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscLibraryScreen",
+    "title": "My music discs",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Search music discs…",
+        "x": 8,
+        "y": 30,
+        "width": 604,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear search",
+        "x": 614,
+        "y": 30,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 614,
+          "iconY": 30,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 70,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 70,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 70,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 92,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 92,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 92,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 114,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 114,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 114,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 136,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 136,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 136,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 158,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 158,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 158,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 180,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 180,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 180,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 202,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 202,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 202,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 224,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 224,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 224,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 246,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 246,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 246,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 268,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 268,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 268,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 290,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 290,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 290,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 334,
+        "width": 86,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Import MP3",
+        "x": 220,
+        "y": 334,
+        "width": 200,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 283,
+          "iconY": 336,
+          "iconSize": 16,
+          "textX": 303,
+          "textY": 340,
+          "label": "Import MP3"
+        }
+      },
+      {
+        "label": "Global Library",
+        "x": 492,
+        "y": 2,
+        "width": 140,
+        "height": 16,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-03-library-selected",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscLibraryScreen",
+    "title": "My music discs",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Search music discs…",
+        "x": 8,
+        "y": 30,
+        "width": 604,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear search",
+        "x": 614,
+        "y": 30,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 614,
+          "iconY": 30,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 70,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 70,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 70,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 92,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 92,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 92,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 114,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 114,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 114,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 136,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 136,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 136,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 158,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 158,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 158,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 180,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 180,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 180,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 202,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 202,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 202,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 334,
+        "width": 86,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Import MP3",
+        "x": 220,
+        "y": 334,
+        "width": 200,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 283,
+          "iconY": 336,
+          "iconSize": 16,
+          "textX": 303,
+          "textY": 340,
+          "label": "Import MP3"
+        }
+      },
+      {
+        "label": "Global Library",
+        "x": 492,
+        "y": 2,
+        "width": 140,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Edit",
+        "x": 528,
+        "y": 244,
+        "width": 96,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "To library",
+        "x": 428,
+        "y": 244,
+        "width": 96,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-04-import",
+    "screen": "fr.zazac1.mp3musicdiscs.client.Mp3ImportScreen",
+    "title": "Import MP3",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Full MP3 file path",
+        "x": 156,
+        "y": 163,
+        "width": 328,
+        "height": 20,
+        "active": true,
+        "focused": true
+      },
+      {
+        "label": "Cancel",
+        "x": 216,
+        "y": 230,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 238,
+          "iconY": 231,
+          "iconSize": 18,
+          "textX": 260,
+          "textY": 236,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Import",
+        "x": 324,
+        "y": 230,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 348,
+          "iconY": 232,
+          "iconSize": 16,
+          "textX": 368,
+          "textY": 236,
+          "label": "Import"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-05-track-selection",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscSelectionScreen",
+    "title": "Choose music for this disc",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Search music discs…",
+        "x": 8,
+        "y": 30,
+        "width": 604,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear search",
+        "x": 614,
+        "y": 30,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 614,
+          "iconY": 30,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 70,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 92,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 114,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 136,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 158,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 180,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 202,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 224,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 246,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 268,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 548,
+        "y": 290,
+        "width": 80,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Select",
+        "x": 220,
+        "y": 334,
+        "width": 200,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 334,
+        "width": 86,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-06-disc-editor",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscEditorScreen",
+    "title": "Edit music disc",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Disc name",
+        "x": 18,
+        "y": 80,
+        "width": 229,
+        "height": 20,
+        "active": true,
+        "focused": true
+      },
+      {
+        "label": "Description",
+        "x": 18,
+        "y": 119,
+        "width": 229,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Paint texture",
+        "x": 271,
+        "y": 270,
+        "width": 351,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Loot configuration",
+        "x": 271,
+        "y": 296,
+        "width": 351,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 216,
+        "y": 332,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 238,
+          "iconY": 333,
+          "iconSize": 18,
+          "textX": 260,
+          "textY": 338,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Save",
+        "x": 324,
+        "y": 332,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 351,
+          "iconY": 333,
+          "iconSize": 18,
+          "textX": 373,
+          "textY": 338,
+          "label": "Save"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-07-colour-picker",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscColourScreen",
+    "title": "Choose a colour",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "",
+        "x": 156,
+        "y": 114,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 197,
+        "y": 114,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 238,
+        "y": 114,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 279,
+        "y": 114,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 320,
+        "y": 114,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 361,
+        "y": 114,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 402,
+        "y": 114,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 443,
+        "y": 114,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 156,
+        "y": 144,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 197,
+        "y": 144,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 238,
+        "y": 144,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 279,
+        "y": 144,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 320,
+        "y": 144,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 361,
+        "y": 144,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 402,
+        "y": 144,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 443,
+        "y": 144,
+        "width": 39,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Hex colour (#RRGGBB)",
+        "x": 156,
+        "y": 196,
+        "width": 288,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 216,
+        "y": 248,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 238,
+          "iconY": 249,
+          "iconSize": 18,
+          "textX": 260,
+          "textY": 254,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Apply",
+        "x": 324,
+        "y": 248,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 349,
+          "iconY": 249,
+          "iconSize": 18,
+          "textX": 371,
+          "textY": 254,
+          "label": "Apply"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-08-loot-sources",
+    "screen": "fr.zazac1.mp3musicdiscs.client.LootConfigurationScreen",
+    "title": "Loot configuration",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Search...",
+        "x": 8,
+        "y": 30,
+        "width": 520,
+        "height": 22,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Add table",
+        "x": 532,
+        "y": 31,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Edit",
+        "x": 218,
+        "y": 298,
+        "width": 100,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "Remove",
+        "x": 322,
+        "y": 298,
+        "width": 100,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 332,
+        "width": 86,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Apply",
+        "x": 220,
+        "y": 332,
+        "width": 200,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 295,
+          "iconY": 333,
+          "iconSize": 18,
+          "textX": 317,
+          "textY": 338,
+          "label": "Apply"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-09-loot-placement",
+    "screen": "fr.zazac1.mp3musicdiscs.client.LootPlacementScreen",
+    "title": "Loot source settings",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Enabled",
+        "x": 156,
+        "y": 129,
+        "width": 328,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Weight",
+        "x": 156,
+        "y": 172,
+        "width": 104,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Minimum",
+        "x": 268,
+        "y": 172,
+        "width": 104,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Maximum",
+        "x": 380,
+        "y": 172,
+        "width": 104,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 216,
+        "y": 249,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 238,
+          "iconY": 250,
+          "iconSize": 18,
+          "textX": 260,
+          "textY": 255,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Apply",
+        "x": 324,
+        "y": 249,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 349,
+          "iconY": 250,
+          "iconSize": 18,
+          "textX": 371,
+          "textY": 255,
+          "label": "Apply"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-10-save-confirmation",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicConfirmationScreen",
+    "title": "Unsaved changes",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Save",
+        "x": 218,
+        "y": 196,
+        "width": 64,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Discard",
+        "x": 288,
+        "y": 196,
+        "width": 64,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 358,
+        "y": 196,
+        "width": 64,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-11-delete-confirmation",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicConfirmationScreen",
+    "title": "Delete music disc?",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Confirm",
+        "x": 216,
+        "y": 205,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 324,
+        "y": 205,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-12-global-home",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicDiscsScreen",
+    "title": "Custom Music Disc",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "",
+        "x": 190,
+        "y": 96,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 132,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 168,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 204,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 190,
+        "y": 244,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-13-global-library",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscLibraryScreen",
+    "title": "My music discs",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Search music discs…",
+        "x": 8,
+        "y": 30,
+        "width": 604,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear search",
+        "x": 614,
+        "y": 30,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 614,
+          "iconY": 30,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "All worlds: ON",
+        "x": 516,
+        "y": 70,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 70,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 70,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "All worlds: OFF",
+        "x": 516,
+        "y": 92,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 92,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 92,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "All worlds: OFF",
+        "x": 516,
+        "y": 114,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 114,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 114,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "All worlds: OFF",
+        "x": 516,
+        "y": 136,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 136,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 136,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "All worlds: OFF",
+        "x": 516,
+        "y": 158,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 158,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 158,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "All worlds: OFF",
+        "x": 516,
+        "y": 180,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 180,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 180,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "All worlds: OFF",
+        "x": 516,
+        "y": 202,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 202,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 202,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 334,
+        "width": 86,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Import MP3",
+        "x": 220,
+        "y": 334,
+        "width": 200,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 283,
+          "iconY": 336,
+          "iconSize": 16,
+          "textX": 303,
+          "textY": 340,
+          "label": "Import MP3"
+        }
+      },
+      {
+        "label": "Add from library",
+        "x": 492,
+        "y": 2,
+        "width": 140,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Edit",
+        "x": 528,
+        "y": 244,
+        "width": 96,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-14-world-selector",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscTargetSelectScreen",
+    "title": "Select world",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Global Library",
+        "x": 210,
+        "y": 26,
+        "width": 220,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Search worlds",
+        "x": 220,
+        "y": 52,
+        "width": 200,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 265,
+        "y": 332,
+        "width": 110,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-15-pause-home",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicDiscsScreen",
+    "title": "Custom Music Disc",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "",
+        "x": 190,
+        "y": 96,
+        "width": 260,
+        "height": 28,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 132,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 168,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 190,
+        "y": 204,
+        "width": 260,
+        "height": 28,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 190,
+        "y": 244,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-16-import-confirmation",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicConfirmationScreen",
+    "title": "Add from library",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Confirm",
+        "x": 216,
+        "y": 205,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 324,
+        "y": 205,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-17-export-confirmation",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicConfirmationScreen",
+    "title": "To library",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Confirm",
+        "x": 216,
+        "y": 205,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 324,
+        "y": 205,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-18-import-error",
+    "screen": "fr.zazac1.mp3musicdiscs.client.Mp3ImportScreen",
+    "title": "Import MP3",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Full MP3 file path",
+        "x": 156,
+        "y": 163,
+        "width": 328,
+        "height": 20,
+        "active": true,
+        "focused": true
+      },
+      {
+        "label": "Cancel",
+        "x": 216,
+        "y": 230,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 238,
+          "iconY": 231,
+          "iconSize": 18,
+          "textX": 260,
+          "textY": 236,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Import",
+        "x": 324,
+        "y": 230,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 348,
+          "iconY": 232,
+          "iconSize": 16,
+          "textX": 368,
+          "textY": 236,
+          "label": "Import"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-19-compact-library",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscLibraryScreen",
+    "title": "My music discs",
+    "width": 320,
+    "height": 240,
+    "widgets": [
+      {
+        "label": "Search music discs…",
+        "x": 8,
+        "y": 30,
+        "width": 284,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear search",
+        "x": 294,
+        "y": 30,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 294,
+          "iconY": 30,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 226,
+        "y": 70,
+        "width": 60,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 290,
+        "y": 70,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 290,
+          "iconY": 70,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 226,
+        "y": 92,
+        "width": 60,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 290,
+        "y": 92,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 290,
+          "iconY": 92,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 226,
+        "y": 114,
+        "width": 60,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 290,
+        "y": 114,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 290,
+          "iconY": 114,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 226,
+        "y": 136,
+        "width": 60,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 290,
+        "y": 136,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 290,
+          "iconY": 136,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 226,
+        "y": 158,
+        "width": 60,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 290,
+        "y": 158,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 290,
+          "iconY": 158,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 226,
+        "y": 180,
+        "width": 60,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 290,
+        "y": 180,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 290,
+          "iconY": 180,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 214,
+        "width": 80,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Import MP3",
+        "x": 96,
+        "y": 214,
+        "width": 128,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 123,
+          "iconY": 216,
+          "iconSize": 16,
+          "textX": 143,
+          "textY": 220,
+          "label": "Import MP3"
+        }
+      },
+      {
+        "label": "Global Library",
+        "x": 172,
+        "y": 2,
+        "width": 140,
+        "height": 16,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-20-compact-editor",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscEditorScreen",
+    "title": "Edit music disc",
+    "width": 320,
+    "height": 240,
+    "widgets": [
+      {
+        "label": "Disc name",
+        "x": 18,
+        "y": 80,
+        "width": 101,
+        "height": 20,
+        "active": true,
+        "focused": true
+      },
+      {
+        "label": "Description",
+        "x": 18,
+        "y": 119,
+        "width": 101,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Paint texture",
+        "x": 143,
+        "y": 150,
+        "width": 159,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Loot configuration",
+        "x": 143,
+        "y": 176,
+        "width": 159,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 56,
+        "y": 212,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 78,
+          "iconY": 213,
+          "iconSize": 18,
+          "textX": 100,
+          "textY": 218,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Save",
+        "x": 164,
+        "y": 212,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 191,
+          "iconY": 213,
+          "iconSize": 18,
+          "textX": 213,
+          "textY": 218,
+          "label": "Save"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-21-compact-colour",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscColourScreen",
+    "title": "Choose a colour",
+    "width": 320,
+    "height": 240,
+    "widgets": [
+      {
+        "label": "",
+        "x": 32,
+        "y": 54,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 64,
+        "y": 54,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 96,
+        "y": 54,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 128,
+        "y": 54,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 160,
+        "y": 54,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 192,
+        "y": 54,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 224,
+        "y": 54,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 256,
+        "y": 54,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 32,
+        "y": 84,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 64,
+        "y": 84,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 96,
+        "y": 84,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 128,
+        "y": 84,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 160,
+        "y": 84,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 192,
+        "y": 84,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 224,
+        "y": 84,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 256,
+        "y": 84,
+        "width": 30,
+        "height": 26,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Hex colour (#RRGGBB)",
+        "x": 32,
+        "y": 136,
+        "width": 216,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 56,
+        "y": 188,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 78,
+          "iconY": 189,
+          "iconSize": 18,
+          "textX": 100,
+          "textY": 194,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Apply",
+        "x": 164,
+        "y": 188,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 189,
+          "iconY": 189,
+          "iconSize": 18,
+          "textX": 211,
+          "textY": 194,
+          "label": "Apply"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-22-compact-unsaved",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicConfirmationScreen",
+    "title": "Unsaved changes",
+    "width": 320,
+    "height": 240,
+    "widgets": [
+      {
+        "label": "Save",
+        "x": 58,
+        "y": 136,
+        "width": 64,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Discard",
+        "x": 128,
+        "y": 136,
+        "width": 64,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 198,
+        "y": 136,
+        "width": 64,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-23-compact-loot",
+    "screen": "fr.zazac1.mp3musicdiscs.client.LootConfigurationScreen",
+    "title": "Loot configuration",
+    "width": 320,
+    "height": 240,
+    "widgets": [
+      {
+        "label": "Search...",
+        "x": 8,
+        "y": 30,
+        "width": 200,
+        "height": 22,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Add table",
+        "x": 212,
+        "y": 31,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Edit",
+        "x": 58,
+        "y": 178,
+        "width": 100,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "Remove",
+        "x": 162,
+        "y": 178,
+        "width": 100,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 212,
+        "width": 80,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Apply",
+        "x": 96,
+        "y": 212,
+        "width": 128,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 135,
+          "iconY": 213,
+          "iconSize": 18,
+          "textX": 157,
+          "textY": 218,
+          "label": "Apply"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-24-compact-worlds",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscTargetSelectScreen",
+    "title": "Select world",
+    "width": 320,
+    "height": 240,
+    "widgets": [
+      {
+        "label": "Global Library",
+        "x": 50,
+        "y": 26,
+        "width": 220,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Search worlds",
+        "x": 60,
+        "y": 52,
+        "width": 200,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 105,
+        "y": 212,
+        "width": 110,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-25-clear-hover",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscLibraryScreen",
+    "title": "My music discs",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Search music discs…",
+        "x": 8,
+        "y": 30,
+        "width": 604,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear search",
+        "x": 614,
+        "y": 30,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 614,
+          "iconY": 30,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 70,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 70,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 70,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 92,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 92,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 92,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 114,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 114,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 114,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 136,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 136,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 136,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 158,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 158,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 158,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 180,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 180,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 180,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 202,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 202,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 202,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 224,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 224,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 224,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 246,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 246,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 246,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 268,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 268,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 268,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 290,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 290,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 290,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 334,
+        "width": 86,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Import MP3",
+        "x": 220,
+        "y": 334,
+        "width": 200,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 283,
+          "iconY": 336,
+          "iconSize": 16,
+          "textX": 303,
+          "textY": 340,
+          "label": "Import MP3"
+        }
+      },
+      {
+        "label": "Global Library",
+        "x": 492,
+        "y": 2,
+        "width": 140,
+        "height": 16,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-26-delete-focus",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscLibraryScreen",
+    "title": "My music discs",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Search music discs…",
+        "x": 8,
+        "y": 30,
+        "width": 604,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear search",
+        "x": 614,
+        "y": 30,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 614,
+          "iconY": 30,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 70,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 70,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": true,
+        "content": {
+          "iconX": 610,
+          "iconY": 70,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 92,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 92,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 92,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 114,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 114,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 114,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 136,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 136,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 136,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 158,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 158,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 158,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 180,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 180,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 180,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 202,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 202,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 202,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 224,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 224,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 224,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 246,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 246,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 246,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 268,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 268,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 268,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Loot",
+        "x": 516,
+        "y": 290,
+        "width": 90,
+        "height": 18,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Delete",
+        "x": 610,
+        "y": 290,
+        "width": 18,
+        "height": 18,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 610,
+          "iconY": 290,
+          "iconSize": 18,
+          "textX": 0,
+          "textY": 0,
+          "label": ""
+        }
+      },
+      {
+        "label": "Back",
+        "x": 8,
+        "y": 334,
+        "width": 86,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Import MP3",
+        "x": 220,
+        "y": 334,
+        "width": 200,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 283,
+          "iconY": 336,
+          "iconSize": 16,
+          "textX": 303,
+          "textY": 340,
+          "label": "Import MP3"
+        }
+      },
+      {
+        "label": "Global Library",
+        "x": 492,
+        "y": 2,
+        "width": 140,
+        "height": 16,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-31-sharing",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscSharingScreen",
+    "title": "Backups \u0026 sharing",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Export configuration \u0026 audio",
+        "x": 190,
+        "y": 125,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Import a backup",
+        "x": 190,
+        "y": 153,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Recover missing discs",
+        "x": 190,
+        "y": 181,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 190,
+        "y": 221,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-32-compact-sharing",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscSharingScreen",
+    "title": "Backups \u0026 sharing",
+    "width": 320,
+    "height": 240,
+    "widgets": [
+      {
+        "label": "Export configuration \u0026 audio",
+        "x": 30,
+        "y": 65,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Import a backup",
+        "x": 30,
+        "y": 93,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Recover missing discs",
+        "x": 30,
+        "y": 121,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Back",
+        "x": 30,
+        "y": 161,
+        "width": 260,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-33-import-backup-confirmation",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MusicConfirmationScreen",
+    "title": "Import a backup",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Confirm",
+        "x": 216,
+        "y": 205,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 324,
+        "y": 205,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false
+      }
+    ]
+  },
+  {
+    "name": "mp3-27-paint",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscPaintScreen",
+    "title": "Paint the disc",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Pencil",
+        "x": 135,
+        "y": 30,
+        "width": 88,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Eraser",
+        "x": 229,
+        "y": 30,
+        "width": 88,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Fill",
+        "x": 323,
+        "y": 30,
+        "width": 88,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Picker",
+        "x": 417,
+        "y": 30,
+        "width": 88,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Undo",
+        "x": 474,
+        "y": 62,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Redo",
+        "x": 552,
+        "y": 62,
+        "width": 74,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "1 px",
+        "x": 474,
+        "y": 86,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Grid",
+        "x": 552,
+        "y": 86,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "#F9FFFE",
+        "x": 474,
+        "y": 110,
+        "width": 152,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 474,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 493,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 512,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 531,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 550,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 569,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 588,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 607,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 474,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 493,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 512,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 531,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 550,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 569,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 588,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 607,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Base",
+        "x": 474,
+        "y": 174,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear",
+        "x": 552,
+        "y": 174,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 216,
+        "y": 332,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 238,
+          "iconY": 333,
+          "iconSize": 18,
+          "textX": 260,
+          "textY": 338,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Apply",
+        "x": 324,
+        "y": 332,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 349,
+          "iconY": 333,
+          "iconSize": 18,
+          "textX": 371,
+          "textY": 338,
+          "label": "Apply"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-28-compact-paint",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscPaintScreen",
+    "title": "Paint the disc",
+    "width": 320,
+    "height": 240,
+    "widgets": [
+      {
+        "label": "Pencil",
+        "x": 13,
+        "y": 30,
+        "width": 69,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Eraser",
+        "x": 88,
+        "y": 30,
+        "width": 69,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Fill",
+        "x": 163,
+        "y": 30,
+        "width": 69,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Picker",
+        "x": 238,
+        "y": 30,
+        "width": 69,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Undo",
+        "x": 170,
+        "y": 62,
+        "width": 66,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "Redo",
+        "x": 240,
+        "y": 62,
+        "width": 66,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "1 px",
+        "x": 170,
+        "y": 86,
+        "width": 66,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Grid",
+        "x": 240,
+        "y": 86,
+        "width": 66,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "#F9FFFE",
+        "x": 170,
+        "y": 110,
+        "width": 136,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 170,
+        "y": 134,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 187,
+        "y": 134,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 204,
+        "y": 134,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 221,
+        "y": 134,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 238,
+        "y": 134,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 255,
+        "y": 134,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 272,
+        "y": 134,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 289,
+        "y": 134,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 170,
+        "y": 152,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 187,
+        "y": 152,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 204,
+        "y": 152,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 221,
+        "y": 152,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 238,
+        "y": 152,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 255,
+        "y": 152,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 272,
+        "y": 152,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 289,
+        "y": 152,
+        "width": 15,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Base",
+        "x": 170,
+        "y": 174,
+        "width": 66,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear",
+        "x": 240,
+        "y": 174,
+        "width": 66,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 56,
+        "y": 212,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 78,
+          "iconY": 213,
+          "iconSize": 18,
+          "textX": 100,
+          "textY": 218,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Apply",
+        "x": 164,
+        "y": 212,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 189,
+          "iconY": 213,
+          "iconSize": 18,
+          "textX": 211,
+          "textY": 218,
+          "label": "Apply"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-29-painted",
+    "screen": "fr.zazac1.mp3musicdiscs.client.DiscPaintScreen",
+    "title": "Paint the disc",
+    "width": 640,
+    "height": 360,
+    "widgets": [
+      {
+        "label": "Pencil",
+        "x": 135,
+        "y": 30,
+        "width": 88,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Eraser",
+        "x": 229,
+        "y": 30,
+        "width": 88,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Fill",
+        "x": 323,
+        "y": 30,
+        "width": 88,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Picker",
+        "x": 417,
+        "y": 30,
+        "width": 88,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Undo",
+        "x": 474,
+        "y": 62,
+        "width": 74,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "Redo",
+        "x": 552,
+        "y": 62,
+        "width": 74,
+        "height": 20,
+        "active": false,
+        "focused": false
+      },
+      {
+        "label": "1 px",
+        "x": 474,
+        "y": 86,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Grid",
+        "x": 552,
+        "y": 86,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "#F9FFFE",
+        "x": 474,
+        "y": 110,
+        "width": 152,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 474,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 493,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 512,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 531,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 550,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 569,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 588,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 607,
+        "y": 134,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 474,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 493,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 512,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 531,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 550,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 569,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 588,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "",
+        "x": 607,
+        "y": 152,
+        "width": 17,
+        "height": 16,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Base",
+        "x": 474,
+        "y": 174,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Clear",
+        "x": 552,
+        "y": 174,
+        "width": 74,
+        "height": 20,
+        "active": true,
+        "focused": false
+      },
+      {
+        "label": "Cancel",
+        "x": 216,
+        "y": 332,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 238,
+          "iconY": 333,
+          "iconSize": 18,
+          "textX": 260,
+          "textY": 338,
+          "label": "Cancel"
+        }
+      },
+      {
+        "label": "Apply",
+        "x": 324,
+        "y": 332,
+        "width": 100,
+        "height": 20,
+        "active": true,
+        "focused": false,
+        "content": {
+          "iconX": 349,
+          "iconY": 333,
+          "iconSize": 18,
+          "textX": 371,
+          "textY": 338,
+          "label": "Apply"
+        }
+      }
+    ]
+  },
+  {
+    "name": "mp3-30-existing-stack",
+    "screen": "fr.zazac1.mp3musicdiscs.client.MenuVisualAudit$ItemRenderProbe",
+    "title": "Paint the disc",
+    "width": 640,
+    "height": 360,
+    "widgets": []
+  }
+]

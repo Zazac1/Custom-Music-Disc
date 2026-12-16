@@ -45,6 +45,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        if (!System.getProperty("cmd.qa.mode", "").equals("menu-visual")) return;
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
     }
 
@@ -57,22 +58,14 @@ public final class MenuVisualAudit implements ClientModInitializer {
                     return;
                 }
                 if (++stable < 40) return;
-                output =
-                        client.gameDirectory
-                                .toPath()
-                                .resolve(
-                                        System.getProperty("mp3.audit.output", "").contains("1-1-1")
-                                                ? "../../menu-audit/2026-11-30/"
-                                                : "../../menu-audit/2026-11-29/")
-                                .resolve(System.getProperty("mp3.audit.output", "before"))
-                                .normalize()
-                                .toAbsolutePath();
+                output = Path.of(System.getProperty("cmd.qa.root")).resolve("menus");
                 Files.createDirectories(output);
                 client.options.guiScale().set(3);
                 client.resizeGui();
                 // Disable each reference mod's automatic scale adjustment for a strictly matched
                 // viewport.
                 for (String base : List.of("customrecipe", "customloottables")) {
+                    if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded(base)) continue;
                     Object config =
                             Class.forName("fr.zazac1." + base + ".ConfigLoader")
                                     .getMethod("get")
@@ -182,7 +175,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             record.addProperty("height", current.height);
             JsonArray widgets = new JsonArray();
             for (var child : current.children())
-                if (child instanceof AbstractWidget w && w.visible) {
+                if (child instanceof AbstractWidget w && w.isVisible()) {
                     JsonObject j = new JsonObject();
                     j.addProperty("label", w.getMessage().getString());
                     j.addProperty("x", w.getX());
@@ -264,7 +257,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         return screen.children().stream()
                 .filter(net.minecraft.client.gui.components.Button.class::isInstance)
                 .map(net.minecraft.client.gui.components.Button.class::cast)
-                .filter(w -> w.visible)
+                .filter(w -> w.isVisible())
                 .toList();
     }
 
@@ -285,7 +278,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         for (int[] viewport : new int[][] {{320, 240}, {480, 270}, {640, 360}}) {
             current.resize(viewport[0], viewport[1]);
             for (var child : current.children())
-                if (child instanceof AbstractWidget w && w.visible) {
+                if (child instanceof AbstractWidget w && w.isVisible()) {
                     if (w.getX() < 0
                             || w.getY() < 0
                             || w.getX() + w.getWidth() > current.width
@@ -579,7 +572,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
         protected void init() {
             var disc = new DiscDefinition();
             if (!existing) disc.appearance.pixels = demoPixels();
-            var stack = DiscStacks.create(disc);
+            var stack = MusicDisplayStacks.disc(disc);
             if (existing) {
                 disc.appearance.pixels = demoPixels();
                 DiscLibrary.get().add(disc);
@@ -629,7 +622,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                     current.children().stream()
                             .filter(AbstractWidget.class::isInstance)
                             .map(AbstractWidget.class::cast)
-                            .filter(w -> w.visible)
+                            .filter(w -> w.isVisible())
                             .toList();
             for (int i = 0; i < widgets.size(); i++) {
                 var a = widgets.get(i);
@@ -710,7 +703,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
             current.setFocused(button);
             if (!current.keyPressed(
                             new net.minecraft.client.input.KeyEvent(
-                                    com.mojang.blaze3d.platform.InputConstants.KEY_RETURN, 0, 0))
+                                    com.mojang.blaze3d.platform.InputConstants.KEY_RETURN, 0, 0, false))
                     || !(Minecraft.getInstance().gui.screen() instanceof MusicConfirmationScreen))
                 throw new AssertionError("Keyboard Enter did not activate the focused cross");
             Minecraft.getInstance()
@@ -718,7 +711,7 @@ public final class MenuVisualAudit implements ClientModInitializer {
                     .screen()
                     .keyPressed(
                             new net.minecraft.client.input.KeyEvent(
-                                    com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE, 0, 0));
+                                    com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE, 0, 0, false));
             if (Minecraft.getInstance().gui.screen() != current)
                 throw new AssertionError("Escape must return to the library");
             passed("Keyboard focus and Enter activate the delete cross; Escape cancels safely");
@@ -979,6 +972,10 @@ public final class MenuVisualAudit implements ClientModInitializer {
         for (int i = 0; i < 2; i++) {
             Path folder = saves.resolve(i == 0 ? "audit-survival" : "audit-creative");
             Files.createDirectories(folder);
+            // Exercise the new 26.4 thumbnail provider with a real PNG in each disposable save.
+            try (var icon = fr.zazac1.mp3musicdiscs.Mp3MusicDiscsMod.class.getResourceAsStream("/icon.png")) {
+                Files.copy(java.util.Objects.requireNonNull(icon), folder.resolve("icon.png"), StandardCopyOption.REPLACE_EXISTING);
+            }
             var root = new net.minecraft.nbt.CompoundTag();
             var data = new net.minecraft.nbt.CompoundTag();
             data.putString("LevelName", i == 0 ? "Moonlight Survival" : "Creative Workshop");

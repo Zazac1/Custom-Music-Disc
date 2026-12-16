@@ -60,7 +60,9 @@ final class MusicIconButton extends Button {
     }
 
     @Override
-    protected void extractContents(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    protected void extractContents(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
+        float delta = g.partialTicks();
         extractDefaultSprite(g);
         g.nextStratum();
         Content c = content();

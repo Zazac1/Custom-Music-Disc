@@ -5,7 +5,8 @@
   "client": [
     "client.PauseScreenMixin",
     "client.TitleScreenMixin",
-    "client.Mp3StreamMixin"
+    "client.Mp3StreamMixin",
+    "client.ScreenRenderablesAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

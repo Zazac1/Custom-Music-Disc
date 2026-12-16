@@ -71,7 +71,9 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
+        float delta = g.partialTicks();
         renderInertParent(g, delta);
         g.nextStratum();
         g.fill(0, 0, width, height, 0x98000000);
@@ -92,11 +94,13 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
             }
         }
         g.horizontalLine(x + 8, x + w - 9, y + h - 40, 0xFF3E4749);
-        super.extractRenderState(g, mx, my, delta);
+        super.extractRenderState(g);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        returnScreen.extractBackground(g, -10_000, -10_000, delta);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
+        float delta = g.partialTicks();
+        g.extractWithoutMouse(() -> returnScreen.extractBackground(g));
     }
 }

@@ -1,0 +1,31 @@
+[
+  {
+    "name": "installed-server",
+    "exit_code": 0,
+    "log": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_26.4\\build\\port-26.4-installed-server.log",
+    "finished_at": "2026-12-16T16:34:39.802778+00:00"
+  },
+  {
+    "name": "server-and-audio",
+    "exit_code": 0,
+    "log": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_26.4\\build\\port-26.4-server-and-audio.log",
+    "finished_at": "2026-12-16T16:38:58.239593+00:00"
+  },
+  {
+    "name": "multiplayer",
+    "exit_code": 0,
+    "same_release_native_network_reused": true
+  },
+  {
+    "name": "permissions",
+    "exit_code": 0,
+    "log": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_26.4\\build\\port-26.4-permissions.log",
+    "finished_at": "2026-12-16T16:41:33.659371+00:00"
+  },
+  {
+    "name": "integrated-lan",
+    "exit_code": 0,
+    "log": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_26.4\\build\\port-26.4-integrated-lan.log",
+    "finished_at": "2026-12-16T16:43:26.175080+00:00"
+  }
+]

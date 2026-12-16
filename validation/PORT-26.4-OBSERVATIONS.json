@@ -1,0 +1,190 @@
+{
+  "observed_on": "2026-12-16",
+  "before_fix": {
+    "red_cancel_pixels": 0,
+    "green_apply_pixels": 0,
+    "screenshot_sha256": "7909a712523ee7d5263d98667a55750ebc6e1cace7d6133eec1e403f4819bc0f",
+    "artifact": {
+      "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_26.4\\build\\libs\\custommusicdisc-1.1.4+26.4.jar",
+      "runtime_path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_26.4\\build\\qa-artifacts\\0e1015860f441e079b7c49d09ab186f1156db7f0220a55d3a5f1380662c215da\\custommusicdisc-1.1.4+26.4.jar",
+      "bytes": 1049223,
+      "sha256": "0e1015860f441e079b7c49d09ab186f1156db7f0220a55d3a5f1380662c215da",
+      "started_at": 1797437070.121227
+    }
+  },
+  "cause": "VanillaTextureProvider2d only reads the vanilla resource pack, excluding mod textures",
+  "fix": "Use TextureProvider2d.INSTANCE so normal resource packs and mod assets are available",
+  "server_port_observation": "JukeboxBlockEntity.tick was split into tickWithRecord/tickWithoutRecord; both callbacks are now observed. Initial startup log archived separately.",
+  "qa_observation": "The historic MenuVisualAudit.ItemRenderProbe used gameplay stacks before components were bound. It now uses the same display-safe stack factory as the real GUI; cold boot remains independently tested.",
+  "command_api_observation": "26.4 requires Fabric PermissionPredicates plus vanilla SerializableArgument and ServerOnlyCustomSuggestion wrappers. Rejected startup logs are archived; no permission checks were removed.",
+  "thumbnail_before_fix": {
+    "screenshot_sha256": "60ea77b92568ef7b0175d1c112c930b25239f88a591c250238a61cb91487f452",
+    "colour_pixels": 0,
+    "fix": "Use normalized full-image UVs when scaling world thumbnails instead of sampling only the upper-left 24/32 pixels."
+  },
+  "audio_before_fix": {
+    "checks": 48,
+    "passed": 43,
+    "failed": [
+      {
+        "case": "native-jukebox-insert",
+        "status": "FAIL",
+        "expected": "Interacting client starts its cached MP3",
+        "observed": {
+          "editor_access": true,
+          "editor_editing": false,
+          "screen": "world",
+          "active_world": "",
+          "main": "server-track",
+          "off": "",
+          "main_name": "QA server track",
+          "audio_player_active": false,
+          "audio_position": "[BlockPos{x=0, y=65, z=0}]",
+          "audio_playback_threads": 0,
+          "runtime_name": "QA server track",
+          "decoded_channels": 1,
+          "decoded_pcm_bytes": 4096,
+          "local_audio_file_exists": true,
+          "id": "17",
+          "error": "",
+          "server_alive": true,
+          "server_position": "(0.5, 65.0, 2.5)",
+          "server_main": "server-track",
+          "server_off": ""
+        }
+      },
+      {
+        "case": "observer-hears-jukebox",
+        "status": "FAIL",
+        "expected": "A second nearby client with the same audio cache hears the custom disc",
+        "observed": {
+          "editor_access": false,
+          "editor_editing": false,
+          "screen": "world",
+          "active_world": "",
+          "main": "",
+          "off": "",
+          "main_name": "Blank Music Disc",
+          "audio_player_active": false,
+          "audio_position": "[BlockPos{x=0, y=65, z=0}]",
+          "audio_playback_threads": 0,
+          "runtime_name": "QA server track",
+          "decoded_channels": 1,
+          "decoded_pcm_bytes": 4096,
+          "local_audio_file_exists": true,
+          "id": "18",
+          "error": "",
+          "server_alive": true,
+          "server_position": "(0.5, 65.0, 2.5)",
+          "server_main": "",
+          "server_off": ""
+        }
+      },
+      {
+        "case": "observer-returns",
+        "status": "FAIL",
+        "expected": "Returning listener resumes the current track",
+        "observed": {
+          "editor_access": false,
+          "editor_editing": false,
+          "screen": "world",
+          "active_world": "",
+          "main": "",
+          "off": "",
+          "main_name": "Blank Music Disc",
+          "audio_player_active": false,
+          "audio_position": "[BlockPos{x=0, y=65, z=0}]",
+          "audio_playback_threads": 0,
+          "runtime_name": "QA server track",
+          "decoded_channels": 1,
+          "decoded_pcm_bytes": 4096,
+          "local_audio_file_exists": true,
+          "id": "20",
+          "error": "",
+          "server_alive": true,
+          "server_position": "(0.5, 65.0, 2.5)",
+          "server_main": "",
+          "server_off": ""
+        }
+      },
+      {
+        "case": "two-jukeboxes",
+        "status": "FAIL",
+        "expected": "Two inserted local jukeboxes can play concurrently",
+        "observed": {
+          "editor_access": true,
+          "editor_editing": false,
+          "screen": "world",
+          "active_world": "",
+          "main": "server-track",
+          "off": "",
+          "main_name": "QA server track",
+          "audio_player_active": false,
+          "audio_position": "[BlockPos{x=0, y=65, z=0}, BlockPos{x=1, y=65, z=0}]",
+          "audio_playback_threads": 0,
+          "runtime_name": "QA server track",
+          "decoded_channels": 1,
+          "decoded_pcm_bytes": 4096,
+          "local_audio_file_exists": true,
+          "id": "23",
+          "error": "",
+          "server_alive": true,
+          "server_position": "(0.5, 65.0, 2.5)",
+          "server_main": "server-track",
+          "server_off": ""
+        }
+      },
+      {
+        "case": "native-jukebox-stop",
+        "status": "FAIL",
+        "expected": "Removing one disc stops that source and leaves the other jukebox playing",
+        "observed": {
+          "editor_access": true,
+          "editor_editing": false,
+          "screen": "world",
+          "active_world": "",
+          "main": "",
+          "off": "",
+          "main_name": "Air",
+          "audio_player_active": false,
+          "audio_position": "[BlockPos{x=0, y=65, z=0}]",
+          "audio_playback_threads": 0,
+          "runtime_name": "QA server track",
+          "decoded_channels": 1,
+          "decoded_pcm_bytes": 4096,
+          "local_audio_file_exists": true,
+          "id": "24",
+          "error": "",
+          "server_alive": true,
+          "server_position": "(0.5, 65.0, 2.5)",
+          "server_main": "",
+          "server_off": ""
+        }
+      }
+    ],
+    "artifact": {
+      "path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_26.4\\build\\libs\\custommusicdisc-1.1.4+26.4.jar",
+      "runtime_path": "C:\\Users\\isaac\\Documents\\MyMinecraftMods\\OnModrinth\\Mp3MusicDiscs\\Fabric_26.4\\build\\qa-artifacts\\3e80c2240ad7eed0a89a27b43bbbcd447599c7f43adb7cabb961e26f2a8a3fbd\\custommusicdisc-1.1.4+26.4.jar",
+      "bytes": 1050020,
+      "sha256": "3e80c2240ad7eed0a89a27b43bbbcd447599c7f43adb7cabb961e26f2a8a3fbd",
+      "started_at": 1797438212.216508
+    },
+    "client_log_sha256": "3580ad5ef487bd65e95e7ee4a8c0ab23b8392826548050bc9f3a49a1df66606c",
+    "cause": "26.4 replaced SoundInstance.getOrResolve with resolveAndSelectSound; the inherited default discarded the runtime event and looked for a static resource-pack entry.",
+    "fix": "Override resolveAndSelectSound, selecting the existing populated runtime sound event."
+  },
+  "qa_mode_observation": "The network-only DeepClientAudit was also running in menu-visual mode and attempted server.invalid, racing the screenshot observer. Its initializer now explicitly accepts only network/permissions-lan-host; the menu runner rejects any such stray connection. This changes QA only, not the release JAR.",
+  "final_release_sha256": "9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5",
+  "final_status": "PASS",
+  "after_fix": {
+    "icons": {
+      "checks": 2,
+      "red_cancel_pixels": 256,
+      "green_apply_pixels": 196,
+      "status": "PASS"
+    },
+    "thumbnail_colour_pixels": 3829,
+    "native_network_checks": 48,
+    "native_network_failures": 0
+  }
+}

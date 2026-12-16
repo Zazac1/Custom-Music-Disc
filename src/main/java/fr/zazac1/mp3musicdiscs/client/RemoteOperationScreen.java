@@ -21,8 +21,10 @@ final class RemoteOperationScreen extends MusicScreen {
         back.active = operation.answered && !operation.success;
     }
 
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        super.extractRenderState(g, mx, my, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
+        float delta = g.partialTicks();
+        super.extractRenderState(g);
         heading(g);
         String message =
                 operation.answered && !operation.success

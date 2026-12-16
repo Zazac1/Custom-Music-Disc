@@ -53,7 +53,7 @@ public abstract class PauseScreenMixin extends Screen {
                         .tooltip(Tooltip.create(Component.literal("Custom Music Disc")))
                         .bounds(buttonX, buttonY, 20, 20)
                         .build());
-        addRenderableOnly((graphics, mouseX, mouseY, delta) -> {
+        fr.zazac1.mp3musicdiscs.client.ScreenRenderLayers.add(this, (graphics, mouseX, mouseY, delta) -> {
             graphics.nextStratum();
             graphics.blit(
                     ICON,

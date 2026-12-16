@@ -1,0 +1,32 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Published release JAR, not project classes",
+    "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_26.4/build/qa-artifacts/9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5/custommusicdisc-1.1.4+26.4.jar"
+  },
+  {
+    "case": "seed-write",
+    "status": "PASS",
+    "expected": "Test fixtures saved",
+    "observed": 14
+  },
+  {
+    "case": "reload-with-null-placement",
+    "status": "PASS",
+    "expected": "A malformed unrelated placement must not break all loot reloads",
+    "observed": 1
+  },
+  {
+    "case": "storage-server-remains-live",
+    "status": "PASS",
+    "expected": "Server remains responsive",
+    "observed": true
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

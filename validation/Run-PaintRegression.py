@@ -29,3 +29,11 @@ if args.expect_failure:
 else:
     assert code==0 and not failed and len(rows)==11,'Incomplete or failed painter regression'
     assert (deep.EVIDENCE/'cold-painter.png').is_file(),'Missing native screenshot'
+    # Functional callbacks alone cannot detect missing-texture squares in the 26.4 renderer.
+    from PIL import Image
+    capture=Image.open(deep.EVIDENCE/'cold-painter.png').convert('RGB')
+    assert capture.size==(1280,720)
+    red=sum(r>120 and g<75 and b<75 for r,g,b in (capture.getpixel((x,y)) for x in range(432,632) for y in range(664,704)))
+    green=sum(g>90 and g>r*1.3 and g>b*1.2 for r,g,b in (capture.getpixel((x,y)) for x in range(648,848) for y in range(664,704)))
+    assert red>=50 and green>=30, f'Missing Cancel/Apply icons: red={red}, green={green}'
+    (deep.EVIDENCE/'icon-visual-checks.json').write_text(json.dumps({'checks':2,'red_cancel_pixels':red,'green_apply_pixels':green,'status':'PASS'},indent=2)+'\n',encoding='utf-8')

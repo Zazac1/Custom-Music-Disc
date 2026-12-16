@@ -1,0 +1,31 @@
+{
+  "project_id": "qANg5Jrr",
+  "version_id": "RNDvrMAd",
+  "version": "6.2.3+modern",
+  "release_type": "release",
+  "upstream_game_versions": [
+    "26.1",
+    "26.1.1",
+    "26.1.2",
+    "26.2",
+    "26.3"
+  ],
+  "minecraft_predicate": ">=26.1-",
+  "metadata_unchanged": true,
+  "sha512": "4e5dac0458cd533346d7a9572582a19f2f775371027ff0bfe445e025c2fa16ce22d9da924e73f64806373f82257e32b0e264cb0c29feaaa40fb03b6ff2cae8c9",
+  "url": "https://cdn.modrinth.com/data/qANg5Jrr/versions/RNDvrMAd/e4mc-fabric-6.2.3-modern.jar",
+  "status": "INCOMPATIBLE",
+  "scope": "Official released JAR permits Minecraft 26.4 through its unchanged >=26.1- predicate, but upstream does not explicitly declare 26.4. Testing is an observation, not an upstream support declaration.",
+  "exit_code": 1,
+  "release_sha256": "9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5",
+  "observed_at": "2026-12-16T16:46:16.362802+00:00",
+  "checks": 0,
+  "transport": "No tunnel: e4mc crashes before game initialization",
+  "control_without_music_also_fails": true,
+  "control_music_and_qa_absent": true,
+  "control_log_sha256": "f22e1a521349cfdacb62cb3f7b3ee788657da33e3ed4269b833706480c92ef47",
+  "control_classpath_sha256": "1ea16cc8d4f4bf322eb5b339b044e55cc42c26f1fbe087f3c6f306c048b54404",
+  "failure_with_music": "e4mc.mixins.json:ConnectionMixin killDoubleEncryption injection fails (0/1 targets).",
+  "failure_without_music": "e4mc.mixins.json:ClientHandshakePacketListenerImplMixin publicKey redirect cannot find handleHello(ClientboundHelloPacket).",
+  "failure": "The unchanged official e4mc JAR fails its own network/login mixins on Minecraft 26.4 both with and without Custom Music Disc. The first failing hook differs by class-loading order; no identical-stack claim is made."
+}

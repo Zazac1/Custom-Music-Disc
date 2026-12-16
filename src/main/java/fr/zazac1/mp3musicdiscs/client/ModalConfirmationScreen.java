@@ -23,6 +23,10 @@ abstract class ModalConfirmationScreen extends Screen {
     private static final int INERT_MOUSE = -10_000;
     protected final Screen returnScreen;
 
+    protected final void addRenderableOnly(ScreenRenderLayers.Layer layer) {
+        ScreenRenderLayers.add(this, layer);
+    }
+
     protected ModalConfirmationScreen(Component title, Screen returnScreen) {
         super(
                 Minecraft.getInstance(),
@@ -38,7 +42,7 @@ abstract class ModalConfirmationScreen extends Screen {
         renderInert(
                 returnScreen.children(),
                 (mouseX, mouseY) ->
-                        returnScreen.extractRenderState(context, mouseX, mouseY, delta));
+                        context.extractWithoutMouse(() -> returnScreen.extractRenderState(context)));
     }
 
     static void renderInert(Iterable<? extends GuiEventListener> elements, InertRenderer renderer) {

@@ -1,0 +1,52 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Published release JAR, not project classes",
+    "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_26.4/build/qa-artifacts/9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5/custommusicdisc-1.1.4+26.4.jar"
+  },
+  {
+    "case": "audio-unicode-path",
+    "status": "PASS",
+    "expected": "Copied source preserved; status mp3_fallback",
+    "observed": {
+      "status": "mp3_fallback",
+      "ogg_exists": false,
+      "source_intact": true
+    }
+  },
+  {
+    "case": "audio-parallel-import",
+    "status": "PASS",
+    "expected": "Copied source preserved; status mp3_fallback",
+    "observed": {
+      "status": "mp3_fallback",
+      "ogg_exists": false,
+      "source_intact": true
+    }
+  },
+  {
+    "case": "audio-missing-source",
+    "status": "PASS",
+    "expected": "Missing input reports import_failed",
+    "observed": "import_failed"
+  },
+  {
+    "case": "audio-invalid-source",
+    "status": "PASS",
+    "expected": "An undecodable source is reported as invalid, not playable fallback",
+    "observed": "import_failed"
+  },
+  {
+    "case": "embedded-mp3-decoder",
+    "status": "PASS",
+    "expected": "Bundled decoder decodes the entire test MP3 without an audio device",
+    "observed": 553536
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

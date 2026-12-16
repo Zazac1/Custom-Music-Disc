@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(JukeboxBlockEntity.class)
 public abstract class JukeboxBlockEntityMixin {
-    @Inject(method = "tick", at = @At("TAIL"))
+    @Inject(method = {"tickWithRecord", "tickWithoutRecord"}, at = @At("TAIL"))
     private static void custommusicdisc$observe(
             Level level, BlockPos pos, BlockState state, JukeboxBlockEntity box, CallbackInfo ci) {
         if (level instanceof ServerLevel server) ServerDiscPlayback.observe(server, pos, box);

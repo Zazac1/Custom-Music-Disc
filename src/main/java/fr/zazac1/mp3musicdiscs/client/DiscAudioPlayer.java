@@ -164,12 +164,15 @@ public final class DiscAudioPlayer {
                             true,
                             false,
                             16);
-            soundEvent = new WeighedSoundEvents(identifier, null);
+            soundEvent = new WeighedSoundEvents(null);
             soundEvent.addSound(sound);
         }
 
-        public WeighedSoundEvents getOrResolve(SoundManager manager) {
-            return soundEvent;
+        @Override
+        public boolean resolveAndSelectSound(SoundManager manager) {
+            // Runtime MP3 streams have no entry in the static resource-pack sound catalogue.
+            sound = soundEvent.getSound(random);
+            return soundEvent.getWeight() > 0;
         }
 
         public boolean canStartSilent() {

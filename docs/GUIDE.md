@@ -62,3 +62,9 @@ The world save stores UUID-based grants in `data/custommusicdisc-permissions.jso
 The dedicated-server protocol is also used by LAN guests and worlds shared through e4mc. Install e4mc on the host only where that third-party mod supports the Minecraft version; its official version list does not include 1.16.5.
 
 The finite permission audit is `validation/Run-CreationPermissions.py`, after preparing the branch's existing deep-audit launcher. It connects two real clients and then restarts the server to check durable grants and offline revocation. Its evidence is kept separately from the historical porting reports under `validation/runtime/permissions-1.1.4-*`. Test instrumentation is never included in the distributed JAR.
+
+## Minecraft 26.4 / Fabric — 16 December 2026
+
+Use the 1.1.4+26.4 JAR with Java 25, Fabric Loader 0.20.1 or later and Fabric API 0.169.4+26.4. Dedicated-server and LAN editor grants use the same commands and world-local UUID permissions described above. Mod Menu 22.0.0-rc.1 is optional and is itself a prerelease. No official e4mc or Custom Recipe Fabric 26.4 build was declared at the date checked. Do not edit another mod’s metadata to force it onto this game. NeoForge 26.4 has only beta builds and is not included in this port. Current port evidence is in validation/PORTING.md; inherited 26.3 reports remain historical.
+
+Known Minecraft 26.4 incompatibility: the unchanged official e4mc 6.2.3 modern JAR crashes during its own network/login mixins. The failure is reproduced both with and without Custom Music Disc. Ordinary LAN and dedicated-server tests pass. No e4mc tunnel was established; wait for an e4mc build that supports 26.4. This failed addon test is recorded separately and is excluded from passing assertion counts.

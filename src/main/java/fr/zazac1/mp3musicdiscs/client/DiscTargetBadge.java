@@ -7,8 +7,7 @@ import fr.zazac1.mp3musicdiscs.WorldDiscAssignments;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 
@@ -37,16 +36,12 @@ final class DiscTargetBadge {
             WorldIcon icon = worldIcon(client, target);
             if (icon != null) {
                 context.blit(
-                        RenderPipelines.GUI_TEXTURED,
                         icon.id(),
                         x,
                         y,
-                        0,
-                        0,
-                        24,
-                        24,
-                        icon.width(),
-                        icon.height());
+                        x + 24,
+                        y + 24,
+                        0.0F, 1.0F, 0.0F, 1.0F);
             } else {
                 context.item(MusicDisplayStacks.stack(Items.GRASS_BLOCK), x + 4, y + 4);
             }
@@ -54,7 +49,7 @@ final class DiscTargetBadge {
             Identifier globe =
                     Identifier.fromNamespaceAndPath(
                             Mp3MusicDiscsMod.MOD_ID, "textures/gui/world_globe.png");
-            context.blit(RenderPipelines.GUI_TEXTURED, globe, x + 4, y + 4, 0, 0, 16, 16, 16, 16);
+            context.blit(GuiPipeline.TEXTURED, globe, x + 4, y + 4, 0, 0, 16, 16, 16, 16);
         }
         context.text(
                 client.font,
@@ -86,8 +81,8 @@ final class DiscTargetBadge {
             if (worldDirectory == null) return missing(target.id());
             Path iconPath = worldDirectory.resolve("icon.png");
             if (!Files.isRegularFile(iconPath)) return missing(target.id());
-            try (InputStream input = Files.newInputStream(iconPath)) {
-                NativeImage image = NativeImage.read(input);
+            try (InputStream input = Files.newInputStream(iconPath);
+                    NativeImage image = NativeImage.read(input)) {
                 Identifier id =
                         Identifier.fromNamespaceAndPath(
                                 Mp3MusicDiscsMod.MOD_ID,
@@ -95,9 +90,9 @@ final class DiscTargetBadge {
                                         + target.id().replaceAll("[^a-z0-9_./-]", "_"));
                 WorldIcon icon = new WorldIcon(id, image.getWidth(), image.getHeight());
                 client.getTextureManager()
-                        .register(
+                        .registerProvider(
                                 id,
-                                new DynamicTexture(() -> "Custom Music Disc world icon", image));
+                                new WorldIconTextureProvider(iconPath));
                 WORLD_ICONS.put(target.id(), icon);
                 return icon;
             }

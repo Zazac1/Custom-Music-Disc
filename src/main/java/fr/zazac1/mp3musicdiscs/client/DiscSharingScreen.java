@@ -189,8 +189,10 @@ final class DiscSharingScreen extends MusicScreen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        super.extractRenderState(g, mx, my, delta);
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
+        float delta = g.partialTicks();
+        super.extractRenderState(g);
         heading(g);
         String status = busy ? text("share.working").getString() : notice;
         g.centeredText(

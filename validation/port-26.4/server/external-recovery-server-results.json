@@ -1,0 +1,44 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Published release JAR, not project classes",
+    "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_26.4/build/qa-artifacts/9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5/custommusicdisc-1.1.4+26.4.jar"
+  },
+  {
+    "case": "unreadable-save-blocked",
+    "status": "PASS",
+    "expected": "Automatic writes preserve the unreadable original",
+    "observed": false
+  },
+  {
+    "case": "external-import-success",
+    "status": "PASS",
+    "expected": "Confirmed portable backup can restore an unreadable configuration",
+    "observed": true
+  },
+  {
+    "case": "external-import-data",
+    "status": "PASS",
+    "expected": "Restored configuration contains its disc",
+    "observed": 1
+  },
+  {
+    "case": "external-import-original-preserved",
+    "status": "PASS",
+    "expected": "Unreadable original bytes are preserved independently",
+    "observed": true
+  },
+  {
+    "case": "storage-server-remains-live",
+    "status": "PASS",
+    "expected": "Server remains responsive",
+    "observed": true
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

@@ -5,11 +5,14 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.server.players.NameAndId;
+import net.fabricmc.fabric.api.permission.v1.PermissionContext;
+import net.fabricmc.fabric.api.permission.v1.PermissionPredicates;
 
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Predicate;
 
 /** Custom editor access never grants vanilla operator permissions. */
 public final class DiscEditorPermissions {
@@ -53,6 +56,24 @@ public final class DiscEditorPermissions {
     public static boolean editorSource(CommandSourceStack source) {
         return source.getEntity() instanceof ServerPlayer
                 ? canEdit((ServerPlayer) source.getEntity()) : administratorSource(source);
+    }
+
+    /** 26.4 separately constructs execution and suggestion trees from permission contexts. */
+    public static Predicate<CommandSourceStack> editorRequirement() {
+        return PermissionPredicates.custom(context -> contextAllows(context, true), false);
+    }
+
+    public static Predicate<CommandSourceStack> administratorRequirement() {
+        return PermissionPredicates.custom(context -> contextAllows(context, false), false);
+    }
+
+    private static boolean contextAllows(PermissionContext context, boolean editor) {
+        CommandSourceStack source = context.get(PermissionContext.COMMAND_SOURCE_STACK);
+        if (source != null) return editor ? editorSource(source) : administratorSource(source);
+        if (context.get(PermissionContext.ENTITY) instanceof ServerPlayer player)
+            return editor ? canEdit(player) : isAdministrator(player);
+        return net.minecraft.server.permissions.LevelBasedPermissionSet.forLevel(context.permissionLevel())
+                .hasPermission(Permissions.COMMANDS_GAMEMASTER);
     }
 
     static DiscCreationPermissionStore current(MinecraftServer server) throws IOException {

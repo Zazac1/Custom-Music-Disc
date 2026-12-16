@@ -1,0 +1,15 @@
+{
+  "version": "1.1.4+26.4",
+  "minecraft": "26.4",
+  "unit_tests": {
+    "tests": 63,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jar": "custommusicdisc-1.1.4+26.4.jar",
+  "sha256": "9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5",
+  "bytes": 1050113,
+  "no_qa_instrumentation": true,
+  "equalizer_icon_verified": true
+}

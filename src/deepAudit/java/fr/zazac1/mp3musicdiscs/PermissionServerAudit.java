@@ -45,7 +45,10 @@ public final class PermissionServerAudit {
     };
 
     private static int command(MinecraftServer server, String value) throws Exception {
-        return server.getCommands().getDispatcher().execute(value, server.createCommandSourceStack().withSuppressedOutput());
+        int[] result = {0};
+        server.getCommands().performPrefixedCommand(
+                server.createCommandSourceStack().withSuppressedOutput().withCallback((success, valueResult) -> result[0] = success ? valueResult : 0), value);
+        return result[0];
     }
 
     public static void tick(MinecraftServer server) throws Exception {

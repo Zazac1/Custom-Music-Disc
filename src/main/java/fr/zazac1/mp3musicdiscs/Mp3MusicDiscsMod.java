@@ -74,7 +74,7 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
                     dispatcher.register(
                             Commands.literal("custommusicdisc")
                                     // The host keeps access without cheats; LAN guests need a grant.
-                                    .requires(DiscEditorPermissions::editorSource)
+                                    .requires(DiscEditorPermissions.editorRequirement())
                                     .then(DiscPermissionCommands.node())
                                     .executes(context -> openMusicScreen(context.getSource())));
             dispatcher.register(

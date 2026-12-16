@@ -1,7 +1,7 @@
 package fr.zazac1.mp3musicdiscs.client;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.texture.TextureProvider2d;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 
@@ -30,7 +30,7 @@ final class MusicSprites {
 
     static void registerTextures(TextureManager textures) {
         List.of(REJECT, DISC, ACCEPT, ADD, EYE, SAVE, SCROLLER_IDLE, SCROLLER_ACTIVE)
-                .forEach(id -> textures.registerAndLoad(id, new SimpleTexture(id)));
+                .forEach(id -> textures.registerProvider(id, TextureProvider2d.INSTANCE));
     }
 
     private MusicSprites() {}

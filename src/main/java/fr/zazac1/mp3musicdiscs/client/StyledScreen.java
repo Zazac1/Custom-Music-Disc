@@ -39,6 +39,11 @@ abstract class StyledScreen extends Screen {
                 title);
     }
 
+    /** Preserve draw-only layer order without adding focusable or clickable widgets. */
+    protected final void addRenderableOnly(ScreenRenderLayers.Layer layer) {
+        ScreenRenderLayers.add(this, layer);
+    }
+
     @Override
     protected <T extends GuiEventListener & Renderable & NarratableEntry> T addRenderableWidget(
             T drawableElement) {
@@ -49,12 +54,13 @@ abstract class StyledScreen extends Screen {
     }
 
     @Override
-    public void extractBackground(
-            GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX(), mouseY = context.mouseY();
+        float delta = context.partialTicks();
         updateWidgetTooltipDelay(mouseX, mouseY);
         if (!customTooltipRequestedLastFrame) resetCustomTooltipDelay();
         customTooltipRequestedLastFrame = false;
-        super.extractBackground(context, mouseX, mouseY, delta);
+        super.extractBackground(context);
     }
 
     private void updateWidgetTooltipDelay(int mouseX, int mouseY) {

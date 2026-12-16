@@ -53,7 +53,9 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
     protected abstract void drawForm(GuiGraphicsExtractor g, int mx, int my);
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
+        float delta = g.partialTicks();
         renderInertParent(g, delta);
         g.nextStratum();
         g.fill(0, 0, width, height, 0x98000000);
@@ -69,11 +71,13 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
                     width / 2,
                     y + panelHeight - 47,
                     MusicScreenStyle.DANGER);
-        super.extractRenderState(g, mx, my, delta);
+        super.extractRenderState(g);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float delta) {
-        returnScreen.extractBackground(g, -10000, -10000, delta);
+    public void extractBackground(GuiGraphicsExtractor g) {
+        int mx = g.mouseX(), my = g.mouseY();
+        float delta = g.partialTicks();
+        g.extractWithoutMouse(() -> returnScreen.extractBackground(g));
     }
 }

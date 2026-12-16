@@ -1,0 +1,62 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Published release JAR, not project classes",
+    "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_26.4/build/qa-artifacts/9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5/custommusicdisc-1.1.4+26.4.jar"
+  },
+  {
+    "case": "codec-roundtrip-0-0",
+    "status": "PASS",
+    "expected": "Bounded Unicode ID and hand round-trip",
+    "observed": 0
+  },
+  {
+    "case": "codec-roundtrip-64-97",
+    "status": "PASS",
+    "expected": "Bounded Unicode ID and hand round-trip",
+    "observed": 64
+  },
+  {
+    "case": "codec-roundtrip-64-233",
+    "status": "PASS",
+    "expected": "Bounded Unicode ID and hand round-trip",
+    "observed": 64
+  },
+  {
+    "case": "codec-roundtrip-64-26085",
+    "status": "PASS",
+    "expected": "Bounded Unicode ID and hand round-trip",
+    "observed": 64
+  },
+  {
+    "case": "codec-roundtrip-64-128578",
+    "status": "PASS",
+    "expected": "Bounded Unicode ID and hand round-trip",
+    "observed": 64
+  },
+  {
+    "case": "codec-encode-overlong",
+    "status": "PASS",
+    "expected": "Malformed packet is rejected",
+    "observed": "EncoderException"
+  },
+  {
+    "case": "codec-decode-overlong",
+    "status": "PASS",
+    "expected": "Malformed packet is rejected",
+    "observed": "DecoderException"
+  },
+  {
+    "case": "codec-truncated-flag",
+    "status": "PASS",
+    "expected": "Malformed packet is rejected",
+    "observed": "IndexOutOfBoundsException"
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

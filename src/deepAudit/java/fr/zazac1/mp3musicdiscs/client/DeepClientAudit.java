@@ -29,7 +29,8 @@ public final class DeepClientAudit implements ClientModInitializer {
     private String error = "";
 
     public void onInitializeClient() {
-        if (System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
+        String mode = System.getProperty("cmd.qa.mode", "");
+        if (!mode.equals("network") && !mode.equals("permissions-lan-host")) return;
         var c = DiscLibrary.config();
         c.global_library.clear();
         c.world_libraries.clear();

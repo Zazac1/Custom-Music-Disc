@@ -1,10 +1,10 @@
 package fr.zazac1.mp3musicdiscs;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
+import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -19,26 +19,31 @@ import java.util.UUID;
 public final class DiscPermissionCommands {
     public static LiteralArgumentBuilder<CommandSourceStack> node() {
         return Commands.literal("permissions")
-                .requires(DiscEditorPermissions::administratorSource)
+                .requires(DiscEditorPermissions.administratorRequirement())
                 .executes(context -> list(context.getSource()))
                 .then(Commands.literal("list").executes(context -> list(context.getSource())))
                 .then(Commands.literal("grant")
                         .then(Commands.argument("player", EntityArgument.player())
                                 .executes(context -> grant(context.getSource(), EntityArgument.getPlayer(context, "player")))))
                 .then(Commands.literal("revoke")
-                        .then(Commands.argument("player", StringArgumentType.word())
-                                .suggests((context, builder) -> {
-                                    List<String> names = new ArrayList<String>();
-                                    try {
-                                        for (Map.Entry<UUID, String> value : DiscEditorPermissions.creators(context.getSource().getServer()).entrySet()) {
-                                            names.add(value.getValue());
-                                            names.add(value.getKey().toString());
-                                        }
-                                    } catch (IOException ignored) {
-                                    }
-                                    return SharedSuggestionProvider.suggest(names, builder);
-                                })
-                                .executes(context -> revoke(context.getSource(), StringArgumentType.getString(context, "player")))));
+                        .then(Commands.argument("player", StringArgument.word())
+                                .suggests(revokeSuggestions())
+                                .executes(context -> revoke(context.getSource(), StringArgument.getString(context, "player")))));
+    }
+
+    private static com.mojang.brigadier.suggestion.SuggestionProvider<CommandSourceStack> revokeSuggestions() {
+        net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion suggestions = (server, context, builder) -> {
+            List<String> names = new ArrayList<>();
+            try {
+                for (Map.Entry<UUID, String> value : DiscEditorPermissions.creators(server).entrySet()) {
+                    names.add(value.getValue());
+                    names.add(value.getKey().toString());
+                }
+            } catch (IOException ignored) {
+            }
+            return SuggestionContext.suggest(names, builder);
+        };
+        return suggestions.toBrigadier();
     }
 
     private static int grant(CommandSourceStack source, ServerPlayer player) {

@@ -72,7 +72,10 @@ final class DiscLibraryScreen extends DiscListScreen {
         export.setTooltip(
                 net.minecraft.client.gui.components.Tooltip.create(text("export_library_tooltip")));
         updateActions();
-        if (DiscLibrary.remoteEditing()) libraryAction.visible = libraryAction.active = false;
+        if (DiscLibrary.remoteEditing()) {
+            libraryAction.active = false;
+            libraryAction.setVisible(false);
+        }
     }
 
     private void openGlobal() {
@@ -131,9 +134,18 @@ final class DiscLibraryScreen extends DiscListScreen {
 
     private void updateActions() {
         if (DiscLibrary.remoteEditing()) {
-            if (libraryAction != null) libraryAction.active = libraryAction.visible = false;
-            if (edit != null) edit.active = edit.visible = selected() != null;
-            if (export != null) export.active = export.visible = false;
+            if (libraryAction != null) {
+                libraryAction.active = false;
+                libraryAction.setVisible(false);
+            }
+            if (edit != null) {
+                edit.active = selected() != null;
+                edit.setVisible(edit.active);
+            }
+            if (export != null) {
+                export.active = false;
+                export.setVisible(false);
+            }
             return;
         }
         if (libraryAction != null) {
@@ -147,9 +159,14 @@ final class DiscLibraryScreen extends DiscListScreen {
                                     ? libraryAction.getMessage()
                                     : text("nothing_to_import")));
         }
-        if (edit != null) edit.active = edit.visible = selected() != null;
-        if (export != null)
-            export.active = export.visible = selected() != null && target().isWorld();
+        if (edit != null) {
+            edit.active = selected() != null;
+            edit.setVisible(edit.active);
+        }
+        if (export != null) {
+            export.active = selected() != null && target().isWorld();
+            export.setVisible(export.active);
+        }
     }
 
     @Override

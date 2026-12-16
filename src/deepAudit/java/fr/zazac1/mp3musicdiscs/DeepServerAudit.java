@@ -24,6 +24,7 @@ import java.nio.file.*;
 import java.util.*;
 
 public final class DeepServerAudit implements ModInitializer {
+    private static com.mojang.brigadier.CommandDispatcher<net.minecraft.commands.CommandSourceStack> auditCommands;
     private static final String MODE = System.getProperty("cmd.qa.mode", "core");
     private boolean done;
     private int ticks;
@@ -177,6 +178,7 @@ public final class DeepServerAudit implements ModInitializer {
                     new Step("finish-guest", "guest", "finish", "", false, 1, "keep"));
 
     public void onInitialize() {
+        net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback.EVENT.register((dispatcher, registry, environment) -> auditCommands = dispatcher);
         if (FabricLoader.getInstance().getEnvironmentType() != EnvType.SERVER && !MODE.equals("permissions-lan-host")) return;
         QaEvidence.record(
                 "artifact-origin",
@@ -374,7 +376,7 @@ public final class DeepServerAudit implements ModInitializer {
                                 d -> d.id.equals("global-track") || d.id.equals("foreign-track")),
                 "Only the running world's discs are active",
                 active.stream().map(d -> d.id).toList());
-        var commands = server.getCommands().getDispatcher().getRoot();
+        var commands = auditCommands.getRoot();
         var primary = commands.getChild("custommusicdisc");
         var legacy = commands.getChild("mp3musicdiscs");
         QaEvidence.record(

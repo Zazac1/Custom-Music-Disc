@@ -1,0 +1,38 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Published release JAR, not project classes",
+    "observed": "file:/C:/Users/isaac/Documents/MyMinecraftMods/OnModrinth/Mp3MusicDiscs/Fabric_26.4/build/qa-artifacts/9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5/custommusicdisc-1.1.4+26.4.jar"
+  },
+  {
+    "case": "oversized-save-rejected",
+    "status": "PASS",
+    "expected": "Oversized drafts fail without throwing or committing",
+    "observed": false
+  },
+  {
+    "case": "oversized-save-preserves-bytes",
+    "status": "PASS",
+    "expected": "Previous valid configuration is unchanged",
+    "observed": 967
+  },
+  {
+    "case": "oversized-save-preserves-revision",
+    "status": "PASS",
+    "expected": "Failed save restores its revision",
+    "observed": 2
+  },
+  {
+    "case": "oversized-save-server-live",
+    "status": "PASS",
+    "expected": "Server remains responsive",
+    "observed": true
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

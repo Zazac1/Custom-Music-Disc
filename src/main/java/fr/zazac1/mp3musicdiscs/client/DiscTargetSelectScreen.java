@@ -12,8 +12,7 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
@@ -194,8 +193,8 @@ final class DiscTargetSelectScreen extends Screen {
     private WorldIcon loadIcon(Path directory, String id) {
         Path iconPath = directory.resolve("icon.png");
         if (!Files.isRegularFile(iconPath)) return null;
-        try (InputStream input = Files.newInputStream(iconPath)) {
-            NativeImage image = NativeImage.read(input);
+        try (InputStream input = Files.newInputStream(iconPath);
+                NativeImage image = NativeImage.read(input)) {
             Identifier textureId =
                     Identifier.fromNamespaceAndPath(
                             Mp3MusicDiscsMod.MOD_ID,
@@ -203,9 +202,9 @@ final class DiscTargetSelectScreen extends Screen {
             WorldIcon icon = new WorldIcon(textureId, image.getWidth(), image.getHeight());
             minecraft
                     .getTextureManager()
-                    .register(
+                    .registerProvider(
                             textureId,
-                            new DynamicTexture(() -> "Custom Music Disc target world icon", image));
+                            new WorldIconTextureProvider(iconPath));
             return icon;
         } catch (IOException | RuntimeException ignored) {
             return null;
@@ -337,12 +336,13 @@ final class DiscTargetSelectScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(
-            GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX(), mouseY = context.mouseY();
+        float delta = context.partialTicks();
         // Draw the normal screen background before the target list.
         context.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
         context.centeredText(font, title, width / 2, 8, 0xFFFFFF);
-        super.extractRenderState(context, mouseX, mouseY, delta);
+        super.extractRenderState(context);
         scroll = Math.min(scroll, maxScroll());
         List<LocalWorld> shown = visibleWorlds();
         for (int row = 0; row < shownRows(); row++) {
@@ -360,16 +360,12 @@ final class DiscTargetSelectScreen extends Screen {
             drawBox(context, listX(), y, listW(), ROW, hovered ? 0xFFFFFFFF : 0xFF505050);
             if (world.icon != null) {
                 context.blit(
-                        RenderPipelines.GUI_TEXTURED,
                         world.icon.id,
                         listX() + 4,
                         y + 5,
-                        0,
-                        0,
-                        32,
-                        32,
-                        world.icon.width,
-                        world.icon.height);
+                        listX() + 36,
+                        y + 37,
+                        0.0F, 1.0F, 0.0F, 1.0F);
             } else {
                 context.item(MusicDisplayStacks.stack(Items.GRASS_BLOCK), listX() + 12, y + 13);
             }

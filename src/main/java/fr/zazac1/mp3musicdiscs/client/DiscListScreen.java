@@ -218,13 +218,13 @@ abstract class DiscListScreen extends MusicScreen {
         scroll = Math.max(0, Math.min(scroll, maxScroll()));
         for (RowControls row : controls) {
             DiscDefinition disc = rowAt(row.row);
-            row.action.visible = disc != null;
+            row.action.setVisible(disc != null);
             if (disc != null) {
                 row.action.setMessage(rowAction(disc));
                 row.action.setTooltip(Tooltip.create(rowTooltip(disc)));
             }
             row.action.active = disc != null && (!picker || !disc.source_mp3.isBlank());
-            if (row.delete != null) row.delete.visible = disc != null;
+            if (row.delete != null) row.delete.setVisible(disc != null);
         }
     }
 
