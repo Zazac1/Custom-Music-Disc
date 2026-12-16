@@ -4679,5 +4679,8 @@
     "latest_checked": "26.4.0.34-beta"
   },
   "scope": "Windows. Real native clients, isolated dedicated server, actual integrated LAN owner with cheats disabled. No 26.4 e4mc or Custom Recipe build was declared; Custom Loot Tables official project lookup was unavailable. No forced companion metadata or companion integration claim. The additional unchanged official e4mc candidate is outside its explicitly declared 26.4 version matrix; its observed transport is recorded separately, and does not change upstream support. Archived diagnostic failures and inherited 26.3 reports are not counted as current PASS.",
-  "published": false
+  "published": true,
+  "modrinth_id": "AgpevDbf",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/AgpevDbf",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.4%2B26.4"
 }

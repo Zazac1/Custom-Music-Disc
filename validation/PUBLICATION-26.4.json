@@ -1,0 +1,17 @@
+{
+  "published_at": "2026-12-16T16:48:01.854269+00:00",
+  "version": "1.1.4+26.4",
+  "minecraft": "26.4",
+  "loader": "Fabric",
+  "project_id": "Lpon90Qx",
+  "modrinth_id": "AgpevDbf",
+  "modrinth_url": "https://modrinth.com/mod/custom-music-disc-cmd/version/AgpevDbf",
+  "github_release": "https://github.com/Zazac1/Custom-Music-Disc/releases/tag/v1.1.4%2B26.4",
+  "tag": "v1.1.4+26.4",
+  "source_commit": "eac7d945ec535643b7b22672ba2864a9c1e85a45",
+  "jar": "custommusicdisc-1.1.4+26.4.jar",
+  "sha256": "9682e4f78f277572097269f5af9acb8f251339486004eb6e8c8567e8118770f5",
+  "sha512": "6239433e56e8b39e25fd5f07cf1863ce2a602261a980cce1f13c48b3744d476f24efcbd7afdcf6fd65d87f6e288cb6ac0e722175545ae932f35e9bcfd9cc3805",
+  "download_verified_from_both_platforms": true,
+  "status": "listed"
+}
