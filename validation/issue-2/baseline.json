@@ -1,0 +1,20 @@
+{
+  "issue": 2,
+  "label": "baseline",
+  "artifact": "custommusicdisc-1.1.3+26.3.jar",
+  "sha256": "dcaa1cdcbaa504d895903c0a948c3940182cff669d1b499979aef6e0b472f5a8",
+  "java": "Eclipse Adoptium 25.0.5.10002",
+  "runtime": "validation/runtime/issue-2/baseline-a6aba532",
+  "expected_missing_reproduced": true,
+  "client_exit": 0,
+  "assertions": [
+    {
+      "case": "registry-connection-error",
+      "status": "FAIL",
+      "expected": "Join without a missing-registry exception",
+      "observed": "java.lang.AssertionError: Disconnected before entering the world"
+    }
+  ],
+  "passed": true,
+  "scope": "Windows localhost Fabric backend, no Minehut proxy or macOS"
+}

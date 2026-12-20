@@ -1,0 +1,23 @@
+---- Minecraft Network Protocol Error Report ----
+// Sabotage!
+
+Time: 2026-12-20 10:24:55
+Description: Packet handling error
+
+java.lang.IllegalStateException: Missing element ResourceKey[minecraft:jukebox_song / mp3musicdiscs:custom_disc]
+	at knot//net.minecraft.core.HolderGetter$Provider.lambda$getOrThrow$1(HolderGetter.java:39)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at knot//net.minecraft.core.HolderGetter$Provider.getOrThrow(HolderGetter.java:39)
+	at knot//net.minecraft.world.item.Item$Properties.lambda$jukeboxPlayable$0(Item.java:252)
+	at knot//net.minecraft.core.component.DataComponentInitializers$SingleComponentInitializer.lambda$asInitializer$0(DataComponentInitializers.java:134)
+	at knot//net.minecraft.core.component.DataComponentInitializers$Initializer.lambda$andThen$0(DataComponentInitializers.java:120)
+	at knot//net.minecraft.core.component.DataComponentInitializers$Initializer.lambda$andThen$0(DataComponentInitializers.java:119)
+	at knot//net.minecraft.core.component.DataComponentInitializers$InitializerEntry.run(DataComponentInitializers.java:100)
+	at knot//net.minecraft.core.component.DataComponentInitializers.runInitializers(DataComponentInitializers.java:29)
+	at knot//net.minecraft.core.component.DataComponentInitializers.build(DataComponentInitializers.java:52)
+	at knot//net.minecraft.client.multiplayer.RegistryDataCollector.updateComponents(RegistryDataCollector.java:149)
+	at knot//net.minecraft.client.multiplayer.RegistryDataCollector.collectGameRegistries(RegistryDataCollector.java:171)
+	at knot//net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.lambda$handleConfigurationFinished$0(ClientConfigurationPacketListenerImpl.java:153)
+	at knot//net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.runWithResources(ClientConfigurationPacketListenerImpl.java:121)
+	at knot//net.minecraft.client.multiplayer.ClientConfigurationPacketListenerImpl.handleConfigurationFinished(ClientConfigurationPacketListenerImpl.java:153)
+	at knot//net.minecraft.network.protocol.configuration.ClientboundFinishConfigurationPacket.handle(ClientboundFinishConfigurationPacket.java:22)

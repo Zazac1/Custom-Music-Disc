@@ -1,0 +1,8 @@
+[
+  {
+    "case": "paint-before-world-join",
+    "status": "PASS",
+    "expected": "Cold title preview initializes before joining the server",
+    "observed": true
+  }
+]

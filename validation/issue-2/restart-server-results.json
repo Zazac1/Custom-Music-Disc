@@ -1,0 +1,26 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Published release JAR, not project classes",
+    "observed": "file:/./build/qa-artifacts/228b35b03d0c7f9cc033266cf9b4b2d9932853a8e2b6db726465eb6e30e01639/custommusicdisc-1.1.5+26.3.jar"
+  },
+  {
+    "case": "persist-across-restart",
+    "status": "PASS",
+    "expected": "All concurrent additions survive process restart",
+    "observed": 121
+  },
+  {
+    "case": "storage-server-remains-live",
+    "status": "PASS",
+    "expected": "Server remains responsive",
+    "observed": true
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]

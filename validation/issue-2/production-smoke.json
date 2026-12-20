@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "artifact": "custommusicdisc-1.1.5+26.3.jar",
+  "sha256": "228b35b03d0c7f9cc033266cf9b4b2d9932853a8e2b6db726465eb6e30e01639",
+  "runtime": "build\\issue-2-production-6f87673f",
+  "exit": 0,
+  "error_lines": [],
+  "log_sha256": "9edabee1e16dc92644113d5d928bf48a0668f4a8bdb49b0dc9034d09792b27b8",
+  "scope": "Normal official installed Fabric server, only CMD and Fabric API, no QA helper, fresh normal world, saves three dimensions and stops cleanly."
+}

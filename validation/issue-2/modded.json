@@ -1,0 +1,44 @@
+{
+  "issue": 2,
+  "label": "modded",
+  "artifact": "custommusicdisc-1.1.5+26.3.jar",
+  "sha256": "228b35b03d0c7f9cc033266cf9b4b2d9932853a8e2b6db726465eb6e30e01639",
+  "java": "Eclipse Adoptium 25.0.5.10002",
+  "runtime": "validation/runtime/issue-2/modded-acbaf24b",
+  "expected_missing_reproduced": false,
+  "client_exit": 0,
+  "assertions": [
+    {
+      "case": "joined-world",
+      "status": "PASS",
+      "expected": "Native client enters the remote world",
+      "observed": true
+    },
+    {
+      "case": "server-registry-contract",
+      "status": "PASS",
+      "expected": "Only a modded backend supplies the custom song",
+      "observed": true
+    },
+    {
+      "case": "disc-default-initialized",
+      "status": "PASS",
+      "expected": "Disc defaults survive finish_configuration",
+      "observed": true
+    },
+    {
+      "case": "song-holder-contract",
+      "status": "PASS",
+      "expected": "Keep server registry holders; use an inline fallback only when missing",
+      "observed": "Reference{ResourceKey[minecraft:jukebox_song / mp3musicdiscs:custom_disc]=JukeboxSong[soundEvent=Reference{ResourceKey[minecraft:sound_event / mp3musicdiscs:music_disc_placeholder]=SoundEvent[location=mp3musicdiscs:music_disc_placeholder, fixedRange=Optional.empty]}, description=translation{key='item.mp3musicdiscs.custom_music_disc', args=[]}, lengthInSeconds=86401.0, comparatorOutput=1]}"
+    },
+    {
+      "case": "placeholder-properties",
+      "status": "PASS",
+      "expected": "Keep silent long-running placeholder semantics",
+      "observed": "JukeboxSong[soundEvent=Reference{ResourceKey[minecraft:sound_event / mp3musicdiscs:music_disc_placeholder]=SoundEvent[location=mp3musicdiscs:music_disc_placeholder, fixedRange=Optional.empty]}, description=translation{key='item.mp3musicdiscs.custom_music_disc', args=[]}, lengthInSeconds=86401.0, comparatorOutput=1]"
+    }
+  ],
+  "passed": true,
+  "scope": "Windows localhost Fabric backend, no Minehut proxy or macOS"
+}

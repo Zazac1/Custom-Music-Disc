@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-20",
+  "issue": "https://github.com/Zazac1/Custom-Music-Disc/issues/2",
+  "delivery_id": "LOCALWATCH:8ff946b7e8b320a51f98018f4c67ad80318d1681967f9fb3fc2b24f5f6adecfb",
+  "event_id": "831d1bc93405c59f07e1f921c2398e8296a27d6be2b9ee6345a16ac9c5faf2fc",
+  "minecraft": "26.3",
+  "loader": "Fabric 0.19.5",
+  "api": "0.161.0+26.3",
+  "java": "Adoptium 25.0.5.10002",
+  "artifact": "custommusicdisc-1.1.5+26.3.jar",
+  "sha256": "228b35b03d0c7f9cc033266cf9b4b2d9932853a8e2b6db726465eb6e30e01639",
+  "bytes": 1045601,
+  "unit_checks": 63,
+  "connection_checks": 11,
+  "regression_checks": {
+    "cold-painter-results.json": 11,
+    "core-server-results.json": 43,
+    "guest-results.json": 1,
+    "network-server-results.json": 48,
+    "op-results.json": 1,
+    "restart-server-results.json": 4
+  },
+  "positive_checks_total": 182,
+  "failures": 0,
+  "baseline_reproduced": true,
+  "production_smoke": "PASS, zero ERROR lines, no QA helper",
+  "historical_setup_attempts_excluded": [
+    "baseline-28f4b899: fresh UI prevented connection; stopped by harness operator",
+    "baseline-3e359e4c: test server whitelist rejected the QA account before configuration"
+  ],
+  "qa_log_observations": [
+    {
+      "log": "core-server.log",
+      "category": "synthetic-flat-world-generator",
+      "line": "[10:29:51] [Worker-Main-10/ERROR] (Minecraft) No key layers in MapLike[{}]"
+    },
+    {
+      "log": "core-server.log",
+      "category": "expected-write-failure-injection",
+      "line": "[10:30:01] [Server thread/ERROR] (mp3musicdiscs) Could not save music disc library"
+    },
+    {
+      "log": "network-server.log",
+      "category": "synthetic-flat-world-generator",
+      "line": "[10:26:28] [Worker-Main-1/ERROR] (Minecraft) No key layers in MapLike[{}]"
+    }
+  ],
+  "limitations": [
+    "Windows localhost only; no macOS or Minehut/Velocity instance exercised",
+    "Synthetic flat-world QA logs include a generator-settings error; the separate normal-world installed server has no ERROR lines",
+    "The rollback test deliberately blocks its temporary file and logs a save error; rollback and subsequent concurrent writes pass",
+    "Other Minecraft/loader branches are unchanged",
+    "No Modrinth release or GitHub release published for this patch"
+  ],
+  "github_triage_comment": "https://github.com/Zazac1/Custom-Music-Disc/issues/2#issuecomment-7884129988"
+}

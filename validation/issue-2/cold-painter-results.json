@@ -1,0 +1,73 @@
+[
+  {
+    "case": "fresh-title-without-world",
+    "status": "PASS",
+    "expected": "No previous world or connection",
+    "observed": "TitleScreen"
+  },
+  {
+    "case": "unbound-custom-item-before-painter",
+    "status": "PASS",
+    "expected": "Standalone cold boot exposes unbound components",
+    "observed": false
+  },
+  {
+    "case": "cold-painter-opens",
+    "status": "PASS",
+    "expected": "Native Paint button opens without component initialization failure",
+    "observed": "DiscPaintScreen"
+  },
+  {
+    "case": "cold-preview-nonempty",
+    "status": "PASS",
+    "expected": "Native preview is a usable stack",
+    "observed": "1 mp3musicdiscs:custom_music_disc"
+  },
+  {
+    "case": "painting-updates-native-preview",
+    "status": "PASS",
+    "expected": "Painting updates the displayed model data",
+    "observed": {
+      "full_json_sha256": "965d6d429db23d017239319c98ce5d87f0cc31a1a94e91ee5260041c37720b04",
+      "json_characters": 3227,
+      "preview": "{\"colors\": [16711935, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2171169, 2171169, 2171169, 2171169, 2171169, 0, 0, 0, 0, 0, 0, 0, 0, 2171169, 2171169, 2171169, 4210752, 4210752, 4210752, 4210752, 4210752, 2171169, 2171169, 2171169, 0, 0",
+      "raw_file": "validation/runtime/issue-2/regressions-794f86a3/evidence/cold-painter-results.json"
+    }
+  },
+  {
+    "case": "cold-paint-undo-redo",
+    "status": "PASS",
+    "expected": "Undo and redo refresh safely",
+    "observed": -65281
+  },
+  {
+    "case": "cold-paint-draft-isolated",
+    "status": "PASS",
+    "expected": "Painting does not save the parent draft",
+    "observed": true
+  },
+  {
+    "case": "bound-components-preserved",
+    "status": "PASS",
+    "expected": "Display helpers do not replace an already bound component map",
+    "observed": true
+  },
+  {
+    "case": "cold-paint-resize",
+    "status": "PASS",
+    "expected": "Resizing recreates the preview safely",
+    "observed": true
+  },
+  {
+    "case": "empty-preview-fallback-renders",
+    "status": "PASS",
+    "expected": "An unavailable native item falls back to the pixel preview without crashing",
+    "observed": true
+  },
+  {
+    "case": "cold-paint-apply",
+    "status": "PASS",
+    "expected": "Apply transfers pixels to the editor draft",
+    "observed": -65281
+  }
+]

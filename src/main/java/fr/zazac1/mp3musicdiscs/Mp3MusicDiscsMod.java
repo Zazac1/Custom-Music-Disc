@@ -11,6 +11,9 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.Registry;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -23,6 +26,8 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.JukeboxPlayable;
+import net.minecraft.world.item.JukeboxSong;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -100,6 +105,20 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
         return Command.SINGLE_SUCCESS;
     }
 
+    private static JukeboxPlayable discSong(HolderLookup.Provider registries) {
+        var key = ResourceKey.create(Registries.JUKEBOX_SONG,
+                Identifier.fromNamespaceAndPath(MOD_ID, "custom_disc"));
+        // A vanilla/Paper lobby supplies its own registries, without our data-pack song.
+        // Keep the backend's holder (including data-pack overrides) when it is present.
+        // An inline sound holder also avoids a dependency on our sound-event registry entry.
+        Holder<JukeboxSong> song = registries.get(key).<Holder<JukeboxSong>>map(holder -> holder)
+                .orElseGet(() -> Holder.direct(new JukeboxSong(
+                        Holder.direct(PLACEHOLDER_SOUND),
+                        Component.translatable("item.mp3musicdiscs.custom_music_disc"),
+                        86401.0f, 1)));
+        return new JukeboxPlayable(song);
+    }
+
     private static final class RegistryHolder {
         private static Item registerDisc() {
             Identifier itemId = Identifier.fromNamespaceAndPath(MOD_ID, "custom_music_disc");
@@ -110,11 +129,8 @@ public final class Mp3MusicDiscsMod implements ModInitializer {
                             new Item.Properties()
                                     .setId(ResourceKey.create(Registries.ITEM, itemId))
                                     .stacksTo(1)
-                                    .jukeboxPlayable(
-                                            ResourceKey.create(
-                                                    Registries.JUKEBOX_SONG,
-                                                    Identifier.fromNamespaceAndPath(
-                                                            MOD_ID, "custom_disc")))));
+                                    .delayedComponent(DataComponents.JUKEBOX_PLAYABLE,
+                                            Mp3MusicDiscsMod::discSong)));
         }
 
         private static Item registerEmptyDisc() {

@@ -1,0 +1,317 @@
+[
+  {
+    "case": "artifact-origin",
+    "status": "PASS",
+    "expected": "Published release JAR, not project classes",
+    "observed": "file:/./build/qa-artifacts/228b35b03d0c7f9cc033266cf9b4b2d9932853a8e2b6db726465eb6e30e01639/custommusicdisc-1.1.5+26.3.jar"
+  },
+  {
+    "case": "seed-write",
+    "status": "PASS",
+    "expected": "Test fixtures saved",
+    "observed": 14
+  },
+  {
+    "case": "dedicated-start",
+    "status": "PASS",
+    "expected": "Dedicated server starts without client classes",
+    "observed": true
+  },
+  {
+    "case": "active-world-isolation",
+    "status": "PASS",
+    "expected": "Only the running world's discs are active",
+    "observed": [
+      "server-track",
+      "no-audio",
+      "light",
+      "heavy",
+      "disabled",
+      "missing-table",
+      "fixed1",
+      "fixed64",
+      "range64",
+      "inverted",
+      "clamped",
+      "balanced-one",
+      "balanced-three",
+      "disabled-fixture"
+    ]
+  },
+  {
+    "case": "commands-registered",
+    "status": "PASS",
+    "expected": "Both editor command names exist",
+    "observed": [
+      "custommusicdisc",
+      "mp3musicdiscs"
+    ]
+  },
+  {
+    "case": "permission-ALL",
+    "status": "PASS",
+    "expected": "Only gamemaster or higher: false",
+    "observed": false
+  },
+  {
+    "case": "alias-permission-ALL",
+    "status": "PASS",
+    "expected": "Alias matches primary permission",
+    "observed": false
+  },
+  {
+    "case": "permission-MODERATORS",
+    "status": "PASS",
+    "expected": "Only gamemaster or higher: false",
+    "observed": false
+  },
+  {
+    "case": "alias-permission-MODERATORS",
+    "status": "PASS",
+    "expected": "Alias matches primary permission",
+    "observed": false
+  },
+  {
+    "case": "permission-GAMEMASTERS",
+    "status": "PASS",
+    "expected": "Only gamemaster or higher: true",
+    "observed": true
+  },
+  {
+    "case": "alias-permission-GAMEMASTERS",
+    "status": "PASS",
+    "expected": "Alias matches primary permission",
+    "observed": true
+  },
+  {
+    "case": "permission-ADMINS",
+    "status": "PASS",
+    "expected": "Only gamemaster or higher: true",
+    "observed": true
+  },
+  {
+    "case": "alias-permission-ADMINS",
+    "status": "PASS",
+    "expected": "Alias matches primary permission",
+    "observed": true
+  },
+  {
+    "case": "permission-OWNERS",
+    "status": "PASS",
+    "expected": "Only gamemaster or higher: true",
+    "observed": true
+  },
+  {
+    "case": "alias-permission-OWNERS",
+    "status": "PASS",
+    "expected": "Alias matches primary permission",
+    "observed": true
+  },
+  {
+    "case": "loot-disabled",
+    "status": "PASS",
+    "expected": "Disabled placement never drops",
+    "observed": 0
+  },
+  {
+    "case": "loot-model-components",
+    "status": "PASS",
+    "expected": "All generated discs carry 256 RGB and opacity values",
+    "observed": 0
+  },
+  {
+    "case": "loot-quantity-range",
+    "status": "PASS",
+    "expected": "Heavy placement produces 3\u20135 discs per roll",
+    "observed": {
+      "min": 3,
+      "samples": 1000,
+      "max": 5
+    }
+  },
+  {
+    "case": "loot-weight-affects-frequency",
+    "status": "PASS",
+    "expected": "Weight 999 is substantially more likely than weight 1",
+    "observed": {
+      "weight1_rolls": 1,
+      "samples": 1000,
+      "weight999_rolls": 999
+    }
+  },
+  {
+    "case": "loot-boundary-fixed1",
+    "status": "PASS",
+    "expected": "Native total quantity 1..1",
+    "observed": {
+      "min": 1,
+      "samples": 300,
+      "max": 1
+    }
+  },
+  {
+    "case": "loot-boundary-fixed64",
+    "status": "PASS",
+    "expected": "Native total quantity 64..64",
+    "observed": {
+      "min": 64,
+      "samples": 300,
+      "max": 64
+    }
+  },
+  {
+    "case": "loot-boundary-range64",
+    "status": "PASS",
+    "expected": "Native total quantity 1..64",
+    "observed": {
+      "min": 1,
+      "samples": 300,
+      "max": 64
+    }
+  },
+  {
+    "case": "loot-boundary-inverted",
+    "status": "PASS",
+    "expected": "Native total quantity 5..5",
+    "observed": {
+      "min": 5,
+      "samples": 300,
+      "max": 5
+    }
+  },
+  {
+    "case": "loot-boundary-clamped",
+    "status": "PASS",
+    "expected": "Native total quantity 64..64",
+    "observed": {
+      "min": 64,
+      "samples": 300,
+      "max": 64
+    }
+  },
+  {
+    "case": "loot-boundary-disabled",
+    "status": "PASS",
+    "expected": "Native total quantity 0..0",
+    "observed": {
+      "min": 0,
+      "samples": 300,
+      "max": 0
+    }
+  },
+  {
+    "case": "loot-1-to-3-distribution",
+    "status": "PASS",
+    "expected": "One weighted draw per roll; weight 1 receives approximately 25%",
+    "observed": {
+      "weight1": 2521,
+      "rolls": 10000,
+      "weight3": 7479
+    }
+  },
+  {
+    "case": "stack-identity-server-track",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "server-track"
+  },
+  {
+    "case": "stack-identity-no-audio",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "no-audio"
+  },
+  {
+    "case": "stack-identity-light",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "light"
+  },
+  {
+    "case": "stack-identity-heavy",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "heavy"
+  },
+  {
+    "case": "stack-identity-disabled",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "disabled"
+  },
+  {
+    "case": "stack-identity-missing-table",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "missing-table"
+  },
+  {
+    "case": "stack-identity-fixed1",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "fixed1"
+  },
+  {
+    "case": "stack-identity-fixed64",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "fixed64"
+  },
+  {
+    "case": "stack-identity-range64",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "range64"
+  },
+  {
+    "case": "stack-identity-inverted",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "inverted"
+  },
+  {
+    "case": "stack-identity-clamped",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "clamped"
+  },
+  {
+    "case": "stack-identity-balanced-one",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "balanced-one"
+  },
+  {
+    "case": "stack-identity-balanced-three",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "balanced-three"
+  },
+  {
+    "case": "stack-identity-disabled-fixture",
+    "status": "PASS",
+    "expected": "Created stack retains selected ID",
+    "observed": "disabled-fixture"
+  },
+  {
+    "case": "failed-write-rollback",
+    "status": "PASS",
+    "expected": "Failed multi-world write restores in-memory state",
+    "observed": {
+      "save": false,
+      "global_size": 1
+    }
+  },
+  {
+    "case": "concurrent-transaction-writes",
+    "status": "PASS",
+    "expected": "120 concurrent additions persist without JSON corruption or lost entries",
+    "observed": 120
+  },
+  {
+    "case": "world-context-cleared-on-stop",
+    "status": "PASS",
+    "expected": "Empty active identity after all shutdown listeners",
+    "observed": ""
+  }
+]
