@@ -1,7 +1,10 @@
 # Issue #2 — Fabric 26.3 missing jukebox-song registry
 
-Verified on 20 December 2026. This report describes the local `1.1.5+26.3`
-candidate, not a published Modrinth or GitHub release.
+Verified on 20 December 2026. The exact tested `1.1.5+26.3` JAR was published
+on Modrinth at 09:37 UTC that day:
+[Fabric 26.3 release](https://modrinth.com/mod/custom-music-disc-cmd/version/cC2UlZzJ).
+The public download was re-downloaded and matched against both local SHA-256
+and SHA-512. See [PUBLICATION-1.1.5.json](PUBLICATION-1.1.5.json).
 
 ## Reproduction and correction
 
@@ -55,9 +58,14 @@ file. Detailed raw logs remain in `validation/runtime/issue-2/`.
 
 ## Limits and diagnostic observations
 
-No macOS, Minehut or Velocity instance was exercised. The issue stays open for
-the reporter's confirmation. Other Minecraft and loader branches are unchanged.
-No Modrinth or GitHub release has been published for this candidate.
+No macOS, Minehut or Velocity instance was exercised. Other Minecraft and loader
+branches are unchanged. After the verified Modrinth publication, the maintainer
+posted [the download link](https://github.com/Zazac1/Custom-Music-Disc/issues/2#issuecomment-7884344421)
+and closed issue #2 as completed, as explicitly requested by Isaac. Confirmation
+on the reporter's particular connection path remains outstanding; the closing
+comment invites a new report if the error persists. No GitHub release was created.
+The compact test audit retains its historical pre-publication status; the
+publication receipt records the subsequent release and closure separately.
 
 The synthetic flat-world QA template emits `No key layers in MapLike[{}]` while
 creating test worlds; this is recorded rather than presented as a clean log.
