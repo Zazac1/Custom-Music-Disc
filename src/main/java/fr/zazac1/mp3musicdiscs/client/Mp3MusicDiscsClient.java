@@ -43,6 +43,7 @@ public final class Mp3MusicDiscsClient implements ClientModInitializer {
     public void onInitializeClient() {
         net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry.INSTANCE.register(Mp3MusicDiscsMod.CUSTOM_MUSIC_DISC, new PaintedDiscRenderer()::renderByItem);
         ClientMusicNetwork.initialize();
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(GuideLauncher::tick);
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED
                 .register(client -> MusicSprites.registerTextures(client.getTextureManager()));
         UseItemCallback.EVENT.register((player, world, hand) -> {

@@ -332,11 +332,16 @@ final class DiscTargetSelectScreen extends LegacyInputScreen {
     }
 
     @Override
-    public void render(
+    public void renderBackground(
             GuiGraphics context, int mouseX, int mouseY, float delta) {
-        // Draw the normal screen background before the target list.
+        super.renderBackground(context, mouseX, mouseY, delta);
         context.fillGradient(0, 0, width, height, 0xC0101010, 0xD0101010);
         context.drawCenteredString(font, title, width / 2, 8, 0xFFFFFF);
+    }
+
+    @Override
+    public void render(
+            GuiGraphics context, int mouseX, int mouseY, float delta) {
         super.render(context, mouseX, mouseY, delta);
         scroll = Math.min(scroll, maxScroll());
         List<LocalWorld> shown = visibleWorlds();

@@ -55,7 +55,9 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float delta) {
         renderInertParent(g, delta);
-        g.pose().translate(0, 0, 1);
+        g.flush();
+        g.pose().pushPose();
+        g.pose().translate(0, 0, modalZ);
         g.fill(0, 0, width, height, 0x98000000);
         int x = panelX(), y = panelY(), w = panelW();
         g.fill(x, y, x + w, y + panelHeight, 0xF0181B1E);
@@ -70,10 +72,6 @@ abstract class MusicFormScreen extends ModalConfirmationScreen {
                     y + panelHeight - 47,
                     MusicScreenStyle.DANGER);
         super.render(g, mx, my, delta);
-    }
-
-    @Override
-    public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
-        returnScreen.renderBackground(g, -10000, -10000, delta);
+        g.pose().popPose();
     }
 }

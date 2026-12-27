@@ -249,6 +249,13 @@ public final class DeepServerAudit implements ModInitializer {
                         999));
         own.add(disc("balanced-one", "Balanced 1", "cmd-deep-audit:balanced", 1, 1, 1));
         own.add(disc("balanced-three", "Balanced 3", "cmd-deep-audit:balanced", 3, 1, 1));
+        // Reuse two existing discs so catalogue and identity tests keep the same fixtures.
+        var one = own.get(own.size() - 2);
+        var three = own.get(own.size() - 1);
+        chanceFixture(one, "single", 1, 10);
+        chanceFixture(one, "mixed", 1, 20);
+        chanceFixture(three, "mixed", 3, 60);
+        chanceFixture(three, "single", 10000, 0);
         var off = disc("disabled-fixture", "Disabled", "cmd-deep-audit:disabled", 1, 1, 1);
         off.loot.getFirst().enabled = false;
         own.add(off);
@@ -264,6 +271,14 @@ public final class DeepServerAudit implements ModInitializer {
         QaEvidence.record("seed-write", DiscLibrary.save(), "Test fixtures saved", own.size());
     }
 
+    private static void chanceFixture(DiscDefinition disc, String name, int weight, int percent) {
+        var placement = new DiscDefinition.LootPlacement();
+        placement.table = "cmd-deep-audit:" + name;
+        placement.weight = weight;
+        placement.chance_percent = percent;
+        disc.loot.add(placement);
+    }
+
     private static DiscDefinition disc(
             String id, String name, String table, int weight, int min, int max) {
         var d = new DiscDefinition();
@@ -276,6 +291,7 @@ public final class DeepServerAudit implements ModInitializer {
             var p = new DiscDefinition.LootPlacement();
             p.table = table;
             p.weight = weight;
+            p.chance_percent = 100;
             p.min_count = min;
             p.max_count = max;
             d.loot.add(p);
@@ -487,6 +503,29 @@ public final class DeepServerAudit implements ModInitializer {
                     correct,
                     "Native total quantity " + expectedMin + ".." + expectedMax,
                     Map.of("min", observedMin, "max", observedMax, "samples", 300));
+        }
+        for (String chanceTable : new String[] {"single", "mixed"}) {
+            var chancePool =
+                    server.reloadableRegistries()
+                            .getLootTable(
+                                    ResourceKey.create(
+                                            Registries.LOOT_TABLE,
+                                            ResourceLocation.parse("cmd-deep-audit:" + chanceTable)));
+            int oneDrops = 0, threeDrops = 0;
+            for (int seed = 0; seed < 10000; seed++)
+                for (var stack :
+                        chancePool.getRandomItems(params, ((long) seed + 1) * 0x9E3779B97F4A7C15L)) {
+                    if (DiscStacks.id(stack).equals("balanced-one")) oneDrops += stack.getCount();
+                    if (DiscStacks.id(stack).equals("balanced-three")) threeDrops += stack.getCount();
+                }
+            boolean single = chanceTable.equals("single");
+            QaEvidence.record(
+                    "loot-chance-" + chanceTable,
+                    single ? oneDrops >= 850 && oneDrops <= 1150 && threeDrops == 0
+                            : oneDrops >= 390 && oneDrops <= 610 && threeDrops >= 4250 && threeDrops <= 4750,
+                    single ? "10% and 0% even with a zero-chance competitor of weight 10000"
+                            : "Weights 1:3 with chances 20% and 60% give 5% and 45%",
+                    "10000 rolls, first=" + oneDrops + ", second=" + threeDrops);
         }
         var balanced =
                 server.reloadableRegistries()
@@ -872,9 +911,9 @@ public final class DeepServerAudit implements ModInitializer {
                 }
                 case "remote-share-export" -> {
                     Path archive = QaEvidence.ROOT.resolve("operator-share.zip");
-                    ok =
-                            Files.isRegularFile(archive)
-                                    && DiscShare.read(archive).count() == DiscLibrary.get().size();
+                    try (var prepared = DiscShare.read(archive)) {
+                        ok = prepared.count() == DiscLibrary.get().size();
+                    }
                     expected = "Operator exports the current server library and bundled audio";
                 }
                 case "reject-ambiguous-share" -> {

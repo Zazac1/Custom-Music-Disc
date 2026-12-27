@@ -15,6 +15,7 @@ import javax.sound.sampled.AudioFormat;
 /** Incremental PCM decoding for Minecraft's native streaming/positional sound engine. */
 final class Mp3AudioStream implements AudioStream {
     private final Bitstream stream;
+    private final fr.zazac1.mp3musicdiscs.VorbisReader vorbis;
     private final Decoder decoder = new Decoder();
     private AudioFormat format;
     private byte[] frame = new byte[0];
@@ -22,9 +23,12 @@ final class Mp3AudioStream implements AudioStream {
     private boolean ended;
 
     Mp3AudioStream(Path file, double skipSeconds) throws IOException {
-        stream = new Bitstream(new BufferedInputStream(Files.newInputStream(file)));
+        vorbis = fr.zazac1.mp3musicdiscs.VorbisReader.ogg(file)
+                ? new fr.zazac1.mp3musicdiscs.VorbisReader(file) : null;
+        stream = vorbis == null ? new Bitstream(new BufferedInputStream(Files.newInputStream(file))) : null;
+        if (vorbis != null) format = new AudioFormat(vorbis.rate(), 16, 1, true, false);
         try {
-            if (!next()) throw new IOException("Empty MP3 stream");
+            if (!next()) throw new IOException("Empty audio stream");
             long skip =
                     (long) (Math.max(0, skipSeconds) * format.getFrameRate())
                             * format.getFrameSize();
@@ -42,6 +46,16 @@ final class Mp3AudioStream implements AudioStream {
 
     private boolean next() throws IOException {
         if (ended) return false;
+        if (vorbis != null) {
+            byte[] decoded = vorbis.nextMono();
+            if (decoded == null) {
+                ended = true;
+                return false;
+            }
+            frame = decoded;
+            position = 0;
+            return true;
+        }
         try {
             Header header = stream.readFrame();
             if (header == null) {
@@ -91,7 +105,8 @@ final class Mp3AudioStream implements AudioStream {
     public void close() throws IOException {
         ended = true;
         try {
-            stream.close();
+            if (vorbis != null) vorbis.close();
+            else stream.close();
         } catch (Exception error) {
             throw new IOException(error);
         }

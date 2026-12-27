@@ -8,6 +8,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetCustomDataFunction;
+import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
@@ -27,6 +28,8 @@ public final class LootInjection {
                 for (DiscDefinition.LootPlacement placement : disc.loot) {
                     if (placement == null
                             || !placement.enabled
+                            || !placement.validChance()
+                            || placement.chance_percent == 0
                             || !table.toString().equals(placement.table)) continue;
                     CompoundTag data = DiscStacks.definitionData(disc);
                     var entry =
@@ -38,6 +41,13 @@ public final class LootInjection {
                     if (minimum != 1 || maximum != 1) {
                         entry.apply(SetItemCountFunction.setCount(
                                 UniformGenerator.between(minimum, maximum)));
+                    }
+                    // A condition on the entry would change the weighted draw. Instead,
+                    // cancel the selected stack after its quantity has been determined.
+                    if (placement.chance_percent < 100) {
+                        float miss = (100 - placement.chance_percent) / 100.0F;
+                        entry.apply(SetItemCountFunction.setCount(ConstantValue.exactly(0))
+                                .when(LootItemRandomChanceCondition.randomChance(miss)));
                     }
                     pool.add(entry);
                     hasEntries = true;

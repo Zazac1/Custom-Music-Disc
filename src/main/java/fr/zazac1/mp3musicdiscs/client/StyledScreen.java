@@ -37,12 +37,6 @@ abstract class StyledScreen extends LegacyInputScreen {
     }
 
     @Override
-    public void render(GuiGraphics context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
-        super.render(context, mouseX, mouseY, delta);
-    }
-
-    @Override
     protected <T extends GuiEventListener & Renderable & NarratableEntry> T addRenderableWidget(
             T drawableElement) {
         if (drawableElement instanceof AbstractWidget widget) {

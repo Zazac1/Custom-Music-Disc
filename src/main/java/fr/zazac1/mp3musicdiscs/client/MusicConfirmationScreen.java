@@ -73,7 +73,9 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float delta) {
         renderInertParent(g, delta);
-        g.pose().translate(0, 0, 1);
+        g.flush();
+        g.pose().pushPose();
+        g.pose().translate(0, 0, modalZ);
         g.fill(0, 0, width, height, 0x98000000);
         int w = panelWidth(), h = unsaved ? 92 : 110, x = (width - w) / 2, y = (height - h) / 2;
         g.fill(x, y, x + w, y + h, 0xFF181B1E);
@@ -93,10 +95,6 @@ final class MusicConfirmationScreen extends ModalConfirmationScreen {
         }
         g.hLine(x + 8, x + w - 9, y + h - 40, 0xFF3E4749);
         super.render(g, mx, my, delta);
-    }
-
-    @Override
-    public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
-        returnScreen.renderBackground(g, -10_000, -10_000, delta);
+        g.pose().popPose();
     }
 }
