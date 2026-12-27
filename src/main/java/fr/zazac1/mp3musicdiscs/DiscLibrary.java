@@ -145,6 +145,11 @@ public final class DiscLibrary {
         return loaded.config();
     }
 
+    public static synchronized boolean importIfCurrent(DiscLibraryConfig imported, long revision, boolean confirmedReplace) {
+        return !remoteEditing() && config().revision == revision && (readable || confirmedReplace)
+                && importConfiguration(imported);
+    }
+
     /** Only a confirmed, validated full backup may unblock an unreadable local configuration. */
     public static synchronized boolean importConfiguration(DiscLibraryConfig imported) {
         if (remoteEditing()) return false;
