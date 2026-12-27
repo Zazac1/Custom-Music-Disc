@@ -17,7 +17,7 @@ public final class ColdPaintAudit  {
     private int stable, ticks, stage;
     private DiscPaintScreen painter;
     private DiscDefinition.Appearance target;
-    private boolean captured;
+    private volatile boolean captured;
 
     public void onInitializeClient() {
         if (!System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
@@ -174,7 +174,83 @@ public final class ColdPaintAudit  {
                         "Apply transfers pixels to the editor draft",
                         target.pixels == null ? "null" : target.pixels[0]);
                 stage = 5;
-                client.stop();
+                if (!Boolean.getBoolean("cmd.qa.blur")) {
+                    client.stop();
+                    return;
+                }
+                client.options.menuBackgroundBlurriness().set(10);
+                var home = MusicDiscsScreen.fromModMenu(new TitleScreen());
+                client.setScreen(home);
+                var form = new Mp3ImportScreen(home, false);
+                client.setScreen(form);
+                press(form, "import_action");
+                QaEvidence.record("blur-empty-path", !form.error.isBlank(), "Error visible", form.error);
+                stable = 0;
+                captured = false;
+                return;
+            }
+            if (stage >= 5 && stage <= 13 && stage % 2 == 1 && ++stable > 24) {
+                String name = "blur-" + stage + ".png";
+                Screenshot.grab(client.gameDirectory, name, client.getMainRenderTarget(), message -> {
+                    try {
+                        Files.copy(client.gameDirectory.toPath().resolve("screenshots").resolve(name),
+                                QaEvidence.ROOT.resolve(name), StandardCopyOption.REPLACE_EXISTING);
+                        captured = true;
+                    } catch (Exception failure) {
+                        throw new RuntimeException(failure);
+                    }
+                });
+                stage++;
+                return;
+            }
+            if (stage >= 6 && stage % 2 == 0 && captured) {
+                QaEvidence.record("blur-screen-" + stage,
+                        client.options.menuBackgroundBlurriness().get() == 10,
+                        "Maximum background blur", client.screen.getClass().getName());
+                if (stage == 14) {
+                    press(client.screen, "cancel");
+                    var form = (LootPlacementScreen) client.screen;
+                    var weight = form.children().stream()
+                            .filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
+                            .map(net.minecraft.client.gui.components.EditBox.class::cast).findFirst().orElseThrow();
+                    QaEvidence.record("loot-cancel-retains-draft", weight.getValue().equals("0"),
+                            "Cancel preserves the invalid weight", weight.getValue());
+                    press(form, "cancel");
+                    press(client.screen, "discard");
+                    QaEvidence.record("loot-discard-returns", client.screen instanceof LootConfigurationScreen,
+                            "Return to loot list", client.screen.getClass().getName());
+                    stage++;
+                    client.stop();
+                    return;
+                } else if (stage == 12) {
+                    press(client.screen, "cancel");
+                    QaEvidence.record("loot-confirmation", client.screen instanceof MusicConfirmationScreen,
+                            "Confirmation above loot form", client.screen.getClass().getName());
+                } else {
+                    var home = MusicDiscsScreen.fromModMenu(new TitleScreen());
+                    client.setScreen(home);
+                    if (stage == 6) client.setScreen(MusicConfirmationScreen.unsaved(home, () -> {}, () -> {}));
+                    else if (stage == 8) client.setScreen(new DiscTargetSelectScreen(home));
+                    else {
+                        var disc = new DiscDefinition();
+                        var entry = new DiscDefinition.LootPlacement();
+                        entry.table = "minecraft:chests/ancient_city";
+                        disc.loot.add(entry);
+                        var list = new LootConfigurationScreen(home, disc);
+                        client.setScreen(list);
+                        var form = new LootPlacementScreen(list, entry);
+                        client.setScreen(form);
+                        form.children().stream().filter(net.minecraft.client.gui.components.EditBox.class::isInstance)
+                                .map(net.minecraft.client.gui.components.EditBox.class::cast)
+                                .findFirst().orElseThrow().setValue("0");
+                        press(form, "apply");
+                        QaEvidence.record("loot-invalid-weight", !form.error.isBlank() && entry.weight != 0,
+                                "Invalid weight rejected without changing entry", form.error);
+                    }
+                }
+                stable = 0;
+                captured = false;
+                stage++;
             }
         } catch (Throwable failure) {
             QaEvidence.record(

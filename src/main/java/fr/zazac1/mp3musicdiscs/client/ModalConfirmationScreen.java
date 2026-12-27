@@ -22,10 +22,19 @@ import java.util.List;
 abstract class ModalConfirmationScreen extends LegacyInputScreen {
     private static final int INERT_MOUSE = -10_000;
     protected final Screen returnScreen;
+    protected final int modalZ;
 
     protected ModalConfirmationScreen(Component title, Screen returnScreen) {
         super(title);
         this.returnScreen = returnScreen;
+        // The first panel clears item icons. Nested panels must also clear the
+        // text and widgets of the previous panel, including their depth offsets.
+        modalZ = returnScreen instanceof ModalConfirmationScreen parent ? parent.modalZ + 100 : 400;
+    }
+
+    @Override
+    public final void renderBackground(GuiGraphics context, int mouseX, int mouseY, float delta) {
+        // renderInertParent already drew the background. Screen.render calls this after the form.
     }
 
     /**

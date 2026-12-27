@@ -35,6 +35,7 @@ public final class Mp3MusicDiscsClient  {
 
     public static void initialize(net.neoforged.bus.api.IEventBus bus, net.neoforged.fml.ModContainer container) {
         ClientMusicNetwork.initialize();
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> GuideLauncher.tick(Minecraft.getInstance()));
         container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
                 (net.neoforged.neoforge.client.gui.IConfigScreenFactory)(mod,parent)->MusicDiscsScreen.fromModMenu(parent));
         bus.addListener((net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent event)->

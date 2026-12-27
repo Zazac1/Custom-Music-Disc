@@ -6,7 +6,7 @@ See [the current port report](../validation/PORTING.md) for this branch. Older r
 
 Use the title-screen or pause-menu CMD shortcut, the NeoForge Mods configuration screen, or `/custommusicdisc`. The pause shortcut edits the current save. The title-screen entry remembers your selected library.
 
-Import a local MP3 with its full path. Conversion runs in the background and the library shows the result. Open a disc to edit its name, description, texture and loot placements. Save the disc editor to persist changes.
+Import a local MP3 or Ogg Vorbis file with its full path. Conversion runs in the background and the library shows the result. Open a disc to edit its name, description, texture and loot placements. Save the disc editor to persist changes.
 
 Painting shortcuts: B pencil, E eraser, F fill, I colour picker, G grid, Ctrl+Z undo, Ctrl+Y or Ctrl+Shift+Z redo. Right click samples an opaque pixel. Apply stages the image in the editor draft.
 
@@ -14,19 +14,31 @@ Painting shortcuts: B pencil, E eraser, F fill, I colour picker, G grid, Ctrl+Z 
 
 Global discs are reusable templates. Import them into a world, export world discs back to Global, or mark a global disc All worlds. Copies have independent identifiers and settings while reusing cached audio.
 
+## Modded loot tables
+
+Open **Loot** in the disc editor. Search the loaded tables on the server or enter the full identifier, such as `example:chests/tower`, and choose **Add table**. Replace the example with the actual ID from the installed mod or data pack. Enable the placement, set its weight, chance and quantity range, save the disc and try a newly generated chest.
+
+Each roll picks one eligible disc by relative weight, then checks that disc’s chance. A miss drops no custom disc. A chance of 0% excludes the disc, and 100% always drops it when selected. The default is 10%, including older placements without this setting. With weights 1 and 3 and both chances at 10%, the two discs drop on average in 2.5% and 7.5% of rolls.
+
 ## Multiplayer
 
-Install the same 1.1.1+ NeoForge build on the server and clients. Operators and explicitly authorized players use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
+Install the matching 1.3.0 NeoForge build on the server and clients. Operators and explicitly authorized players use `/custommusicdisc` or the server pause shortcut to edit the active server world. The editor uploads MP3 and Ogg Vorbis files, names, textures and loot settings; saves are accepted only with permission and the current catalogue revision. A conflicting edit requires reopening the editor before retrying.
 
 Players select server tracks using a Blank Music Disc. Nearby clients download verified audio automatically and hear native positional playback on the Records channel. Two jukeboxes can play together; moving away, changing dimension, removing a disc or ending a track stops its sound. Returning listeners seek to the current playback time. FFmpeg is optional: the bundled decoder plays MP3 directly through Minecraft’s sound engine.
 
 ## Backups and portable sharing
 
-Use **Backups & sharing** from the home menu. Export creates a `.zip` with a self-describing configuration and deduplicated MP3 files. Import validates the archive before displaying its disc count and a replacement confirmation. Local imports replace all stored libraries; on a server, only the current world is replaced, from the archive’s Global Library, its matching server world or its sole world library. Ambiguous multi-world archives are rejected. Imported server discs become independent world entries.
+Choose **?** on the Custom Music Disc home screen to replay the eight-step tour, find instructions or [ask on Discord](https://discord.gg/fw6J3wuNUC).
+
+Open **Backups & sharing** and select libraries or individual discs. The ZIP includes audio, painted textures and loot settings. Preview the targets and conflicts before importing. **Merge** preserves local edits and skips duplicates. **Keep both** assigns new IDs to conflicting copies. **Replace** overwrites the listed libraries after confirmation and backup. A partial selection will therefore replace an entire target library if you choose Replace. Use Merge for multiple batches.
+
+**For modpack authors**, select **Export for modpacks** and choose one library. Put the intact ZIP in `config/custommusicdisc/modpacks/` inside the distributed instance. Copying an audio folder alone leaves old paths in the configuration. Players can review, install, defer or decline each collection. Open **? → Modpack collections** to revisit it. An updated ZIP is offered again. Import Global templates into a world or enable **All worlds** for automatic local copies.
+
+**On a server**, use `/custommusicdisc` in game as an authorized player. The import targets only the active world and selects the archive’s Global Library, matching world or sole world library. Ambiguous archives are refused. Each player needs the mod. Only the editor needs the ZIP.
 
 The configuration remains `config/mp3musicdiscs.json`. Each successful replacement preserves `.previous` and `.bak`; `mp3musicdiscs-backups/` retains 20 historical configuration files. `.last-known-good` retains a richer valid library even after deletions. If the primary file is missing or corrupt, a valid recovery copy can be restored; an unreadable original is preserved. A confirmed, validated external backup can repair an unreadable configuration while retaining its original bytes. Newer schema versions are never overwritten. **Recover missing discs** adds absent IDs and keeps existing edits.
 
-Audio cache files are retained when discs are deleted; portable imports install immutable files named by SHA-256. Back up the configuration **and its audio directory** together when copying files manually. Limits: 64 MiB per MP3, 256 MiB per archive, 1024 discs per shared configuration; server catalogues are limited to 4 MiB of network metadata, including loot-table identifiers. Archive paths, duplicate entries, expanded sizes, audio checksums and MP3 decoding are checked before application.
+Audio cache files are retained when discs are deleted; portable imports install immutable files named by SHA-256. Back up the configuration **and its audio directory** together when copying files manually. Each MP3 or Ogg Vorbis track may use up to 64 MiB. Archives support up to 1024 discs and default to 2 GiB for both compressed and expanded data. Set the JVM option `-Dcustommusicdisc.shareMiB=2048` to change this limit on the client or server (1–65536 MiB). Server catalogues are limited to 4 MiB of network metadata, including loot-table identifiers. Archive paths, duplicate entries, expanded sizes, audio checksums and audio decoding are checked before application.
 
 ## Compatibility during the rename
 

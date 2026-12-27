@@ -25,7 +25,7 @@ configurations { runtimeClasspath.extendsFrom localRuntime }
 
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
-    implementation files('libs/jlayer-1.0.1.jar')
+    implementation files('libs/jlayer-1.0.1.jar', 'libs/j-ogg-vorbis-1.0.6.jar')
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     testImplementation platform('org.junit:junit-bom:5.11.4')
     testImplementation 'org.junit.jupiter:junit-jupiter'
@@ -65,6 +65,7 @@ java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 
 jar {
     manifest { attributes(['MixinConfigs': 'mp3musicdiscs.mixins.json']) }
+    from({ zipTree('libs/j-ogg-vorbis-1.0.6.jar') }) { include 'de/jarnbjo/**' }
     from({ zipTree('libs/jlayer-1.0.1.jar') }) { exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA' }
     from('LICENSE') { rename { "${it}_${project.mod_id}" } }
 }

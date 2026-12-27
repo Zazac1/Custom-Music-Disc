@@ -5,6 +5,7 @@ public final class NeoAuditMod {
   if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
    new fr.zazac1.mp3musicdiscs.client.DeepClientAudit().onInitializeClient();
    new fr.zazac1.mp3musicdiscs.client.ColdPaintAudit().onInitializeClient();
+   new fr.zazac1.mp3musicdiscs.client.GuideAudit().onInitializeClient();
   } else new DeepServerAudit().onInitialize();
  }
 }
