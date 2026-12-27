@@ -19,9 +19,9 @@ public final class PermissionClientAudit {
             background = new java.util.concurrent.CountDownLatch(1);
             final DiscSharingScreen sharing = new DiscSharingScreen(ClientMusicNetwork.editor(client.screen));
             client.setScreen(sharing);
-            java.lang.reflect.Method method = DiscSharingScreen.class.getDeclaredMethod("work", java.util.concurrent.Callable.class, java.util.function.Consumer.class);
+            java.lang.reflect.Method method = DiscSharingScreen.class.getDeclaredMethod("work", DiscShare.Progress.class, java.util.concurrent.Callable.class, java.util.function.Consumer.class);
             method.setAccessible(true);
-            method.invoke(sharing, (java.util.concurrent.Callable<Object>) () -> {
+            method.invoke(sharing, new DiscShare.Progress(), (java.util.concurrent.Callable<Object>) () -> {
                 if (!background.await(60, java.util.concurrent.TimeUnit.SECONDS)) throw new AssertionError("Async QA release timed out");
                 return null;
             }, (java.util.function.Consumer<Object>) ignored -> client.setScreen(MusicConfirmationScreen.unsaved(sharing, () -> {}, () -> {})));

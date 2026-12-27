@@ -27,6 +27,7 @@ public final class DeepClientAudit  {
 
     public void onInitializeClient() {
         if (System.getProperty("cmd.qa.mode", "").equals("paint-cold")) return;
+        if (System.getProperty("cmd.qa.mode", "").equals("guide")) return;
         var c = DiscLibrary.config();
         c.global_library.clear();
         c.world_libraries.clear();

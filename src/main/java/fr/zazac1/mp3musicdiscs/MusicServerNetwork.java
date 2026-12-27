@@ -33,10 +33,27 @@ public final class MusicServerNetwork {
         JsonObject upload;
         long uploadAt;
         String busy = "";
+        DiscShare.Progress progress = new DiscShare.Progress();
         long window = System.nanoTime();
         int received, rpcs;
 
+        void cancelShare(String request) {
+            if (request.equals(busy)) progress.cancelled = true;
+            if (upload != null && "share-import".equals(upload.get("op").getAsString())
+                    && request.equals(upload.get("request").getAsString())) {
+                if (incoming != null) incoming.close();
+                incoming = null;
+                upload = null;
+            }
+            outgoing.removeIf(value -> {
+                if (!value.kind.equals("share-export") || !request.equals(value.transfer)) return false;
+                try { value.close(); } catch (Exception ignored) {}
+                return true;
+            });
+        }
+
         void close() {
+            progress.cancelled = true;
             if (incoming != null) incoming.close();
             for (var value : outgoing)
                 try {
@@ -138,13 +155,23 @@ public final class MusicServerNetwork {
                         DiscLibrary.config().revision));
     }
 
-    static void message(ServerPlayer player, MusicProtocol.Message payload) {
+    public static void message(ServerPlayer player, MusicProtocol.Message payload) {
         if (!supported(player) || !peer(player).rpc()) return;
         try {
             JsonObject message = MusicProtocol.object(payload.json());
             String operation = MusicProtocol.text(message, "op", 24);
+            if ((operation.equals("share-import") || operation.equals("share-export"))
+                    && (!message.has("version") || message.get("version").getAsInt() != MusicProtocol.SHARE_VERSION)) {
+                result(player, MusicProtocol.text(message, "request", 36), false, "share_version");
+                return;
+            }
             switch (operation) {
-                case "hello" -> sendCatalog(player, false);
+                case "hello" -> {
+                    send(player, MusicProtocol.message("share-caps", "version", MusicProtocol.SHARE_VERSION,
+                            "limit", DiscShare.MAX_BUNDLE));
+                    sendCatalog(player, false);
+                }
+                case "share-cancel" -> peer(player).cancelShare(MusicProtocol.text(message, "request", 36));
                 case "editor" -> {
                     if (canManage(player)) sendCatalog(player, true);
                     else result(player, "", false, "permission_denied");
@@ -212,7 +239,20 @@ public final class MusicServerNetwork {
                     Peer peer = peer(player);
                     if (peer.outgoing.size() >= 5) throw new IllegalArgumentException("Busy");
                     if (!peer.busy.isBlank()) throw new IllegalArgumentException("Busy");
+                    long revision = message.get("revision").getAsLong();
+                    if (revision != DiscLibrary.config().revision) {
+                        result(player, request, false, "conflict");
+                        sendCatalog(player, false);
+                        return;
+                    }
                     var snapshot = DiscShare.oneLibrary(DiscLibrary.get());
+                    long limit = Math.min(DiscShare.MAX_BUNDLE, message.get("limit").getAsLong());
+                    String bits = MusicProtocol.text(message, "selection", 1024);
+                    if (bits.length() != snapshot.global_library.size() || !bits.matches("[01]*"))
+                        throw new IllegalArgumentException("Invalid selection");
+                    for (int i = bits.length() - 1; i >= 0; i--)
+                        if (bits.charAt(i) == '0') snapshot.global_library.remove(i);
+                    var progress = peer.progress = new DiscShare.Progress(limit);
                     var server = player.level.getServer();
                     peer.busy = request;
                     INSPECTOR.execute(() -> {
@@ -221,7 +261,7 @@ public final class MusicServerNetwork {
                             file =
                                     Files.createTempFile(
                                             DiscLibrary.audioDirectory(), "share-export-", ".zip");
-                            DiscShare.exportTo(snapshot, file);
+                            DiscShare.exportTo(snapshot, file, true, progress);
                             var transfer =
                                     new MusicProtocol.Outbound(
                                             "share-export",
@@ -232,7 +272,9 @@ public final class MusicServerNetwork {
                                             true);
                             server.execute(() -> {
                                 peer.busy = "";
-                                if (PEERS.get(player.getUUID()) != peer || !canManage(player)) {
+                                if (progress.cancelled || PEERS.get(player.getUUID()) != peer || !canManage(player)
+                                        || revision != DiscLibrary.config().revision) {
+                                    if (!progress.cancelled) result(player, request, false, "conflict");
                                     try {
                                         transfer.close();
                                     } catch (Exception ignored) {
@@ -249,7 +291,7 @@ public final class MusicServerNetwork {
                                 }
                             server.execute(() -> {
                                 peer.busy = "";
-                                result(player, request, false, "export_failed");
+                                result(player, request, false, error instanceof DiscShare.LimitException ? "share_limit" : "export_failed");
                             });
                         }
                     });
@@ -270,6 +312,14 @@ public final class MusicServerNetwork {
                         sendCatalog(player, false);
                         return;
                     }
+                    long bytes = message.get("size").getAsLong();
+                    if (bytes < 1 || bytes > DiscShare.MAX_BUNDLE) {
+                        result(player, request, false, "share_limit");
+                        return;
+                    }
+                    ShareImport.Mode.valueOf(MusicProtocol.text(message, "mode", 16));
+                    if (!MusicProtocol.hash(MusicProtocol.text(message, "hash", 64)))
+                        throw new IllegalArgumentException("Invalid share digest");
                     peer.upload = message;
                     peer.uploadAt = System.nanoTime();
                 }
@@ -309,9 +359,10 @@ public final class MusicServerNetwork {
         }
     }
 
-    static void chunk(ServerPlayer player, MusicProtocol.Chunk chunk) {
+    public static void chunk(ServerPlayer player, MusicProtocol.Chunk chunk) {
         Peer peer = peer(player);
         if (!canManage(player)) {
+            peer.cancelShare(chunk.transfer());
             result(player, chunk.transfer(), false, "permission_denied");
             return;
         }
@@ -326,6 +377,8 @@ public final class MusicServerNetwork {
                 throw new IllegalArgumentException("Invalid transfer kind");
             if (share
                     && (peer.upload == null
+                            || chunk.total() != peer.upload.get("size").getAsLong()
+                            || !chunk.digest().equals(peer.upload.get("hash").getAsString())
                             || !"share-import".equals(peer.upload.get("op").getAsString())
                             || !chunk.transfer().equals(peer.upload.get("request").getAsString())))
                 throw new IllegalArgumentException("Unsolicited share");
@@ -358,10 +411,11 @@ public final class MusicServerNetwork {
                         sendCatalog(player, false);
                         return;
                     }
-                    Path staged =
-                            Files.createTempFile(
-                                    DiscLibrary.audioDirectory(), "share-import-", ".zip");
-                    Files.copy(file, staged, StandardCopyOption.REPLACE_EXISTING);
+                    var mode = ShareImport.Mode.valueOf(peer.upload.get("mode").getAsString());
+                    var progress = peer.progress = new DiscShare.Progress();
+                    var existing = DiscShare.copy(DiscLibrary.config());
+                    Path staged = file.resolveSibling("share-" + UUID.randomUUID() + ".zip");
+                    Files.move(file, staged);
                     String world = WorldDiscAssignments.activeWorldId();
                     long revision = DiscLibrary.config().revision;
                     var server = player.level.getServer();
@@ -369,17 +423,17 @@ public final class MusicServerNetwork {
                     peer.busy = request;
                     INSPECTOR.execute(() -> {
                         try {
-                            var imported =
-                                    DiscShare.read(staged).install(DiscLibrary.audioDirectory());
-                            var selected = DiscShare.serverLibrary(imported, world);
-                            for (var disc : selected) {
-                                disc.automatic_copy = false;
-                                disc.all_worlds = false;
-                                disc.library_source_id = "";
+                            var prepared = DiscShare.read(staged, progress);
+                            DiscLibraryConfig imported;
+                            try (prepared) {
+                                DiscShare.serverLibrary(prepared.config(), world);
+                                imported = prepared.install(DiscLibrary.audioDirectory(), progress);
                             }
-                            final var replacement = selected;
+                            var plan = ShareImport.plan(existing, imported, prepared.includeGlobal(), world, mode);
+                            var replacement = plan.result().library(world, null);
                             server.execute(() -> {
                                 peer.busy = "";
+                                if (progress.cancelled) return;
                                 if (PEERS.get(player.getUUID()) != peer || !canManage(player)) {
                                     result(player, request, false, "permission_denied");
                                     return;
@@ -420,7 +474,7 @@ public final class MusicServerNetwork {
                                         false,
                                         error instanceof DiscShare.AmbiguousLibraryException
                                                 ? "ambiguous_library"
-                                                : "import_failed");
+                                                : error instanceof DiscShare.LimitException ? "share_limit" : "import_failed");
                             });
                         } finally {
                             try {
@@ -483,6 +537,7 @@ public final class MusicServerNetwork {
                 if (placement == null
                         || placement.table == null
                         || ResourceLocation.tryParse(placement.table) == null
+                        || !placement.validChance()
                         || placement.weight < 1
                         || placement.weight > 10000
                         || placement.min_count < 1
@@ -537,7 +592,7 @@ public final class MusicServerNetwork {
         INSPECTOR.execute(() -> {
             try {
                 var info = AudioConversion.inspect(staged);
-                Path cached = DiscLibrary.audioDirectory().resolve(info.hash() + ".mp3");
+                Path cached = DiscLibrary.audioDirectory().resolve(info.hash() + VorbisReader.extension(staged));
                 if (!Files.isRegularFile(cached)
                         || !MusicProtocol.digest(cached).equals(info.hash()))
                     DiscStorage.move(staged, cached);
@@ -548,7 +603,7 @@ public final class MusicServerNetwork {
                 disc.audio_hash = info.hash();
                 disc.audio_size = info.size();
                 disc.duration_seconds = info.seconds();
-                disc.audio_status = "mp3_fallback";
+                disc.audio_status = cached.toString().endsWith(".ogg") ? "ready" : "mp3_fallback";
                 server.execute(() -> {
                     peer.busy = "";
                     if (PEERS.get(player.getUUID()) != peer || !canManage(player)) {
@@ -666,7 +721,7 @@ public final class MusicServerNetwork {
                     server.execute(() -> {
                         if (WorldDiscAssignments.server() != server) return;
                         disc.audio_status = "import_failed";
-                        disc.audio_error = "The cached MP3 is missing or invalid.";
+                        disc.audio_error = "The cached audio is missing or invalid.";
                         DiscLibrary.audioCompleted(disc);
                     });
                 } finally {
@@ -701,6 +756,11 @@ public final class MusicServerNetwork {
             for (int i = 0; i < 2 && !peer.outgoing.isEmpty(); i++)
                 try {
                     var transfer = peer.outgoing.peek();
+                    if (transfer.kind.equals("share-export") && !canManage(player)) {
+                        peer.cancelShare(transfer.transfer);
+                        result(player, transfer.transfer, false, "permission_denied");
+                        continue;
+                    }
                     var part = transfer.next();
                     if (part != null) ForgeNetworking.send(player, part);
                     if (transfer.done()) {

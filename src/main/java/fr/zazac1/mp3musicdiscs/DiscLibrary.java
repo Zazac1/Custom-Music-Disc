@@ -3,8 +3,6 @@ package fr.zazac1.mp3musicdiscs;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
-import net.minecraftforge.fml.loading.FMLPaths;
-import net.minecraftforge.fml.ModList;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -18,9 +16,9 @@ public final class DiscLibrary {
 
     private static final class Storage {
         static final Path FILE =
-                FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
+                net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs.json");
         static final Path AUDIO_DIRECTORY =
-                FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs").resolve("audio");
+                net.minecraftforge.fml.loading.FMLPaths.CONFIGDIR.get().resolve("mp3musicdiscs").resolve("audio");
     }
 
     private static DiscLibraryConfig config;
@@ -144,6 +142,11 @@ public final class DiscLibrary {
         var loaded = DiscStorage.load(Storage.FILE);
         readable = loaded.writable();
         return loaded.config();
+    }
+
+    public static synchronized boolean importIfCurrent(DiscLibraryConfig imported, long revision, boolean confirmedReplace) {
+        return !remoteEditing() && config().revision == revision && (readable || confirmedReplace)
+                && importConfiguration(imported);
     }
 
     /** Only a confirmed, validated full backup may unblock an unreadable local configuration. */
