@@ -18,6 +18,9 @@ import java.util.*;
 
 /** Bounded, ordered transfers. No packet ever contains a server filesystem path. */
 public final class MusicProtocol {
+    // VarLong is byte-compatible with existing positive VarInt audio/catalogue sizes.
+    // Share operations require explicit negotiation before sending a larger value.
+    public static final int SHARE_VERSION = 2;
     public static final int CHUNK_BYTES = 24 * 1024,
             MAX_DOCUMENT = 4 * 1024 * 1024,
             MAX_AUDIO = 64 * 1024 * 1024;
@@ -40,8 +43,8 @@ public final class MusicProtocol {
             String transfer,
             String resource,
             String digest,
-            int total,
-            int offset,
+            long total,
+            long offset,
             byte[] bytes)
             implements CustomPacketPayload {
         public static final Type<Chunk> TYPE =
@@ -55,8 +58,8 @@ public final class MusicProtocol {
                             b.writeUtf(p.transfer, 36);
                             b.writeUtf(p.resource, 64);
                             b.writeUtf(p.digest, 64);
-                            b.writeVarInt(p.total);
-                            b.writeVarInt(p.offset);
+                            b.writeVarLong(p.total);
+                            b.writeVarLong(p.offset);
                             b.writeByteArray(p.bytes);
                         },
                         b ->
@@ -65,8 +68,8 @@ public final class MusicProtocol {
                                         b.readUtf(36),
                                         b.readUtf(64),
                                         b.readUtf(64),
-                                        b.readVarInt(),
-                                        b.readVarInt(),
+                                        b.readVarLong(),
+                                        b.readVarLong(),
                                         b.readByteArray(CHUNK_BYTES)));
 
         public Type<? extends CustomPacketPayload> type() {
@@ -124,32 +127,36 @@ public final class MusicProtocol {
         return value != null && value.matches("[A-Za-z0-9_-]{1,64}");
     }
 
-    public static String digest(Path file) throws IOException {
+    static MessageDigest sha256() {
         try {
-            var hash = MessageDigest.getInstance("SHA-256");
-            try (var input = Files.newInputStream(file)) {
-                byte[] buffer = new byte[65536];
-                for (int n; (n = input.read(buffer)) != -1; ) hash.update(buffer, 0, n);
-            }
-            return HexFormat.of().formatHex(hash.digest());
+            return MessageDigest.getInstance("SHA-256");
         } catch (java.security.NoSuchAlgorithmException impossible) {
             throw new AssertionError(impossible);
         }
     }
 
-    private static String digest(byte[] bytes) {
-        try {
-            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
-        } catch (Exception e) {
-            throw new AssertionError(e);
+    static String hex(byte[] digest) {
+        return HexFormat.of().formatHex(digest);
+    }
+
+    public static String digest(Path file) throws IOException {
+        var hash = sha256();
+        try (var input = Files.newInputStream(file)) {
+            byte[] buffer = new byte[65536];
+            for (int n; (n = input.read(buffer)) != -1; ) hash.update(buffer, 0, n);
         }
+        return hex(hash.digest());
+    }
+
+    private static String digest(byte[] bytes) {
+        return hex(sha256().digest(bytes));
     }
 
     public static final class Outbound implements AutoCloseable {
         public final String kind, transfer, resource, digest;
-        public final int total;
+        public final long total;
         private final InputStream input;
-        private int offset;
+        private long offset;
         private Path owned;
 
         public Outbound(String kind, String resource, String json) {
@@ -173,7 +180,7 @@ public final class MusicProtocol {
             this.transfer = transfer;
             this.resource = resource;
             this.digest = digest;
-            this.total = (int) size;
+            this.total = size;
             this.input = Files.newInputStream(file);
         }
 
@@ -191,7 +198,7 @@ public final class MusicProtocol {
 
         public Chunk next() throws IOException {
             if (offset == total) return null;
-            byte[] bytes = input.readNBytes(Math.min(CHUNK_BYTES, total - offset));
+            byte[] bytes = input.readNBytes((int) Math.min(CHUNK_BYTES, total - offset));
             if (bytes.length == 0) throw new EOFException("File changed during transfer");
             Chunk result = new Chunk(kind, transfer, resource, digest, total, offset, bytes);
             offset += bytes.length;
@@ -219,17 +226,24 @@ public final class MusicProtocol {
         public final Chunk header;
         public final Path file;
         private final OutputStream output;
-        private int received;
+        private long received;
+        private final MessageDigest checksum = sha256();
         private long last = System.nanoTime();
 
-        public Incoming(Chunk first, Path folder, int limit) throws IOException {
+        public Incoming(Chunk first, Path folder, long limit) throws IOException {
             if (first.offset != 0 || first.total < 1 || first.total > limit || !hash(first.digest))
                 throw new IOException("Invalid transfer header");
             UUID.fromString(first.transfer);
             Files.createDirectories(folder);
+            DiscShare.space(folder, first.total);
             header = first;
             file = Files.createTempFile(folder, "transfer-", ".part");
-            output = Files.newOutputStream(file);
+            try {
+                output = Files.newOutputStream(file);
+            } catch (IOException failure) {
+                Files.deleteIfExists(file);
+                throw failure;
+            }
         }
 
         public void accept(Chunk value) throws IOException {
@@ -244,6 +258,7 @@ public final class MusicProtocol {
                     || received + value.bytes.length > header.total)
                 throw new IOException("Out-of-order or inconsistent transfer");
             output.write(value.bytes);
+            checksum.update(value.bytes);
             received += value.bytes.length;
             last = System.nanoTime();
         }
@@ -258,7 +273,7 @@ public final class MusicProtocol {
 
         public Path finish() throws IOException {
             output.close();
-            if (!done() || !digest(file).equals(header.digest))
+            if (!done() || !hex(checksum.digest()).equals(header.digest))
                 throw new IOException("Transfer checksum mismatch");
             return file;
         }
