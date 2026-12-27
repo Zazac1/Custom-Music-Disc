@@ -42,7 +42,7 @@ repositories {
 
 dependencies {
     minecraft "net.minecraftforge:forge:${project.minecraft_version}-${project.forge_version}"
-    implementation files('libs/jlayer-1.0.1.jar')
+    implementation files('libs/jlayer-1.0.1.jar', 'libs/j-ogg-vorbis-1.0.6.jar')
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     compileOnly 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
@@ -62,6 +62,8 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
+    // ForgeGradle also compiles Minecraft with javac 8, which has no --release option.
+    if (!(name in ['compileJava', 'compileTestJava', 'compileDeepAuditJava'])) return
     sourceCompatibility = '17'; options.release = 8; options.compilerArgs += ['-Xplugin:jabel','-Xmaxerrs','400']
     options.encoding = 'UTF-8'
 }
@@ -100,6 +102,7 @@ jar {
         'Implementation-Vendor': 'zazac1',
         'MixinConfigs': 'mp3musicdiscs.mixins.json'
     ]) }
+    from({ zipTree('libs/j-ogg-vorbis-1.0.6.jar') }) { include 'de/jarnbjo/**' }
     from({ zipTree('libs/jlayer-1.0.1.jar') }) { exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA' }
     from('LICENSE') { rename { "${it}_${project.mod_id}" } }
 }

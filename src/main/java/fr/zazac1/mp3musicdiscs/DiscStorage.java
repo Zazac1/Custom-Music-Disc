@@ -214,7 +214,7 @@ public final class DiscStorage {
      */
     public static synchronized void importValidated(Path file, DiscLibraryConfig value)
             throws IOException {
-        DiscShare.validate(value);
+        DiscShare.validateLibraries(value);
         if (future(file)) throw new IOException("Newer configuration preserved");
         if (!Files.exists(file) || read(file) != null) {
             save(file, value);

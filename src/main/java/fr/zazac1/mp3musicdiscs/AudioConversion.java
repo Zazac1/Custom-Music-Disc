@@ -18,6 +18,12 @@ public final class AudioConversion {
         long size = Files.size(file);
         if (size < 1 || size > MusicProtocol.MAX_AUDIO)
             throw new IOException("Audio must be between 1 byte and 64 MiB.");
+        if (VorbisReader.ogg(file)) {
+            double duration = VorbisReader.duration(file);
+            if (!Double.isFinite(duration) || duration <= 0 || duration > 86400)
+                throw new IOException("Vorbis duration must be between 0 and 86400 seconds.");
+            return new AudioInfo(MusicProtocol.digest(file), size, duration);
+        }
         double seconds = 0;
         try (var input = new java.io.BufferedInputStream(Files.newInputStream(file))) {
             var stream = new javazoom.jl.decoder.Bitstream(input);
@@ -29,7 +35,7 @@ public final class AudioConversion {
                 stream.closeFrame();
             }
         } catch (Exception error) {
-            throw new IOException("This file does not contain decodable MP3 audio.", error);
+            throw new IOException("This file does not contain decodable MP3 or Ogg Vorbis audio.", error);
         }
         if (!Double.isFinite(seconds) || seconds <= 0 || seconds > 86400)
             throw new IOException("MP3 duration is not supported.");
@@ -40,7 +46,7 @@ public final class AudioConversion {
 
     public static void importAndConvert(DiscDefinition disc, Path selectedMp3) {
         try {
-            Path cachedMp3 = DiscLibrary.audioDirectory().resolve(disc.id + ".mp3");
+            Path cachedMp3 = DiscLibrary.audioDirectory().resolve(disc.id + VorbisReader.extension(selectedMp3));
             Files.copy(selectedMp3, cachedMp3, StandardCopyOption.REPLACE_EXISTING);
             disc.source_mp3 = cachedMp3.toAbsolutePath().toString();
             disc.audio_ogg =
@@ -57,7 +63,7 @@ public final class AudioConversion {
         } catch (IOException error) {
             disc.audio_status = "import_failed";
             disc.audio_error =
-                    error.getMessage() == null ? "Could not copy MP3" : error.getMessage();
+                    error.getMessage() == null ? "Could not copy audio" : error.getMessage();
             DiscLibrary.save();
         }
     }
@@ -71,9 +77,15 @@ public final class AudioConversion {
                 disc.audio_hash = info.hash();
                 disc.audio_size = info.size();
                 disc.duration_seconds = info.seconds();
+                if (disc.source_mp3.endsWith(".ogg")) {
+                    disc.audio_ogg = disc.source_mp3;
+                    disc.audio_status = "ready";
+                    DiscLibrary.audioCompleted(disc);
+                    return;
+                }
             } catch (Exception invalid) {
                 disc.audio_status = "import_failed";
-                disc.audio_error = "This file does not contain decodable MP3 audio.";
+                disc.audio_error = "This file does not contain decodable MP3 or Ogg Vorbis audio.";
                 DiscLibrary.audioCompleted(disc);
                 return;
             }

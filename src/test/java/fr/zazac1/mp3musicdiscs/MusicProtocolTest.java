@@ -12,7 +12,7 @@ class MusicProtocolTest {
 
     @Test
     void transfersUnicodeDocumentsAcrossMultiplePacketsAndCleansTemporaryFiles() throws Exception {
-        String text = "{\"name\":\"" + fr.zazac1.mp3musicdiscs.Java8.repeat("音楽é",15000) + "\"}";
+        String text = "{\"name\":\"" + fr.zazac1.mp3musicdiscs.Java8.repeat("音楽é", 15000) + "\"}";
         try (var out = new MusicProtocol.Outbound("save", "world", text)) {
             var first = out.next();
             Path temporary;
@@ -28,7 +28,7 @@ class MusicProtocolTest {
 
     @Test
     void rejectsOutOfOrderAndSwitchedTransfers() throws Exception {
-        try (var out = new MusicProtocol.Outbound("save", "world", fr.zazac1.mp3musicdiscs.Java8.repeat("x",60000))) {
+        try (var out = new MusicProtocol.Outbound("save", "world", fr.zazac1.mp3musicdiscs.Java8.repeat("x", 60000))) {
             var first = out.next();
             var second = out.next();
             try (var in = new MusicProtocol.Incoming(first, folder, MusicProtocol.MAX_DOCUMENT)) {
@@ -77,13 +77,13 @@ class MusicProtocolTest {
                 IllegalArgumentException.class,
                 () ->
                         new MusicProtocol.Outbound(
-                                "save", "world", fr.zazac1.mp3musicdiscs.Java8.repeat("音",MusicProtocol.MAX_DOCUMENT / 2)));
+                                "save", "world", fr.zazac1.mp3musicdiscs.Java8.repeat("音", MusicProtocol.MAX_DOCUMENT / 2)));
         assertThrows(
                 IllegalArgumentException.class,
-                () -> MusicProtocol.object(fr.zazac1.mp3musicdiscs.Java8.repeat("[",33) + "0" + fr.zazac1.mp3musicdiscs.Java8.repeat("]",33)));
+                () -> MusicProtocol.object(fr.zazac1.mp3musicdiscs.Java8.repeat("[", 33) + "0" + fr.zazac1.mp3musicdiscs.Java8.repeat("]", 33)));
         assertEquals(
-                fr.zazac1.mp3musicdiscs.Java8.repeat("[",100),
-                MusicProtocol.object("{\"text\":\"" + fr.zazac1.mp3musicdiscs.Java8.repeat("[",100) + "\"}")
+                fr.zazac1.mp3musicdiscs.Java8.repeat("[", 100),
+                MusicProtocol.object("{\"text\":\"" + fr.zazac1.mp3musicdiscs.Java8.repeat("[", 100) + "\"}")
                         .get("text")
                         .getAsString());
     }
@@ -112,5 +112,21 @@ class MusicProtocolTest {
                         MusicProtocol.digest(file),
                         file)) {}
         assertEquals("keep", fr.zazac1.mp3musicdiscs.Java8.readString(file));
+    }
+
+    @Test
+    void twoGiBHeaderAndInterruptedTransferRespectServerQuota() throws Exception {
+        long size = 1L << 31;
+        var chunk = new MusicProtocol.Chunk("share-import", java.util.UUID.randomUUID().toString(),
+                "share", fr.zazac1.mp3musicdiscs.Java8.repeat("a", 64), size, 0, new byte[128]);
+        assertThrows(java.io.IOException.class, () -> new MusicProtocol.Incoming(chunk, folder, size - 1));
+        Path file;
+        try (var input = new MusicProtocol.Incoming(chunk, folder, size)) {
+            file = input.file;
+            input.accept(chunk);
+            assertFalse(input.done());
+            assertThrows(java.io.IOException.class, input::finish);
+        }
+        assertFalse(Files.exists(file));
     }
 }

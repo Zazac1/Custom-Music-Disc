@@ -35,6 +35,9 @@ public final class Mp3MusicDiscsClient  {
 
     public static void initialize(net.minecraftforge.eventbus.api.IEventBus bus) {
         ClientMusicNetwork.initialize();
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event) -> {
+            if (event.phase == net.minecraftforge.event.TickEvent.Phase.END) GuideLauncher.tick(Minecraft.getInstance());
+        });
         net.minecraftforge.fml.ModLoadingContext.get().registerExtensionPoint(net.minecraftforge.fml.ExtensionPoint.CONFIGGUIFACTORY, () -> (client,parent) -> MusicDiscsScreen.fromModMenu(parent));
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((net.minecraftforge.event.TickEvent.ClientTickEvent event)-> {
             var client=Minecraft.getInstance();

@@ -13,7 +13,7 @@ public record MusicCatalog(
         List<Entry> discs,
         List<String> lootTables) {
     public boolean fitsProtocol() {
-        return MusicProtocol.JSON
+        return discs.size() <= 1024 && lootTables.size() <= 20000 && MusicProtocol.JSON
                         .toJson(this)
                         .getBytes(java.nio.charset.StandardCharsets.UTF_8)
                         .length
@@ -58,7 +58,7 @@ public record MusicCatalog(
             d.audio_status = status;
             d.source_mp3 =
                     MusicProtocol.hash(audioHash)
-                            ? cache.resolve(audioHash + ".mp3").toString()
+                            ? VorbisReader.cached(cache, audioHash).toString()
                             : "";
             return DiscLibrary.normalize(d);
         }

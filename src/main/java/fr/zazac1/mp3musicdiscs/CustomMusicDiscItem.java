@@ -41,7 +41,7 @@ public final class CustomMusicDiscItem extends net.minecraft.item.MusicDiscItem 
         if (!fr.zazac1.mp3musicdiscs.Java8.isBlank(description))
             lines.add(fr.zazac1.mp3musicdiscs.Texts.literal(description).withStyle(TextFormatting.GRAY));
         String status = DiscStacks.audioStatus(stack, disc);
-        if (!status.equals("ready"))
+        if (!"ready".equals(status) && !"mp3_fallback".equals(status))
             lines.add(fr.zazac1.mp3musicdiscs.Texts.literal("Audio: " + status).withStyle(TextFormatting.YELLOW));
     }
 }
