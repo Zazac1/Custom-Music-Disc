@@ -18,7 +18,9 @@ final class RemoteOperationScreen extends MusicScreen {
     }
 
     public void tick() {
-        back.active = operation.answered && !operation.success;
+        boolean cancel = ClientMusicNetwork.canCancel(operation);
+        back.active = cancel || operation.answered && !operation.success;
+        back.setMessage(text(cancel ? "cancel" : "back"));
     }
 
     public void render(GuiGraphics g, int mx, int my, float delta) {
@@ -26,7 +28,8 @@ final class RemoteOperationScreen extends MusicScreen {
         heading(g);
         String message =
                 operation.answered && !operation.success
-                        ? text("remote.error." + operation.code).getString()
+                        ? text("remote.error." + operation.code, ClientMusicNetwork.shareLimit() / 1048576).getString()
+                        : operation.verifying ? text("share.working").getString()
                         : text(
                                         "remote.progress",
                                         operation.total == 0
@@ -54,5 +57,6 @@ final class RemoteOperationScreen extends MusicScreen {
 
     public void onClose() {
         if (operation.answered && !operation.success) ClientMusicNetwork.back(operation);
+        else ClientMusicNetwork.cancel(operation);
     }
 }

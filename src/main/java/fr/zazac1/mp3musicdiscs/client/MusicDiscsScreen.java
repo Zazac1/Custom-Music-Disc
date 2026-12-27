@@ -13,6 +13,13 @@ import net.minecraft.world.item.Items;
 /** Target selector and home entries follow Custom Recipe's ConfigScreen. */
 public final class MusicDiscsScreen extends MusicScreen {
     private final Screen parent;
+    private boolean demonstration;
+
+    static MusicDiscsScreen demonstration(Screen parent) {
+        var screen = new MusicDiscsScreen(parent, true, false, DiscTarget.GLOBAL);
+        screen.demonstration = true;
+        return screen;
+    }
     final boolean allowLootConfiguration;
     private final boolean targetLocked;
     final DiscTarget target;
@@ -112,7 +119,7 @@ public final class MusicDiscsScreen extends MusicScreen {
                 top + 36,
                 w,
                 "library",
-                text("disc_count", target.discs().size()).getString(),
+                text("disc_count", demonstration ? 1 : target.discs().size()).getString(),
                 Items.BOOKSHELF,
                 () -> minecraft.setScreen(new DiscLibraryScreen(this)));
         homeEntry(
@@ -134,6 +141,11 @@ public final class MusicDiscsScreen extends MusicScreen {
                 Items.CHEST,
                 () -> minecraft.setScreen(new DiscSharingScreen(this)));
         button("back", x, top + 148, w, this::onClose);
+        addRenderableWidget(Button.builder(fr.zazac1.mp3musicdiscs.Texts.literal("?"),
+                        b -> minecraft.setScreen(new GuideScreen(this)))
+                .tooltip(Tooltip.create(text("guide.help")))
+                .createNarration(s -> text("guide.help"))
+                .bounds(width - 28, 6, 20, 20).build());
     }
 
     private Button homeEntry(

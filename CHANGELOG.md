@@ -1,5 +1,24 @@
 # Custom Music Disc — changelog
 
+## Custom Music Disc 1.3.1
+
+Custom discs no longer turn up in every matching chest just because they are the only disc on the loot table. You can now set how often they appear separately from which disc gets picked.
+
+### Loot settings
+
+- Open **Loot** in the disc editor, select a table and set **Chance (%)** from 0 to 100. Apply the change and save the disc.
+- **Weight** picks one eligible disc. **Chance (%)** then decides whether it drops. If the roll fails, no other disc takes its place.
+- Set every disc on a table to **10%** for about one drop in ten rolls, whether you have one disc or fifty. Set a disc to **0%** to exclude it from the draw.
+
+### Updating existing worlds and modpacks
+
+- New placements and older libraries or ZIPs without a chance setting default to **10%**. Set all active placements to **100%** to keep the previous behavior.
+- Backups and modpack exports keep your custom percentages. Test changes with newly generated loot. Chests that already contain loot stay unchanged.
+
+### Multiplayer
+
+Install the matching 1.3.1 build on the server and every client. Older clients can lose the new setting when saving a disc.
+
 ## 1.1.2 — Fabric / Minecraft 26.3
 
 - Fixed the Disc Paint client crash when opened from the title screen before loading any world (GitHub #1).
