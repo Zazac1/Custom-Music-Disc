@@ -113,4 +113,20 @@ class MusicProtocolTest {
                         file)) {}
         assertEquals("keep", Files.readString(file));
     }
+
+    @Test
+    void twoGiBHeaderAndInterruptedTransferRespectServerQuota() throws Exception {
+        long size = 1L << 31;
+        var chunk = new MusicProtocol.Chunk("share-import", java.util.UUID.randomUUID().toString(),
+                "share", "a".repeat(64), size, 0, new byte[128]);
+        assertThrows(java.io.IOException.class, () -> new MusicProtocol.Incoming(chunk, folder, size - 1));
+        Path file;
+        try (var input = new MusicProtocol.Incoming(chunk, folder, size)) {
+            file = input.file;
+            input.accept(chunk);
+            assertFalse(input.done());
+            assertThrows(java.io.IOException.class, input::finish);
+        }
+        assertFalse(Files.exists(file));
+    }
 }

@@ -67,11 +67,11 @@ def run_case(mode):
     rows = json.loads(report.read_text(encoding="utf-8"))
     print(mode, {state:sum(r["status"]==state for r in rows) for state in ["PASS","FAIL"]}, flush=True)
     if any(row["status"]=="FAIL" for row in rows): raise RuntimeError(f"{mode}: assertions failed; inspect evidence")
-    expected={"core":43,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
+    expected={"core":45,"restart":4,"corrupt":4,"future":4,"legacy":4,"null-placement":5,"null-table":5,"codec":10,"storage-bounds":6,"external-recovery":7}
     count=7 if mode.startswith("audio-") else 5 if mode.startswith("clt-") else expected[mode]
     if len(rows)!=count: raise RuntimeError(f"{mode}: incomplete run ({len(rows)}/{count} checks); inspect server log")
 
-def network():
+def network(vorbis=False):
     # Only this harness's small control files are removed; never touch user profiles.
     for pattern in ["op-action*.json", "guest-action*.json", "op-response-*.json", "guest-response-*.json", "network-ready.json"]:
         for file in EVIDENCE.glob(pattern):
@@ -89,6 +89,10 @@ def network():
     stereo=RUNTIME/"stereo/tone.mp3";stereo.parent.mkdir(parents=True,exist_ok=True)
     encoder=next(Path("C:/Users/isaac/AppData/Local/Microsoft/WinGet/Packages").glob("Gyan.FFmpeg_*/ffmpeg-*/bin/ffmpeg.exe"))
     subprocess.run([str(encoder),"-v","error","-y","-i",str(tone),"-ac","2",str(stereo)],check=True)
+    if vorbis:
+        stereo = stereo.with_suffix(".ogg")
+        subprocess.run([str(encoder), "-v", "error", "-y", "-i", str(RUNTIME/"tone.wav"),
+                        "-ac", "2", "-ar", "44100", "-c:a", "libvorbis", str(stereo)], check=True)
     tone=stereo
     with socket.socket() as probe:
         probe.bind(("127.0.0.1",0));port=probe.getsockname()[1]

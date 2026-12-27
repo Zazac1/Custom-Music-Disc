@@ -11,7 +11,8 @@ import java.util.UUID;
 public final class DiscDefinition {
     public String id = UUID.randomUUID().toString();
     public String name = "Untitled Disc";
-    public String description = "A custom MP3 music disc";
+    public String description = "A custom music disc";
+    /** Legacy JSON key for the original MP3 or Vorbis file. */
     public String source_mp3 = "";
 
     /** Optional cached Ogg Vorbis file; native playback also supports the bundled MP3 decoder. */
@@ -49,6 +50,13 @@ public final class DiscDefinition {
         public String table = "";
         public boolean enabled = true;
         public int weight = 1;
+        /** Percent rolled after weighted selection. Missing values use the same default. */
+        public int chance_percent = 10;
+
+        public boolean validChance() {
+            return chance_percent >= 0 && chance_percent <= 100;
+        }
+
         public int min_count = 1;
         public int max_count = 1;
     }
