@@ -36,7 +36,7 @@ public final class CustomMusicDiscItem extends Item {
         if (!description.isBlank())
             lines.accept(Component.literal(description).withStyle(ChatFormatting.GRAY));
         String status = DiscStacks.audioStatus(stack, disc);
-        if (!status.equals("ready"))
+        if (!"ready".equals(status) && !"mp3_fallback".equals(status))
             lines.accept(Component.literal("Audio: " + status).withStyle(ChatFormatting.YELLOW));
     }
 }

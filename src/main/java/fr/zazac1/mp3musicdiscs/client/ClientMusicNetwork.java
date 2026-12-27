@@ -41,11 +41,13 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         final Screen origin;
         Screen next;
         RemoteOperationScreen screen;
-        boolean success, answered;
+        boolean success, answered, verifying;
+        DiscShare.Progress share;
         String code = "", request = "", importId = "";
         Path exportDestination;
         long revision = Long.MAX_VALUE, progressAt = System.nanoTime();
-        int sent, total, recovered = -1;
+        long sent, total;
+        int recovered = -1;
 
         Pending(Screen origin) {
             this.origin = origin;
@@ -151,7 +153,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 String hash = MusicProtocol.digest(file),
                         id = UUID.randomUUID().toString(),
                         request = UUID.randomUUID().toString();
-                String filename = file.getFileName().toString().replaceFirst("(?i)\\.mp3$", "");
+                String filename = file.getFileName().toString().replaceFirst("(?i)\\.(?:mp3|ogg)$", "");
                 String name = filename.substring(0, Math.min(128, filename.length()));
                 var transfer = new MusicProtocol.Outbound("upload", request, id, hash, file);
                 Minecraft.getInstance()
@@ -196,60 +198,139 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         });
     }
 
+    private static long shareLimit;
+
+    static long shareLimit() {
+        return Math.min(shareLimit, DiscShare.MAX_BUNDLE);
+    }
+
+    private static boolean startShare(Pending operation) {
+        operation.share = new DiscShare.Progress();
+        operation.request = UUID.randomUUID().toString();
+        pending = operation;
+        if (shareLimit <= 0) {
+            operation.answered = true;
+            operation.code = "share_version";
+            return false;
+        }
+        return true;
+    }
+
     public static void exportShare(Path destination) {
+        exportShare(destination, null, mirror.revision);
+    }
+
+    static void exportShare(Path destination, Set<String> selected, long revision) {
         if (!VIEW.editing() || pending != null) return;
         var operation = new Pending(Minecraft.getInstance().gui.screen());
         operation.next = operation.origin;
-        operation.request = UUID.randomUUID().toString();
         operation.exportDestination = destination;
-        pending = operation;
-        ClientPlayNetworking.send(
-                MusicProtocol.message("share-export", "request", operation.request));
+        if (!startShare(operation)) return;
+        var bits = new StringBuilder();
+        for (var disc : mirror.library(catalog.worldId(), null))
+            bits.append(selected == null || selected.contains(disc.id) ? '1' : '0');
+        ClientPlayNetworking.send(MusicProtocol.message("share-export", "request", operation.request,
+                "version", MusicProtocol.SHARE_VERSION, "selection", bits.toString(), "revision", revision,
+                "limit", DiscShare.MAX_BUNDLE));
     }
 
     public static void importShare(Path file, Screen next) {
+        importShare(file, next, ShareImport.Mode.REPLACE, mirror.revision, null);
+    }
+
+    static void importShare(Path file, Screen next, ShareImport.Mode mode, long revision, String expected) {
         if (!VIEW.editing() || pending != null) return;
         var operation = new Pending(Minecraft.getInstance().gui.screen());
         operation.next = next;
-        operation.request = UUID.randomUUID().toString();
-        pending = operation;
-        long connection = generation, revision = mirror.revision;
+        if (!startShare(operation)) return;
+        long connection = generation, limit = shareLimit();
         FILES.execute(() -> {
             try {
-                var transfer =
-                        new MusicProtocol.Outbound(
-                                "share-import",
-                                operation.request,
-                                "share",
-                                MusicProtocol.digest(file),
-                                file);
-                Minecraft.getInstance()
-                        .execute(() -> {
-                            if (generation != connection || pending != operation) {
-                                try {
-                                    transfer.close();
-                                } catch (Exception ignored) {
-                                }
-                                return;
-                            }
-                            operation.total = transfer.total;
-                            ClientPlayNetworking.send(
-                                    MusicProtocol.message(
-                                            "share-import",
-                                            "request",
-                                            operation.request,
-                                            "revision",
-                                            revision));
-                            OUTGOING.add(transfer);
-                        });
+                if (Files.size(file) > limit) {
+                    Minecraft.getInstance().execute(() -> fail(operation, "share_limit"));
+                    return;
+                }
+                String hash = MusicProtocol.digest(file);
+                if (expected != null && !expected.equals(hash)) throw new java.io.IOException("Archive changed");
+                var transfer = new MusicProtocol.Outbound("share-import", operation.request, "share", hash, file);
+                Minecraft.getInstance().execute(() -> {
+                    if (generation != connection || pending != operation || operation.answered) {
+                        try { transfer.close(); } catch (Exception ignored) {}
+                        return;
+                    }
+                    operation.total = transfer.total;
+                    ClientPlayNetworking.send(MusicProtocol.message("share-import", "request", operation.request,
+                            "revision", revision, "version", MusicProtocol.SHARE_VERSION, "mode", mode.name(),
+                            "size", transfer.total, "hash", hash));
+                    OUTGOING.add(transfer);
+                });
             } catch (Exception error) {
-                Minecraft.getInstance()
-                        .execute(() -> {
-                            if (pending == operation) {
-                                operation.answered = true;
-                                operation.code = "import_failed";
-                            }
-                        });
+                Minecraft.getInstance().execute(() -> fail(operation, "import_failed"));
+            }
+        });
+    }
+
+    private static void fail(Pending operation, String code) {
+        if (operation != pending) return;
+        operation.answered = true;
+        operation.success = false;
+        operation.code = code;
+        stopShare(operation);
+    }
+
+    private static void stopShare(Pending operation) {
+        if (operation == null || operation.share == null) return;
+        operation.share.cancelled = true;
+        var incoming = INCOMING.remove(operation.request);
+        if (incoming != null) incoming.close();
+        OUTGOING.removeIf(value -> {
+            if (!operation.request.equals(value.transfer)) return false;
+            try { value.close(); } catch (Exception ignored) {}
+            return true;
+        });
+    }
+
+    static boolean canCancel(Pending operation) {
+        return operation.share != null && !operation.answered && (operation.exportDestination != null
+                || operation.total == 0 || operation.sent < operation.total);
+    }
+
+    static void cancel(Pending operation) {
+        if (operation != pending || !canCancel(operation)) return;
+        stopShare(operation);
+        ClientPlayNetworking.send(MusicProtocol.message("share-cancel", "request", operation.request));
+        back(operation);
+    }
+
+    private static void verifyExport(Pending operation, MusicProtocol.Incoming incoming) {
+        operation.verifying = true;
+        FILES.execute(() -> {
+            try (incoming; var verified = DiscShare.read(incoming.finish(), operation.share)) {
+                if (!verified.digest().equals(incoming.header.digest())) throw new java.io.IOException("Changed export");
+                Path destination = operation.exportDestination;
+                Path folder = Files.createDirectories(destination.toAbsolutePath().getParent());
+                Path temporary = Files.createTempFile(folder, "cmd-export-", ".part");
+                try {
+                    Files.copy(incoming.file, temporary, StandardCopyOption.REPLACE_EXISTING);
+                    operation.share.check();
+                    Minecraft.getInstance().execute(() -> {
+                        try {
+                            if (pending != operation || operation.share.cancelled) return;
+                            DiscStorage.move(temporary, destination);
+                            operation.answered = operation.success = true;
+                            operation.revision = catalog.revision();
+                        } catch (Exception failure) {
+                            fail(operation, "export_failed");
+                        } finally {
+                            try { Files.deleteIfExists(temporary); } catch (Exception ignored) {}
+                        }
+                    });
+                } catch (Exception error) {
+                    Files.deleteIfExists(temporary);
+                    throw error;
+                }
+            } catch (Exception error) {
+                Minecraft.getInstance().execute(() -> fail(operation, "export_failed"));
             }
         });
     }
@@ -270,6 +351,8 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
             JsonObject value = MusicProtocol.object(payload.json());
             String op = MusicProtocol.text(value, "op", 24);
             switch (op) {
+                case "share-caps" -> shareLimit = value.get("version").getAsInt() == MusicProtocol.SHARE_VERSION
+                        ? value.get("limit").getAsLong() : 0;
                 case "processing" -> {
                     if (pending != null
                             && pending.request.equals(MusicProtocol.text(value, "request", 36)))
@@ -287,6 +370,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                     pending.success = value.get("success").getAsBoolean();
                     pending.code = MusicProtocol.text(value, "code", 64);
                     pending.revision = value.get("revision").getAsLong();
+                    if (!pending.success) stopShare(pending);
                     if (!pending.success && !authoritative.isBlank())
                         mergeMirror(MusicProtocol.JSON.fromJson(authoritative, MusicCatalog.class));
                 }
@@ -303,7 +387,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                     chunk.kind().equals("share-export")
                             && pending != null
                             && chunk.transfer().equals(pending.request)
-                            && pending.exportDestination != null;
+                            && pending.exportDestination != null && !pending.answered && !pending.verifying;
             boolean audio = chunk.kind().equals("audio"),
                     document =
                             chunk.kind().equals("catalog") || chunk.kind().equals("catalog-open");
@@ -333,30 +417,16 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 pending.total = chunk.total();
             }
             if (!transfer.done()) return;
+            if (share) {
+                INCOMING.remove(key);
+                verifyExport(pending, transfer);
+                return;
+            }
             try {
                 Path file = transfer.finish();
-                if (share) {
-                    var operation = pending;
-                    DiscShare.read(file);
-                    Path destination = operation.exportDestination;
-                    Files.createDirectories(destination.toAbsolutePath().getParent());
-                    Path temporary =
-                            Files.createTempFile(
-                                    destination.toAbsolutePath().getParent(),
-                                    "cmd-export-",
-                                    ".part");
-                    try {
-                        Files.copy(file, temporary, StandardCopyOption.REPLACE_EXISTING);
-                        DiscStorage.move(temporary, destination);
-                    } finally {
-                        Files.deleteIfExists(temporary);
-                    }
-                    operation.answered = true;
-                    operation.success = true;
-                    operation.revision = catalog.revision();
-                } else if (audio) {
+                if (audio) {
                     Files.createDirectories(CACHE);
-                    Path target = CACHE.resolve(chunk.resource() + ".mp3");
+                    Path target = CACHE.resolve(chunk.resource() + VorbisReader.extension(file));
                     DiscStorage.move(file, target);
                     AUDIO.put(chunk.resource(), target);
                     REQUESTED.remove(chunk.resource());
@@ -397,6 +467,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
         if (catalog != null && catalog.canManage() && !value.canManage()) {
             boolean closeEditor = editing || pending != null;
             generation++;
+            stopShare(pending);
             pending = null;
             editing = false;
             for (var transfer : OUTGOING)
@@ -455,7 +526,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
     public static Path cached(String hash) {
         Path known = AUDIO.get(hash);
         if (known != null && Files.isRegularFile(known)) return known;
-        Path remote = CACHE.resolve(hash + ".mp3");
+        Path remote = VorbisReader.cached(CACHE, hash);
         if (Files.isRegularFile(remote) && MusicProtocol.hash(hash)) {
             // Hash-check disk cache entries before trusting them in the current connection.
             if (!REQUESTED.containsKey(hash)) {
@@ -527,6 +598,7 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 if (pending != null) {
                     pending.answered = true;
                     pending.code = "transfer_failed";
+                    stopShare(pending);
                 }
             }
         if (pending != null) {
@@ -536,11 +608,13 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 value.screen = new RemoteOperationScreen(value);
                 client.gui.setScreen(value.screen);
             }
+            if (value.verifying && !value.answered) value.progressAt = System.nanoTime();
             if ((!value.answered || value.success)
                     && System.nanoTime() - value.progressAt > 60_000_000_000L) {
                 value.answered = true;
                 value.success = false;
                 value.code = "timeout";
+                stopShare(value);
             }
             if (value.answered
                     && value.success
@@ -561,6 +635,8 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
                 if (value.next instanceof DiscSharingScreen sharing) {
                     if (value.exportDestination != null)
                         sharing.completed(MusicScreen.text("share.exported").getString());
+                    else if (value.share != null)
+                        sharing.completed(MusicScreen.text("share.imported").getString());
                     else if (value.recovered >= 0)
                         sharing.completed(
                                 MusicScreen.text("share.recovered", value.recovered).getString());
@@ -578,6 +654,8 @@ public final class ClientMusicNetwork implements DiscLibrary.RemoteView {
 
     private static void reset() {
         generation++;
+        shareLimit = 0;
+        stopShare(pending);
         editing = false;
         catalog = null;
         mirror = null;

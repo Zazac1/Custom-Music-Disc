@@ -11,7 +11,8 @@
     "client": [
       "fr.zazac1.mp3musicdiscs.client.DeepClientAudit",
       "fr.zazac1.mp3musicdiscs.client.ColdPaintAudit",
-      "fr.zazac1.mp3musicdiscs.client.MenuVisualAudit"
+      "fr.zazac1.mp3musicdiscs.client.MenuVisualAudit",
+      "fr.zazac1.mp3musicdiscs.client.GuideAudit"
     ]
   },
   "depends": {
