@@ -115,7 +115,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
     modImplementation "com.terraformersmc:modmenu:${project.modmenu_version}"
     // Pure Java MP3 decoder used while a generated OGG is prepared for Minecraft's sound system.
-    implementation files('libs/jlayer-1.0.1.jar')
+    implementation files('libs/jlayer-1.0.1.jar', 'libs/j-ogg-vorbis-1.0.6.jar')
     compileOnly 'org.lwjgl:lwjgl-tinyfd:3.3.3'
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.10.0'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.10.0'
@@ -136,6 +136,7 @@ jar {
     from('LICENSE') { rename { "${it}_${project.mod_id}" } }
     // Loom nests module dependencies only. JLayer is intentionally vendored,
     // so unpack it into the mod JAR for both development and release runtime.
+    from({ zipTree('libs/j-ogg-vorbis-1.0.6.jar') }) { include 'de/jarnbjo/**' }
     from({ zipTree('libs/jlayer-1.0.1.jar') }) {
         exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
     }

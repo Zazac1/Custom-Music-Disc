@@ -2,7 +2,7 @@
 
 # Custom Music Disc
 
-**Create, paint, organize and play your own Minecraft music discs from local MP3 files — directly in-game.**
+**Create, paint, organize and play your own Minecraft music discs from local MP3 or Ogg Vorbis files — directly in-game.**
 
 Custom Music Disc brings your music collection into Minecraft with an in-game disc library, a pixel-art texture editor and configurable loot placements. Keep a reusable Global Library and independent collections for each of your worlds.
 
@@ -12,7 +12,7 @@ Custom Music Disc brings your music collection into Minecraft with an in-game di
 
 ## ✨ Features
 
-- Import local MP3 files from their full file path.
+- Import local MP3 or Ogg Vorbis files from their full file path.
 - Give each disc a custom name and description.
 - Paint a custom 16×16 texture with a live preview.
 - Browse and search your music-disc collection in-game.
@@ -22,7 +22,7 @@ Custom Music Disc brings your music collection into Minecraft with an in-game di
 - Configure individual discs to appear in selected loaded loot tables.
 - Open the editor from the title screen, the single-player pause menu or Mod Menu.
 - Keep shortcut buttons aligned above Custom Recipe and Custom Loot Tables when installed together.
-- Edit server-world discs as an operator or authorized player, with synchronized catalogues, textures and MP3 audio.
+- Edit server-world discs as an operator or authorized player, with synchronized catalogues, textures and audio.
 - Hear positional jukebox audio together, including multiple jukeboxes and listeners arriving mid-track.
 - Export/import portable configuration backups containing the disc audio.
 - Recover missing discs from automatic backups without replacing existing edits.
@@ -67,7 +67,7 @@ Choose from the loot tables loaded by Minecraft and active datapacks, search for
 1. Install the matching Fabric build and **Fabric API**. **Mod Menu** is optional.
 2. Open the **CMD** button on the title screen or the single-player pause menu, or open the configuration from Mod Menu.
 3. Choose the Global Library or the world you want to edit.
-4. Import an MP3 using its full local file path.
+4. Import an MP3 or Ogg Vorbis file using its full local file path.
 5. Rename the disc, paint its texture and save it.
 6. Select a saved track with a Blank Music Disc, then use the resulting disc in a jukebox.
 
@@ -83,7 +83,7 @@ Operators and the single-player world owner can grant access to the **entire cur
 /custommusicdisc permissions list
 ```
 
-The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import MP3s, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads. Late file-chooser results and background sharing previews cannot reopen a revoked editor or switch into a local import.
+The recipient must be connected and have Custom Music Disc installed when access is granted. They can then open `/custommusicdisc`, import audio, edit existing discs and textures, configure loot, and use that world's backups and sharing. They cannot grant access to anyone else. Revocation also accepts a saved offline player name or UUID, closes the editor, and cancels pending edits and uploads. Late file-chooser results and background sharing previews cannot reopen a revoked editor or switch into a local import.
 
 Grants follow the player's UUID, survive restarts, and belong only to that save. They are stored separately in `data/custommusicdisc-permissions.json` inside the world folder. Disc collection exports and library recovery do not transfer or restore access rights. An unreadable permission file disables delegated access until it is repaired and the world reopened; operators and the world owner keep normal access.
 
@@ -91,19 +91,25 @@ The same commands apply to dedicated servers and worlds opened to LAN, including
 
 ## 📦 Compatibility
 
-Current release: [Custom Music Disc 1.1.4 — Fabric / 1.21.10](https://modrinth.com/mod/custom-music-disc-cmd/version/1.1.4%2B1.21.10).
+Current release: [Custom Music Disc 1.3.1 — Fabric / 1.21.10](https://modrinth.com/mod/custom-music-disc-cmd/version/YkRjmkOv).
 
 This development line targets **Fabric / Minecraft 1.21.10** and requires **Java 21**. Choose a download matching your Minecraft version.
 
-Install **Custom Music Disc 1.1.4 on both the server and every client** for multiplayer. Operators and authorized players open `/custommusicdisc` to import MP3s and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
+Install **Custom Music Disc 1.1.4 on both the server and every client** for multiplayer. Operators and authorized players open `/custommusicdisc` to import audio and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
 ## 💾 Backups and sharing
 
-Open **Backups & sharing** to export a ZIP containing the configuration, painted textures, loot settings and MP3s. Imports are validated and confirmed before replacing data. Local exports contain all libraries; server exports contain the current server-world library. Importing on a server replaces only that world, using the archive’s Global Library, matching server world or sole world library. Ambiguous multi-world archives are refused.
+Choose **?** on the Custom Music Disc home screen to replay the eight-step tour, find instructions or [ask on Discord](https://discord.gg/fw6J3wuNUC).
+
+Open **Backups & sharing** and select libraries or individual discs. The ZIP includes audio, painted textures and loot settings. Preview the targets and conflicts before importing. **Merge** preserves local edits and skips duplicates. **Keep both** assigns new IDs to conflicting copies. **Replace** overwrites the listed libraries after confirmation and backup. A partial selection will therefore replace an entire target library if you choose Replace. Use Merge for multiple batches.
+
+**For modpack authors**, select **Export for modpacks** and choose one library. Put the intact ZIP in `config/custommusicdisc/modpacks/` inside the distributed instance. Copying an audio folder alone leaves old paths in the configuration. Players can review, install, defer or decline each collection. Open **? → Modpack collections** to revisit it. An updated ZIP is offered again. Import Global templates into a world or enable **All worlds** for automatic local copies.
+
+**On a server**, use `/custommusicdisc` in game as an authorized player. The import targets only the active world and selects the archive’s Global Library, matching world or sole world library. Ambiguous archives are refused. Each player needs the mod. Only the editor needs the ZIP.
 
 Saves keep the previous configuration, an independent recovery copy and up to **20 historical backups**. Missing or corrupt configurations can recover automatically; **Recover missing discs** merges missing entries while retaining existing edits. Cached audio is retained so those backups remain playable.
 
-MP3 files are limited to **64 MiB each**; portable archives to **256 MiB**. Existing configuration and item identifiers remain compatible.
+Each audio file can be up to **64 MiB**. The default ZIP and expanded size limit is **2 GiB** including configuration. Set the JVM option `-Dcustommusicdisc.shareMiB=2048` to change it (1–65536 MiB). The lower client/server limit applies. Allow temporary disk space for the archive and extracted audio. Each archive supports up to 1024 discs and 256 worlds, with a 32 MiB configuration limit and a 4 MiB multiplayer catalogue limit. Existing configuration and item identifiers remain compatible.
 
 ![Configuration backups and sharing](https://raw.githubusercontent.com/Zazac1/Custom-Music-Disc/fabric/26.3/docs/images/backup-sharing.png)
 
@@ -127,3 +133,9 @@ cd Custom-Music-Disc
 Requires JDK 25 to run Gradle/Loom and a JDK 21 toolchain to compile. The game and mod run on Java 21. The first build downloads Minecraft and Gradle dependencies. The normal mod JAR is generated under `build/libs/custommusicdisc-*.jar`.
 
 `./run-local-test.ps1` starts an isolated local client/server setup. See [the development and validation guide](docs/GUIDE.md) for the reusable audit scripts and test scope.
+
+## Audio formats (1.2.0 and later)
+
+Paste the path to an MP3 or a mono or stereo Ogg Vorbis file (`.ogg`, 8–192 kHz). Vorbis files are decoded directly using [J-Ogg Vorbis](https://github.com/stephengold/j-ogg-all), without FFmpeg or re-encoding. An Ogg container carrying Opus is unsupported. Playback mixes stereo to mono for positional sound. Multiplayer transfers and shared collections keep the original file bytes.
+
+Update both the server and clients before using Vorbis. Existing MP3 discs and archives still work. The legacy configuration key `source_mp3` stores the original file path for either format.
