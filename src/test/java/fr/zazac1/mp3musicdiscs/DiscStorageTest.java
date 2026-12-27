@@ -149,4 +149,17 @@ class DiscStorageTest {
     void unrelatedJsonIsNotAcceptedAsAnEmptyLibrary() {
         assertThrows(RuntimeException.class, () -> DiscStorage.parse("{}"));
     }
+
+    @Test
+    void replacementBacksUpPlayablePathsAndLeavesOriginalOnBackupFailure() throws Exception {
+        var before = config(1);
+        before.global_library.getFirst().source_mp3 = "old.mp3";
+        DiscStorage.save(file(), before);
+        Files.writeString(DiscStorage.history(file()), "occupied");
+        assertThrows(java.io.IOException.class, () -> DiscStorage.importValidated(file(), config(2)));
+        assertEquals("old.mp3", DiscStorage.read(file()).global_library.getFirst().source_mp3);
+        Files.delete(DiscStorage.history(file()));
+        DiscStorage.importValidated(file(), config(2));
+        assertEquals("old.mp3", DiscStorage.read(DiscStorage.sibling(file(), ".previous")).global_library.getFirst().source_mp3);
+    }
 }

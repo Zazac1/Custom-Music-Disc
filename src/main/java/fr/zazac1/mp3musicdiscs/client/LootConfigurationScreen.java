@@ -155,7 +155,7 @@ final class LootConfigurationScreen extends MusicScreen {
         drag = -1;
         TreeSet<String> ids =
                 new TreeSet<>(
-                        fr.zazac1.mp3musicdiscs.DiscLibrary.remoteEditing()
+                        !(parent instanceof TutorialScreen) && fr.zazac1.mp3musicdiscs.DiscLibrary.remoteEditing()
                                 ? ClientMusicNetwork.lootTables()
                                 : VANILLA_SOURCES);
         draft.loot.forEach(p -> ids.add(p.table));

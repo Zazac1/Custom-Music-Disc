@@ -27,7 +27,7 @@ configurations {
 
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
-    implementation files('libs/jlayer-1.0.1.jar')
+    implementation files('libs/jlayer-1.0.1.jar', 'libs/j-ogg-vorbis-1.0.6.jar')
     // Minecraft 1.21.11 supplies the Java binding and platform natives itself.
     compileOnly 'org.lwjgl:lwjgl-tinyfd:3.3.3'
     testImplementation platform('org.junit:junit-bom:5.11.4')
@@ -69,6 +69,7 @@ java { toolchain.languageVersion = JavaLanguageVersion.of(21) }
 jar {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest { attributes(['MixinConfigs': 'mp3musicdiscs.mixins.json']) }
+    from({ zipTree('libs/j-ogg-vorbis-1.0.6.jar') }) { include 'de/jarnbjo/**' }
     from({ zipTree('libs/jlayer-1.0.1.jar') }) { exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA' }
     from('LICENSE') { rename { "${it}_${project.mod_id}" } }
 }
