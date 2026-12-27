@@ -86,7 +86,8 @@ final class Mp3ImportScreen extends MusicFormScreen {
                 error = text("import_not_found").getString();
                 return;
             }
-            if (!selected.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".mp3")) {
+            String filename = selected.getFileName().toString().toLowerCase(Locale.ROOT);
+            if (!filename.endsWith(".mp3") && !filename.endsWith(".ogg")) {
                 error = text("import_not_mp3").getString();
                 return;
             }
@@ -95,7 +96,7 @@ final class Mp3ImportScreen extends MusicFormScreen {
                 ClientMusicNetwork.importFile(selected, parent);
                 return;
             }
-            disc.name = selected.getFileName().toString().replaceFirst("(?i)\\.mp3$", "");
+            disc.name = selected.getFileName().toString().replaceFirst("(?i)\\.(?:mp3|ogg)$", "");
             target.discs().add(disc);
             if (!DiscLibrary.save()) {
                 target.discs().remove(disc);
