@@ -43,6 +43,7 @@ public final class Mp3MusicDiscsClient implements ClientModInitializer {
     public void onInitializeClient() {
         DiscPixelTint.register();
         ClientMusicNetwork.initialize();
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(GuideLauncher::tick);
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STARTED
                 .register(client -> MusicSprites.registerTextures(client.getTextureManager()));
         UseItemCallback.EVENT.register((player, world, hand) -> {
