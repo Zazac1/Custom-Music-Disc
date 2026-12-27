@@ -3,6 +3,7 @@ package fr.zazac1.mp3musicdiscs;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -141,6 +142,11 @@ public final class DiscLibrary {
         var loaded = DiscStorage.load(Storage.FILE);
         readable = loaded.writable();
         return loaded.config();
+    }
+
+    public static synchronized boolean importIfCurrent(DiscLibraryConfig imported, long revision, boolean confirmedReplace) {
+        return !remoteEditing() && config().revision == revision && (readable || confirmedReplace)
+                && importConfiguration(imported);
     }
 
     /** Only a confirmed, validated full backup may unblock an unreadable local configuration. */

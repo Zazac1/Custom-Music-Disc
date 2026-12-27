@@ -28,7 +28,7 @@ configurations {
 
 dependencies {
     implementation "net.neoforged:neoforge:${project.neo_version}"
-    implementation files('libs/jlayer-1.0.1.jar')
+    implementation files('libs/jlayer-1.0.1.jar', 'libs/j-ogg-vorbis-1.0.6.jar')
     // Minecraft 26.2 uses LWJGL 3.4.1; package its cross-platform native archive chooser.
     implementation 'org.lwjgl:lwjgl-tinyfd:3.4.1'
     bundledTinyfd 'org.lwjgl:lwjgl-tinyfd:3.4.1'
@@ -78,6 +78,7 @@ jar {
         exclude 'META-INF/MANIFEST.MF', 'META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', '**/module-info.class'
     }
     manifest { attributes(['MixinConfigs': 'mp3musicdiscs.mixins.json']) }
+    from({ zipTree('libs/j-ogg-vorbis-1.0.6.jar') }) { include 'de/jarnbjo/**' }
     from({ zipTree('libs/jlayer-1.0.1.jar') }) { exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA' }
     from('LICENSE') { rename { "${it}_${project.mod_id}" } }
 }
