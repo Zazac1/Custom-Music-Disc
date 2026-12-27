@@ -36,6 +36,7 @@ public final class Mp3MusicDiscsClient {
         bus.addListener((net.neoforged.neoforge.client.event.RegisterColorHandlersEvent.ItemTintSources event) ->
             event.register(net.minecraft.resources.Identifier.fromNamespaceAndPath(Mp3MusicDiscsMod.MOD_ID, "pixel"), DiscPixelTint.CODEC));
         ClientMusicNetwork.initialize();
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> GuideLauncher.tick(Minecraft.getInstance()));
         container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,
             (net.neoforged.neoforge.client.gui.IConfigScreenFactory)(mod,parent)->MusicDiscsScreen.fromModMenu(parent));
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post event)-> {
