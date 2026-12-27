@@ -34,7 +34,8 @@ public final class Mp3MusicDiscsClient implements net.fabricmc.api.ClientModInit
     }
 
     @Override public void onInitializeClient() {
-        FabricClientPackets.initialize(); ClientMusicNetwork.initialize(); PaintedDiscRenderer.install();
+        FabricClientPackets.initialize(); ClientMusicNetwork.initialize();
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(GuideLauncher::tick); PaintedDiscRenderer.install();
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client->{
             if(!texturesReady && client.screen!=null && client.getOverlay()==null) {
                 texturesReady=true; MusicSprites.registerTextures(client.getTextureManager());

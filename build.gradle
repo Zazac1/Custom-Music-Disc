@@ -9,7 +9,7 @@ dependencies {
  modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
  modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
  modCompileOnly "com.terraformersmc:modmenu:${project.modmenu_version}"
- implementation files('libs/jlayer-1.0.1.jar')
+ implementation files('libs/jlayer-1.0.1.jar', 'libs/j-ogg-vorbis-1.0.6.jar')
  testImplementation platform('org.junit:junit-bom:5.10.3')
  testImplementation 'org.junit.jupiter:junit-jupiter'
  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -21,5 +21,6 @@ test { useJUnitPlatform() }
 loom { runs { client { runDir 'run/client' }; server { runDir 'run/server' } } }
 jar {
  from('LICENSE') { rename { "${it}_${project.mod_id}" } }
- from({zipTree('libs/jlayer-1.0.1.jar')}) { exclude 'META-INF/*.SF','META-INF/*.DSA','META-INF/*.RSA' }
+ from({ zipTree('libs/j-ogg-vorbis-1.0.6.jar') }) { include 'de/jarnbjo/**' }
+    from({ zipTree('libs/jlayer-1.0.1.jar')}) { exclude 'META-INF/*.SF','META-INF/*.DSA','META-INF/*.RSA' }
 }
