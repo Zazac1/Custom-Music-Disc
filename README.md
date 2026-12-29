@@ -95,26 +95,26 @@ Current release: [Custom Music Disc 1.3.1 — Fabric / 26.4](https://modrinth.co
 
 Published builds (choose the matching Minecraft version and loader):
 
-| Minecraft | Loader | Java | Download |
-| --- | --- | --- | --- |
-| 26.4 | Fabric | 25 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/Lnh3JqIj) |
-| 26.3 | Fabric | 25 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/a2WeYXjk) |
-| 26.3 | NeoForge | 25 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/cZA8afl4) |
-| 26.2 | Fabric | 25 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/rWkFLxp6) |
-| 26.2 | NeoForge | 25 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/2gWYiHQ2) |
-| 26.1.x | Fabric | 25 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/9Yq4jMmM) |
-| 26.1.2 | NeoForge | 25 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/A0nTV3vG) |
-| 1.21.11 | Fabric | 21 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/v3Gf8DMk) |
-| 1.21.11 | NeoForge | 21 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/ym4b9cnz) |
-| 1.21.8 | Fabric | 21 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/LWleRAdB) |
-| 1.21.10 | Fabric | 21 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/YkRjmkOv) |
-| 1.21.1 | Fabric | 21 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/2Jzyua4G) |
-| 1.21.1 | NeoForge | 21 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/RKVyI9OY) |
-| 1.20.1 | Forge | 17 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/DKRX3N0R) |
-| 1.19.2 | Forge | 17 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/wSRchnk8) |
-| 1.18.2 | Forge | 17 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/csGrFhrB) |
-| 1.16.5 | Forge | 8 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/ck7BLN6U) |
-| 1.20.1 | Fabric | 17 | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/IXfqSrVt) |
+| Minecraft | Loader | Java | Source branch | Download |
+| --- | --- | --- | --- | --- |
+| 26.4 | Fabric | 25 | [fabric/26.4](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.4) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/Lnh3JqIj) |
+| 26.3 | Fabric | 25 | [fabric/26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.3) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/a2WeYXjk) |
+| 26.3 | NeoForge | 25 | [neoforge/26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/26.3) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/cZA8afl4) |
+| 26.2 | Fabric | 25 | [fabric/26.2](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.2) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/rWkFLxp6) |
+| 26.2 | NeoForge | 25 | [neoforge/26.2](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/26.2) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/2gWYiHQ2) |
+| 26.1.x | Fabric | 25 | [fabric/26.1.x](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.1.x) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/9Yq4jMmM) |
+| 26.1.2 | NeoForge | 25 | [neoforge/26.1.2](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/26.1.2) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/A0nTV3vG) |
+| 1.21.11 | Fabric | 21 | [fabric/1.21.11](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.11) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/v3Gf8DMk) |
+| 1.21.11 | NeoForge | 21 | [neoforge/1.21.11](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/1.21.11) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/ym4b9cnz) |
+| 1.21.8 | Fabric | 21 | [fabric/1.21.8](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.8) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/LWleRAdB) |
+| 1.21.10 | Fabric | 21 | [fabric/1.21.10](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.10) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/YkRjmkOv) |
+| 1.21.1 | Fabric | 21 | [fabric/1.21.1](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.21.1) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/2Jzyua4G) |
+| 1.21.1 | NeoForge | 21 | [neoforge/1.21.1](https://github.com/Zazac1/Custom-Music-Disc/tree/neoforge/1.21.1) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/RKVyI9OY) |
+| 1.20.1 | Forge | 17 | [forge/1.20.1](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.20.1) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/DKRX3N0R) |
+| 1.19.2 | Forge | 17 | [forge/1.19.2](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.19.2) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/wSRchnk8) |
+| 1.18.2 | Forge | 17 | [forge/1.18.2](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.18.2) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/csGrFhrB) |
+| 1.16.5 | Forge | 8 | [forge/1.16.5](https://github.com/Zazac1/Custom-Music-Disc/tree/forge/1.16.5) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/ck7BLN6U) |
+| 1.20.1 | Fabric | 17 | [fabric/1.20.1](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/1.20.1) | [1.3.1](https://modrinth.com/mod/custom-music-disc-cmd/version/IXfqSrVt) |
 
 For multiplayer, install the matching Minecraft/loader build on **both the server and every client**. Operators and authorized players open `/custommusicdisc` to import audio and edit the current server world; ordinary players receive the catalogue and audio automatically. Playback uses Minecraft’s **Records** volume and positional sound.
 
@@ -137,7 +137,7 @@ Each audio file can be up to **64 MiB**. The default ZIP and expanded size limit
 ## 🔗 Links
 
 - [Downloads and versions](https://modrinth.com/project/Lpon90Qx/versions)
-- [Source code — Fabric 26.3](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.4)
+- [Source code — Fabric 26.4](https://github.com/Zazac1/Custom-Music-Disc/tree/fabric/26.4)
 - [Issue tracker](https://github.com/Zazac1/Custom-Music-Disc/issues)
 - [User and development guide](https://github.com/Zazac1/Custom-Music-Disc/blob/fabric/26.4/docs/GUIDE.md)
 
@@ -146,7 +146,7 @@ Each audio file can be up to **64 MiB**. The default ZIP and expanded size limit
 ## Development
 
 ```powershell
-git clone --branch fabric/26.3 https://github.com/Zazac1/Custom-Music-Disc.git
+git clone --branch fabric/26.4 https://github.com/Zazac1/Custom-Music-Disc.git
 cd Custom-Music-Disc
 ./gradlew.bat build
 ```
